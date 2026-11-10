@@ -22,6 +22,9 @@ src/
   js/
     noyau.js            outils partagés (el, shuffle, pick, rand…), thème, sons, effets,
                         mascotte, registre des types de Quizz
+    pedagogie.js        animations d'explication réglables (`animOn(id)`, `EXPLAIN_ANIMS`, clé geo_anims), pliage de symétrie
+                        (`symFoldAnim`, `symMark`, `symVerdict`), bouton « ? » et fenêtre de leçon (`registerLesson`, `openLesson`)
+    lecons.js           le contenu des leçons : une par activité (écran ou type de Quizz), adaptée au niveau
     geometrie.js        Mesurer, Déformer + questions de Quizz de géométrie
     horloge.js          Lire l'heure, Régler l'heure, la question « Durées » et les fiches Lire l'heure, Choisir l'horloge, Calendrier (en bas du fichier)
     vocabulaire.js      bibliothèques PRENOMS / mascottes / OBJETS / ARTICLES / COULEURS et accords (`phrase`, `accords`) : à utiliser pour tout problème à histoire
@@ -206,3 +209,15 @@ voulue (nouvelle question, texte changé) fait apparaître des différences : le
 
 ## Mise en page d'une épreuve (téléphone)
 L'écran de question doit tenir sans défilement à 360×640 : toute nouvelle activité met son illustration dans un `.shape-wrap`, `.deform-wrap` ou `.stage` (élastiques, voir base.css) et ses réponses/boutons dans la zone du bas ; ne pas fixer de hauteur à l'illustration. Vérifier avec `tools/tests/fit_check.js`.
+
+## Ajouter une leçon (bouton « ? »)
+
+Dans `src/js/lecons.js` : `registerLesson({ title, build:function(body, U, niveau, unité){ … } }, ['clé-écran', 'qcm|type'])`.
+`U.p(body, texte)`, `U.list(body, [textes])`, `U.tip(body, texte)` (astuce), `U.svg(body, viewBox, description, dessin)` ;
+`**gras**` dans les textes. Toute nouvelle activité doit avoir sa leçon : `lecons_check.js` le vérifie.
+
+## Animation d'explication après la réponse (Quizz en fiche)
+
+Une scène (`SCENES.x`) peut déclarer `reveal(svg, data)` : appelée après la réponse (bonne ou fausse), par exemple pour
+le pliage de symétrie (`SCENES.symAxe`, `SCENES.symLeft`). Toute animation d'explication passe par `animOn(id)` et
+s'ajoute à `EXPLAIN_ANIMS` (pedagogie.js) pour avoir son réglage Oui / Non.

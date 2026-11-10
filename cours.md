@@ -302,3 +302,10 @@ Au démarrage, l'image se coupe en deux : le côté Italian Brainrot et le côt�
 
 ## Guides (tutoriels)
 Quatre guides en surbrillance (un voile sombre éclaire le vrai bouton expliqué) : **Découvrir le jeu** au premier lancement, **Acheter un personnage** dès 10 étoiles (le prix du moins cher) quand on n'a jamais rien acheté, **Combattre** la première fois qu'on ouvre la Bataille, **Série sans faute** au premier 10 d'affilée. Ils se rejouent depuis ⚙️ Réglages → 📖 Guides. « Passer » ou la touche Échap les ferme ; ils ne reviennent pas une fois vus. « Effacer ma progression » rend les guides Boutique et Bataille rejouables automatiquement.
+
+## Leçons (bouton « ? ») et animations d'explication
+
+- **Bouton « ? »** à droite de « Nouvelle activité » : il ouvre une **leçon** pour aider à répondre à la question affichée (rappel de cours, astuce, petit dessin), adaptée au niveau. Exemple pour l'heure : 12, 3, 6 et 9 sont sur les quatre bords ; la grande aiguille sur 3 = 15 min, sur 6 = 30 min, sur 9 = 45 min. Les 58 activités ont leur leçon (39 leçons, certaines partagées entre activités proches). Ouvrir une leçon ne coûte rien. Pas de « ? » en Chronométré.
+- **Pliage de symétrie** : quand la réponse est donnée (bonne ou non), la figure se **plie** sur la ligne rouge : chaque case qui retrouve sa jumelle est entourée en **vert**, une case en trop ou oubliée en **rouge**. Après un échec, l'enfant voit d'abord le pliage sur sa propre figure, puis la figure complétée. Dans « Axes de symétrie », la figure se plie le long de chaque vrai axe ; dans le Quizz « vrai axe ? », une copie de la figure se plie : elle retombe sur elle-même seulement si c'est un axe.
+- **Réglages → Animations d'explication** : Oui / Non pour chacune (patrons qui se plient, pliage de symétrie, forme qui glisse dans Déformer). Désactivée, l'animation saute directement au résultat.
+

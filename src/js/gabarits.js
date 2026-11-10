@@ -392,6 +392,8 @@
         var svg = document.getElementById(svgId || 'm4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML = "";
         sdef.draw(svg, sdata);
       },
+      // après la réponse : la scène peut s'animer pour expliquer (ex. pliage de symétrie) — SCENES.x.reveal(svg, data)
+      reveal: sdef.reveal ? function(){ sdef.reveal(document.getElementById(svgId || 'm4Svg'), sdata); } : null,
       cols3: cols3,
       choices: choices
     };

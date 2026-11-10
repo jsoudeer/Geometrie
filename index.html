@@ -464,6 +464,25 @@
     padding:3px 9px; margin-bottom:8px; text-transform:uppercase;
   }
 
+
+  /* ---- Pédagogie (pedagogie.js) : pliage de symétrie, bouton « ? », leçons ---- */
+  .sym-fold-copy *{ fill:var(--good); fill-opacity:.28; stroke:var(--good); stroke-dasharray:none; }
+  .sym-verdict{ font-size:13px; }
+  .btn.lesson-btn{ flex:0 0 auto; min-width:46px; padding:12px 0; font-size:18px; line-height:1; border-radius:50%; aspect-ratio:1; }
+  .btn.lesson-btn[hidden]{ display:none; }
+  /* téléphone étroit : « Nouvelle activité », « ? » et « Vérifier » restent sur une seule ligne */
+  @media (max-width:420px){
+    .btn-row:has(> .lesson-btn:not([hidden])){ gap:7px; flex-wrap:nowrap; }
+    .btn-row:has(> .lesson-btn:not([hidden])) > .btn{ padding-left:10px; padding-right:10px; font-size:13.5px; }
+    .btn-row:has(> .lesson-btn:not([hidden])) > .btn.lesson-btn{ min-width:40px; width:40px; font-size:17px; }
+  }
+  @media (max-width:340px){ .btn-row:has(> .lesson-btn:not([hidden])){ flex-wrap:wrap; } }
+  .lesson-body .lesson-p{ margin:6px 0; line-height:1.45; }
+  .lesson-body .lesson-tip{ background:var(--surface2); border-radius:10px; padding:8px 10px; }
+  .lesson-body .lesson-list{ margin:6px 0 6px 18px; padding:0; line-height:1.45; }
+  .lesson-body .lesson-list li{ margin:3px 0; }
+  .lesson-body .lesson-svg{ display:block; width:100%; max-width:240px; max-height:200px; margin:6px auto; }
+  .lesson-body strong{ font-weight:800; }
   /* ============ COACH (personnage qui pose la question) ============ */
   .coach-row{ display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; }
   .coach-avatar{
@@ -1435,6 +1454,12 @@
 
       <p class="muted">Affichage des personnages en Bataille :</p>
       <div class="level-row" id="fighter-display-row"></div>
+
+      <hr class="settings-divider">
+
+      <!-- Animations d'explication : oui / non pour chacune (pedagogie.js, EXPLAIN_ANIMS) -->
+      <p class="muted">Animations d'explication :</p>
+      <div id="anim-settings"></div>
 
       <hr class="settings-divider">
 
@@ -2849,7 +2874,7 @@
     var row = bottom.querySelector('.btn-row');
     if(row){
       var next = [].slice.call(row.children).filter(function(b){ return /-(next|new)$/.test(b.id); })[0];
-      if(next) row.insertBefore(next, row.firstChild);
+      if(next){ row.insertBefore(next, row.firstChild); addLessonButton(row, next); }   // « ? » (leçon, pedagogie.js) juste à droite
     }
     return wrap;
   }
@@ -2866,6 +2891,150 @@
   function quizTypeById(id){
     for(var i=0;i<QCM_TYPE_DEFS.length;i++){ if(QCM_TYPE_DEFS[i].id===id) return QCM_TYPE_DEFS[i]; }
     return null;
+  }
+  // =====================================================================
+  //  PÉDAGOGIE : animations d'explication (réglables une par une) et leçons
+  //  (bouton « ? » à droite de « Nouvelle activité »).
+  //  - animOn(id) : l'animation d'explication `id` est-elle activée ? (Réglages → Animations)
+  //  - symFoldAnim(svg, build, axe, done) : pliage animé le long d'un axe (symétrie)
+  //  - registerLesson(lecon, unités) / openLesson() : une leçon par activité (contenu : lecons.js)
+  // =====================================================================
+
+  // ---- Animations d'explication : oui / non pour chacune (clé geo_anims) ----
+  var EXPLAIN_ANIMS = [
+    { id:'patron',   label:'🧊 Patrons : le patron se plie en solide' },
+    { id:'symetrie', label:'🦋 Symétrie : la figure se plie sur l\'axe quand la réponse est donnée' },
+    { id:'deform',   label:'🔷 Déformer : la forme glisse vers la bonne' }
+  ];
+  var animPrefs = {};
+  try{ animPrefs = JSON.parse(localStorage.getItem('geo_anims') || '{}') || {}; }catch(e){ animPrefs = {}; }
+  function animOn(id){ return animPrefs[id] !== false; }
+  function setAnimOn(id, on){
+    animPrefs[id] = !!on;
+    try{ localStorage.setItem('geo_anims', JSON.stringify(animPrefs)); }catch(e){}
+  }
+  function motionReduced(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  (function buildAnimSettings(){
+    var box = document.getElementById('anim-settings');
+    if(!box) return;
+    EXPLAIN_ANIMS.forEach(function(a){
+      var p = document.createElement('p');
+      p.className = 'muted settings-hint anim-label'; p.id = 'anim-label-' + a.id; p.textContent = a.label;
+      var row = document.createElement('div');
+      row.className = 'level-row'; row.id = 'anim-row-' + a.id;
+      row.setAttribute('role', 'group'); row.setAttribute('aria-labelledby', p.id);
+      box.appendChild(p); box.appendChild(row);
+      buildLevelRow(row, ['Oui','Non'], animOn(a.id) ? 0 : 1, function(idx){ setAnimOn(a.id, idx === 0); });
+    });
+  })();
+
+  // ---- Pliage animé (symétrie) ----
+  // build(g) dessine dans le groupe g ce qui va se plier ; axe = {x1,y1,x2,y2} (la ligne de pliage).
+  // Le groupe se retourne autour de l'axe (comme une feuille qu'on plie) puis reste posé, un peu transparent.
+  // done(true) une fois posé ; rien du tout si l'animation est désactivée (renvoie null).
+  var SYM_FOLD_MS = 1400;
+  function symFoldAnim(svg, build, axe, done){
+    if(!animOn('symetrie')) return null;
+    var g = el('g', { 'class':'sym-fold', 'pointer-events':'none', 'aria-hidden':'true' });
+    build(g);
+    svg.appendChild(g);
+    var ang = Math.atan2(axe.y2 - axe.y1, axe.x2 - axe.x1) * 180 / Math.PI, px = axe.x1, py = axe.y1;
+    function place(s){
+      g.setAttribute('transform', 'translate(' + px + ' ' + py + ') rotate(' + ang + ') scale(1 ' + s + ') rotate(' + (-ang) + ') translate(' + (-px) + ' ' + (-py) + ')');
+    }
+    place(1);
+    var t0 = null;
+    function step(ts){
+      if(!g.isConnected) return;                     // la question a changé entre-temps
+      if(t0 === null) t0 = ts;
+      var k = motionReduced() ? 1 : Math.min(1, (ts - t0) / SYM_FOLD_MS);
+      var e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
+      place(1 - 2*e);
+      g.setAttribute('opacity', String(0.9 - 0.25*e));
+      if(k < 1) requestAnimationFrame(step);
+      else { g.classList.add('sym-fold-done'); if(done) done(true); }
+    }
+    requestAnimationFrame(step);
+    return g;
+  }
+  // Petit cadre de couleur sur une case (vert = elle a sa jumelle, rouge = non).
+  function symMark(svg, x, y, w, h, ok){
+    var r = el('rect', { x:x + 2, y:y + 2, width:w - 4, height:h - 4, fill:'none', stroke:ok ? 'var(--good)' : '#d33', 'stroke-width':3.5,
+      'stroke-dasharray':ok ? '' : '5,3', 'class':'sym-mark ' + (ok ? 'sym-ok' : 'sym-bad'), 'pointer-events':'none' });
+    svg.appendChild(r);
+    return r;
+  }
+  // Message court posé sous le dessin (après le pliage).
+  function symVerdict(svg, x, y, ok, text, size){
+    var t = svgText(x, y, size || 13, (ok ? '✔ ' : '✘ ') + text);
+    t.setAttribute('fill', ok ? 'var(--good)' : '#d33');
+    t.setAttribute('class', 'sym-verdict');
+    t.setAttribute('pointer-events', 'none');
+    svg.appendChild(t);
+    return t;
+  }
+
+  // ---- Leçons : un bouton « ? » à droite de « Nouvelle activité » ----
+  // Une leçon aide à répondre à la question affichée : rappel de cours, astuce, petit dessin.
+  // Unités : la clé d'un écran (« clock-lire ») ou « qcm|<type> » pour un type de Quizz.
+  var LESSONS = {};
+  function registerLesson(lesson, units){
+    units.forEach(function(u){ LESSONS[u] = lesson; });
+  }
+  function lessonUnitNow(){
+    if(currentFamily === 'qcm') return m4Current && m4Current.typeId ? 'qcm|' + m4Current.typeId : null;
+    return currentFamily;
+  }
+  function lessonFor(unit){ return unit && LESSONS[unit] ? LESSONS[unit] : null; }
+  // Le bouton est caché en Chronométré (c'est une course) et quand l'activité n'a pas de leçon.
+  function updateLessonButtons(){
+    var has = !countdownRunning && !!lessonFor(lessonUnitNow());
+    document.querySelectorAll('.lesson-btn').forEach(function(b){ b.hidden = !has; });
+  }
+  // Petits outils pour écrire une leçon : texte (avec **gras**), liste, dessin.
+  var LESSON_UI = {
+    text: function(s){
+      var span = document.createElement('span');
+      String(s).split('**').forEach(function(part, i){
+        if(i % 2){ var b = document.createElement('strong'); b.textContent = part; span.appendChild(b); }
+        else span.appendChild(document.createTextNode(part));
+      });
+      return span;
+    },
+    p: function(body, s){ var p = document.createElement('p'); p.className = 'lesson-p'; p.appendChild(LESSON_UI.text(s)); body.appendChild(p); return p; },
+    list: function(body, items){
+      var ul = document.createElement('ul'); ul.className = 'lesson-list';
+      items.forEach(function(s){ var li = document.createElement('li'); li.appendChild(LESSON_UI.text(s)); ul.appendChild(li); });
+      body.appendChild(ul); return ul;
+    },
+    tip: function(body, s){ var p = LESSON_UI.p(body, '💡 ' + s); p.className = 'lesson-p lesson-tip'; return p; },
+    svg: function(body, viewBox, label, draw){
+      var svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', viewBox); svg.setAttribute('class', 'lesson-svg');
+      svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label);
+      draw(svg);
+      body.appendChild(svg); return svg;
+    }
+  };
+  function openLesson(){
+    var unit = lessonUnitNow(), lesson = lessonFor(unit);
+    if(!lesson) return;
+    openInfoDialog('❓ ' + lesson.title, function(body){
+      body.classList.add('lesson-body');
+      lesson.build(body, LESSON_UI, globalLevel, unit);
+    }, function(){ document.getElementById('info-body').classList.remove('lesson-body'); });
+  }
+  // Ajoute le bouton « ? » dans la rangée de boutons d'un écran, juste après « Nouvelle activité » (appelé par registerFamily).
+  function addLessonButton(row, next){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn ghost lesson-btn';
+    b.setAttribute('aria-label', 'Leçon : de l\'aide pour répondre');
+    b.title = 'Leçon';
+    b.textContent = '?';
+    b.hidden = true;
+    b.addEventListener('click', openLesson);
+    row.insertBefore(b, next.nextSibling);
+    return b;
   }
 // ===================== Bibliothèques de vocabulaire =====================
 // Prénoms, objets, articles et couleurs utilisés par les problèmes écrits
@@ -3361,6 +3530,8 @@ function phrase(tpl, vars){
         var svg = document.getElementById(svgId || 'm4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML = "";
         sdef.draw(svg, sdata);
       },
+      // après la réponse : la scène peut s'animer pour expliquer (ex. pliage de symétrie) — SCENES.x.reveal(svg, data)
+      reveal: sdef.reveal ? function(){ sdef.reveal(document.getElementById(svgId || 'm4Svg'), sdata); } : null,
       cols3: cols3,
       choices: choices
     };
@@ -4083,7 +4254,7 @@ function phrase(tpl, vars){
     cancelAnimationFrame(m2MorphTimer);
     function step(ts){
       if(t0 === null) t0 = ts;
-      var k = reduced ? 1 : Math.min(1, (ts - t0)/DUR), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
+      var k = (reduced || !animOn('deform')) ? 1 : Math.min(1, (ts - t0)/DUR), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
       pts = from.map(function(p, i){ return [p[0] + (target[i][0]-p[0])*e, p[1] + (target[i][1]-p[1])*e]; });
       drawDeform();
       if(k < 1) m2MorphTimer = requestAnimationFrame(step); else if(done) done();
@@ -5187,10 +5358,16 @@ function phrase(tpl, vars){
     generate:genDecodageQuestion });
   // ---- Symétrie (vrai axe ? / compléter), énigmes : fiches ----
   SCENES.symAxe = { exprs:['g'], texts:[],
-    make:function(a){ return a.g[3]; },
+    make:function(a){ return { shape:a.g[3].shape, line:a.g[3].line, isAxis:a.g[1] }; },
     draw:function(svg, d){
       d.shape(svg);
       svg.appendChild(el('line',{x1:d.line.x1,y1:d.line.y1,x2:d.line.x2,y2:d.line.y2, stroke:'var(--text)','stroke-width':3,'stroke-dasharray':'6,5'}));
+    },
+    // après la réponse : une copie de la figure se plie le long de la droite ; si c'est un axe, elle retombe exactement sur la figure
+    reveal:function(svg, d){
+      symFoldAnim(svg, function(g){ d.shape(g); g.setAttribute('class', 'sym-fold sym-fold-copy'); }, d.line, function(){
+        symVerdict(svg, 100, 194, d.isAxis, d.isAxis ? 'Pliée, elle retombe sur elle-même' : 'Pliée, elle ne retombe pas sur elle-même', 10);
+      });
     } };
   // moitié gauche d'une figure sur grille 3×5, ligne miroir rouge au milieu
   SCENES.symLeft = { exprs:['g'], texts:[],
@@ -5200,6 +5377,16 @@ function phrase(tpl, vars){
       drawHalfGrid(svg, d.g, x0, y0, C, 'var(--accent2)');
       for(var r=0;r<5;r++) for(var k=0;k<3;k++) svg.appendChild(el('rect',{x:100+k*C,y:y0+r*C,width:C,height:C,fill:'none',stroke:'var(--text)','stroke-width':1,'stroke-opacity':0.2,'stroke-dasharray':'3,3'}));
       svg.appendChild(el('line',{x1:100,y1:y0-6,x2:100,y2:y0+5*C+6,stroke:'#d33','stroke-width':3}));
+    },
+    // après la réponse : la moitié gauche se plie sur la ligne et se pose à droite, là où est la bonne moitié
+    reveal:function(svg, d){
+      var C = 22, x0 = 100 - 3*C, y0 = 100 - 2.5*C;
+      symFoldAnim(svg, function(g){
+        for(var r=0;r<5;r++) for(var k=0;k<3;k++) if(d.g[r][k]) g.appendChild(el('rect',{x:x0+k*C,y:y0+r*C,width:C,height:C,fill:'var(--accent2)',stroke:'var(--text)','stroke-width':1}));
+      }, { x1:100, y1:y0, x2:100, y2:y0 + 5*C }, function(){
+        for(var r=0;r<5;r++) for(var k=0;k<3;k++) if(d.g[r][k]) symMark(svg, 100 + (2-k)*C, y0 + r*C, C, C, true);
+        symVerdict(svg, 100, 194, true, 'La moitié pliée donne la bonne réponse');
+      });
     } };
   // une proposition de moitié droite (choix de figure)
   SCENES.symHalf = { exprs:['g'], texts:[],
@@ -6797,7 +6984,7 @@ function phrase(tpl, vars){
     var t0 = performance.now();
     function frame(now){
       if(gen !== m3Gen) return;
-      var t = m3Reduce ? tEnd : now - t0;
+      var t = (m3Reduce || !animOn('patron')) ? tEnd : now - t0;   // animation désactivée (Réglages) : le solide plié tout de suite
       var tilt = ease(t / M3_T.tilt);
       m3View.pitch = pitch0 + (pitch1 - pitch0)*tilt;
       steps.forEach(function(fi, k){
@@ -7348,6 +7535,7 @@ function phrase(tpl, vars){
     var cols = horizontal ? hc : hc*2, rows = horizontal ? hr*2 : hr;
     var cell = Math.floor(Math.min(240/cols, 240/rows));
     var x0 = (260 - cols*cell)/2, y0 = (260 - rows*cell)/2;
+    atSym.geo = { x0:x0, y0:y0, cell:cell, axis: horizontal ? { x1:x0, y1:y0+hr*cell, x2:x0+cols*cell, y2:y0+hr*cell } : { x1:x0+hc*cell, y1:y0, x2:x0+hc*cell, y2:y0+rows*cell } };
     ui.svg.innerHTML = '';
     var r, c;
     for(r=0;r<hr;r++) for(c=0;c<hc;c++){
@@ -7372,16 +7560,40 @@ function phrase(tpl, vars){
     if(horizontal) ui.svg.appendChild(el('line', { x1:x0-8, y1:y0+hr*cell, x2:x0+cols*cell+8, y2:y0+hr*cell, stroke:'#d33', 'stroke-width':3.5 }));
     else ui.svg.appendChild(el('line', { x1:x0+hc*cell, y1:y0-8, x2:x0+hc*cell, y2:y0+rows*cell+8, stroke:'#d33', 'stroke-width':3.5 }));
   }
+  // Pliage animé à la correction (Réglages → Animations) : la moitié donnée se plie sur la ligne rouge et se pose sur
+  // les cases de l'enfant ; chaque case de son côté est entourée en vert (elle a sa jumelle) ou en rouge (en trop / oubliée).
+  // done() est appelée une fois les cadres posés ; renvoie false si l'animation est désactivée.
+  function atSymFold(done){
+    var ui = atSym.ui, g0 = atSym.geo, hr = atSym.half.rows, hc = atSym.half.cols, horizontal = atSym.horizontal, cell = g0.cell;
+    var anim = symFoldAnim(ui.svg, function(g){
+      for(var r=0;r<hr;r++) for(var c=0;c<hc;c++) if(atSym.given[r][c])
+        g.appendChild(el('rect', { x:g0.x0 + c*cell, y:g0.y0 + r*cell, width:cell, height:cell, fill:AT_COLORS.given, stroke:'var(--text)', 'stroke-width':1.5 }));
+    }, g0.axis, function(){
+      for(var r=0;r<hr;r++) for(var c=0;c<hc;c++){
+        if(!atSym.solution[r][c] && !atSym.mine[r][c]) continue;
+        var px = horizontal ? g0.x0 + c*cell : g0.x0 + (hc + c)*cell, py = horizontal ? g0.y0 + (hr + r)*cell : g0.y0 + r*cell;
+        symMark(ui.svg, px, py, cell, cell, atSym.solution[r][c] === atSym.mine[r][c]);
+      }
+      if(done) done();
+    });
+    return !!anim;
+  }
   function atSymCheck(ui){
     var wrong = 0, r, c;
     for(r=0;r<atSym.half.rows;r++) for(c=0;c<atSym.half.cols;c++) if(atSym.mine[r][c] !== atSym.solution[r][c]) wrong++;
     var explain = 'Chaque case a sa jumelle de l\'autre côté de la ligne rouge, à la même distance.';
-    if(wrong===0){ atSymDraw(false); ui.answer(true, { success:'Bravo, la figure est bien symétrique !', explain:explain }); return; }
+    if(wrong===0){ atSymDraw(false); ui.answer(true, { success:'Bravo, la figure est bien symétrique !', explain:explain }); atSymFold(); return; }
     atSymDraw(true);
     var state = ui.answer(false, {
       hint:(wrong===1 ? 'Il y a 1 case à corriger' : 'Il y a ' + wrong + ' cases à corriger') + ', entourée' + (wrong>1?'s':'') + ' en rouge. Astuce : la case juste à côté de la ligne rouge se retrouve juste de l\'autre côté.',
       solution:'Voici la figure complétée.', explain:explain });
-    if(state==='failed'){ atSym.mine = atSym.solution.map(function(row){ return row.slice(); }); atSymDraw(false); }
+    if(state==='failed'){
+      // on plie d'abord sur SA figure (ce qui colle, ce qui ne colle pas), puis on montre la figure complétée
+      var svg = ui.svg;
+      function showSolution(){ atSym.mine = atSym.solution.map(function(row){ return row.slice(); }); atSymDraw(false); }
+      var folded = atSymFold(function(){ setTimeout(function(){ if(svg.querySelector('.sym-fold')) showSolution(); }, 1800); });
+      if(!folded) showSolution();
+    }
   }
   registerFamily({
     key:'atelier-sym', tag:'Compléter la symétrie', domain:'symetrie',
@@ -7644,6 +7856,7 @@ function phrase(tpl, vars){
     });
     var m = 12, xa = x0 - m, xb = x0 + size + m, ya = y0 - m, yb = y0 + size + m, mid = x0 + size/2, midy = y0 + size/2;
     var coords = { V:[mid, ya, mid, yb], H:[xa, midy, xb, midy], D1:[xa, ya, xb, yb], D2:[xa, yb, xb, ya] };
+    atAxe.geo = { x0:x0, y0:y0, cell:cell, size:size, coords:coords };
     atAxe.cands.forEach(function(ax){
       var k = coords[ax], on = atAxe.sel[ax];
       ui.svg.appendChild(el('line', { x1:k[0], y1:k[1], x2:k[2], y2:k[3], stroke:on ? '#d33' : 'var(--text)', 'stroke-width':on ? 4.5 : 2.5, 'stroke-dasharray':on ? '' : '7,5', 'pointer-events':'none' }));
@@ -7662,13 +7875,48 @@ function phrase(tpl, vars){
     var explain = atAxe.truth.length===0 ? 'Cette figure n\'a aucun axe de symétrie : en pliant le long d\'une de ces lignes, les moitiés ne se superposent pas.'
       : atAxe.truth.length===1 ? 'En pliant le long de ' + AX_NAMES[atAxe.truth[0]] + ', les deux moitiés se superposent exactement.'
       : 'Pliée le long de chacune de ces ' + atAxe.truth.length + ' lignes, la figure se superpose exactement sur elle-même.';
-    if(!falsePicks.length && !missed.length){ atAxeDraw(null); ui.answer(true, { success:'Bravo !', explain:explain }); return; }
+    if(!falsePicks.length && !missed.length){ atAxeDraw(null); ui.answer(true, { success:'Bravo !', explain:explain }); atAxeFoldAll(); return; }
     atAxeDraw(falsePicks);
     var hint = '';
     if(falsePicks.length) hint += (falsePicks.length>1 ? 'Ces lignes ne sont pas des axes' : AX_NAMES[falsePicks[0]].charAt(0).toUpperCase() + AX_NAMES[falsePicks[0]].slice(1) + ' n\'est pas un axe') + ' : en pliant, les cases entourées en rouge n\'ont pas de jumelle. ';
     if(missed.length) hint += (chosen.length===0 ? 'Il y a au moins un axe à trouver.' : 'Il manque encore ' + (missed.length>1 ? missed.length + ' axes.' : 'un axe.'));
     var state = ui.answer(false, { hint:hint, solution:atAxe.truth.length ? 'Voici les vrais axes.' : 'Il ne fallait toucher aucune ligne.', explain:explain });
-    if(state==='failed'){ atAxe.cands.forEach(function(a){ atAxe.sel[a] = atAxe.truth.indexOf(a)>=0; }); atAxeDraw(null); }
+    if(state==='failed'){ atAxe.cands.forEach(function(a){ atAxe.sel[a] = atAxe.truth.indexOf(a)>=0; }); atAxeDraw(null); atAxeFoldAll(); }
+  }
+  // Pliage animé à la correction (Réglages → Animations) : la figure se plie le long de chaque vrai axe, l'un après
+  // l'autre ; les cases qui se posent sur une case coloriée sont entourées en vert. Sans axe : on plie le long de la
+  // ligne verticale pour montrer les cases qui n'ont pas de jumelle (en rouge).
+  function axMoves(ax, r, c, n){
+    if(ax==='V') return c < (n-1)/2;
+    if(ax==='H') return r < (n-1)/2;
+    if(ax==='D1') return c > r;
+    return r + c < n-1;
+  }
+  function atAxeFoldAll(){
+    var axes = atAxe.truth.length ? atAxe.truth.slice() : [atAxe.cands[0]];
+    var ui = atAxe.ui, svg = ui.svg, n = atAxe.n, G = atAxe.geo;
+    function one(i){
+      var ax = axes[i], k = G.coords[ax], marks = [];
+      var g = symFoldAnim(svg, function(gr){
+        for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(atAxe.fig[r][c] && axMoves(ax, r, c, n))
+          gr.appendChild(el('rect', { x:G.x0 + c*G.cell, y:G.y0 + r*G.cell, width:G.cell, height:G.cell, fill:AT_COLORS.given, stroke:'var(--text)', 'stroke-width':1 }));
+      }, { x1:k[0], y1:k[1], x2:k[2], y2:k[3] }, function(){
+        for(var r=0;r<n;r++) for(var c=0;c<n;c++){
+          var q = axReflect(ax, r, c, n);
+          if(axMoves(ax, r, c, n) || (q[0]===r && q[1]===c)) continue;     // on regarde le côté où la figure se pose
+          if(!atAxe.fig[r][c] && !atAxe.fig[q[0]][q[1]]) continue;
+          marks.push(symMark(svg, G.x0 + c*G.cell, G.y0 + r*G.cell, G.cell, G.cell, atAxe.fig[r][c] === atAxe.fig[q[0]][q[1]]));
+        }
+        var ok = atAxe.truth.indexOf(ax) >= 0;
+        marks.push(symVerdict(svg, 130, 254, ok, ok ? 'Pliée ici, les deux moitiés se superposent' : 'Les moitiés ne se superposent pas'));
+        if(i + 1 < axes.length) setTimeout(function(){
+          if(!g.isConnected) return;                                        // question suivante entre-temps
+          g.remove(); marks.forEach(function(m){ m.remove(); });
+          one(i + 1);
+        }, 1500);
+      });
+    }
+    one(0);
   }
   registerFamily({
     key:'atelier-axe', tag:'Axes de symétrie', domain:'symetrie',
@@ -8105,6 +8353,7 @@ function phrase(tpl, vars){
       buttons.forEach(function(b){ if(b._ok) b.classList.add('correct'); });
       m4Flow.answer(false, { solution:'La bonne réponse est en vert.', explain:m4Current.explain });
     }
+    if(m4Current.reveal) m4Current.reveal();   // animation d'explication (ex. pliage de symétrie), si la scène en a une
   }
 
   document.getElementById('m4-next').addEventListener('click', function(){ m4Flow.skip(); });
@@ -8429,6 +8678,7 @@ function phrase(tpl, vars){
     }
     seenSigs.push(sig);
     if(seenSigs.length > SEEN_MAX) seenSigs.shift();
+    updateLessonButtons();
   }
   function setGlobalLevel(idx){
     pendingAdvance = null;
@@ -11173,6 +11423,400 @@ function phrase(tpl, vars){
   renderTopMascotIcon();
   updateStreakPill();
 
+  // =====================================================================
+  //  LEÇONS (bouton « ? », voir pedagogie.js) : une leçon par activité, au niveau en cours.
+  //  registerLesson({ title, build(body, U, niveau, unité) }, [unités]) ;
+  //  U = outils d'écriture (U.p, U.list, U.tip, U.svg) ; **gras** dans les textes.
+  //  Unités : clé d'un écran (« clock-lire ») ou « qcm|<type> ». lecons_check.js vérifie
+  //  que chaque activité a sa leçon.
+  // =====================================================================
+
+  // ---- petits dessins des leçons ----
+  function lsText(svg, x, y, size, txt, color, weight){
+    var t = svgText(x, y, size, txt);
+    if(color) t.setAttribute('fill', color);
+    if(weight) t.setAttribute('font-weight', weight);
+    svg.appendChild(t); return t;
+  }
+  // Horloge : chiffres des heures dedans, minutes dehors (12 → 0, 3 → 15, 6 → 30, 9 → 45 ; toutes les 5 min si all5).
+  function lsClock(svg, h, m, all5){
+    svg.appendChild(el('circle', { cx:100, cy:100, r:66, fill:'var(--surface)', stroke:'var(--accent)', 'stroke-width':4 }));
+    for(var i=1;i<=12;i++){
+      var a = (i*30 - 90) * Math.PI/180, big = (i % 3 === 0);
+      lsText(svg, 100 + 50*Math.cos(a), 100 + 50*Math.sin(a) + 6, big ? 19 : 14, String(i), big ? 'var(--text)' : 'var(--text-soft)', big ? '800' : '700');
+      if(big || all5) lsText(svg, 100 + 84*Math.cos(a), 100 + 84*Math.sin(a) + 4, 11, String((i % 12)*5 === 0 ? '0' : (i % 12)*5) + (all5 ? '' : ' min'), '#c0392b', '800');
+    }
+    var ha = ((h % 12) + m/60) * 30 - 90, ma = m * 6 - 90;
+    svg.appendChild(el('line', { x1:100, y1:100, x2:100 + 30*Math.cos(ha*Math.PI/180), y2:100 + 30*Math.sin(ha*Math.PI/180), stroke:'var(--text)', 'stroke-width':6, 'stroke-linecap':'round' }));
+    svg.appendChild(el('line', { x1:100, y1:100, x2:100 + 52*Math.cos(ma*Math.PI/180), y2:100 + 52*Math.sin(ma*Math.PI/180), stroke:'#c0392b', 'stroke-width':3.5, 'stroke-linecap':'round' }));
+    svg.appendChild(el('circle', { cx:100, cy:100, r:4, fill:'var(--text)' }));
+  }
+  // Règle de 0 à n cm (20 px par cm), avec un trait de a à b au-dessus.
+  function lsRuler(svg, n, a, b, labels){
+    var x0 = 10, cm = 20;
+    svg.appendChild(el('rect', { x:x0 - 6, y:40, width:n*cm + 12, height:34, rx:4, fill:'var(--surface2)', stroke:'var(--text)', 'stroke-width':1.5 }));
+    for(var i=0;i<=n*2;i++){
+      var x = x0 + i*cm/2, full = i % 2 === 0;
+      svg.appendChild(el('line', { x1:x, y1:40, x2:x, y2:full ? 54 : 48, stroke:'var(--text)', 'stroke-width':1.3 }));
+      if(full && (labels === 'all' || i === 0 || i/2 === n || (labels === 'mid' && i/2 === n/2))) lsText(svg, x, 68, 11, String(i/2));
+    }
+    if(b !== undefined){
+      svg.appendChild(el('line', { x1:x0 + a*cm, y1:28, x2:x0 + b*cm, y2:28, stroke:'#c0392b', 'stroke-width':4, 'stroke-linecap':'round' }));
+      [a, b].forEach(function(v){ svg.appendChild(el('line', { x1:x0 + v*cm, y1:22, x2:x0 + v*cm, y2:40, stroke:'#c0392b', 'stroke-width':1.2, 'stroke-dasharray':'3,2' })); });
+    }
+  }
+  // Grille de cases (cases coloriées « 1 »), avec un axe éventuel.
+  function lsGrid(svg, rows, x0, y0, c, color, axis){
+    rows.forEach(function(row, r){ row.split('').forEach(function(ch, k){
+      svg.appendChild(el('rect', { x:x0 + k*c, y:y0 + r*c, width:c, height:c, fill:ch === '1' ? (color || 'var(--accent2)') : (ch === '2' ? 'var(--accent)' : 'var(--surface)'), stroke:'var(--text)', 'stroke-width':1 }));
+    }); });
+    if(axis) svg.appendChild(el('line', { x1:axis[0], y1:axis[1], x2:axis[2], y2:axis[3], stroke:'#d33', 'stroke-width':3 }));
+  }
+  // Plaque (100), barre (10), cube (1).
+  function lsBlocks(svg, p, b, u){
+    var x = 8, s = 6, i, j, k;
+    for(k=0;k<p;k++){ for(i=0;i<10;i++) for(j=0;j<10;j++) svg.appendChild(el('rect', { x:x + j*s, y:12 + i*s, width:s, height:s, fill:'var(--accent2)', stroke:'var(--text)', 'stroke-width':.5 })); x += 10*s + 8; }
+    for(k=0;k<b;k++){ for(i=0;i<10;i++) svg.appendChild(el('rect', { x:x, y:12 + i*s, width:s, height:s, fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':.5 })); x += s + 6; }
+    for(k=0;k<u;k++){ svg.appendChild(el('rect', { x:x, y:12 + 9*s, width:s, height:s, fill:'var(--accent3)', stroke:'var(--text)', 'stroke-width':.5 })); x += s + 4; }
+  }
+  // Disque partagé en n parts, k coloriées.
+  function lsPie(svg, cx, cy, r, n, k){
+    for(var i=0;i<n;i++){
+      var a0 = -Math.PI/2 + i*2*Math.PI/n, a1 = -Math.PI/2 + (i+1)*2*Math.PI/n;
+      svg.appendChild(el('path', { d:'M ' + cx + ' ' + cy + ' L ' + (cx + r*Math.cos(a0)) + ' ' + (cy + r*Math.sin(a0)) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r*Math.cos(a1)) + ' ' + (cy + r*Math.sin(a1)) + ' Z',
+        fill:i < k ? 'var(--accent)' : 'var(--surface)', stroke:'var(--text)', 'stroke-width':2 }));
+    }
+  }
+  // Droite graduée : de v0, pas « step », 10 graduations, flèche sur l'indice « at ».
+  function lsNumberLine(svg, v0, step, at){
+    var x0 = 14, w = 21;
+    svg.appendChild(el('line', { x1:x0 - 6, y1:40, x2:x0 + 10*w + 6, y2:40, stroke:'var(--text)', 'stroke-width':2 }));
+    for(var i=0;i<=10;i++){
+      svg.appendChild(el('line', { x1:x0 + i*w, y1:33, x2:x0 + i*w, y2:47, stroke:'var(--text)', 'stroke-width':i % 5 === 0 ? 2.2 : 1.2 }));
+      if(i === 0 || i === 10 || i === 5) lsText(svg, x0 + i*w, 63, 11, String(v0 + i*step));
+    }
+    if(at !== undefined){
+      lsText(svg, x0 + at*w, 24, 14, '⬇', '#c0392b');
+      lsText(svg, x0 + at*w, 80, 12, String(v0 + at*step), '#c0392b', '800');
+    }
+  }
+
+  // ===================== Heure et temps =====================
+  registerLesson({ title:'Lire l\'heure', build:function(body, U, lv, unit){
+    var regler = unit === 'clock-regler', choix = unit === 'qcm|horlogeChoix';
+    U.svg(body, '-12 -12 224 224', 'Horloge : les heures sont écrites dedans, les minutes en rouge dehors', function(svg){ lsClock(svg, lv === 0 ? 6 : lv === 1 ? 9 : 4, lv === 0 ? 30 : lv === 1 ? 15 : 40, lv === 2); });
+    U.list(body, [
+      'La **petite aiguille** (noire, courte) montre les **heures**.',
+      'La **grande aiguille** (rouge, longue) montre les **minutes**.',
+      'Les nombres **12, 3, 6 et 9** sont sur les quatre bords : en haut, à droite, en bas, à gauche.',
+      'Pour les minutes, la grande aiguille sur **12 = 0 min**, sur **3 = 15 min**, sur **6 = 30 min**, sur **9 = 45 min**.'
+    ]);
+    if(lv === 0) U.p(body, 'Exemple dessiné : la petite aiguille est entre le 6 et le 7, la grande sur le 6 : il est **6 h 30** (six heures et demie).');
+    if(lv >= 1) U.list(body, [ '**et quart** = 15 min ; **et demie** = 30 min ; **moins le quart** = 45 min (il manque 15 min pour l\'heure suivante).',
+      lv === 1 ? 'Exemple dessiné : 9 h 15, « neuf heures et quart ».' : 'Entre deux nombres, la grande aiguille avance de **5 minutes** : on compte de 5 en 5 (5, 10, 15, 20…).' ]);
+    if(lv === 2){
+      U.p(body, 'Exemple dessiné : la grande aiguille est sur le 8 : 8 × 5 = **40 min**. La petite a dépassé le 4 : il est **4 h 40**.');
+      if(!regler && !choix) U.tip(body, 'L\'après-midi et le soir, on ajoute 12 : 3 h de l\'après-midi = **15 h**, 8 h du soir = **20 h**.');
+      if(regler) U.tip(body, '15 h se place comme 3 h sur le cadran (15 − 12 = 3).');
+    }
+    if(regler) U.tip(body, 'Place d\'abord la **grande** aiguille (les minutes), puis la **petite** (l\'heure). À la demie, la petite est à mi-chemin entre deux nombres.');
+    else U.tip(body, 'Lis toujours la **petite** aiguille en premier : c\'est le dernier nombre qu\'elle a dépassé.');
+  } }, ['clock-lire', 'clock-regler', 'qcm|heure', 'qcm|horlogeChoix']);
+
+  registerLesson({ title:'Calculer une durée', build:function(body, U, lv){
+    U.list(body, [ '**1 heure = 60 minutes**.', 'Une **demi-heure** = 30 minutes ; un **quart d\'heure** = 15 minutes.' ]);
+    U.p(body, 'Pour trouver l\'heure de **fin** : on part du début et on **ajoute** la durée. Pour trouver la **durée** : on compte de l\'heure de début jusqu\'à l\'heure de fin.');
+    if(lv === 0) U.p(body, 'Exemple : le film commence à 3 h et dure 2 h. 3 h + 2 h = **5 h**.');
+    if(lv === 1) U.p(body, 'Exemple : de 2 h 15 à 3 h 00, il y a 45 min ; de 3 h 00 à 3 h 30, encore 30 min.');
+    if(lv === 2) U.p(body, 'Exemple : 9 h 40 + 30 min. Jusqu\'à 10 h il manque 20 min ; il reste 10 min : il est **10 h 10**. On passe par l\'heure ronde !');
+    U.tip(body, 'Ajoute d\'abord les **heures**, puis les **minutes**. Si les minutes dépassent 60, on gagne une heure.');
+  } }, ['qcm|duree']);
+
+  registerLesson({ title:'Le calendrier', build:function(body, U, lv){
+    U.p(body, 'Une **semaine** a **7 jours** : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche. Après dimanche, on revient à lundi.');
+    if(lv >= 1) U.p(body, 'Une **année** a **12 mois** : janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre. Après décembre, on revient à janvier.');
+    if(lv === 2) U.p(body, '« Dans 4 jours » : on avance de 4 jours dans la liste. « Il y a 3 jours » : on recule de 3.');
+    U.tip(body, 'Récite la liste dans ta tête et compte sur tes doigts à chaque jour (ou mois) que tu passes.');
+  } }, ['qcm|calendrier']);
+
+  // ===================== Mesures =====================
+  registerLesson({ title:'Mesurer avec la règle', build:function(body, U, lv){
+    U.svg(body, '0 0 220 82', 'Règle : le trait rouge part du 0 et s\'arrête au 4 : il mesure 4 cm', function(svg){ lsRuler(svg, 10, 0, 4, 'all'); });
+    U.list(body, [ 'On place le **0** de la règle au **début** du trait.', 'On lit le nombre au **bout** du trait : c\'est sa longueur en **cm**.' ]);
+    if(lv === 2) U.list(body, [ 'Si le trait ne part pas du 0 : on fait **fin − début**. Exemple : de 2 à 7, il mesure 7 − 2 = **5 cm**.',
+      'Les petits traits entre deux nombres sont les **demi-centimètres** (« et demi »).' ]);
+    U.tip(body, 'Vérifie toujours où commence le trait avant de lire la fin !');
+  } }, ['measure']);
+
+  registerLesson({ title:'Estimer une longueur', build:function(body, U){
+    U.svg(body, '0 0 220 82', 'Règle de 10 cm : seuls 0, 5 et 10 sont écrits', function(svg){ lsRuler(svg, 10, undefined, undefined, 'mid'); });
+    U.list(body, [ 'La règle mesure **10 cm**. Son **milieu**, c\'est **5 cm**.', 'Un trait qui s\'arrête avant le milieu mesure **moins de 5 cm** ; après le milieu, **plus de 5 cm**.',
+      '1 cm, c\'est à peu près la largeur de l\'ongle de ton petit doigt.' ]);
+    U.tip(body, 'Coupe la règle en deux, puis encore en deux dans ta tête : 2 ou 3 cm, c\'est un petit quart de la règle.');
+  } }, ['estimate']);
+
+  registerLesson({ title:'Unités de longueur', build:function(body, U, lv){
+    U.list(body, [ '**mm** (millimètre) : tout petit, l\'épaisseur d\'une pièce.', '**cm** (centimètre) : un crayon, une gomme.', '**m** (mètre) : une porte, une classe, un arbre.', '**km** (kilomètre) : la distance entre deux villes.' ]);
+    if(lv >= 1) U.p(body, 'Du plus petit au plus grand : **mm < cm < m < km**.');
+    if(lv >= 1) U.list(body, [ '**1 cm = 10 mm**', '**1 m = 100 cm**', '**1 km = 1 000 m**' ]);
+    if(lv === 2) U.p(body, 'Exemple : 3 m = 3 × 100 cm = **300 cm**. Pour comparer, on met les deux longueurs dans la **même unité**.');
+  } }, ['qcm|mesures']);
+
+  registerLesson({ title:'Le périmètre', build:function(body, U, lv){
+    U.svg(body, '0 0 220 110', 'Rectangle de 4 carreaux sur 2 : on compte les carreaux tout autour', function(svg){
+      lsGrid(svg, ['0000', '0000'], 70, 20, 20);
+      svg.appendChild(el('rect', { x:70, y:20, width:80, height:40, fill:'none', stroke:'#c0392b', 'stroke-width':4 }));
+      lsText(svg, 110, 14, 12, '4'); lsText(svg, 110, 78, 12, '4'); lsText(svg, 60, 45, 12, '2'); lsText(svg, 160, 45, 12, '2');
+      lsText(svg, 110, 100, 13, '4 + 2 + 4 + 2 = 12', '#c0392b', '800');
+    });
+    U.p(body, 'Le **périmètre**, c\'est la longueur du **tour** de la figure : on **ajoute tous ses côtés**.');
+    if(lv === 0) U.tip(body, 'Sur le quadrillage, suis le bord avec ton doigt et compte les côtés des carreaux.');
+    if(lv === 1) U.tip(body, 'Un rectangle a 2 longueurs et 2 largeurs : longueur + largeur + longueur + largeur. Un carré a 4 côtés égaux : côté + côté + côté + côté.');
+    if(lv === 2) U.tip(body, 'Si tous les côtés sont égaux, on multiplie : un hexagone de côté 3 cm a 6 côtés : 6 × 3 = **18 cm**.');
+  } }, ['qcm|perimetre']);
+
+  // ===================== Formes =====================
+  registerLesson({ title:'Les formes : côtés et sommets', build:function(body, U, lv, unit){
+    U.list(body, [ 'Un **côté** est un trait droit du bord. Un **sommet** est un coin, là où deux côtés se rejoignent.',
+      '**Triangle** : 3 côtés, 3 sommets.', '**Carré** : 4 côtés **égaux**, 4 angles droits.', '**Rectangle** : 4 côtés (2 longs, 2 courts), 4 angles droits.' ].concat(lv >= 1 ? [
+      '**Pentagone** : 5 côtés. **Hexagone** : 6 côtés.', '**Cercle** : rond, **aucun côté**, aucun sommet.' ] : []).concat(lv === 2 ? [ '**Losange** : 4 côtés égaux, mais il est penché (pas d\'angle droit).' ] : []));
+    if(unit === 'qcm|intrus') U.tip(body, 'Compte les côtés de **chaque** forme (A, B, C, D) : trois ont le même nombre, l\'intrus est celle qui est différente.');
+    else if(unit === 'qcm|chasse' || unit === 'qcm|image') U.tip(body, 'Compte dans un ordre (de gauche à droite, ligne par ligne) et touche chaque forme du doigt pour n\'en oublier aucune et ne pas la compter deux fois.');
+    else U.tip(body, 'Mets ton doigt sur un coin et fais le tour : compte à chaque coin (sommets) ou à chaque trait (côtés).');
+  } }, ['qcm|sides', 'qcm|vertices', 'qcm|name', 'qcm|intrus', 'qcm|chasse', 'qcm|image']);
+
+  registerLesson({ title:'Les angles', build:function(body, U, lv){
+    U.svg(body, '0 0 220 80', 'Trois angles : aigu, droit, obtus', function(svg){
+      [[20, 50, 'aigu'], [90, 90, 'droit'], [150, 130, 'obtus']].forEach(function(a, i){
+        var x = 18 + i*72, y = 62, r = (a[1]) * Math.PI/180;
+        svg.appendChild(el('polyline', { points:(x + 46) + ',' + y + ' ' + x + ',' + y + ' ' + (x + 46*Math.cos(-r)) + ',' + (y + 46*Math.sin(-r)), fill:'none', stroke:'var(--text)', 'stroke-width':3, 'stroke-linejoin':'round' }));
+        if(a[1] === 90) svg.appendChild(el('rect', { x:x, y:y - 10, width:10, height:10, fill:'none', stroke:'#c0392b', 'stroke-width':1.5 }));
+        lsText(svg, x + 22, 78, 11, a[2], 'var(--text)', '800');
+      });
+    });
+    U.list(body, [ 'Un **angle droit** a la forme du **coin d\'une feuille**.', 'Un angle **aigu** est plus **fermé** que le coin.', 'Un angle **obtus** est plus **ouvert** que le coin.' ]);
+    U.tip(body, 'Pour comparer deux angles, regarde l\'**écart** entre les deux traits, pas leur longueur. Tu peux poser le coin d\'une feuille dessus.');
+  } }, ['qcm|angle']);
+
+  registerLesson({ title:'Des points alignés', build:function(body, U){
+    U.p(body, 'Des points sont **alignés** quand on peut poser **une seule règle** qui les touche **tous** en même temps : ils sont sur une même droite.');
+    U.list(body, [ 'Sur une même **ligne** ou une même **colonne** du quadrillage : alignés.', 'En **diagonale** : il faut avancer **toujours du même pas** (par exemple 1 case à droite et 1 case en haut à chaque fois).' ]);
+    U.tip(body, 'Pose un crayon bien droit sur l\'écran pour vérifier.');
+  } }, ['qcm|align']);
+
+  registerLesson({ title:'Le milieu d\'un segment', build:function(body, U){
+    U.p(body, 'Le **milieu** d\'un segment est le point qui est à la **même distance des deux bouts**.');
+    U.tip(body, 'Compte les cases d\'un bout à l\'autre. Avec 3 cases, le milieu est la 2e ; avec 5 cases, la 3e. Avec un nombre pair de cases (2, 4), le milieu tombe **entre** deux cases.');
+  } }, ['qcm|milieu']);
+
+  registerLesson({ title:'Déformer une forme', build:function(body, U){
+    U.list(body, [ '**Rectangle** : 4 angles droits, côtés opposés égaux.', '**Losange** : 4 côtés égaux.', '**Parallélogramme** : côtés opposés égaux et parallèles (il est penché).',
+      '**Triangle isocèle** : 2 côtés égaux.', '**Triangle rectangle** : 1 angle droit.' ]);
+    U.tip(body, 'Regarde les mesures qui s\'affichent quand tu bouges un coin : rends égales celles qui doivent l\'être.');
+  } }, ['deform']);
+
+  registerLesson({ title:'Reproduire un modèle', build:function(body, U, lv, unit){
+    U.list(body, [ 'Travaille **ligne par ligne** : regarde la 1re ligne du modèle, puis la même ligne de ta grille.', 'Pour chaque case, compte sa place : « 2e case de la 3e ligne ».' ]);
+    if(unit === 'atelier-erreur') U.tip(body, 'Il y a deux sortes d\'erreurs : une case **coloriée en trop** dans la copie, ou une case **oubliée**. Compare case par case.');
+    else U.tip(body, 'Mets un doigt sur le modèle et un doigt sur ta grille, et avance-les ensemble.');
+  } }, ['atelier-copie', 'atelier-erreur']);
+
+  // ===================== Symétrie =====================
+  registerLesson({ title:'Compléter une symétrie', build:function(body, U){
+    U.svg(body, '0 0 200 110', 'Figure symétrique : chaque case coloriée a sa jumelle de l\'autre côté de la ligne rouge', function(svg){
+      lsGrid(svg, ['010010', '110011', '001100', '010010'], 40, 10, 20, null, [100, 4, 100, 96]);
+    });
+    U.list(body, [ 'La ligne rouge est un **miroir** : chaque case coloriée a sa **jumelle** de l\'autre côté.', 'La jumelle est sur la **même ligne**, à la **même distance** de la ligne rouge.',
+      'Une case **collée** à la ligne a sa jumelle **collée** de l\'autre côté ; une case **loin** de la ligne a sa jumelle **loin** aussi.' ]);
+    U.tip(body, 'Imagine que tu plies la feuille sur la ligne rouge : les deux moitiés doivent se recouvrir exactement.');
+  } }, ['atelier-sym', 'qcm|symVisuel']);
+
+  registerLesson({ title:'Les axes de symétrie', build:function(body, U, lv){
+    U.svg(body, '0 0 200 100', 'Un rectangle et ses deux axes de symétrie en pointillés', function(svg){
+      svg.appendChild(el('rect', { x:50, y:20, width:100, height:60, fill:'var(--accent2)', 'fill-opacity':.5, stroke:'var(--accent)', 'stroke-width':3 }));
+      svg.appendChild(el('line', { x1:100, y1:10, x2:100, y2:90, stroke:'#d33', 'stroke-width':2.5, 'stroke-dasharray':'6,4' }));
+      svg.appendChild(el('line', { x1:40, y1:50, x2:160, y2:50, stroke:'#d33', 'stroke-width':2.5, 'stroke-dasharray':'6,4' }));
+    });
+    U.p(body, 'Une droite est un **axe de symétrie** si, en **pliant** la figure le long de cette droite, les **deux moitiés se recouvrent exactement**.');
+    U.list(body, [ '**Rectangle** : 2 axes (par les milieux des côtés), pas ses diagonales.', '**Carré** : 4 axes (les 2 milieux et les 2 diagonales).',
+      '**Triangle isocèle** : 1 axe, de la pointe au milieu de la base.', '**Cercle** : toutes les droites qui passent par son **centre**.' ]);
+    U.tip(body, 'Pour chaque ligne, regarde une case coloriée d\'un côté : sa jumelle de l\'autre côté est-elle coloriée aussi ?');
+  } }, ['atelier-axe', 'qcm|symVrai']);
+
+  // ===================== Repérage =====================
+  registerLesson({ title:'Se repérer sur un quadrillage', build:function(body, U){
+    U.svg(body, '0 0 200 120', 'Quadrillage : colonnes A, B, C, D et lignes 1, 2, 3 ; le point est en C2', function(svg){
+      for(var r=0;r<3;r++) for(var c=0;c<4;c++) svg.appendChild(el('rect', { x:50 + c*28, y:12 + r*28, width:28, height:28, fill:(c === 2 && r === 1) ? 'var(--accent2)' : 'var(--surface)', stroke:'var(--text)', 'stroke-width':1 }));
+      'ABCD'.split('').forEach(function(l, c){ lsText(svg, 64 + c*28, 112, 12, l, 'var(--text)', '800'); });
+      for(r=0;r<3;r++) lsText(svg, 40, 31 + r*28, 12, String(3 - r), 'var(--text)', '800');
+      svg.appendChild(el('circle', { cx:120, cy:54, r:6, fill:'#c0392b' }));
+    });
+    U.list(body, [ 'On lit d\'abord la **lettre** de la **colonne** (en bas), puis le **numéro** de la **ligne** (sur le côté).', 'Exemple dessiné : colonne **C**, ligne **2** : c\'est la case **C2**.' ]);
+    U.tip(body, 'Descends tout droit avec ton doigt jusqu\'à la lettre, puis va sur le côté jusqu\'au numéro.');
+  } }, ['qcm|coord', 'qcm|coordFind']);
+
+  registerLesson({ title:'Suivre des flèches', build:function(body, U, lv, unit){
+    U.list(body, [ 'Chaque flèche = **une case** dans sa direction : ➡ droite, ⬅ gauche, ⬆ haut, ⬇ bas.', 'On part du **Départ** et on suit les flèches **une par une**, dans l\'ordre.' ]);
+    if(unit === 'qcm|decodage') U.tip(body, 'Compte combien de cases il faut aller à droite ou à gauche, puis en haut ou en bas, pour aller du départ à l\'arrivée. Le bon trajet a exactement ces flèches.');
+    else U.tip(body, 'Pose ton doigt sur le départ et déplace-le d\'une case à chaque flèche.');
+  } }, ['qcm|codage', 'qcm|decodage']);
+
+  // ===================== Solides =====================
+  registerLesson({ title:'Les solides', build:function(body, U, lv, unit){
+    U.list(body, [ '**Cube** : 6 faces carrées, toutes pareilles.', '**Pavé droit** : 6 faces rectangulaires (comme une boîte à chaussures).', '**Cylindre** : 2 disques et un tour qui roule (une boîte de conserve).',
+      '**Cône** : un disque et une pointe (un cornet de glace).', '**Boule** : toute ronde, elle roule partout.' ].concat(lv >= 1 ? [ '**Pyramide** : une base et des triangles qui se rejoignent en pointe.' ] : []));
+    if(unit === 'qcm|solideCompte'){
+      U.list(body, [ 'Une **face** est une surface plate. Un **sommet** est une pointe. Une **arête** est un bord (un trait entre deux faces).',
+        'Cube et pavé : **6 faces, 8 sommets, 12 arêtes**.', 'Pyramide à base carrée : **5 faces, 5 sommets, 8 arêtes**.' ].concat(lv >= 1 ? [ 'Tétraèdre (pyramide à base triangulaire) : **4 faces, 4 sommets, 6 arêtes**.' ] : []));
+      U.tip(body, 'Les traits en **pointillés** sont les arêtes cachées derrière : il faut les compter aussi !');
+    } else U.tip(body, 'Demande-toi : a-t-il des faces plates ? Est-ce qu\'il peut rouler ? Combien de pointes ?');
+  } }, ['qcm|solideNom', 'qcm|solideCompte']);
+
+  registerLesson({ title:'Patron et solide', build:function(body, U){
+    U.list(body, [ 'Un **patron** est le solide **déplié** à plat, comme une boîte en carton ouverte.', 'Un **cube** a **6 faces** carrées : son patron a 6 carrés.',
+      'Quand on plie, chaque face doit trouver sa place : **pas de trou**, et **pas deux faces l\'une sur l\'autre**.' ]);
+    U.tip(body, 'Choisis un carré pour le fond, puis plie les autres autour dans ta tête : lequel fait le dessus ? Lequel les côtés ?');
+  } }, ['net']);
+
+  // ===================== Logique =====================
+  registerLesson({ title:'Les suites', build:function(body, U, lv, unit){
+    if(unit === 'qcm|suiteNombres'){
+      U.p(body, 'Dans une suite, on avance (ou on recule) **du même nombre** à chaque fois.');
+      U.p(body, 'Exemple : 4, 7, 10, 13… : on ajoute **3** à chaque fois, le suivant est **16**.');
+      U.tip(body, 'Calcule l\'écart entre deux nombres voisins. Vérifie qu\'il est le même partout, puis applique-le au nombre manquant.');
+    } else {
+      U.p(body, 'Un **motif** se répète toujours dans le même ordre. Exemple : 🔴 🟦 🔴 🟦 🔴 … → le suivant est 🟦.');
+      U.tip(body, 'Trouve le petit groupe qui se répète (2, 3 ou 4 formes), puis continue-le.');
+    }
+  } }, ['qcm|suiteFormes', 'qcm|suiteNombres']);
+
+  registerLesson({ title:'Résoudre une énigme', build:function(body, U){
+    U.list(body, [ 'Lis l\'énigme **deux fois**.', 'Chaque phrase est un **indice** : pour chaque réponse proposée, vérifie si elle respecte **tous** les indices.', 'Barre dans ta tête celles qui ne vont pas : il en reste une.' ]);
+  } }, ['qcm|enigme']);
+
+  // ===================== Nombres =====================
+  registerLesson({ title:'Unités, dizaines, centaines', build:function(body, U, lv, unit){
+    U.svg(body, '0 0 220 80', 'Une plaque (100), deux barres (10 chacune) et trois cubes (1 chacun) : 123', function(svg){ lsBlocks(svg, 1, 2, 3); lsText(svg, 180, 30, 14, '= 123', 'var(--text)', '800'); });
+    U.list(body, [ 'Un **cube** = **1** (unité).', 'Une **barre** = **10** cubes (une dizaine).', 'Une **plaque** = **100** cubes (une centaine).' ]);
+    U.p(body, 'Dans **123** : 1 centaine, 2 dizaines, 3 unités. On lit les chiffres de gauche à droite : **centaines, dizaines, unités**.');
+    if(unit === 'qcm|comptage' && lv === 0) U.tip(body, 'Pour compter des objets : touche-les un par un et compte à voix basse, ou fais des paquets de 2 ou de 5.');
+    else U.tip(body, 'Compte d\'abord les plaques (100, 200…), puis les barres (de 10 en 10), puis les cubes. S\'il n\'y a aucune barre, le chiffre des dizaines est **0** !');
+  } }, ['qcm|comptage', 'qcm|blocs1000', 'qcm|numeration']);
+
+  registerLesson({ title:'Lire une droite graduée', build:function(body, U, lv){
+    var v0 = lv === 0 ? 0 : lv === 1 ? 0 : 100, step = lv === 0 ? 1 : lv === 1 ? 10 : 10;
+    U.svg(body, '0 0 240 90', 'Droite graduée : la flèche montre ' + (v0 + 7*step), function(svg){ lsNumberLine(svg, v0, step, 7); });
+    U.list(body, [ 'Trouve le **pas** : de combien on avance d\'un trait au suivant ?', 'Pour le trouver, prends deux nombres écrits et partage l\'écart par le nombre de petits intervalles entre eux.',
+      'Ensuite, compte les traits depuis un nombre écrit jusqu\'à la flèche.' ]);
+    U.p(body, 'Exemple dessiné : de ' + v0 + ' à ' + (v0 + 5*step) + ' il y a 5 intervalles, donc on avance de **' + step + '** à chaque trait ; la flèche est au 7e trait : **' + (v0 + 7*step) + '**.');
+  } }, ['qcm|droite']);
+
+  registerLesson({ title:'Comparer des nombres', build:function(body, U, lv){
+    U.list(body, [ '**<** se lit « plus petit que » ; **>** « plus grand que » ; **=** « égal à ».', 'La **pointe** du signe montre le plus **petit** nombre ; le côté **ouvert** est tourné vers le plus **grand**.' ]);
+    U.p(body, 'Pour comparer deux nombres, on regarde d\'abord les **dizaines** : 42 > 38 car 4 dizaines > 3 dizaines.');
+    if(lv >= 1) U.tip(body, 'S\'il y a des additions, calcule **chaque côté** d\'abord, puis compare les deux résultats.');
+  } }, ['qcm|compare']);
+
+  registerLesson({ title:'L\'ordre des nombres', build:function(body, U, lv){
+    U.list(body, [ 'Le nombre **juste après** : on ajoute 1. Le nombre **juste avant** : on enlève 1.', 'Après 39 vient **40** ; avant 60 vient **59** : attention au changement de dizaine !' ].concat(lv >= 1 ? [
+      'Un nombre est **pair** s\'il se termine par **0, 2, 4, 6 ou 8**.' ] : []));
+    U.tip(body, 'Pour trouver le plus grand, compare d\'abord les centaines, puis les dizaines, puis les unités.');
+  } }, ['qcm|ordre']);
+
+  registerLesson({ title:'Ajouter ou enlever 10, 100', build:function(body, U, lv){
+    U.list(body, [ '**+ 10** : le chiffre des **dizaines** augmente de 1. 34 + 10 = **44**.', '**− 10** : le chiffre des dizaines diminue de 1. 34 − 10 = **24**.' ].concat(lv >= 1 ? [
+      '**+ 100** : le chiffre des **centaines** augmente de 1. 250 + 100 = **350**.' ] : []));
+    if(lv === 2) U.tip(body, 'Attention au passage : 395 + 10 = **405** (9 dizaines + 1 = 10 dizaines = une centaine de plus). 399 + 1 = **400**.');
+    else U.tip(body, 'Le chiffre des unités ne bouge pas quand on ajoute 10 ou 100.');
+  } }, ['qcm|plusMoins']);
+
+  registerLesson({ title:'Encadrer et arrondir', build:function(body, U, lv){
+    U.p(body, '**Encadrer** à la dizaine : 47 est entre **40** et **50**.');
+    if(lv >= 1) U.p(body, '**Arrondir** : on prend la dizaine **la plus proche**. 43 → **40** ; 47 → **50**. Si le chiffre des unités est **5**, on arrondit au-dessus : 45 → **50**.');
+    if(lv === 2) U.p(body, 'À la centaine : 380 est entre **300** et **400**, et il s\'arrondit à **400** (plus proche).');
+    U.tip(body, 'Place le nombre sur une droite graduée dans ta tête : de quelle borne est-il le plus près ?');
+  } }, ['qcm|encadrer']);
+
+  registerLesson({ title:'Écrire les nombres en lettres', build:function(body, U, lv){
+    U.list(body, [ 'dix, vingt, trente, quarante, cinquante, soixante.', 'On relie les mots par un **trait d\'union** : vingt-trois, quarante-huit. Avec 1 : vingt **et** un.' ].concat(lv >= 1 ? [
+      '**soixante-dix** = 60 + 10 = 70 ; soixante-quinze = 75.', '**quatre-vingts** = 4 × 20 = 80 ; **quatre-vingt-dix** = 90 ; quatre-vingt-dix-sept = 97.' ] : []).concat(lv === 2 ? [
+      '**cent** = 100 ; deux **cents** (avec un s quand rien ne suit) ; deux cent trois (sans s).' ] : []));
+    U.tip(body, 'Découpe le nombre : 274 = deux cent + soixante + quatorze.');
+  } }, ['qcm|lettres']);
+
+  registerLesson({ title:'Les fractions', build:function(body, U, lv){
+    U.svg(body, '0 0 220 90', 'Deux disques : la moitié (1 part sur 2) et le quart (1 part sur 4)', function(svg){
+      lsPie(svg, 55, 42, 34, 2, 1); lsPie(svg, 165, 42, 34, 4, 1);
+      lsText(svg, 55, 88, 12, '1/2 = la moitié', 'var(--text)', '800'); lsText(svg, 165, 88, 12, '1/4 = le quart', 'var(--text)', '800');
+    });
+    U.list(body, [ 'La figure est coupée en **parts égales**.', 'Le **nombre du bas** = en combien de parts on a coupé ; le **nombre du haut** = combien de parts on colorie.',
+      '**la moitié** = 1/2 ; **le quart** = 1/4 ; **les trois quarts** = 3/4.' ].concat(lv >= 1 ? [ '**le tiers** = 1/3 ; **les deux tiers** = 2/3.' ] : []));
+    if(lv === 2) U.tip(body, '2/4, c\'est la même chose que 1/2 : la moitié de la figure est coloriée.');
+  } }, ['atelier-fraction', 'qcm|fraction']);
+
+  // ===================== Calcul =====================
+  registerLesson({ title:'Additionner', build:function(body, U, lv){
+    U.list(body, [ 'Pars du **plus grand** nombre et avance du plus petit : 3 + 8 → 8, 9, 10, 11.', 'Passe par **10** : 8 + 5 = 8 + 2 + 3 = 10 + 3 = **13**.', 'Utilise les **doubles** : 6 + 7 = 6 + 6 + 1 = **13**.' ]);
+    if(lv === 2) U.tip(body, 'Dans « 7 + ? = 12 », cherche ce qu\'il manque : 12 − 7 = **5**.');
+  } }, ['qcm|calc']);
+
+  registerLesson({ title:'Soustraire', build:function(body, U, lv){
+    U.list(body, [ 'Enlever, c\'est **reculer** : 9 − 3 → 8, 7, 6.', 'Ou **compter de l\'un à l\'autre** : de 5 à 9, il y a 4. Donc 9 − 5 = **4**.', 'Passe par **10** : 13 − 5 = 13 − 3 − 2 = 10 − 2 = **8**.' ]);
+    if(lv === 2) U.tip(body, 'Avec des grands nombres, enlève d\'abord les dizaines, puis les unités : 52 − 17 = 52 − 10 − 7 = 42 − 7 = **35**.');
+  } }, ['qcm|soustraction']);
+
+  registerLesson({ title:'Doubles et moitiés', build:function(body, U, lv){
+    U.list(body, [ 'Le **double**, c\'est le nombre **ajouté à lui-même** : le double de 6 = 6 + 6 = **12**.', 'La **moitié**, c\'est **partager en 2** parts égales : la moitié de 12 = **6** (car 6 + 6 = 12).' ]);
+    U.p(body, 'Doubles à connaître : 1→2, 2→4, 3→6, 4→8, 5→10, 6→12, 7→14, 8→16, 9→18, 10→20.');
+    if(lv === 2) U.tip(body, 'Découpe : le double de 34 = double de 30 (60) + double de 4 (8) = **68**.');
+  } }, ['qcm|doubleMoitie']);
+
+  registerLesson({ title:'Les compléments', build:function(body, U, lv){
+    U.p(body, 'Le **complément**, c\'est ce qu\'il **manque** pour arriver au nombre voulu.');
+    U.p(body, 'Les amoureux de **10** : 1+9, 2+8, 3+7, 4+6, 5+5.');
+    if(lv === 1) U.tip(body, 'Pour 20 : 13 + ? = 20. De 13 à 20 : 7 (car 3 + 7 = 10).');
+    if(lv === 2) U.tip(body, 'Pour 100 : 65 + ? = 100. De 65 à 70 : 5 ; de 70 à 100 : 30. Total : **35**.');
+  } }, ['qcm|complement']);
+
+  registerLesson({ title:'Les tables de multiplication', build:function(body, U, lv){
+    U.p(body, '3 × 5, c\'est **3 fois 5** : 5 + 5 + 5 = **15**.');
+    U.list(body, [ 'Table de **2** : ce sont les **doubles** (2, 4, 6, 8, 10…).', 'Table de **10** : on ajoute un **0** (4 × 10 = 40).' ].concat(lv >= 1 ? [ 'Table de **5** : les résultats finissent par **0 ou 5** (5, 10, 15, 20…).' ] : []).concat(lv === 2 ? [
+      'Table de **4** : le double du double (4 × 6 = double de 12 = 24).', 'Table de **3** : 3, 6, 9, 12, 15, 18, 21, 24, 27, 30.' ] : []));
+    if(lv === 2) U.tip(body, 'Pour « 5 × ? = 35 », récite la table de 5 en comptant sur tes doigts jusqu\'à 35 : **7** doigts.');
+  } }, ['qcm|tables']);
+
+  registerLesson({ title:'L\'addition posée', build:function(body, U, lv){
+    U.list(body, [ 'Écris les nombres **l\'un sous l\'autre** : unités sous les unités, dizaines sous les dizaines.', 'Commence par la **droite** (les unités).',
+      'Si la colonne fait **10 ou plus**, écris les unités et mets la **retenue** (1) en haut de la colonne suivante.' ]);
+    U.p(body, 'Exemple : 27 + 15. Unités : 7 + 5 = 12 → j\'écris 2, je retiens 1. Dizaines : 1 + 2 + 1 = 4. Résultat : **42**.');
+  } }, ['qcm|addition']);
+
+  registerLesson({ title:'La soustraction posée', build:function(body, U){
+    U.list(body, [ 'Le **grand** nombre en haut, le petit en dessous, bien alignés.', 'Commence par les **unités** (à droite).',
+      'Si le chiffre du haut est plus **petit**, on **emprunte** une dizaine : on ajoute 10 en haut, et on enlève 1 à la dizaine suivante.' ]);
+    U.p(body, 'Exemple : 52 − 17. Unités : 2 − 7, impossible → 12 − 7 = 5. Dizaines : 5 − 1 (l\'emprunt) − 1 = 3. Résultat : **35**.');
+  } }, ['qcm|soustractionPosee']);
+
+  registerLesson({ title:'Multiplier et partager', build:function(body, U){
+    U.svg(body, '0 0 200 70', '3 lignes de 5 points : 5 + 5 + 5 = 15', function(svg){
+      for(var r=0;r<3;r++) for(var c=0;c<5;c++) svg.appendChild(el('circle', { cx:30 + c*18, cy:14 + r*18, r:6, fill:'var(--accent)' }));
+      lsText(svg, 160, 40, 13, '3 × 5 = 15', 'var(--text)', '800');
+    });
+    U.list(body, [ '**Multiplier** : 3 lignes de 5, c\'est 5 + 5 + 5 = **3 × 5 = 15**.', '**Partager** en parts égales : on distribue **un par un** à chacun, jusqu\'à ce qu\'il n\'en reste plus.',
+      'Faire des **paquets** : combien de fois je peux prendre le même nombre ?' ]);
+    U.tip(body, 'Pour partager 12 entre 3 : 3 × ? = 12 → **4** chacun.');
+  } }, ['qcm|multiplier']);
+
+  registerLesson({ title:'Compter l\'argent', build:function(body, U){
+    U.list(body, [ 'Pièces : **1 €** et **2 €**. Billets : **5 €**, **10 €**, **20 €**.', 'Commence par la pièce ou le billet le **plus grand**, puis ajoute les autres.' ]);
+    U.p(body, 'Exemple : 10 € + 5 € + 2 € → 10, 15, **17 €**.');
+  } }, ['qcm|monnaie']);
+
+  registerLesson({ title:'Résoudre un problème', build:function(body, U, lv, unit){
+    U.list(body, [ 'Lis l\'histoire et trouve la **question** : que cherche-t-on ?', 'Repère les **nombres** utiles.', 'Choisis le calcul : **gagner, ajouter, en tout** → + ; **perdre, donner, manger, il reste** → − ; **plusieurs fois le même nombre** → ×.' ]);
+    if(unit === 'qcm|probleme2') U.tip(body, 'Il y a **deux étapes** : fais le premier calcul, puis utilise son résultat dans le second. Exemple : Léa a 12 billes, en perd 5 puis en gagne 8 : 12 − 5 = 7, puis 7 + 8 = **15**.');
+    else U.tip(body, 'Imagine la scène ou dessine-la : ça aide à choisir le bon calcul.');
+  } }, ['qcm|vie', 'qcm|probleme2']);
   /* ===================== HISTORIQUE DE PROGRESSION =====================
      Chaque réponse (bonne ou mauvaise) est enregistrée sur l'appareil
      (localStorage 'geo_history') : date, compétence, activité, niveau, résultat.

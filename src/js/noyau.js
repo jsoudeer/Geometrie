@@ -1027,7 +1027,7 @@
     var row = bottom.querySelector('.btn-row');
     if(row){
       var next = [].slice.call(row.children).filter(function(b){ return /-(next|new)$/.test(b.id); })[0];
-      if(next) row.insertBefore(next, row.firstChild);
+      if(next){ row.insertBefore(next, row.firstChild); addLessonButton(row, next); }   // « ? » (leçon, pedagogie.js) juste à droite
     }
     return wrap;
   }

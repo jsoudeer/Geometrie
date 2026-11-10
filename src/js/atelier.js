@@ -94,6 +94,7 @@
     var cols = horizontal ? hc : hc*2, rows = horizontal ? hr*2 : hr;
     var cell = Math.floor(Math.min(240/cols, 240/rows));
     var x0 = (260 - cols*cell)/2, y0 = (260 - rows*cell)/2;
+    atSym.geo = { x0:x0, y0:y0, cell:cell, axis: horizontal ? { x1:x0, y1:y0+hr*cell, x2:x0+cols*cell, y2:y0+hr*cell } : { x1:x0+hc*cell, y1:y0, x2:x0+hc*cell, y2:y0+rows*cell } };
     ui.svg.innerHTML = '';
     var r, c;
     for(r=0;r<hr;r++) for(c=0;c<hc;c++){
@@ -118,16 +119,40 @@
     if(horizontal) ui.svg.appendChild(el('line', { x1:x0-8, y1:y0+hr*cell, x2:x0+cols*cell+8, y2:y0+hr*cell, stroke:'#d33', 'stroke-width':3.5 }));
     else ui.svg.appendChild(el('line', { x1:x0+hc*cell, y1:y0-8, x2:x0+hc*cell, y2:y0+rows*cell+8, stroke:'#d33', 'stroke-width':3.5 }));
   }
+  // Pliage animé à la correction (Réglages → Animations) : la moitié donnée se plie sur la ligne rouge et se pose sur
+  // les cases de l'enfant ; chaque case de son côté est entourée en vert (elle a sa jumelle) ou en rouge (en trop / oubliée).
+  // done() est appelée une fois les cadres posés ; renvoie false si l'animation est désactivée.
+  function atSymFold(done){
+    var ui = atSym.ui, g0 = atSym.geo, hr = atSym.half.rows, hc = atSym.half.cols, horizontal = atSym.horizontal, cell = g0.cell;
+    var anim = symFoldAnim(ui.svg, function(g){
+      for(var r=0;r<hr;r++) for(var c=0;c<hc;c++) if(atSym.given[r][c])
+        g.appendChild(el('rect', { x:g0.x0 + c*cell, y:g0.y0 + r*cell, width:cell, height:cell, fill:AT_COLORS.given, stroke:'var(--text)', 'stroke-width':1.5 }));
+    }, g0.axis, function(){
+      for(var r=0;r<hr;r++) for(var c=0;c<hc;c++){
+        if(!atSym.solution[r][c] && !atSym.mine[r][c]) continue;
+        var px = horizontal ? g0.x0 + c*cell : g0.x0 + (hc + c)*cell, py = horizontal ? g0.y0 + (hr + r)*cell : g0.y0 + r*cell;
+        symMark(ui.svg, px, py, cell, cell, atSym.solution[r][c] === atSym.mine[r][c]);
+      }
+      if(done) done();
+    });
+    return !!anim;
+  }
   function atSymCheck(ui){
     var wrong = 0, r, c;
     for(r=0;r<atSym.half.rows;r++) for(c=0;c<atSym.half.cols;c++) if(atSym.mine[r][c] !== atSym.solution[r][c]) wrong++;
     var explain = 'Chaque case a sa jumelle de l\'autre côté de la ligne rouge, à la même distance.';
-    if(wrong===0){ atSymDraw(false); ui.answer(true, { success:'Bravo, la figure est bien symétrique !', explain:explain }); return; }
+    if(wrong===0){ atSymDraw(false); ui.answer(true, { success:'Bravo, la figure est bien symétrique !', explain:explain }); atSymFold(); return; }
     atSymDraw(true);
     var state = ui.answer(false, {
       hint:(wrong===1 ? 'Il y a 1 case à corriger' : 'Il y a ' + wrong + ' cases à corriger') + ', entourée' + (wrong>1?'s':'') + ' en rouge. Astuce : la case juste à côté de la ligne rouge se retrouve juste de l\'autre côté.',
       solution:'Voici la figure complétée.', explain:explain });
-    if(state==='failed'){ atSym.mine = atSym.solution.map(function(row){ return row.slice(); }); atSymDraw(false); }
+    if(state==='failed'){
+      // on plie d'abord sur SA figure (ce qui colle, ce qui ne colle pas), puis on montre la figure complétée
+      var svg = ui.svg;
+      function showSolution(){ atSym.mine = atSym.solution.map(function(row){ return row.slice(); }); atSymDraw(false); }
+      var folded = atSymFold(function(){ setTimeout(function(){ if(svg.querySelector('.sym-fold')) showSolution(); }, 1800); });
+      if(!folded) showSolution();
+    }
   }
   registerFamily({
     key:'atelier-sym', tag:'Compléter la symétrie', domain:'symetrie',
@@ -390,6 +415,7 @@
     });
     var m = 12, xa = x0 - m, xb = x0 + size + m, ya = y0 - m, yb = y0 + size + m, mid = x0 + size/2, midy = y0 + size/2;
     var coords = { V:[mid, ya, mid, yb], H:[xa, midy, xb, midy], D1:[xa, ya, xb, yb], D2:[xa, yb, xb, ya] };
+    atAxe.geo = { x0:x0, y0:y0, cell:cell, size:size, coords:coords };
     atAxe.cands.forEach(function(ax){
       var k = coords[ax], on = atAxe.sel[ax];
       ui.svg.appendChild(el('line', { x1:k[0], y1:k[1], x2:k[2], y2:k[3], stroke:on ? '#d33' : 'var(--text)', 'stroke-width':on ? 4.5 : 2.5, 'stroke-dasharray':on ? '' : '7,5', 'pointer-events':'none' }));
@@ -408,13 +434,48 @@
     var explain = atAxe.truth.length===0 ? 'Cette figure n\'a aucun axe de symétrie : en pliant le long d\'une de ces lignes, les moitiés ne se superposent pas.'
       : atAxe.truth.length===1 ? 'En pliant le long de ' + AX_NAMES[atAxe.truth[0]] + ', les deux moitiés se superposent exactement.'
       : 'Pliée le long de chacune de ces ' + atAxe.truth.length + ' lignes, la figure se superpose exactement sur elle-même.';
-    if(!falsePicks.length && !missed.length){ atAxeDraw(null); ui.answer(true, { success:'Bravo !', explain:explain }); return; }
+    if(!falsePicks.length && !missed.length){ atAxeDraw(null); ui.answer(true, { success:'Bravo !', explain:explain }); atAxeFoldAll(); return; }
     atAxeDraw(falsePicks);
     var hint = '';
     if(falsePicks.length) hint += (falsePicks.length>1 ? 'Ces lignes ne sont pas des axes' : AX_NAMES[falsePicks[0]].charAt(0).toUpperCase() + AX_NAMES[falsePicks[0]].slice(1) + ' n\'est pas un axe') + ' : en pliant, les cases entourées en rouge n\'ont pas de jumelle. ';
     if(missed.length) hint += (chosen.length===0 ? 'Il y a au moins un axe à trouver.' : 'Il manque encore ' + (missed.length>1 ? missed.length + ' axes.' : 'un axe.'));
     var state = ui.answer(false, { hint:hint, solution:atAxe.truth.length ? 'Voici les vrais axes.' : 'Il ne fallait toucher aucune ligne.', explain:explain });
-    if(state==='failed'){ atAxe.cands.forEach(function(a){ atAxe.sel[a] = atAxe.truth.indexOf(a)>=0; }); atAxeDraw(null); }
+    if(state==='failed'){ atAxe.cands.forEach(function(a){ atAxe.sel[a] = atAxe.truth.indexOf(a)>=0; }); atAxeDraw(null); atAxeFoldAll(); }
+  }
+  // Pliage animé à la correction (Réglages → Animations) : la figure se plie le long de chaque vrai axe, l'un après
+  // l'autre ; les cases qui se posent sur une case coloriée sont entourées en vert. Sans axe : on plie le long de la
+  // ligne verticale pour montrer les cases qui n'ont pas de jumelle (en rouge).
+  function axMoves(ax, r, c, n){
+    if(ax==='V') return c < (n-1)/2;
+    if(ax==='H') return r < (n-1)/2;
+    if(ax==='D1') return c > r;
+    return r + c < n-1;
+  }
+  function atAxeFoldAll(){
+    var axes = atAxe.truth.length ? atAxe.truth.slice() : [atAxe.cands[0]];
+    var ui = atAxe.ui, svg = ui.svg, n = atAxe.n, G = atAxe.geo;
+    function one(i){
+      var ax = axes[i], k = G.coords[ax], marks = [];
+      var g = symFoldAnim(svg, function(gr){
+        for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(atAxe.fig[r][c] && axMoves(ax, r, c, n))
+          gr.appendChild(el('rect', { x:G.x0 + c*G.cell, y:G.y0 + r*G.cell, width:G.cell, height:G.cell, fill:AT_COLORS.given, stroke:'var(--text)', 'stroke-width':1 }));
+      }, { x1:k[0], y1:k[1], x2:k[2], y2:k[3] }, function(){
+        for(var r=0;r<n;r++) for(var c=0;c<n;c++){
+          var q = axReflect(ax, r, c, n);
+          if(axMoves(ax, r, c, n) || (q[0]===r && q[1]===c)) continue;     // on regarde le côté où la figure se pose
+          if(!atAxe.fig[r][c] && !atAxe.fig[q[0]][q[1]]) continue;
+          marks.push(symMark(svg, G.x0 + c*G.cell, G.y0 + r*G.cell, G.cell, G.cell, atAxe.fig[r][c] === atAxe.fig[q[0]][q[1]]));
+        }
+        var ok = atAxe.truth.indexOf(ax) >= 0;
+        marks.push(symVerdict(svg, 130, 254, ok, ok ? 'Pliée ici, les deux moitiés se superposent' : 'Les moitiés ne se superposent pas'));
+        if(i + 1 < axes.length) setTimeout(function(){
+          if(!g.isConnected) return;                                        // question suivante entre-temps
+          g.remove(); marks.forEach(function(m){ m.remove(); });
+          one(i + 1);
+        }, 1500);
+      });
+    }
+    one(0);
   }
   registerFamily({
     key:'atelier-axe', tag:'Axes de symétrie', domain:'symetrie',

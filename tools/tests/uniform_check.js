@@ -92,7 +92,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
       return { first: btns[0] === next, rightOf: !check || check.getBoundingClientRect().left > next.getBoundingClientRect().right - 1, labels: btns.map(b => b.textContent.trim()).join(' | ') };
     }, key);
     chk(order.first && order.rightOf, 'Nouvelle activité à gauche, Vérifier à sa droite (' + order.labels + ')');
-    const colors = await page.evaluate(k => [...document.querySelectorAll('#fam-' + k + ' .btn-row .btn')].map(b => getComputedStyle(b).backgroundColor), key);
+    // (le « ? » de la leçon est un petit bouton rond secondaire, volontairement plus pâle : pas compté)
+    const colors = await page.evaluate(k => [...document.querySelectorAll('#fam-' + k + ' .btn-row .btn:not(.lesson-btn)')].map(b => getComputedStyle(b).backgroundColor), key);
     chk(colors.length > 0 && colors.every(c => c === colors[0]), 'boutons de la même couleur (' + [...new Set(colors)].join(' / ') + ')');
 
     // 1) bonne réponse
@@ -124,7 +125,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
       } else {
         chk(s.shown && !s.good && s.rowHidden && s.tappable, (f.tries === 1 ? 'erreur' : 'raté n°3') + ' : question fermée');
         chk(await streak() === 0, 'série remise à 0');
-        if (f.solved) { await page.waitForTimeout(1200); chk(await ev(f.solved), 'la solution est affichée'); }
+        // (avec le pliage de symétrie, la solution arrive après l'animation : jusqu'à ~3,5 s)
+        if (f.solved) { let ok = false; for (let w = 0; w < 20 && !ok; w++) { await page.waitForTimeout(250); ok = await ev(f.solved); } chk(ok, 'la solution est affichée'); }
       }
     }
 
