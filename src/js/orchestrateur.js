@@ -144,6 +144,7 @@
       buttons.forEach(function(b){ if(b._ok) b.classList.add('correct'); });
       m4Flow.answer(false, { solution:'La bonne réponse est en vert.', explain:m4Current.explain });
     }
+    if(m4Current.reveal) m4Current.reveal();   // animation d'explication (ex. pliage de symétrie), si la scène en a une
   }
 
   document.getElementById('m4-next').addEventListener('click', function(){ m4Flow.skip(); });
@@ -468,6 +469,7 @@
     }
     seenSigs.push(sig);
     if(seenSigs.length > SEEN_MAX) seenSigs.shift();
+    updateLessonButtons();
   }
   function setGlobalLevel(idx){
     pendingAdvance = null;

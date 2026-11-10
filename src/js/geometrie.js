@@ -704,7 +704,7 @@
     cancelAnimationFrame(m2MorphTimer);
     function step(ts){
       if(t0 === null) t0 = ts;
-      var k = reduced ? 1 : Math.min(1, (ts - t0)/DUR), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
+      var k = (reduced || !animOn('deform')) ? 1 : Math.min(1, (ts - t0)/DUR), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
       pts = from.map(function(p, i){ return [p[0] + (target[i][0]-p[0])*e, p[1] + (target[i][1]-p[1])*e]; });
       drawDeform();
       if(k < 1) m2MorphTimer = requestAnimationFrame(step); else if(done) done();
@@ -1808,10 +1808,16 @@
     generate:genDecodageQuestion });
   // ---- Symétrie (vrai axe ? / compléter), énigmes : fiches ----
   SCENES.symAxe = { exprs:['g'], texts:[],
-    make:function(a){ return a.g[3]; },
+    make:function(a){ return { shape:a.g[3].shape, line:a.g[3].line, isAxis:a.g[1] }; },
     draw:function(svg, d){
       d.shape(svg);
       svg.appendChild(el('line',{x1:d.line.x1,y1:d.line.y1,x2:d.line.x2,y2:d.line.y2, stroke:'var(--text)','stroke-width':3,'stroke-dasharray':'6,5'}));
+    },
+    // après la réponse : une copie de la figure se plie le long de la droite ; si c'est un axe, elle retombe exactement sur la figure
+    reveal:function(svg, d){
+      symFoldAnim(svg, function(g){ d.shape(g); g.setAttribute('class', 'sym-fold sym-fold-copy'); }, d.line, function(){
+        symVerdict(svg, 100, 194, d.isAxis, d.isAxis ? 'Pliée, elle retombe sur elle-même' : 'Pliée, elle ne retombe pas sur elle-même', 10);
+      });
     } };
   // moitié gauche d'une figure sur grille 3×5, ligne miroir rouge au milieu
   SCENES.symLeft = { exprs:['g'], texts:[],
@@ -1821,6 +1827,16 @@
       drawHalfGrid(svg, d.g, x0, y0, C, 'var(--accent2)');
       for(var r=0;r<5;r++) for(var k=0;k<3;k++) svg.appendChild(el('rect',{x:100+k*C,y:y0+r*C,width:C,height:C,fill:'none',stroke:'var(--text)','stroke-width':1,'stroke-opacity':0.2,'stroke-dasharray':'3,3'}));
       svg.appendChild(el('line',{x1:100,y1:y0-6,x2:100,y2:y0+5*C+6,stroke:'#d33','stroke-width':3}));
+    },
+    // après la réponse : la moitié gauche se plie sur la ligne et se pose à droite, là où est la bonne moitié
+    reveal:function(svg, d){
+      var C = 22, x0 = 100 - 3*C, y0 = 100 - 2.5*C;
+      symFoldAnim(svg, function(g){
+        for(var r=0;r<5;r++) for(var k=0;k<3;k++) if(d.g[r][k]) g.appendChild(el('rect',{x:x0+k*C,y:y0+r*C,width:C,height:C,fill:'var(--accent2)',stroke:'var(--text)','stroke-width':1}));
+      }, { x1:100, y1:y0, x2:100, y2:y0 + 5*C }, function(){
+        for(var r=0;r<5;r++) for(var k=0;k<3;k++) if(d.g[r][k]) symMark(svg, 100 + (2-k)*C, y0 + r*C, C, C, true);
+        symVerdict(svg, 100, 194, true, 'La moitié pliée donne la bonne réponse');
+      });
     } };
   // une proposition de moitié droite (choix de figure)
   SCENES.symHalf = { exprs:['g'], texts:[],

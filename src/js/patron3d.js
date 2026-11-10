@@ -453,7 +453,7 @@
     var t0 = performance.now();
     function frame(now){
       if(gen !== m3Gen) return;
-      var t = m3Reduce ? tEnd : now - t0;
+      var t = (m3Reduce || !animOn('patron')) ? tEnd : now - t0;   // animation désactivée (Réglages) : le solide plié tout de suite
       var tilt = ease(t / M3_T.tilt);
       m3View.pitch = pitch0 + (pitch1 - pitch0)*tilt;
       steps.forEach(function(fi, k){

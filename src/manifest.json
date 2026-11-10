@@ -16,6 +16,7 @@
   "js": [
     "js/images-data.js",
     "js/noyau.js",
+    "js/pedagogie.js",
     "js/vocabulaire.js",
     "js/gabarits.js",
     "js/geometrie.js",
@@ -31,6 +32,7 @@
     "js/competences.js",
     "js/admiration.js",
     "js/bataille.js",
+    "js/lecons.js",
     "js/progression.js",
     "js/guide.js",
     "js/chaleur.js"
