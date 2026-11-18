@@ -142,3 +142,7 @@ prix ou plus de points de base) ; migration des personnages déjà possédés (t
 
 ## Éditeur d'activités pour adulte
 Voir `AUDIT_ACTIVITES.md` (§9 modèle et paquets modulaires, §10 feuille de route P1–P8, §11 décisions). En pause volontaire : l'écran d'import et l'éditeur ont été retirés des Réglages (HISTORIQUE §66). Migration vers les fiches terminée (36 types sur 47, HISTORIQUE §70) ; les 11 restants sont de la géométrie procédurale sans gain à migrer.
+
+## Tracer (cahier CE1 : M11 « Tracer un segment qui relie deux points », M30 « Tracer la règle graduée »)
+Seules notions du sommaire encore absentes (§89) : il faut une activité où l'enfant **trace au doigt** (relier deux points avec une règle virtuelle, placer les graduations d'une règle). Écran propre (`registerFamily`) à concevoir.
+

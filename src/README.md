@@ -24,6 +24,9 @@ src/
                         mascotte, registre des types de Quizz
     pedagogie.js        animations d'explication réglables (`animOn(id)`, `EXPLAIN_ANIMS`, clé geo_anims), pliage de symétrie
                         (`symFoldAnim`, `symMark`, `symVerdict`), bouton « ? » et fenêtre de leçon (`registerLesson`, `openLesson`)
+    fiches-cahier.js    activités du programme CE1 ajoutées d'après le sommaire du cahier (schéma en barres, masses, contenances,
+                        situer, centimes, tableau de multiplication, maisons, tableau des nombres, × 10, dizaines en tout,
+                        cercle, compléter une figure) et leurs scènes (SCENES.barres, balance, situer…)
     lecons.js           le contenu des leçons : une par activité (écran ou type de Quizz), adaptée au niveau
     geometrie.js        Mesurer, Déformer + questions de Quizz de géométrie
     horloge.js          Lire l'heure, Régler l'heure, la question « Durées » et les fiches Lire l'heure, Choisir l'horloge, Calendrier (en bas du fichier)
@@ -127,7 +130,7 @@ registerTemplateType({ id:'soustraction', domain:'calcul', label:'Soustraction',
 
 Scène (ce qui est dessiné) : `eq:'texte'` (équation écrite) ou `scene:{type:'blocks'|'scatter'|'grid'|'emoji'|'numberline'|'equation', …}` ; réponses non numériques : `options:['<','=','>']` avec `answer` = l'une d'elles (chaînes entre apostrophes dans les expressions) (paramètres = expressions ou textes à {trous}, voir `SCENES` dans `gabarits.js` ; le tirage se fait dans `make`, le dessin dans `draw`, qui ne tire rien).
 
-Variables : une expression, `{int:[lo,hi], step?}`, `{pick:[…]}` (ou nom d'un réglage), `{any:[spec,…]}` ; `where` = contraintes (rejet borné, `tries` = n° d'essai) ; `w` = poids de la forme ; `levels:[…]` = niveaux où la forme existe. Expressions : `+ - * / %`, comparaisons, `&& || !`, `?:`, `min max abs floor round rand liste`, plus les fonctions déclarées dans `TEMPLATE_FNS` (`carry`, `explainAdd`, `tableHint`). La fiche est validée à l'enregistrement (`validateFiche`) : un nom inconnu ou une faute de syntaxe lève une erreur claire. Test : `gabarits_check.js` (et `nombres_check.js`, `formes_check.js`).
+Variables : une expression, `{int:[lo,hi], step?}`, `{pick:[…]}` (ou nom d'un réglage), `{any:[spec,…]}`, `{obj:'monTirage(level)', fields:['a','b']}` (un objet calculé par une fonction de `TEMPLATE_FNS`, lu par `P.a`, `P.b` : pour un tirage trop riche pour des formules, voir fiches-cahier.js) ; `where` = contraintes (rejet borné, `tries` = n° d'essai) ; `w` = poids de la forme ; `levels:[…]` = niveaux où la forme existe. Expressions : `+ - * / %`, comparaisons, `&& || !`, `?:`, `min max abs floor round rand liste`, plus les fonctions déclarées dans `TEMPLATE_FNS` (`carry`, `explainAdd`, `tableHint`). La fiche est validée à l'enregistrement (`validateFiche`) : un nom inconnu ou une faute de syntaxe lève une erreur claire. Test : `gabarits_check.js` (et `nombres_check.js`, `formes_check.js`).
 
 ## Paquets d'activités (sans code)
 

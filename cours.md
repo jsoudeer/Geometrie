@@ -309,3 +309,13 @@ Quatre guides en surbrillance (un voile sombre éclaire le vrai bouton expliqué
 - **Pliage de symétrie** : quand la réponse est donnée (bonne ou non), la figure se **plie** sur la ligne rouge : chaque case qui retrouve sa jumelle est entourée en **vert**, une case en trop ou oubliée en **rouge**. Après un échec, l'enfant voit d'abord le pliage sur sa propre figure, puis la figure complétée. Dans « Axes de symétrie », la figure se plie le long de chaque vrai axe ; dans le Quizz « vrai axe ? », une copie de la figure se plie : elle retombe sur elle-même seulement si c'est un axe.
 - **Réglages → Animations d'explication** : Oui / Non pour chacune (patrons qui se plient, pliage de symétrie, forme qui glisse dans Déformer). Désactivée, l'animation saute directement au résultat.
 
+## Activités ajoutées d'après le programme du cahier CE1 (novembre 2026)
+
+Douze nouvelles activités, toutes dans le Quizz (avec leur leçon « ? ») :
+- **Schéma en barres** : le tout en haut, les parties en bas, le « ? » est ce qu'on cherche ; chercher le tout ou une partie, gagner/perdre, ce qu'on avait au début, ce qu'on a gagné, comparer (de plus, de moins), parties identiques, partage.
+- **Masses** (g, kg, balance en équilibre, 1 kg = 1 000 g) et **contenances** (L, cL, 1 L = 100 cL).
+- **Situer un objet** : à gauche, à droite, au-dessus, en dessous, entre, les coins.
+- **Euros et centimes** (1 € = 100 c), **tableau de multiplication**, **maisons des nombres** et tables d'addition, **tableau des nombres** (+1, +10, diagonales), **multiplier par 10**, **dizaines en tout** et unités restantes.
+- **Le cercle** (centre, rayon, diamètre = 2 rayons) et **compléter un rectangle ou un carré** sur quadrillage.
+- En Difficile : la **table de 6** s'ajoute aux tables, et les **doubles et moitiés des centaines** (double de 300, moitié de 800).
+

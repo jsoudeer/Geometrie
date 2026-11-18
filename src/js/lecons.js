@@ -343,7 +343,7 @@
   registerLesson({ title:'Doubles et moitiés', build:function(body, U, lv){
     U.list(body, [ 'Le **double**, c\'est le nombre **ajouté à lui-même** : le double de 6 = 6 + 6 = **12**.', 'La **moitié**, c\'est **partager en 2** parts égales : la moitié de 12 = **6** (car 6 + 6 = 12).' ]);
     U.p(body, 'Doubles à connaître : 1→2, 2→4, 3→6, 4→8, 5→10, 6→12, 7→14, 8→16, 9→18, 10→20.');
-    if(lv === 2) U.tip(body, 'Découpe : le double de 34 = double de 30 (60) + double de 4 (8) = **68**.');
+    if(lv === 2) U.tip(body, 'Découpe : le double de 34 = double de 30 (60) + double de 4 (8) = **68**. Avec les centaines : double de 300 = **600** ; moitié de 800 = **400** ; moitié de 300 = **150**.');
   } }, ['qcm|doubleMoitie']);
 
   registerLesson({ title:'Les compléments', build:function(body, U, lv){
@@ -356,7 +356,8 @@
   registerLesson({ title:'Les tables de multiplication', build:function(body, U, lv){
     U.p(body, '3 × 5, c\'est **3 fois 5** : 5 + 5 + 5 = **15**.');
     U.list(body, [ 'Table de **2** : ce sont les **doubles** (2, 4, 6, 8, 10…).', 'Table de **10** : on ajoute un **0** (4 × 10 = 40).' ].concat(lv >= 1 ? [ 'Table de **5** : les résultats finissent par **0 ou 5** (5, 10, 15, 20…).' ] : []).concat(lv === 2 ? [
-      'Table de **4** : le double du double (4 × 6 = double de 12 = 24).', 'Table de **3** : 3, 6, 9, 12, 15, 18, 21, 24, 27, 30.' ] : []));
+      'Table de **4** : le double du double (4 × 6 = double de 12 = 24).', 'Table de **3** : 3, 6, 9, 12, 15, 18, 21, 24, 27, 30.',
+      'Table de **6** : le double de la table de 3 (6 × 4 = double de 12 = 24) : 6, 12, 18, 24, 30, 36, 42, 48, 54, 60.' ] : []));
     if(lv === 2) U.tip(body, 'Pour « 5 × ? = 35 », récite la table de 5 en comptant sur tes doigts jusqu\'à 35 : **7** doigts.');
   } }, ['qcm|tables']);
 
@@ -392,3 +393,115 @@
     if(unit === 'qcm|probleme2') U.tip(body, 'Il y a **deux étapes** : fais le premier calcul, puis utilise son résultat dans le second. Exemple : Léa a 12 billes, en perd 5 puis en gagne 8 : 12 − 5 = 7, puis 7 + 8 = **15**.');
     else U.tip(body, 'Imagine la scène ou dessine-la : ça aide à choisir le bon calcul.');
   } }, ['qcm|vie', 'qcm|probleme2']);
+
+  // ===================== Programme du cahier CE1 (fiches-cahier.js) =====================
+  registerLesson({ title:'Le schéma en barres', build:function(body, U, lv){
+    U.svg(body, '0 0 220 110', 'Schéma en barres : le tout en haut (?), les parties 12 et 5 en bas', function(svg){
+      svg.appendChild(el('rect', { x:20, y:14, width:180, height:30, fill:'var(--surface)', stroke:'var(--text)', 'stroke-width':2, 'stroke-dasharray':'6,4' }));
+      lsText(svg, 110, 35, 16, '?', null, '800');
+      svg.appendChild(el('rect', { x:20, y:56, width:128, height:30, fill:'var(--accent)', 'fill-opacity':.5, stroke:'var(--text)', 'stroke-width':2 }));
+      svg.appendChild(el('rect', { x:148, y:56, width:52, height:30, fill:'var(--accent3)', 'fill-opacity':.5, stroke:'var(--text)', 'stroke-width':2 }));
+      lsText(svg, 84, 77, 15, '12', null, '800'); lsText(svg, 174, 77, 15, '5', null, '800');
+      lsText(svg, 110, 104, 12, '12 + 5 = 17', '#c0392b', '800');
+    });
+    U.list(body, [ 'La barre du **haut**, c\'est **le tout**. La barre du **bas**, ce sont **les parties**.', 'On cherche **le tout** → on **ajoute** les parties.', 'On cherche **une partie** → on **enlève** les autres parties au tout.' ]);
+    if(lv >= 1) U.p(body, '**Comparer** : deux barres l\'une sous l\'autre. L\'**écart** (en rouge), c\'est la différence : grande − petite. « De plus » → +, « de moins » → −.');
+    U.tip(body, 'Si toutes les parties sont **pareilles**, on multiplie (3 parts de 4 = 3 × 4). Pour **partager** le tout en parts égales, on cherche combien dans chaque part.');
+  } }, ['qcm|barres']);
+
+  registerLesson({ title:'Les masses', build:function(body, U, lv){
+    U.svg(body, '0 0 220 90', 'Une balance en équilibre : une pomme d\'un côté, 100 g et 50 g de l\'autre', function(svg){
+      svg.appendChild(el('polygon', { points:'110,40 100,82 120,82', fill:'var(--accent2)', stroke:'var(--text)', 'stroke-width':1.5 }));
+      svg.appendChild(el('line', { x1:40, y1:40, x2:180, y2:40, stroke:'var(--text)', 'stroke-width':4, 'stroke-linecap':'round' }));
+      lsText(svg, 60, 34, 26, '🍎'); lsText(svg, 160, 34, 12, '100 g + 50 g', null, '800');
+      lsText(svg, 110, 14, 11, 'en équilibre : la pomme pèse 150 g', '#c0392b', '800');
+    });
+    U.list(body, [ 'On mesure une **masse** (ce que pèse un objet) avec une **balance**.', '**g** (gramme) : pour ce qui est **léger** (une pomme, une clé).', '**kg** (kilogramme) : pour ce qui est **lourd** (un chien, une valise).' ]);
+    if(lv >= 1) U.p(body, '**1 kg = 1 000 g**. Exemple : 2 kg = **2 000 g**.');
+    U.tip(body, 'Quand la balance est **en équilibre**, l\'objet pèse autant que toutes les masses de l\'autre côté : on les **ajoute**.');
+  } }, ['qcm|masses']);
+
+  registerLesson({ title:'Les contenances', build:function(body, U, lv){
+    U.list(body, [ 'La **contenance**, c\'est la quantité de liquide qu\'un récipient peut contenir.', '**L** (litre) : pour ce qui contient **beaucoup** (une bouteille d\'eau, un seau, une baignoire).', '**cL** (centilitre) : pour ce qui contient **peu** (un verre, une tasse).' ]);
+    if(lv >= 1) U.p(body, '**1 L = 100 cL**. Une bouteille de 50 cL, c\'est **la moitié** d\'un litre.');
+    if(lv === 2) U.tip(body, 'Pour remplir 1 L avec des verres de 25 cL : 25 + 25 + 25 + 25 = 100 cL → **4 verres**.');
+    else U.tip(body, 'Additionne ce que contient chaque bouteille : 1 L + 2 L = **3 L**.');
+  } }, ['qcm|contenances']);
+
+  registerLesson({ title:'Situer un objet', build:function(body, U, lv){
+    U.svg(body, '0 0 200 80', 'Trois animaux en ligne : le chat, le chien, le lapin', function(svg){
+      ['🐱','🐶','🐰'].forEach(function(ic, i){ svg.appendChild(el('rect', { x:40 + i*42, y:14, width:38, height:38, rx:6, fill:'var(--surface)', stroke:'var(--accent)', 'stroke-width':1.5 })); lsText(svg, 59 + i*42, 42, 24, ic); });
+      lsText(svg, 100, 72, 11, '⬅ gauche          droite ➡', null, '800');
+    });
+    U.list(body, [ 'La **gauche** et la **droite** sont celles du dessin, comme quand tu le regardes.', 'Exemple : le chien 🐶 est **entre** le chat et le lapin ; le chat est **à gauche** du chien ; le lapin est **à droite** du chien.' ].concat(lv >= 1 ? [
+      '**Au-dessus** : la case juste en haut. **En dessous** : la case juste en bas.' ] : []));
+    U.tip(body, 'Pose ton doigt sur l\'animal nommé, puis déplace-le **d\'une seule case** dans la bonne direction.');
+  } }, ['qcm|situer']);
+
+  registerLesson({ title:'Euros et centimes', build:function(body, U, lv){
+    U.list(body, [ '**1 € = 100 centimes** (on écrit **c**).', 'Pièces de centimes : 1 c, 2 c, 5 c, 10 c, 20 c, 50 c. Pièces d\'euros : 1 €, 2 €.' ]);
+    U.p(body, 'Exemple : 50 c + 20 c + 10 c = **80 c**. Il manque **20 c** pour avoir 1 €.');
+    if(lv === 2) U.p(body, 'Quand on dépasse 100 c, on fait un euro : 1 € + 50 c + 70 c = 1 € + 120 c = **2 € 20 c**.');
+    U.tip(body, 'Commence par les plus grosses pièces, puis ajoute les petites.');
+  } }, ['qcm|centimes']);
+
+  registerLesson({ title:'Le tableau de multiplication', build:function(body, U){
+    U.svg(body, '0 0 200 92', 'Tableau : ligne 3, colonne 4, la case vaut 12', function(svg){
+      var s = 26, x0 = 22, y0 = 6, cols = [1,2,3,4,5];
+      function c(x, y, t, f){ svg.appendChild(el('rect', { x:x0 + x*s, y:y0 + y*s, width:s, height:s, fill:f || 'var(--surface)', stroke:'var(--text)', 'stroke-width':1 })); lsText(svg, x0 + x*s + s/2, y0 + y*s + 18, 12, t, null, '800'); }
+      c(0, 0, '×', 'var(--surface2)'); cols.forEach(function(v, j){ c(j + 1, 0, v, j === 3 ? 'var(--accent2)' : 'var(--surface2)'); });
+      [2, 3].forEach(function(r, i){ c(0, i + 1, r, r === 3 ? 'var(--accent2)' : 'var(--surface2)'); cols.forEach(function(v, j){ c(j + 1, i + 1, r*v, r === 3 && j === 3 ? 'var(--accent)' : null); }); });
+    });
+    U.list(body, [ 'Dans chaque case : **nombre de la ligne × nombre de la colonne**.', 'Exemple : ligne **3**, colonne **4** → 3 × 4 = **12**.', 'Dans une ligne, on avance de ce nombre : la ligne de 3 fait 3, 6, 9, 12, 15…' ]);
+    U.tip(body, 'Tu peux aussi partir de la case d\'à côté : 3 × 5, c\'est 3 × 4 + 3.');
+  } }, ['qcm|tableMul']);
+
+  registerLesson({ title:'Maisons des nombres et tables d\'addition', build:function(body, U){
+    U.svg(body, '0 0 200 110', 'La maison du 7 : 7 = 0 + 7, 1 + 6, 2 + 5, 3 + 4', function(svg){
+      svg.appendChild(el('polygon', { points:'60,34 100,6 140,34', fill:'var(--accent)', 'fill-opacity':.7, stroke:'var(--text)', 'stroke-width':2 }));
+      lsText(svg, 100, 30, 16, '7', null, '800');
+      svg.appendChild(el('rect', { x:64, y:34, width:72, height:72, fill:'var(--surface)', stroke:'var(--text)', 'stroke-width':2 }));
+      [['1','6'],['2','5'],['3','4']].forEach(function(r, i){ lsText(svg, 84, 56 + i*20, 13, r[0], null, '800'); lsText(svg, 116, 56 + i*20, 13, r[1], null, '800'); });
+    });
+    U.list(body, [ 'Dans la **maison du 7**, chaque étage a deux nombres qui font **7 ensemble** : 1 et 6, 2 et 5, 3 et 4.', 'Pour trouver le nombre qui manque : 7 − 3 = **4** (ou : 3 + ? = 7).' ]);
+    U.tip(body, 'Tables d\'addition : apprends-les par cœur, comme une comptine. 8 + 7 = 8 + 2 + 5 = **15** (on passe par 10).');
+  } }, ['qcm|maisons']);
+
+  registerLesson({ title:'Le tableau des nombres', build:function(body, U, lv){
+    U.svg(body, '0 0 200 92', 'Morceau du tableau : 44 45 46 ; 54 55 56 ; 64 65 66', function(svg){
+      for(var i=0;i<3;i++) for(var j=0;j<3;j++){ svg.appendChild(el('rect', { x:55 + j*30, y:2 + i*29, width:30, height:29, fill:i === 1 && j === 1 ? 'var(--accent3)' : 'var(--surface)', stroke:'var(--text)', 'stroke-width':1 })); lsText(svg, 70 + j*30, 22 + i*29, 13, String(44 + i*10 + j), null, '800'); }
+    });
+    U.list(body, [ 'Dans une **ligne**, on avance de **1** : à droite +1, à gauche −1.', 'D\'une ligne à l\'autre, on avance de **10** : en dessous +10, au-dessus −10.' ].concat(lv === 2 ? [ 'En **diagonale**, on fait les deux : en bas à droite = +10 +1 = **+11** ; en haut à gauche = **−11**.' ] : []));
+    U.tip(body, 'En dessous, le chiffre des **dizaines** change, celui des unités reste pareil (55 → 65).');
+  } }, ['qcm|tableau100']);
+
+  registerLesson({ title:'Multiplier par 10', build:function(body, U, lv){
+    U.list(body, [ 'Multiplier par 10, c\'est **ajouter un 0 à droite** : 7 × 10 = **70** ; 23 × 10 = **230**.', 'Chaque unité devient une **dizaine** : 7 unités × 10 = 7 dizaines = 70.' ]);
+    U.tip(body, 'À l\'envers : ? × 10 = 450 → on enlève le 0 de droite : **45**.');
+  } }, ['qcm|fois10']);
+
+  registerLesson({ title:'Dizaines en tout et unités restantes', build:function(body, U, lv){
+    U.p(body, 'Dans **345** : 3 centaines, 4 dizaines, 5 unités.');
+    U.list(body, [ '**Dizaines en tout** : on compte aussi celles des centaines (1 centaine = 10 dizaines). Dans 345, il y a **34 dizaines** en tout : on cache le dernier chiffre.', '**Unités restantes** : après avoir fait des paquets de 10, il en reste **5** (le dernier chiffre).' ].concat(lv === 2 ? [ '**Paquets de 100** : dans 345, on peut faire **3** paquets de 100.' ] : []));
+    U.tip(body, 'Ne confonds pas « le **chiffre** des dizaines » (4) et « le **nombre** de dizaines en tout » (34).');
+  } }, ['qcm|dizainesTout']);
+
+  registerLesson({ title:'Le cercle', build:function(body, U, lv){
+    U.svg(body, '0 0 200 110', 'Un cercle, son centre O, un rayon et un diamètre', function(svg){
+      svg.appendChild(el('circle', { cx:100, cy:56, r:46, fill:'var(--accent3)', 'fill-opacity':.2, stroke:'var(--accent)', 'stroke-width':2.5 }));
+      svg.appendChild(el('line', { x1:54, y1:56, x2:146, y2:56, stroke:'#2a7ab0', 'stroke-width':3 }));
+      svg.appendChild(el('line', { x1:100, y1:56, x2:132, y2:23, stroke:'#c0392b', 'stroke-width':3 }));
+      svg.appendChild(el('circle', { cx:100, cy:56, r:3.5, fill:'var(--text)' }));
+      lsText(svg, 94, 70, 11, 'O', null, '800'); lsText(svg, 136, 20, 10, 'rayon', '#c0392b', '800'); lsText(svg, 70, 50, 10, 'diamètre', '#2a7ab0', '800');
+    });
+    U.list(body, [ 'Le **centre** est au milieu : tous les points du cercle sont à la **même distance** du centre.', 'Le **rayon** va du **centre** jusqu\'au cercle.', 'Le **diamètre** traverse le cercle **en passant par le centre**.' ]);
+    if(lv === 2) U.p(body, '**diamètre = 2 × rayon**. Rayon 4 cm → diamètre **8 cm** ; diamètre 10 cm → rayon **5 cm**.');
+    U.tip(body, 'On trace un cercle avec un **compas** : la pointe sur le centre, l\'écart du compas = le rayon.');
+  } }, ['qcm|cercle']);
+
+  registerLesson({ title:'Compléter un rectangle ou un carré', build:function(body, U, lv){
+    U.list(body, [ 'Un **rectangle** a 4 angles droits, et ses **côtés opposés** sont pareils (même longueur, même direction).', 'Un **carré** a en plus ses **4 côtés de la même longueur**.' ]);
+    U.p(body, 'Pour trouver le 4e sommet : regarde le côté **d\'en face** et refais **le même chemin** sur le quadrillage (par exemple 3 carreaux à droite, 2 en bas).');
+    if(lv === 2) U.tip(body, 'Un carré **penché** : compte les carreaux du côté donné (1 à droite et 2 en haut, par exemple) et reproduis ce trajet depuis l\'autre sommet.');
+    else U.tip(body, 'Compte les carreaux avec ton doigt sur chaque côté.');
+  } }, ['qcm|completerForme']);

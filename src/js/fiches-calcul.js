@@ -51,9 +51,14 @@
         explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
       { vars:{ h:{int:[1,'hi']}, m:'2*h' }, answer:'h', extras:['m','h+10','h-10','m-1'],
         question:'Quelle est la moitié de {m} ?', sub:'La moitié, c\'est partager en deux parts égales.',
-        explain:'La moitié de {m} : {h} + {h} = {m}, donc la moitié est {h}.', eq:'moitié de {m} = ?' }
+        explain:'La moitié de {m} : {h} + {h} = {m}, donc la moitié est {h}.', eq:'moitié de {m} = ?' },
+      // les centaines (Difficile) : double de 300, moitié de 800 (et de 100, 300… : 50, 150)
+      { levels:[2], w:0.5, vars:{ c:{int:[1,4]}, n:'c*100', r:'2*n' }, answer:'r', extras:['n','r+100','r-100','c*2'],
+        question:'Quel est le double de {n} ?', sub:'Double de {c} centaines = {2*c} centaines.', explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
+      { levels:[2], w:0.5, vars:{ m:{int:[1,9],step:100}, h:'m/2' }, answer:'h', extras:['m','h+100','h+50 == m ? h+10 : h+50','h*10'],
+        question:'Quelle est la moitié de {m} ?', sub:'Pense aux centaines : la moitié de 8 centaines, c\'est 4 centaines.', explain:'La moitié de {m} : {h} + {h} = {m}.', eq:'moitié de {m} = ?' }
     ],
-    note:'Le double ou la moitié d\'un nombre (la moitié porte toujours sur un nombre pair). Facile : jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1} ; Difficile : jusqu\'à {hi2}.' });
+    note:'Le double ou la moitié d\'un nombre (la moitié porte toujours sur un nombre pair). Facile : jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1} ; Difficile : jusqu\'à {hi2}, et aussi les centaines (double de 300, moitié de 800, moitié de 300 = 150).' });
 
   // -- Compléments (à 10, à 20, à 100) --
   var COMPLEMENT_TEXT = {
@@ -75,7 +80,7 @@
 
   // -- Tables de multiplication --
   registerTemplateType({ id:'tables', domain:'calcul', label:'Tables', longLabel:'Tables de multiplication', defaultLevels:[1,2],
-    levels:[ { tables:[2,10] }, { tables:[2,5,10] }, { tables:[2,3,4,5,10] } ],
+    levels:[ { tables:[2,10] }, { tables:[2,5,10] }, { tables:[2,3,4,5,6,10] } ],
     forms:[
       { w:'level==2 ? 0.6 : 1', vars:{ t:{pick:'tables'}, n:{int:[1,10]}, r:'t*n' }, answer:'r', extras:['r+t','r-t','r+10','r-10'],
         question:'Combien font {t} × {n} ?', sub:'Utilise la table de {t}.', explain:'{t} × {n} = {r}. {tableHint(t)}', eq:'{t} × {n} = ?' },

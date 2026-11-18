@@ -75,7 +75,7 @@ withPage({ page: "index_test.html", viewport: { width: 390, height: 900 } }, asy
   const data = JSON.parse(out);
   require('fs').writeFileSync('/tmp/geo_tests/audit_quiz.json', JSON.stringify(data, null, 1));
   // Types dont le nombre de réponses est volontairement inférieur à 4 (oui/non, 3 signes, 3 trajets…).
-  const FEW_OK = ['align', 'milieu', 'angle', 'decodage', 'symVrai', 'compare'];
+  const FEW_OK = ['align', 'milieu', 'angle', 'decodage', 'symVrai', 'compare', 'masses', 'contenances', 'cercle'];   // (masses, contenances : « g ou kg ? », « < = > » ; cercle : rayon, diamètre ou ni l'un ni l'autre)
   let bad = 0;
   const fail = (m) => { bad++; console.log('ÉCHEC', m); };
   data.forEach(r => r.levels.forEach(s => {

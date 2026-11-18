@@ -36,7 +36,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     return JSON.stringify({ note: templateNote(f), max: Math.max.apply(null, Object.keys(d).map(Number)),
       tables: templateNote(TEMPLATE_FICHES.tables), reel: QCM_TYPE_DEFS.filter(function(x){return x.id==='soustraction';})[0].randomNote }); })()`);
   chk(/jusqu'à 77/.test(note.note) && note.max > 60 && note.max <= 77, 'la note suit les réglages : changer aHi → la note ET les questions changent (max vu ' + note.max + ')');
-  chk(/2, 3, 4, 5 et 10/.test(note.tables) && /jusqu'à 60/.test(note.reel), 'notes générées lisibles (liste « 2, 3, 4, 5 et 10 »)');
+  chk(/2, 3, 4, 5, 6 et 10/.test(note.tables) && /jusqu'à 60/.test(note.reel), 'notes générées lisibles (liste « 2, 3, 4, 5, 6 et 10 »)');
   // 4. les 6 activités migrées : plages identiques à l'ancien code
   const r = await J(`(function(){
     function def(id){ return QCM_TYPE_DEFS.filter(function(d){return d.id===id;})[0]; }
@@ -60,9 +60,9 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(r.reg.every(Boolean), '6 activités enregistrées par fiche (calc, soustraction, doubleMoitie, complement, tables, addition)');
   chk(m.calcX[0] === 0 && m.calcX[1] === 0 && m.calcX[2] > 200 && m.calcX[2] < 400 && m.calcMax.join() === '10,20,20', 'calc : « trouve x » seulement en Difficile (' + m.calcX[2] + '/600) ; sommes jusqu\'à ' + m.calcMax.join('/'));
   chk(m.subMax.join() === '10,20,60' && m.subMin.join() === '2,8,21' && m.bMin2 >= 6, 'soustraction : a de 2-10, 8-20, 21-60 ; b ≥ 6 en Difficile');
-  chk(m.dblMax.join() === '10,20,50', 'doubles/moitiés : jusqu\'à 10 / 20 / 50');
+  chk(m.dblMax[0] === 10 && m.dblMax[1] === 20 && m.dblMax[2] >= 50 && m.dblMax[2] <= 450, 'doubles/moitiés : jusqu\'à 10 / 20 / 50, et les centaines en Difficile (max ' + m.dblMax[2] + ')');
   chk(Object.keys(m.compT[0]).join() === '10' && Object.keys(m.compT[1]).join() === '20' && Object.keys(m.compT[2]).join() === '100', 'compléments : à 10 / 20 / 100');
-  chk(Object.keys(m.tabs[0]).sort().join() === '10,2' && Object.keys(m.tabs[1]).sort().join() === '10,2,5' && Object.keys(m.tabs[2]).sort().join() === '10,2,3,4,5' && m.tabMiss[0] === 0 && m.tabMiss[2] > 150 && m.tabMiss[2] < 330, 'tables : 2-10 / 2-5-10 / 2-3-4-5-10 ; facteur manquant seulement en Difficile (' + m.tabMiss[2] + '/600)');
+  chk(Object.keys(m.tabs[0]).sort().join() === '10,2' && Object.keys(m.tabs[1]).sort().join() === '10,2,5' && Object.keys(m.tabs[2]).sort().join() === '10,2,3,4,5,6' && m.tabMiss[0] === 0 && m.tabMiss[2] > 150 && m.tabMiss[2] < 330, 'tables : 2-10 / 2-5-10 / 2-3-4-5-6-10 ; facteur manquant seulement en Difficile (' + m.tabMiss[2] + '/600)');
   chk(m.add[0].c === 0 && m.add[0].max <= 99 && m.add[1].c > 300 && m.add[1].max <= 99 && m.add[2].c > 300 && m.add[2].max <= 999 && m.add[2].min >= 120, 'additions : sans retenue en Facile ; souvent avec retenue ensuite (' + m.add[1].c + ' et ' + m.add[2].c + '/600) ; ≤ 99 / ≤ 999');
   // 5. soustractions posées (fiche) et scène de blocs partagée
   const sp = await J(`(function(){
