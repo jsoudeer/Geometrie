@@ -123,7 +123,8 @@
         b.appendChild(csvg);
         c.draw(csvg);
       } else {
-        b.textContent = c.label.charAt(0).toUpperCase()+c.label.slice(1);
+        // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
+        b.textContent = /^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1);
       }
       b.addEventListener('click', function(){ checkQCM(c, b); });
       wrap.appendChild(b);

@@ -19,6 +19,7 @@
          Banques de textes : JOURS, MOIS ; fonctions : at(liste,i) (en tournant), others(liste, sauf, n).
          note:'texte avec {expr}' }                              // la note de réglage est GÉNÉRÉE (voir templateNote)
      spec d'une variable : expr | {int:[lo,hi], step?} | {pick:[valeurs] ou "nomDeParamètre"} | {any:[spec,…]}
+       | {obj:expr, fields:[…]} (objet calculé, par ex. par une fonction de TEMPLATE_FNS : on lit ses champs P.champ)
      Dans les textes : {expr}. Dans note : k0, k1, k2 = paramètre k du niveau 0, 1, 2. */
 
   // ---- évaluateur d'expressions (+ - * / % < <= > >= == != && || ! ?: appels de fonctions) ----
@@ -138,7 +139,8 @@
 
   // ---- personnes, choses, couleurs : les champs d'une valeur « objet » sont lus avec un point (w.nom, o.obj, c.m) ----
   var PERSON_FIELDS = ['nom','il','Il','at'], THING_FIELDS = ['obj','sing','seuls','chacun','icon','genre','un'], COLOR_FIELDS = ['m','f'];
-  function specFields(spec){ return spec && spec.person ? PERSON_FIELDS : spec && spec.thing ? THING_FIELDS : spec && spec.color ? COLOR_FIELDS : null; }
+  // {obj:'expr', fields:['a','b']} : un objet calculé (souvent par une fonction de TEMPLATE_FNS) dont on lit les champs P.a, P.b
+  function specFields(spec){ return spec && spec.obj ? spec.fields : spec && spec.person ? PERSON_FIELDS : spec && spec.thing ? THING_FIELDS : spec && spec.color ? COLOR_FIELDS : null; }
   function drawObject(spec){
     if(spec.person) return accords(prenomAuHasard());
     if(spec.thing){
@@ -158,6 +160,7 @@
     }
     if(spec.pick){ var list = typeof spec.pick === 'string' ? env[spec.pick] : spec.pick; return pick(list); }
     if(spec.any) return drawVar(pick(spec.any), env);
+    if(spec.obj) return evalExpr(spec.obj, env);
     if(specFields(spec)) return drawObject(spec);
     throw new Error('variable inconnue : ' + JSON.stringify(spec));
   }
@@ -167,6 +170,7 @@
     if(spec.int) spec.int.forEach(function(x){ specIdents(x, out); });
     else if(spec.pick){ if(typeof spec.pick === 'string') out[spec.pick] = 1; }
     else if(spec.any) spec.any.forEach(function(s){ specIdents(s, out); });
+    else if(spec.obj){ specIdents(spec.obj, out); if(!Array.isArray(spec.fields) || !spec.fields.length) throw new Error('« fields » manquant pour ' + spec.obj); }
     else if(specFields(spec)){
       if(spec.thing !== undefined && spec.thing !== 'article' && ['jeu','gourmand','fruit'].indexOf(spec.thing) === -1) throw new Error('chose inconnue : ' + spec.thing);
     }
