@@ -42,5 +42,10 @@ withPage({ page: 'index_test.html' }, async (page) => {
   chk(await ev('stars') === 3 && await ev('progEvents.length') === 0, 'annuler la restauration : l\'état d\'avant revient');
   // clés étrangères ignorées
   chk(await ev(`Object.keys(saveParse(JSON.stringify({app:'kawaii-vs-brainrot',v:1,data:{geo_stars:'5',__proto__x:'1',autre:'2',geo_x:3}})).data).join()`) === 'geo_stars', 'seules les données du jeu sont reprises');
+  // jeu affiché dans le cadre d'un autre site (version Claude) : téléchargement bloqué, donc seulement le code à copier
+  await page.evaluate(() => new Promise(r => { const f = document.createElement('iframe'); f.id = 'cadre'; f.src = location.pathname; f.style.cssText = 'width:390px;height:700px'; f.onload = r; document.body.appendChild(f); }));
+  const fr = page.frames().find(f => f !== page.mainFrame()); await fr.waitForFunction(() => window.__t);
+  const btns = await fr.evaluate(() => { document.getElementById('open-save-btn').click(); return [!!document.getElementById('save-file'), document.getElementById('save-copy').className]; });
+  chk(!btns[0] && /primary/.test(btns[1]), 'dans un cadre : pas de faux « Fichier prêt », seulement « Copier le code »');
   console.log(bad ? 'ÉCHEC' : 'sauvegarde_check OK'); process.exit(bad ? 1 : 0);
 }));

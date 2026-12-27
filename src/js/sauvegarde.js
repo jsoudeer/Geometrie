@@ -35,9 +35,14 @@
     saveLocked = true;
     saveKeys().forEach(function(k){ localStorage.removeItem(k); });
     Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+    var box = document.getElementById('save-confirm');            // visible seulement si le rechargement est bloqué
+    if(box) box.innerHTML = '<p class="lesson-p lesson-tip">✔ Copie restaurée. Si le jeu ne redémarre pas tout seul, ferme-le puis rouvre-le.</p>';
     location.reload();
   }
   function saveMark(){ try{ localStorage.setItem('kvb_sauvegarde', new Date().toISOString()); }catch(e){} }
+  // Jeu affiché dans le cadre d'un autre site (version Claude) : les téléchargements y sont bloqués SANS erreur. On ne
+  // propose alors que le code à copier, pour ne jamais annoncer une copie qui n'existe pas.
+  var SAVE_FICHIER = window.self === window.top;
   function saveDialog(){
     document.getElementById('settings-overlay').hidden = true;
     openInfoDialog('💾 Sauvegarder ou restaurer', function(body){
@@ -47,13 +52,13 @@
       try{ last = localStorage.getItem('kvb_sauvegarde'); before = localStorage.getItem('kvb_avant'); }catch(e){}
       p('La progression est gardée seulement sur cet appareil. Fais une copie de temps en temps, surtout avant de changer de téléphone ou de tablette.');
       p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(saveBuild().data) + '.', 'muted');
-      btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
+      if(SAVE_FICHIER) btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
         var o = saveBuild(), url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
         a.href = url; a.download = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
         saveMark(); msg.textContent = '✔ Fichier prêt, dans les téléchargements. S\'il n\'y est pas, utilise « Copier le code ».';
       });
-      btn('save-copy', '📋 Copier le code', 'ghost', function(){
+      btn('save-copy', '📋 Copier le code', SAVE_FICHIER ? 'ghost' : 'primary', function(){
         var code = JSON.stringify(saveBuild());
         function done(){ saveMark(); msg.textContent = '✔ Code copié : colle-le dans une note ou un message pour toi.'; }
         function manual(){ area.value = code; area.focus(); area.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} if(ok){ area.value = ''; done(); } else msg.textContent = 'Le code est dans la case ci-dessous : sélectionne-le et copie-le.'; }

@@ -3,6 +3,7 @@
 
     python3 tools/build.py            écrit index.html
     python3 tools/build.py --check    vérifie que index.html est à jour (sans l'écrire)
+    python3 tools/build.py --page F   écrit dans F (hors du dépôt) la page complète à publier comme artefact Claude
 
 Les fichiers à assembler, et leur ordre, sont dans src/manifest.json.
 
@@ -134,8 +135,26 @@ def site(fragment):
     return {'index.html': page, 'manifest.webmanifest': manifest, 'sw.js': sw}
 
 
+def artefact(html):
+    """Page complète pour l'artefact Claude (index.html n'est qu'un fragment, sans doctype ni viewport)."""
+    head, body = html.split('\n</style>\n\n<div', 1)
+    search = ('Jeu de maths pour le CE1 : nombres, calcul, géométrie, mesures, heure et logique, avec une séance de 10 questions par jour. '
+              'Les bonnes réponses donnent des étoiles pour débloquer des personnages kawaii ou brainrot et livrer des batailles de cartes.')
+    return ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+            '<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>\n'
+            + head.replace('</title>\n', '</title>\n<meta name="claude:search" content="%s">\n' % search, 1)
+            + '\n</style>\n</head>\n<body>\n<div' + body.rstrip('\n') + '\n</body>\n</html>\n')
+
+
 def main():
     html, out = build()
+    if '--page' in sys.argv:
+        dest = sys.argv[sys.argv.index('--page') + 1]
+        with open(dest, 'w', encoding='utf-8', newline='') as f:
+            f.write(artefact(html))
+        print('Page complète écrite : ' + dest)
+        return
     wanted = {out: html}
     for name, text in site(html).items():
         wanted[os.path.join(DOCS, name)] = text

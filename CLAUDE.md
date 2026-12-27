@@ -35,7 +35,7 @@ Ne lire un fichier de `src/js/` qu'au besoin, avec Grep sur le nom de fonction c
 4. Brancher, committer, fusionner dans `main` (`--no-ff`), `build.py --check`, `git push origin main <branche>`.
    `git fetch` avant de fusionner : l'utilisateur peut avoir poussé depuis une autre session.
    Ne pas faire de `git stash` pendant une fusion en cours (cela perd MERGE_HEAD).
-5. Republier l'artefact (outil Artifact, fichier `index.html`, URL de l'artefact du projet ; ne pas coller l'URL).
+5. Republier l'artefact : `python3 tools/build.py --page <fichier hors du dépôt>`, puis publier ce fichier sous le nom `index.html` (outils claude-artifacts : `get_artifact`, `list_files`, `publish_files` ; garder les autres fichiers ; ne pas coller l'URL).
    L'adresse du dépôt a changé : `https://github.com/jsoudeer/Geometrie.git` (l'ancienne redirige, avec un avertissement).
 6. Terminer : `git status` propre, branche locale alignée sur `main`.
 
