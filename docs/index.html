@@ -819,6 +819,26 @@ window.KVB_READY = new Promise(function(go){
   /* Retour d'une réponse (voir makeQuestionFlow) : titre ✔/✘, puis détail, puis explication. */
   .feedback .fb-title{ font-weight:800; }
   .feedback > div:not(.fb-title):not(.explain-line){ font-weight:700; }
+
+  /* ---- Séance du jour (seance.js) et niveau par thème (niveaux.js) ---- */
+  .level-pill{ letter-spacing:1px; }
+  .seance-results{ text-align:center; padding:10px 0; }
+  .seance-results h3{ font-size:22px; margin:6px 0; outline:none; }
+  .seance-dots{ display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:10px 0; }
+  .seance-dots span{ width:25px; height:25px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#fff; }
+  .seance-dots .ok{ background:#196B3E; } .seance-dots .ko{ background:#B02A2A; }
+
+  /* ---- Lecture à voix haute (voix.js) ---- */
+  .coach-row.has-read{ position:relative; }
+  .coach-row.has-read .coach-bubble{ padding-right:50px; }
+  .read-btn{ width:36px; height:36px; padding:0; border-radius:50%; border:2px solid var(--border); background:var(--surface); font-size:17px; line-height:1; cursor:pointer; }
+  .coach-row .read-btn{ position:absolute; right:7px; top:50%; transform:translateY(-50%); }
+  .read-btn:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+  .read-btn.voix-on{ background:var(--accent2); }
+  .lesson-body > .read-btn{ float:right; margin:0 0 6px 8px; }
+  /* ---- Sauvegarde (sauvegarde.js) ---- */
+  .save-code{ width:100%; box-sizing:border-box; font:12px/1.3 monospace; border:2px solid var(--border); border-radius:10px; padding:6px; margin:4px 0 8px; background:var(--surface); color:var(--text); }
+  .save-error{ color:var(--bad); font-weight:800; }
   /* ============ MODULE 6 : BOUTIQUE + BATAILLE ============ */
   .arena-star-note{
     display:flex; align-items:center; gap:8px; background:var(--surface2);
@@ -1463,16 +1483,17 @@ window.KVB_READY = new Promise(function(go){
     <!-- Titre de la page pour les lecteurs d'écran (le nom du clan n'est plus affiché). -->
     <h1 class="vh" id="appTitle">Kawaii vs Brainrot</h1>
     <!-- L'icône de la mascotte EST le bouton du menu : elle ouvre, juste en
-         dessous d'elle, la colonne Facile / Moyen / Difficile / Manuel. La
+         dessous d'elle, la colonne À mon niveau / Facile / Moyen / Difficile / Manuel. La
          pastille rappelle le niveau en cours. Pendant un défi chronométré, ce
          même bouton sert à quitter le défi. -->
     <div class="brand">
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu : choisir le niveau (niveau actuel : Facile)">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu : choisir le niveau (niveau actuel : à mon niveau)">
         <span class="mascot" id="mascotIcon" aria-hidden="true">🐱</span>
-        <span class="menu-badge" id="menu-badge" aria-hidden="true">🙂</span>
+        <span class="menu-badge" id="menu-badge" aria-hidden="true">🌟</span>
       </button>
       <nav class="tabs menu-dropdown" id="main-nav" aria-label="Choix du niveau" hidden>
-        <button class="tab-btn active" data-tab="facile" type="button" aria-pressed="true"><span class="ic" aria-hidden="true">🙂</span>Facile</button>
+        <button class="tab-btn active" data-tab="auto" type="button" aria-pressed="true"><span class="ic" aria-hidden="true">🌟</span>À mon niveau</button>
+        <button class="tab-btn" data-tab="facile" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🙂</span>Facile</button>
         <button class="tab-btn" data-tab="moyen" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🤔</span>Moyen</button>
         <button class="tab-btn" data-tab="difficile" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🔥</span>Difficile</button>
         <button class="tab-btn" data-tab="manuel" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🎯</span>Manuel</button>
@@ -1504,6 +1525,13 @@ window.KVB_READY = new Promise(function(go){
 
       <hr class="settings-divider">
 
+      <!-- Lecture à voix haute (voix.js) -->
+      <div id="voix-settings">
+        <p class="muted">🔊 Lecture de la question à voix haute :</p>
+        <div class="level-row" id="voix-row"></div>
+        <hr class="settings-divider">
+      </div>
+
       <!-- Animations d'explication : oui / non pour chacune (pedagogie.js, EXPLAIN_ANIMS) -->
       <p class="muted">Animations d'explication :</p>
       <div id="anim-settings"></div>
@@ -1512,6 +1540,7 @@ window.KVB_READY = new Promise(function(go){
 
       <button class="btn ghost" id="open-guides-btn" type="button" style="width:100%;margin-bottom:8px;">📖 Guides</button>
       <button class="btn ghost" id="open-progress-btn" type="button" style="width:100%;margin-bottom:8px;">📈 Progression de l'enfant</button>
+      <button class="btn ghost" id="open-save-btn" type="button" style="width:100%;margin-bottom:8px;">💾 Sauvegarder ou restaurer</button>
       <button class="btn ghost" id="open-activity-config-btn" type="button" style="width:100%;">🎚️ Configurer les activités et leur difficulté</button>
 
       <hr class="settings-divider">
@@ -1653,6 +1682,8 @@ window.KVB_READY = new Promise(function(go){
         <div id="countdown-setup" hidden>
           <p class="muted">Choisis la durée du défi : réponds à un maximum de questions avant la fin du temps !</p>
           <div class="level-row" id="countdown-time-row"></div>
+          <p class="muted">Niveau :</p>
+          <div class="level-row" id="countdown-level-row"></div>
           <div class="btn-row">
             <button class="btn primary" id="countdown-start-btn" type="button">Démarrer ! ⏱️</button>
           </div>
@@ -1675,12 +1706,26 @@ window.KVB_READY = new Promise(function(go){
           </div>
         </div>
 
+        <!-- Séance du jour (seance.js) : bilan après les 10 questions -->
+        <div id="seance-results" class="seance-results" hidden>
+          <h3 id="seance-title" tabindex="-1">🎉 Séance terminée !</h3>
+          <p class="seance-dots" id="seance-dots" role="img" aria-label=""></p>
+          <p id="seance-score"></p>
+          <p class="muted" id="seance-next" hidden></p>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn primary" id="seance-free" type="button">🎲 Continuer en Aléatoire</button>
+            <button class="btn ghost" id="seance-again" type="button">📅 Encore une séance</button>
+          </div>
+        </div>
+
         <!-- Zone d'exercice partagée : chaque activité y ajoute son écran
              (#fam-<clé>) en se déclarant avec registerFamily (noyau.js) ; un
              seul est visible à la fois, choisi par nextPracticeQuestion(). -->
         <div id="practice-exercise">
           <div class="q-tags">
             <span class="qtype-tag" id="practice-family-tag"></span>
+            <span class="qtype-tag level-pill" id="level-pill" hidden></span>
+            <span class="qtype-tag seance-pill" id="seance-pill" hidden></span>
             <span class="qtype-tag streak-pill" id="streak-pill" hidden></span>
           </div>
         </div>
@@ -1722,11 +1767,11 @@ window.KVB_READY = new Promise(function(go){
               <ul>
                 <li>Chaque personnage a des <strong>points ❤️</strong> : c'est sa force d'attaque <em>et</em> son énergie.</li>
                 <li>Quand tu attaques, la carte visée perd autant de points que ton attaquant en a, et ton attaquant perd autant de points que la carte adverse en avait. Une carte à 0 est battue.</li>
-                <li>💖 Le <strong>Soutien</strong> donne +5 points à tous ses alliés quand il arrive sur le terrain, puis <strong>+2 points à chaque allié à la fin de chaque tour</strong> de son camp.</li>
+                <li>💖 Le <strong>Soutien</strong> donne +10 points à tous ses alliés quand il arrive sur le terrain, puis <strong>+4 points à chaque allié à la fin de chaque tour</strong> de son camp.</li>
                 <li>🏹 L'<strong>Archer</strong> attaque de loin : il n'est jamais blessé en retour.</li>
                 <li>🎁 <strong>Compétences</strong> : un personnage <em>rare</em> ou de <em>défi</em> a une compétence dès le départ ; un personnage <em>commun</em> gagne la sienne quand il est au niveau <em>Ultime</em>. Tous les 3 tours, une de tes cartes « chargées » brille : touche-la et réponds à une petite question de maths (compléments, tables, doubles, moitiés, monnaie, heure…). <strong>Bonne réponse = dégâts ×2</strong> ; une erreur = dégâts normaux, sans pénalité. La compétence « Doubler ou fixe » demande de choisir entre « ✖️2 » et un nombre de dégâts fixes : calcule pour prendre le plus grand !</li>
-                <li>⬆ <strong>Évolutions</strong> (Boutique) : chaque personnage peut évoluer 2 fois (Évolué, puis Ultime). Chaque évolution coûte le prix d'achat du personnage et ajoute 20 % de ses points de base (au moins 2). Elle améliore aussi sa compétence : dégâts ×2,5 dès « Évolué », puis une compétence tous les 2 tours en « Ultime ».</li>
-                <li>Ton équipe : jusqu'à 3 classiques, 1 soutien et 1 archer. Soutien et archer ne sont pas obligatoires : à toi de choisir ! L'équipe adverse a la même composition que la tienne. 3 cartes sont posées au hasard sur le terrain ; quand une carte est battue, une autre la remplace.</li>
+                <li>⬆ <strong>Évolutions</strong> (Boutique) : chaque personnage peut évoluer 2 fois (Évolué, puis Ultime). « Évolué » coûte le prix d'achat et multiplie ses points par 1,4 ; « Ultime » coûte deux fois ce prix et double ses points de départ. Une évolution améliore aussi sa compétence : dégâts ×2,5 dès « Évolué », puis une compétence tous les 2 tours en « Ultime ».</li>
+                <li>Ton équipe : 5 cartes (3 classiques, 1 soutien, 1 archer), puis 6 cartes quand tu as 10 personnages du clan, et 7 cartes à 20. Soutien et archer ne sont pas obligatoires : à toi de choisir ! L'équipe adverse a la même composition que la tienne. 3 cartes sont posées au hasard sur le terrain ; quand une carte est battue, une autre la remplace.</li>
               </ul>
             </details>
             <div class="level-row" id="bt-mode-row" role="group" aria-label="Mode de combat"></div>
@@ -1938,9 +1983,8 @@ window.KVB_READY = new Promise(function(go){
   });
   updateSfxHint();
 
-  /* ---- Avancement automatique (modes Manuel et Aléatoire) : toujours actif, il monte de niveau
-     après autoAdvanceThreshold bonnes réponses d'affilée (plus de réglage dans l'interface ;
-     les tests peuvent relever le seuil pour l'éviter). ---- */
+  /* ---- Mode Manuel : on passe au niveau suivant après autoAdvanceThreshold bonnes réponses d'affilée (les tests
+     peuvent relever le seuil pour l'éviter). Dans les autres modes, le niveau est réglé thème par thème : niveaux.js. ---- */
   var autoAdvanceThreshold = 5;
 
   document.getElementById('settings-btn').addEventListener('click', function(){
@@ -2053,12 +2097,12 @@ window.KVB_READY = new Promise(function(go){
 
   var DIFFICULTY_TABS = { facile:0, moyen:1, difficile:2 };
   // Menu : l'icône de la mascotte (en haut à gauche) ouvre, juste sous elle,
-  // la colonne Facile / Moyen / Difficile / Manuel, posée par-dessus la page.
+  // la colonne À mon niveau / Facile / Moyen / Difficile / Manuel, posée par-dessus la page.
   // Elle se referme dès qu'on a choisi, en touchant ailleurs, ou avec Échap
   // (le focus revient alors sur l'icône). Flèches haut/bas pour s'y déplacer.
   // Pendant un défi chronométré, la même icône sert à QUITTER le défi.
-  var MENU_BADGES = { facile:'🙂', moyen:'🤔', difficile:'🔥', manuel:'🎯' };
-  var MENU_NAMES = { facile:'Facile', moyen:'Moyen', difficile:'Difficile', manuel:'Manuel' };
+  var MENU_BADGES = { auto:'🌟', facile:'🙂', moyen:'🤔', difficile:'🔥', manuel:'🎯' };
+  var MENU_NAMES = { auto:'à mon niveau', facile:'Facile', moyen:'Moyen', difficile:'Difficile', manuel:'Manuel' };
   function menuItems(){ return [].slice.call(document.querySelectorAll('#main-nav .tab-btn')); }
   function isMenuOpen(){ return !document.getElementById('main-nav').hidden; }
   function setMenuOpen(open, focusItem){
@@ -2080,8 +2124,8 @@ window.KVB_READY = new Promise(function(go){
       btn.removeAttribute('aria-expanded');
       btn.title = 'Quitter le défi';
     } else {
-      badge.textContent = MENU_BADGES[lastPracticeTab] || '🙂';
-      btn.setAttribute('aria-label', 'Menu : choisir le niveau (niveau actuel : ' + (MENU_NAMES[lastPracticeTab] || 'Facile') + ')');
+      badge.textContent = MENU_BADGES[lastPracticeTab];
+      btn.setAttribute('aria-label', 'Menu : choisir le niveau (niveau actuel : ' + MENU_NAMES[lastPracticeTab] + ')');
       btn.setAttribute('aria-expanded', isMenuOpen() ? 'true' : 'false');
       btn.title = 'Choisir le niveau';
     }
@@ -2109,7 +2153,7 @@ window.KVB_READY = new Promise(function(go){
   // Navigation : les exercices (Facile/Moyen/Difficile/Manuel) passent par le
   // menu ; la Boutique (compteur d'étoiles) et la Bataille (icône ⚔️) s'ouvrent
   // depuis l'en-tête et se referment en retouchant leur bouton ou « Retour ».
-  var lastPracticeTab = 'facile';
+  var lastPracticeTab = 'auto';
   function showTab(tab){
     document.querySelectorAll('.tab-btn').forEach(function(b){
       var on = b.getAttribute('data-tab') === tab;
@@ -2121,12 +2165,12 @@ window.KVB_READY = new Promise(function(go){
     document.getElementById('battle-btn').classList.toggle('active', tab==='battle');
     setMenuOpen(false);
     document.querySelectorAll('.tabpanel').forEach(function(p){ p.hidden = true; });
-    if(tab in DIFFICULTY_TABS){
+    if(tab === 'auto' || tab in DIFFICULTY_TABS){
       lastPracticeTab = tab;
       document.getElementById('tab-practice').hidden = false;
       document.getElementById('mascot-dock').hidden = false;
       setAppMode('auto');
-      setGlobalLevel(DIFFICULTY_TABS[tab]);
+      if(tab === 'auto') setAutoLevel(); else setGlobalLevel(DIFFICULTY_TABS[tab]);
     } else if(tab === 'manuel'){
       lastPracticeTab = tab;
       document.getElementById('tab-practice').hidden = false;
@@ -2332,6 +2376,7 @@ window.KVB_READY = new Promise(function(go){
     overlay.classList.add('splash-hide');
     setTimeout(function(){ overlay.hidden = true; }, 400);
     playSound('good');
+    voixNouvelleQuestion();      // lecture automatique (si activée) : la première question, dès ce toucher
   });
 
   // Hasard des QUESTIONS : tout passe par rnd() (jamais Math.random() directement), pour pouvoir
@@ -2708,7 +2753,7 @@ window.KVB_READY = new Promise(function(go){
     flow.answer = function(ok, msg){
       if(flow.closed) return 'closed';
       flow.tries++;
-      var explain = line('explain-line', msg.explain);
+      var explain = line('explain-line', msg.explain ? milliers(msg.explain) : '');
       if(ok){
         close(true, line('fb-title', '✔ ' + msg.success) + line('', msg.detail) + explain);
         return 'solved';
@@ -2729,6 +2774,7 @@ window.KVB_READY = new Promise(function(go){
       if(!flow.closed && flow.tries > 0){ flow.closed = true; onPracticeAnswered(false); }
       else if(!flow.closed){
         skipRun++;
+        seanceSkip();
         if(countdownRunning){
           countdownEndAt -= SKIP_CHRONO_COST_MS; updateCountdownHud();
           showSmallToast('⏱️ Question passée : −' + (SKIP_CHRONO_COST_MS / 1000) + ' s');
@@ -2766,7 +2812,7 @@ window.KVB_READY = new Promise(function(go){
 
   function svgText(x,y,size,txt){
     var t = el('text',{x:x,y:y,'text-anchor':'middle','font-size':size,'font-family':"'Baloo 2', sans-serif",'font-weight':'700',fill:'var(--text)'});
-    t.textContent = txt;
+    t.textContent = milliers(txt);
     return t;
   }
   // ---- Outils de dessin partagés par plusieurs thèmes ----
@@ -2923,6 +2969,7 @@ window.KVB_READY = new Promise(function(go){
       var next = [].slice.call(row.children).filter(function(b){ return /-(next|new)$/.test(b.id); })[0];
       if(next){ row.insertBefore(next, row.firstChild); addLessonButton(row, next); }   // « ? » (leçon, pedagogie.js) juste à droite
     }
+    addReadButton(wrap);   // 🔊 dans la bulle de la question (voix.js)
     return wrap;
   }
   // Empreinte d'une question à choix (Quizz, Lire l'heure) pour l'anti-répétition.
@@ -3069,7 +3116,11 @@ window.KVB_READY = new Promise(function(go){
     openInfoDialog('❓ ' + lesson.title, function(body){
       body.classList.add('lesson-body');
       lesson.build(body, LESSON_UI, globalLevel, unit);
-    }, function(){ document.getElementById('info-body').classList.remove('lesson-body'); });
+      if(VOIX_OK){
+        var txt = [lesson.title].concat([].map.call(body.querySelectorAll('p, li'), function(e){ return e.textContent; })).map(voixTexte).join('. ');
+        body.insertBefore(voixBouton('Écouter la leçon', function(){ return txt; }), body.firstChild);
+      }
+    }, function(){ voixStop(); document.getElementById('info-body').classList.remove('lesson-body'); });
   }
   // Ajoute le bouton « ? » dans la rangée de boutons d'un écran, juste après « Nouvelle activité » (appelé par registerFamily).
   function addLessonButton(row, next){
@@ -3083,6 +3134,107 @@ window.KVB_READY = new Promise(function(go){
     row.insertBefore(b, next.nextSibling);
     return b;
   }
+  /* ===================== LECTURE À VOIX HAUTE (🔊) =====================
+     Un bouton 🔊 dans la bulle de chaque question la lit avec la voix française de l'appareil (synthèse vocale du
+     navigateur : rien n'est envoyé par le jeu, aucune bibliothèque). Avant la réponse : la question, la consigne et les
+     réponses écrites. Après la réponse : la correction. Une leçon (« ? ») se lit aussi. Toucher 🔊 pendant la lecture
+     l'arrête. Réglages → « Lecture à voix haute » : au toucher (par défaut) ou automatique (clé geo_voix).
+     voixTexte(s) transforme l'écriture mathématique en mots : « 7 × 8 = ? » → « 7 fois 8 égale combien ». */
+  var VOIX_OK = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  var voixAuto = false;
+  try{ voixAuto = localStorage.getItem('geo_voix') === 'auto'; }catch(e){}
+  var VOIX_UNITES = { mm:'millimètre', cm:'centimètre', dm:'décimètre', m:'mètre', km:'kilomètre', g:'gramme', kg:'kilogramme', L:'litre', cL:'centilitre', mL:'millilitre', h:'heure', min:'minute', c:'centime' };
+  var VOIX_FRACTIONS = { '1/2':'un demi', '1/3':'un tiers', '2/3':'deux tiers', '1/4':'un quart', '2/4':'deux quarts', '3/4':'trois quarts' };
+  var VOIX_SIGNES = { '<':'plus petit que', '>':'plus grand que', '=':'égal à' };
+  function voixTexte(s){
+    s = String(s).trim();
+    if(VOIX_SIGNES[s]) return VOIX_SIGNES[s];
+    if(Object.prototype.hasOwnProperty.call(VOIX_UNITES, s)) return VOIX_UNITES[s];
+    s = s.replace(/(\d)[\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1')                                   // 1 000 → 1000
+      .replace(/➡️?/g, ' à droite, ').replace(/⬅️?/g, ' à gauche, ').replace(/⬆️?/g, ' en haut, ').replace(/⬇️?/g, ' en bas, ')
+      .replace(/→/g, ' vers ')
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}●○]/gu, ' ')
+      .replace(/(\d+)\/(\d+)/g, function(m, a, b){ return VOIX_FRACTIONS[m] || a + ' sur ' + b; })
+      .replace(/« ?\? ?»/g, 'point d\'interrogation')
+      .replace(/(^|[+×÷=<>−-]\s*)\?(?=\s*([+×÷=<>−-]|$|dizaine|cm|cL|g\b|m\b))/g, '$1combien')      // une case à trouver
+      .replace(/(\d+)\s*€\s*(\d+)\s*c\b/g, '$1 euros $2 centimes').replace(/€/g, ' euros')
+      .replace(/(\d+) h (\d+)/g, function(m, h, mn){ return h + ' heure' + (+h > 1 ? 's ' : ' ') + mn; })
+      .replace(/(\d+)\s?(mm|cm|dm|km|kg|cL|mL|min|m|g|L|h|c)(?![\wÀ-ÿ])/g, function(m, n, u){ return n + ' ' + VOIX_UNITES[u] + (+n > 1 ? 's' : ''); })
+      .replace(/(combien|de|en) (mm|cm|km|kg|cL|g|m|L)(?![\wÀ-ÿ'’])/g, function(m, a, u){ return a + ' ' + VOIX_UNITES[u] + 's'; })
+      .replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/\+/g, ' plus ').replace(/≈/g, ' environ ')
+      .replace(/(\d|combien)\s*[−-]\s*(?=\d|combien)/g, '$1 moins ')
+      .replace(/=/g, ' égale ').replace(/</g, ' plus petit que ').replace(/>/g, ' plus grand que ')
+      .replace(/[«»"()\[\]]/g, ' ').replace(/ …/g, ' … ');
+    return s.replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim();
+  }
+  function voixFrancaise(){
+    var l = window.speechSynthesis.getVoices() || [], fr = l.filter(function(v){ return /^fr/i.test(v.lang); });
+    if(!fr.length) return l.length ? false : null;        // false : des voix, mais aucune française ; null : liste pas encore connue
+    var best = fr.filter(function(v){ return v.localService && /^fr[-_]FR/i.test(v.lang); })[0] || fr.filter(function(v){ return v.localService; })[0];
+    return best || fr[0];
+  }
+  function voixStop(){
+    if(!VOIX_OK) return;
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    document.querySelectorAll('.voix-on').forEach(function(b){ b.classList.remove('voix-on'); });
+  }
+  function voixDire(texte, btn, discret){
+    if(!VOIX_OK || !texte) return;
+    voixStop();
+    var v = voixFrancaise();
+    if(v === false){ if(!discret) showSmallToast('🔇 Pas de voix française sur cet appareil (à ajouter dans ses réglages).'); return; }
+    var u = new window.SpeechSynthesisUtterance(texte);
+    u.lang = 'fr-FR'; u.rate = 0.92; if(v) u.voice = v;
+    if(btn){ btn.classList.add('voix-on'); u.onend = u.onerror = function(){ btn.classList.remove('voix-on'); }; }
+    window.speechSynthesis.speak(u);
+  }
+  // Ce qu'il y a à lire dans l'activité affichée.
+  function voixQuestion(){
+    var fam = document.getElementById('fam-' + currentFamily); if(!fam) return '';
+    var fb = fam.querySelector('.feedback.show.tappable');
+    if(fb) return [].map.call(fb.children, function(d){ return voixTexte(d.textContent); }).filter(function(t){ return t && !/^Touche ici/.test(t); }).join('. ');
+    var parts = [fam.querySelector('.coach-bubble')].concat([].slice.call(fam.querySelectorAll('.coach-row ~ p.muted')).slice(0, 1))
+      .filter(function(e){ return e && !e.hidden; }).map(function(e){ return voixTexte(e.textContent); });
+    var ch = [].filter.call(fam.querySelectorAll('.choice-btn'), function(b){ return !b.classList.contains('visual') && b.textContent.trim(); }).map(function(b){ return voixTexte(b.textContent); });
+    if(ch.length > 1) parts.push('Réponses : ' + ch.slice(0, -1).join(', ') + ', ou ' + ch[ch.length - 1] + '.');
+    return parts.join(' ');
+  }
+  function voixBouton(label, texte){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'read-btn'; b.textContent = '🔊';
+    b.setAttribute('aria-label', label); b.title = label;
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(b.classList.contains('voix-on')){ voixStop(); return; }
+      voixDire(texte(), b);
+    });
+    return b;
+  }
+  // Ajouté à la bulle de la question de chaque écran (appelé par registerFamily).
+  function addReadButton(wrap){
+    var row = wrap.querySelector('.coach-row'); if(!row || !VOIX_OK) return;
+    row.classList.add('has-read');
+    row.appendChild(voixBouton('Écouter la question', voixQuestion));
+  }
+  // Nouvelle question : la lecture en cours s'arrête ; en automatique, on lit la nouvelle (une fois le jeu commencé).
+  function voixNouvelleQuestion(){
+    voixStop();
+    var splash = document.getElementById('splash-overlay');
+    if(!voixAuto || !VOIX_OK || (splash && !splash.hidden && !splash.classList.contains('splash-hide')) || document.getElementById('tab-practice').hidden || document.getElementById('practice-exercise').hidden) return;
+    var fam = document.getElementById('fam-' + currentFamily);
+    voixDire(voixQuestion(), fam && fam.querySelector('.read-btn'), true);
+  }
+  window.addEventListener('pagehide', voixStop);
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) voixStop(); });
+  if(VOIX_OK) try{ window.speechSynthesis.getVoices(); }catch(e){}      // certains navigateurs ne chargent la liste qu'à la première demande
+  (function(){
+    var box = document.getElementById('voix-settings'); if(!box) return;
+    box.hidden = !VOIX_OK;
+    buildLevelRow(document.getElementById('voix-row'), ['Quand je touche 🔊','Automatique'], voixAuto ? 1 : 0, function(i){
+      voixAuto = i === 1; try{ localStorage.setItem('geo_voix', voixAuto ? 'auto' : 'touch'); }catch(e){}
+      if(!voixAuto) voixStop();
+    });
+  })();
 // ===================== Bibliothèques de vocabulaire =====================
 // Prénoms, objets, articles et couleurs utilisés par les problèmes écrits
 // (`vie`, `probleme2`). Ajouter un élément = une ligne dans la liste ; les accords
@@ -3090,8 +3242,7 @@ window.KVB_READY = new Promise(function(go){
 // jamais à la main dans une phrase.
 // Chargé après noyau.js (pickFresh, shuffle, pick).
 
-// Prénoms d'enfants. f:true = fille (accord : elle). Un prénom ne doit pas commencer par une voyelle
-// seulement si une phrase élide devant lui (« d'Emma ») : aucune ne le fait aujourd'hui.
+// Prénoms d'enfants. f:true = fille (accord : elle). Devant un prénom, écrire {w.de} et non « de {w.nom} » (d'Emma).
 var PRENOMS = [
   {nom:'Léa',f:true},   {nom:'Tom',f:false},  {nom:'Léo',f:false},   {nom:'Nina',f:true},
   {nom:'Maya',f:true},  {nom:'Emma',f:true},  {nom:'Lucas',f:false}, {nom:'Jade',f:true},
@@ -3160,21 +3311,33 @@ function nbObjet(n, o){ return n + ' ' + (n>1 ? o.plur : o.sing); }
 function nbObjetCouleur(n, o, c){ return nbObjet(n, o) + ' ' + c[o.genre] + (n>1 ? 's' : ''); }
 
 // Variables d'accord d'un prénom et d'un objet, utilisables dans phrase() :
-//  {nom} {il} {Il} {at} (a-t-il / a-t-elle)
-//  {obj} (pluriel) {sing} {seuls} (tout seuls / toutes seules) {chacun} (chacun / chacune)
+//  {nom} {il} {Il} {at} (a-t-il / a-t-elle) {de} (de Léa / d'Emma) {que} (que Léa / qu'Emma)
+//  {obj} (pluriel) {deObj} (de billes / d'oranges) {sing} {seuls} (tout seuls / toutes seules) {chacun} (chacun / chacune)
 function accords(prenom, objet){
   var v = {};
   if(prenom){
     v.nom = prenom.nom; v.il = prenom.f ? 'elle' : 'il'; v.Il = prenom.f ? 'Elle' : 'Il';
-    v.at = 'a-t-' + v.il;
+    v.at = 'a-t-' + v.il; v.de = deMot(prenom.nom); v.que = v.de.replace(/^d(e |')/, 'qu$1');
   }
   if(objet){
-    v.obj = objet.plur; v.sing = objet.sing;
+    v.obj = objet.plur; v.deObj = deMot(objet.plur); v.sing = objet.sing;
     v.seuls = objet.genre==='f' ? 'toutes seules' : 'tout seuls';
     v.chacun = objet.genre==='f' ? 'chacune' : 'chacun';
   }
   return v;
 }
+// ---- accords et élisions réutilisables partout (textes des questions et des explications) ----
+// « 0 cube », « 1 cube », « 5 cubes » : en français, le pluriel commence à 2.
+function nb(n, sing, plur){ return n + ' ' + (n >= 2 ? (plur || sing + 's') : sing); }
+// « de Léa », « d'Emma », « d'arêtes » (les mots en h gardent « de » : de Hugo)
+function deMot(mot){ return (/^[aeiouyàâéèêëîïôöûùœ]/i.test(mot) ? 'd\'' : 'de ') + mot; }
+// noms féminins des formes et des solides : « une étoile », « l'étoile », « une boule »
+var FORMES_F = ['étoile', 'boule', 'pyramide', 'pyramide à base carrée'];
+function unMot(mot){ return (FORMES_F.indexOf(mot) !== -1 ? 'une ' : 'un ') + mot; }
+function leMot(mot){ return /^[aeiouyàâéèêëîïôöûùœ]/i.test(mot) ? 'l\'' + mot : (FORMES_F.indexOf(mot) !== -1 ? 'la ' : 'le ') + mot; }
+// À partir de 1 000, un espace entre les milliers et les centaines (à l'affichage seulement).
+function milliers(txt){ return String(txt).replace(/(^|[^\d.,])(\d{1,3})(\d{3})(?!\d)/g, '$1$2\u00a0$3'); }
+
 // Remplace {clé} par vars[clé]. Une clé inconnue est une erreur de gabarit :
 // elle est levée tout de suite (les tests parcourent tous les gabarits).
 function phrase(tpl, vars){
@@ -3223,7 +3386,7 @@ function phrase(tpl, vars){
     // la liste avec « ? » à la place de l'élément i (suites à trou)
     masque:function(a, i){ return a.map(function(v, k){ return k === i ? '?' : String(v); }); },
     // « 1 bille », « 5 billes » ; « 5 billes rouges » (accord de la couleur avec le genre de l'objet)
-    nb:function(n, sing, plur){ return n + ' ' + (n > 1 ? plur : sing); },
+    nb:function(n, sing, plur){ return nb(n, sing, plur); },   // nb(1, 'cube') -> « 1 cube », nb(3, 'cube') -> « 3 cubes » (vocabulaire.js)
     nbc:function(n, sing, plur, genre, cm, cf){ return n + ' ' + (n > 1 ? plur : sing) + ' ' + (genre === 'f' ? cf : cm) + (n > 1 ? 's' : ''); },
     others:function(a, except, n){ return shuffle(a.filter(function(x, i){ return x !== except && a.indexOf(x) === i; })).slice(0, n); }
   };
@@ -3323,7 +3486,7 @@ function phrase(tpl, vars){
   }
 
   // ---- personnes, choses, couleurs : les champs d'une valeur « objet » sont lus avec un point (w.nom, o.obj, c.m) ----
-  var PERSON_FIELDS = ['nom','il','Il','at'], THING_FIELDS = ['obj','sing','seuls','chacun','icon','genre','un'], COLOR_FIELDS = ['m','f'];
+  var PERSON_FIELDS = ['nom','il','Il','at','de','que'], THING_FIELDS = ['obj','deObj','sing','seuls','chacun','icon','genre','un'], COLOR_FIELDS = ['m','f'];
   // {obj:'expr', fields:['a','b']} : un objet calculé (souvent par une fonction de TEMPLATE_FNS) dont on lit les champs P.a, P.b
   function specFields(spec){ return spec && spec.obj ? spec.fields : spec && spec.person ? PERSON_FIELDS : spec && spec.thing ? THING_FIELDS : spec && spec.color ? COLOR_FIELDS : null; }
   function drawObject(spec){
@@ -4350,14 +4513,14 @@ function phrase(tpl, vars){
   }
 
   var SHAPE_META = {
-    triangle:  { sides:3, vertices:3, label:'triangle',  note:'Le triangle est la seule forme ici avec 3 côtés et 3 sommets : c\'est la forme qui en a le moins.', gen:function(){ return regularPoly(3, rand(0,2*Math.PI)); } },
+    triangle:  { sides:3, vertices:3, label:'triangle',  note:'C\'est la forme à côtés droits qui a le moins de côtés : on ne peut pas en faire avec 2.', gen:function(){ return regularPoly(3, rand(0,2*Math.PI)); } },
     // Rotation volontairement limitée pour le carré et le rectangle : une
     // rotation proche de 45° ferait ressembler un carré à un losange à
     // l'oeil, ce qui entretiendrait exactement la confusion qu'on veut lever.
     carre:     { sides:4, vertices:4, label:'carré',     note:'Le carré a 4 côtés ÉGAUX et 4 angles droits. C\'est ce qui le différencie du losange (angles pas droits) et du rectangle (côtés pas tous égaux).', gen:function(){ return rectPoly(112,112, rand(-0.18,0.18)); } },
     rectangle: { sides:4, vertices:4, label:'rectangle', note:'Le rectangle a 4 angles droits comme le carré, mais ses côtés ne sont pas tous égaux : 2 côtés longs et 2 côtés courts.', gen:function(){ var w=95+rnd()*35; return rectPoly(w, w*0.55, rand(-0.18,0.18)); } },
-    pentagone: { sides:5, vertices:5, label:'pentagone', note:'Le pentagone a 5 côtés et 5 sommets.', gen:function(){ return regularPoly(5, rand(0,2*Math.PI)); } },
-    hexagone:  { sides:6, vertices:6, label:'hexagone',  note:'L\'hexagone a 6 côtés et 6 sommets.', gen:function(){ return regularPoly(6, rand(0,2*Math.PI)); } },
+    pentagone: { sides:5, vertices:5, label:'pentagone', note:'« Penta » veut dire cinq, comme ses 5 côtés.', gen:function(){ return regularPoly(5, rand(0,2*Math.PI)); } },
+    hexagone:  { sides:6, vertices:6, label:'hexagone',  note:'« Hexa » veut dire six, comme ses 6 côtés : c\'est la forme des alvéoles des abeilles.', gen:function(){ return regularPoly(6, rand(0,2*Math.PI)); } },
     cercle:    { sides:0, vertices:0, label:'cercle', isCircle:true, note:'Le cercle est tout rond : contrairement aux autres formes, il n\'a ni côté droit, ni sommet.', gen:function(){ return { r: 55+rnd()*20 }; } },
     losange:   { sides:4, vertices:4, label:'losange',   note:'Le losange a 4 côtés ÉGAUX, comme le carré, mais ses angles ne sont pas droits : il a l\'air "penché".', gen:function(){
       var rx=38+rnd()*16, ry=58+rnd()*16, rot=rand(0,Math.PI/2);
@@ -4767,7 +4930,7 @@ function phrase(tpl, vars){
     }
     var cells = span + 1;
     var explain;
-    if(correctShape) explain = 'Le segment passe par ' + cells + ' cases : celle du milieu est la ' + (mid-s0+1) + 'e, et on y trouve le ' + MARKER_LABELS[correctShape] + '.';
+    if(correctShape) explain = 'Le segment passe par ' + cells + ' cases : celle du milieu est la ' + (mid-s0+1) + 'e, et on y trouve ' + leMot(MARKER_LABELS[correctShape]) + '.';
     else explain = 'Le segment passe par ' + cells + ' cases : celle du milieu (la ' + (mid-s0+1) + 'e) est vide. Il y a ' + positions.length + ' formes, une de chaque côté du milieu : aucune n\'est au milieu.';
     return {
       tag:'Milieu',
@@ -4877,7 +5040,7 @@ function phrase(tpl, vars){
       tag:'Coordonnées',
       question:'Quelle forme se trouve en ' + targetCoord + ' ?',
       sub:'Retrouve la bonne colonne, puis la bonne ligne.',
-      explain:'En ' + targetCoord + ', on trouve un(e) ' + correctName + '.',
+      explain:'En ' + targetCoord + ', on trouve ' + unMot(correctName) + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -5025,12 +5188,12 @@ function phrase(tpl, vars){
     } while(tries<20 && assignments.filter(function(t){return t===target;}).length===0);
     if(assignments.filter(function(t){return t===target;}).length===0) assignments[0]=target;
     var count = assignments.filter(function(t){return t===target;}).length;
-    var plural = { triangle:'triangles', carre:'carrés', rectangle:'rectangles', cercle:'cercles' }[target];
+    var sing = MARKER_LABELS[target] || target, plural = sing + 's';
     return {
       tag:'Chasse aux formes',
       question:'Combien de ' + plural + ' vois-tu dans cette image ?',
       sub:'Compte bien toutes les formes, elles ne sont pas toutes pareilles !',
-      explain:'Il y a ' + count + ' ' + plural + ' dans l\'image.',
+      explain:'Il y a ' + nb(count, sing) + ' dans l\'image.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         CHASSE_SLOTS.forEach(function(pos,i){
@@ -5368,12 +5531,12 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'sides', domain:'formes', label:'Côtés', longLabel:'Compter les côtés', defaultLevels:[0,1,2], tag:'Côtés', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, n:'shapeSides(k)' }, answer:'n', wrong:'others([0,1,2,3,4,5,6,7,8], n, 3)',
       question:'Combien de côtés a cette forme ?', sub:'{shapeSub(k)}',
-      explain:'Un {shapeLabel(k)} a {n} côtés et {shapeVertices(k)} sommets. {shapeNote(k)}', scene:{ type:'shape', kind:'k' } } ],
+      explain:"Un {shapeLabel(k)} a {nb(n, 'côté')} et {nb(shapeVertices(k), 'sommet')}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Son nombre de côtés en découle de façon fixe (seule la forme est tirée).' });
   registerTemplateType({ id:'vertices', domain:'formes', label:'Sommets', longLabel:'Compter les sommets', defaultLevels:[0,1,2], tag:'Sommets', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, n:'shapeVertices(k)' }, answer:'n', wrong:'others([0,1,2,3,4,5,6,7,8], n, 3)',
       question:'Combien de sommets (angles) a cette forme ?', sub:'{shapeSub(k)}',
-      explain:'Un {shapeLabel(k)} a {shapeSides(k)} côtés et {n} sommets. {shapeNote(k)}', scene:{ type:'shape', kind:'k' } } ],
+      explain:"Un {shapeLabel(k)} a {nb(shapeSides(k), 'côté')} et {nb(n, 'sommet')}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Même principe que « Côtés » : son nombre de sommets en découle de façon fixe.' });
   registerTemplateType({ id:'name', domain:'formes', label:'Nom', longLabel:'Nom de la forme', defaultLevels:[0,1,2], tag:'Nom de la forme', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, nom:'shapeLabel(k)' }, answer:'nom', wrong:'shapeNames(k)',
@@ -5606,7 +5769,7 @@ function phrase(tpl, vars){
       { levels:[1], w:0.4, vars:{ w:{int:[3,12]}, ans:'4*w' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*w,ans+1,ans-1], ans, 3))',
         question:'Un carré a des côtés de {w} cm. Quel est son périmètre ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
         explain:'Le carré a 4 côtés égaux : 4 × {w} = {ans} cm.', scene:{ type:'perimRect', w:'w', h:'w', sq:'1' } },
-      { levels:[1], w:0.6, vars:{ w:{int:[3,12]}, h:{int:[2,10]}, ans:'2*(w+h)' }, where:['w!=h'], answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*h,ans+1,ans-1], ans, 3))',
+      { levels:[1], w:0.6, vars:{ w:{int:[3,12]}, h:{int:[2,'w-1']}, ans:'2*(w+h)' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*h,ans+1,ans-1], ans, 3))',
         question:'Un rectangle mesure {w} cm de long et {h} cm de large. Quel est son périmètre ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
         explain:'Le tour : {w} + {h} + {w} + {h} = {ans} cm.', scene:{ type:'perimRect', w:'w', h:'h', sq:'0' } },
       { levels:[2], vars:{ n:{pick:[3,5,6]}, side:{int:[2,9]}, ans:'n*side' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,ans+1,ans-1,ans+side], ans, 3))',
@@ -6183,7 +6346,7 @@ function phrase(tpl, vars){
         explain:'La moitié de {m} : {h} + {h} = {m}, donc la moitié est {h}.', eq:'moitié de {m} = ?' },
       // les centaines (Difficile) : double de 300, moitié de 800 (et de 100, 300… : 50, 150)
       { levels:[2], w:0.5, vars:{ c:{int:[1,4]}, n:'c*100', r:'2*n' }, answer:'r', extras:['n','r+100','r-100','c*2'],
-        question:'Quel est le double de {n} ?', sub:'Double de {c} centaines = {2*c} centaines.', explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
+        question:'Quel est le double de {n} ?', sub:"Double de {nb(c, 'centaine')} = {nb(2*c, 'centaine')}.", explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
       { levels:[2], w:0.5, vars:{ m:{int:[1,9],step:100}, h:'m/2' }, answer:'h', extras:['m','h+100','h+50 == m ? h+10 : h+50','h*10'],
         question:'Quelle est la moitié de {m} ?', sub:'Pense aux centaines : la moitié de 8 centaines, c\'est 4 centaines.', explain:'La moitié de {m} : {h} + {h} = {m}.', eq:'moitié de {m} = ?' }
     ],
@@ -6383,7 +6546,7 @@ function phrase(tpl, vars){
         scene:{ type:'emoji', icon:"'🍕'", caption:'' }, figures:{ scene:'fraction', items:'figs', label:'Figure' } },
       { w:'level==0 ? 0.5 : 0.6', vars:{ shape:{pick:['pie','bar']}, n:{pick:'dens'}, k:{int:[1,'n-1']} }, answer:"k+'/'+n", wrong:'fractionWrong(k,n)',
         question:'Quelle fraction de la figure est coloriée ?', sub:'En bas : le nombre total de parts égales. En haut : les parts coloriées.',
-        explain:'La figure est partagée en {n} parts égales et {k} sont coloriées : {k}/{n}.', scene:{ type:'fraction', n:'n', k:'k', shape:'shape' } }
+        explain:'La figure est partagée en {n} parts égales et {k} {k>1 ? \'sont coloriées\' : \'est coloriée\'} : {k}/{n}.', scene:{ type:'fraction', n:'n', k:'k', shape:'shape' } }
     ],
     note:'Un disque ou une bande partagé(e) en parts égales : soit on lit la fraction coloriée, soit on choisit LE DESSIN qui montre la moitié, le quart, les trois quarts ou le tiers. Facile : demis et quarts ; Moyen : + tiers ; Difficile : jusqu\'aux huitièmes, avec des fractions égales (2/4 = 1/2).' });
   /* ===================== FICHES D'ACTIVITÉS : nombres et calcul (suite) =====================
@@ -6502,7 +6665,7 @@ function phrase(tpl, vars){
         explain:'{lo2} < {n} < {up} : {n} est {ok}.', eq:'{n}' },
       { w:'pArrondi', vars:{ n:{int:['lo','hi']}, base:'level==2 && rand() < 0.4 ? 10 : b0', lo2:'floor(n/base)*base', up:'lo2 + base', near:'(n-lo2) < (up-n) ? lo2 : up' }, where:ENC_WHERE,
         answer:'near', extras:['lo2','up','lo2-base','up+base','near + (near==lo2 ? 1 : -1)*floor(base/10)'],
-        question:"Arrondis {n} à {base==100 ? 'la centaine' : 'la dizaine'} la plus proche.", sub:"Entre quels {base==100 ? 'centaines' : 'dizaines'} est-il ? Duquel est-il le plus proche ?",
+        question:"Arrondis {n} à {base==100 ? 'la centaine' : 'la dizaine'} la plus proche.", sub:"Entre quelles {base==100 ? 'centaines' : 'dizaines'} est-il ? De laquelle est-il le plus proche ?",
         explain:'{n} est entre {lo2} et {up}, plus proche de {near}.', eq:'{n} ≈ ?' }
     ],
     note:'Facile : entre quelles dizaines (jusqu\'à 99) ; Moyen : jusqu\'à 999, et arrondir à la dizaine ; Difficile : entre quelles centaines, arrondir à la centaine ou à la dizaine.' });
@@ -6546,7 +6709,7 @@ function phrase(tpl, vars){
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ a:{int:[1,10]}, b:{int:[1,10]}, s:'a+b', w:{person:true}, o:{thing:'jeu'}, c1:{color:true}, c2:{color:true} }, where:['c1.m != c2.m'], answer:'s', extras:['s-2','s-1','s+1','s+2','s+3'],
-        question:'{w.nom} a {nbc(a, o.sing, o.obj, o.genre, c1.m, c1.f)} et {nbc(b, o.sing, o.obj, o.genre, c2.m, c2.f)}. Combien de {o.obj} {w.at} en tout ?',
+        question:'{w.nom} a {nbc(a, o.sing, o.obj, o.genre, c1.m, c1.f)} et {nbc(b, o.sing, o.obj, o.genre, c2.m, c2.f)}. Combien {o.deObj} {w.at} en tout ?',
         sub:CHOIX_SUB, explain:'{a} + {b} = {s} {o.obj}.', scene:icon('o.icon') },
       { vars:{ a:{int:[2,15]}, b:{int:[1,'a-1']}, d:'a-b' }, answer:'d', extras:['d-2','d-1','d+1','d+2','d+3'],
         question:'Un crayon mesure {a} cm. Un autre mesure {b} cm. Quelle est la différence de longueur ?', sub:CHOIX_SUB, explain:'{a} - {b} = {d} cm.', scene:icon("'📏'") },
@@ -6555,8 +6718,8 @@ function phrase(tpl, vars){
       { vars:{ total:{int:[10,20]}, done:{int:[1,'total-1']}, remain:'total-done', w:{person:true} }, answer:'remain', extras:['remain-2','remain-1','remain+1','remain+2','remain+3'],
         question:'Sur le chemin de l\'école, il y a {total} arbres. {w.nom} en a déjà compté {done}. Combien lui en reste-t-il à compter ?', sub:CHOIX_SUB, explain:'{total} - {done} = {remain}.', scene:icon("'🚶'") },
       { vars:{ boxes:{int:[2,6]}, per:{int:[2,5]}, t:'boxes*per', o:{thing:'gourmand'} }, answer:'t', extras:['t-4','t-2','t+2','t+4','t+6'],
-        question:'Il y a {boxes} boîtes de {o.obj}. Chaque boîte contient {per} {o.obj}. Combien de {o.obj} y a-t-il en tout ?', sub:CHOIX_SUB, explain:'{boxes} × {per} = {t} {o.obj}.', scene:icon('o.icon') },
-      { vars:{ paid:{int:[10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', extras:['change-2','change-1','change+1','change+2','change+3'],
+        question:'Il y a {boxes} boîtes {o.deObj}. Chaque boîte contient {per} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', sub:CHOIX_SUB, explain:'{boxes} × {per} = {t} {o.obj}.', scene:icon('o.icon') },
+      { vars:{ paid:{pick:[5,10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', extras:['change-2','change-1','change+1','change+2','change+3'],
         question:'{w.nom} paie avec un billet de {paid}€ {x.un} qui coûte {cost}€. Combien de monnaie va-t-on lui rendre ?', sub:CHOIX_SUB, explain:'{paid}€ - {cost}€ = {change}€.', scene:icon("'💰'") }
     ],
     note:'Le modèle de problème est tiré au hasard parmi 6 scénarios fixes (sans répétition tant qu\'on ne les a pas tous vus), puis les nombres de l\'énoncé sont eux aussi tirés au hasard à l\'intérieur de chaque modèle.' });
@@ -6567,7 +6730,7 @@ function phrase(tpl, vars){
     levels:[ { L:0 }, { L:0 }, { L:1 } ],
     forms:[
       { vars:{ A:{int:['L ? 40 : 10','L ? 90 : 20']}, B:{int:[3,'floor(A/2)']}, C:{int:[3,'L ? 30 : 9']}, r:'A-B+C', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['A-B','A+C','A+B+C','A-B-C'],
-        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {B}, puis {w.il} en gagne {C}. Combien de {o.obj} {w.at} maintenant ?', sub:P2_SUB, explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', scene:icon('o.icon') },
+        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {B}, puis {w.il} en gagne {C}. Combien {o.deObj} {w.at} maintenant ?', sub:P2_SUB, explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', scene:icon('o.icon') },
       { vars:{ A:{int:['L ? 30 : 8','L ? 70 : 15']}, B:{int:[2,'floor(A/2)']}, C:{int:[3,'L ? 25 : 9']}, r:'A-B+C' }, answer:'r', extras:['A-B','A+C','A+B+C','A-B-C'],
         question:'Dans un bus, il y a {A} personnes. À l\'arrêt, {B} personnes descendent et {C} montent. Combien y a-t-il de personnes dans le bus ?', sub:P2_SUB, explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', scene:icon("'🚌'") },
       { vars:{ B:{int:['L ? 12 : 2','L ? 35 : 8']}, C:{int:['L ? 10 : 2','L ? 30 : 8']}, e:{int:[1,'L ? 30 : 8']}, A:'B+C+e', r:'A-B-C', w:{person:true}, x1:{thing:'article'}, x2:{thing:'article'} }, where:['x1.sing != x2.sing'],
@@ -6576,13 +6739,13 @@ function phrase(tpl, vars){
       { vars:{ B:{int:['L ? 20 : 3','L ? 60 : 9']}, C:{int:['L ? 15 : 3','L ? 50 : 9']}, e:{int:[2,'L ? 40 : 9']}, T:'B+C+e', r:'T-B-C', w:{person:true} }, answer:'r', extras:['T-B','T-C','B+C','T+B+C'],
         question:'{w.nom} lit {B} pages lundi et {C} pages mardi. Son livre a {T} pages. Combien de pages lui reste-t-il à lire ?', sub:P2_SUB, explain:'{B} + {C} = {B+C}, puis {T} - {B+C} = {r}.', scene:icon("'📖'") },
       { levels:[0,2], vars:{ b:{int:[3,6]}, p:{int:[3,6]}, e:{int:[2,'b*p-2']}, r:'b*p-e', o:{thing:'gourmand'} }, answer:'r', extras:['b*p','b*p+e','p-e > 0 ? p-e : r+2','b+p-e > 0 ? b+p-e : r+3'],
-        question:'Il y a {b} boîtes de {p} {o.obj}. On mange {e} {o.obj}. Combien de {o.obj} reste-t-il ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} - {e} = {r}.', scene:icon('o.icon') },
+        question:'Il y a {b} boîtes de {p} {o.obj}. On mange {e} {o.obj}. Combien {o.deObj} reste-t-il ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} - {e} = {r}.', scene:icon('o.icon') },
       { levels:[0,2], vars:{ n:{int:[2,5]}, c:{int:[2,5]}, e:{int:[1,15]}, A:'n*c+e', r:'A-n*c', w:{person:true}, x:{thing:'article'} }, answer:'r', extras:['n*c','A-c','A-n','A+n*c'],
         question:'{w.nom} a {A}€. {w.Il} achète {n} {x.obj} à {c}€ {x.chacun}. Combien d\'euros lui reste-t-il ?', sub:P2_SUB, explain:'{n} × {c} = {n*c}, puis {A} - {n*c} = {r}.', scene:icon("'📒'") },
       { levels:[0,2], vars:{ b:{int:[3,6]}, p:{int:[3,6]}, x:{int:[2,9]}, r:'b*p+x', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['b*p','b+p+x','r-x*2 > 0 ? r-x*2 : r+4','r+p'],
-        question:'{w.nom} a {b} paquets de {p} {o.obj} et {x} {o.obj} {o.seuls}. Combien de {o.obj} {w.at} en tout ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} + {x} = {r}.', scene:icon('o.icon') },
+        question:'{w.nom} a {b} paquets de {p} {o.obj} et {x} {o.obj} {o.seuls}. Combien {o.deObj} {w.at} en tout ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} + {x} = {r}.', scene:icon('o.icon') },
       { levels:[0,2], vars:{ p:{int:[2,5]}, k:{int:[2,5]}, u:{int:[2,5]}, r:'p*(k+u)', o:{thing:'fruit'} }, answer:'r', extras:['k+u','p*k','p*u','r+p'],
-        question:'Un panier contient {k} {o.obj}. Un autre en contient {u}. On remplit {p} fois les deux paniers. Combien de {o.obj} en tout ?', sub:P2_SUB, explain:'{k} + {u} = {k+u}, puis {p} × {k+u} = {r}.', scene:icon('o.icon') }
+        question:'Un panier contient {k} {o.obj}. Un autre en contient {u}. On remplit {p} fois chaque panier. Combien {o.deObj} cela fait-il en tout ?', sub:P2_SUB, explain:'{k} + {u} = {k+u}, puis {p} × {k+u} = {r}.', scene:icon('o.icon') }
     ],
     note:'Un énoncé qui demande deux calculs à la suite (perdre puis gagner, deux achats, boîtes de gâteaux…). Moyen : additions et soustractions, nombres jusqu\'à environ 30 ; Difficile : nombres jusqu\'à environ 100 et énoncés avec une multiplication. Les modèles sont tirés sans répétition.' });
   /* ===================== FICHES D'ACTIVITÉS : programme du cahier CE1 (suite) =====================
@@ -6666,19 +6829,19 @@ function phrase(tpl, vars){
         explain:'Il manque une partie : on enlève la partie connue au tout. {T} - {a} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, r]', labels:"[a, '?']" } },
       // état final : on gagne
       { vars:{ a:{int:[2,'hi-3']}, b:{int:[2,'hi-a']}, s:'a+b', w:{person:true}, o:{thing:'jeu'} }, answer:'s', extras:['abs(a-b)','s+1','s-1','s+10'],
-        question:'{w.nom} a {a} {o.obj}. {w.Il} en gagne {b}. Combien de {o.obj} {w.at} maintenant ?', sub:BAR_SUB,
+        question:'{w.nom} a {a} {o.obj}. {w.Il} en gagne {b}. Combien {o.deObj} {w.at} maintenant ?', sub:BAR_SUB,
         explain:'Gagner, c\'est ajouter : {a} + {b} = {s}.', scene:{ type:'barres', tout:"'?'", parts:'[a, b]', labels:'[a, b]' } },
       // état final : on perd
       { vars:{ A:{int:[6,'hi']}, b:{int:[2,'A-2']}, r:'A-b', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['A+b','b','r+1','r-1','r+10'],
-        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {b}. Combien de {o.obj} lui reste-t-il ?', sub:'La barre du haut, c\'est ce qu\'{w.il} avait au début.',
+        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {b}. Combien {o.deObj} lui reste-t-il ?', sub:'La barre du haut, c\'est ce qu\'{w.il} avait au début.',
         explain:'Perdre, c\'est enlever : {A} - {b} = {r}.', scene:{ type:'barres', tout:'A', parts:'[b, r]', labels:"[b, '?']" } },
       // état initial
       { levels:[1,2], vars:{ T:{int:[8,'hi']}, b:{int:[2,'T-3']}, r:'T-b', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['T+b','b','r+1','r-1','r+10'],
-        question:'{w.nom} gagne {b} {o.obj}. Maintenant, {w.il} en a {T}. Combien de {o.obj} {w.nom} avait-{w.il} au début ?', sub:BAR_SUB,
+        question:'{w.nom} gagne {b} {o.obj}. Maintenant, {w.il} en a {T}. Combien {o.deObj} {w.nom} avait-{w.il} au début ?', sub:BAR_SUB,
         explain:'Le début et ce qu\'{w.il} a gagné font le tout : {T} - {b} = {r}.', scene:{ type:'barres', tout:'T', parts:"[r, b]", labels:"['?', b]" } },
       // transformation
       { levels:[1,2], vars:{ T:{int:[8,'hi']}, a:{int:[2,'T-3']}, r:'T-a', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['T+a','a','r+1','r-1','r+10'],
-        question:'{w.nom} avait {a} {o.obj}. Maintenant, {w.il} en a {T}. Combien de {o.obj} {w.nom} a-t-{w.il} gagnés ?', sub:BAR_SUB,
+        question:'{w.nom} avait {a} {o.obj}. Maintenant, {w.il} en a {T}. Combien {o.deObj} {w.nom} a-t-{w.il} gagnés ?', sub:BAR_SUB,
         explain:'Ce qui a été gagné, c\'est la partie qui manque : {T} - {a} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, r]', labels:"[a, '?']" } },
       // plus de 2 parties
       { vars:{ a:{int:[2,'floor(hi/3)']}, b:{int:[2,'floor(hi/3)']}, c:{int:[2,'floor(hi/3)']}, s:'a+b+c' }, answer:'s', extras:['a+b','b+c','s+1','s-1','s+10'],
@@ -6689,21 +6852,21 @@ function phrase(tpl, vars){
         explain:'On enlève les parties connues : {T} - {a} - {b} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, b, r]', labels:"[a, b, '?']" } },
       // comparaison : combien de plus / la plus grande quantité
       { vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'d', extras:['b','a','a+b','d+1','d-1'],
-        question:'{w1.nom} a {a} billes. {w2.nom} en a {b}. Combien de billes {w2.nom} a-t-{w2.il} de plus que {w1.nom} ?', sub:'Compare les deux barres : le « ? » est l\'écart.',
+        question:'{w1.nom} a {a} billes. {w2.nom} en a {b}. Combien de billes {w2.nom} a-t-{w2.il} de plus {w1.que} ?', sub:'Compare les deux barres : le « ? » est l\'écart.',
         explain:'L\'écart entre les deux : {b} - {a} = {d}.', scene:{ type:'barresComp', a:'a', b:'b', la:'a', lb:'b', ld:"'?'", na:'{w1.nom}', nb:'{w2.nom}' } },
       { vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'b', extras:['abs(a-d)','d','a','b+1','b-1'],
-        question:'{w1.nom} a {a} billes. {w2.nom} en a {d} de plus. Combien de billes a {w2.nom} ?', sub:'« De plus » : la barre de {w2.nom} est plus longue.',
+        question:'{w1.nom} a {a} billes. {w2.nom} en a {d} de plus. Combien de billes a {w2.nom} ?', sub:'« De plus » : la barre {w2.de} est plus longue.',
         explain:'{a} + {d} = {b}.', scene:{ type:'barresComp', a:'a', b:'b', la:'a', lb:"'?'", ld:'d', na:'{w1.nom}', nb:'{w2.nom}' } },
       { levels:[1,2], vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'a', extras:['b+d','d','b','a+1','a-1'],
-        question:'{w2.nom} a {b} billes. {w1.nom} en a {d} de moins. Combien de billes a {w1.nom} ?', sub:'« De moins » : la barre de {w1.nom} est plus courte.',
+        question:'{w2.nom} a {b} billes. {w1.nom} en a {d} de moins. Combien de billes a {w1.nom} ?', sub:'« De moins » : la barre {w1.de} est plus courte.',
         explain:'{b} - {d} = {a}.', scene:{ type:'barresComp', a:'a', b:'b', la:"'?'", lb:'b', ld:'d', na:'{w1.nom}', nb:'{w2.nom}' } },
       // plusieurs parties identiques
       { vars:{ n:{int:['nLo','nHi']}, v:{int:[2,'vHi']}, t:'n*v', o:{thing:'gourmand'} }, answer:'t', extras:['n+v','t+v','t-v','t+1'],
-        question:'Il y a {n} sachets de {v} {o.obj}. Combien de {o.obj} y a-t-il en tout ?', sub:'Toutes les parties sont pareilles.',
+        question:'Il y a {n} sachets de {v} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', sub:'Toutes les parties sont pareilles.',
         explain:'{n} parties de {v} : {n} × {v} = {t}.', scene:{ type:'barres', tout:"'?'", parts:'tirages([v], n)', labels:'tirages([v], n)' } },
       // partage
       { vars:{ n:{int:['nLo','nHi']}, v:{int:[2,'vHi']}, t:'n*v', o:{thing:'gourmand'} }, answer:'v', extras:['n','t-n','v+1','v-1','v+2'],
-        question:'On partage {t} {o.obj} en {n} parts égales. Combien y a-t-il de {o.obj} dans chaque part ?', sub:'Les parts sont toutes pareilles.',
+        question:'On partage {t} {o.obj} en {n} parts égales. Combien y a-t-il {o.deObj} dans chaque part ?', sub:'Les parts sont toutes pareilles.',
         explain:'{n} × {v} = {t}, donc chaque part a {v} {o.obj}.', scene:{ type:'barres', tout:'t', parts:'tirages([v], n)', labels:"tirages(['?'], n)" } }
     ],
     note:'Problèmes lus sur un schéma en barres (le tout en haut, les parties en bas, le « ? » est cherché) : chercher le tout ou une partie, état final (gagner/perdre), comparaison (de plus, de moins), parties identiques et partage. Facile : nombres jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1}, + état initial, transformation et 3 parties avec une inconnue ; Difficile : jusqu\'à {hi2}.' });
@@ -6711,19 +6874,25 @@ function phrase(tpl, vars){
   // ---------------------------------------------------------------------------------------------
   // 2. MASSES et 3. CONTENANCES
   // ---------------------------------------------------------------------------------------------
-  var MASSE_OBJ = { kg:[['🐕','un chien'],['🧳','une valise'],['🍉','une pastèque'],['🥔','un sac de pommes de terre'],['🚲','un vélo'],['🎒','un cartable plein']],
-                    g:[['🍎','une pomme'],['✏️','un crayon'],['✉️','une lettre'],['🍓','une fraise'],['🔑','une clé'],['🥚','un œuf'],['🧀','un morceau de fromage']] };
+  // objets et leur masse plausible [min, max] : en kg (kg), en grammes (g), et entre 1 et 2,5 kg (kgg, pour le Difficile)
+  var MASSE_OBJ = {
+    kg:[['🐕','un chien',4,15],['🧳','une valise',5,15],['🍉','une pastèque',2,8],['🥔','un sac de pommes de terre',2,10],['🚲','un vélo',10,15],['🎒','un cartable plein',2,6]],
+    g:[['🍎','une pomme',110,220],['✏️','un crayon',10,20],['✉️','une lettre',20,60],['🍓','une fraise',15,40],['🔑','une clé',15,60],['🥚','un œuf',50,75],
+       ['🧀','un morceau de fromage',100,500],['🍌','une banane',110,200],['📕','un livre',250,900],['📱','un téléphone',150,250]],
+    kgg:[['🍍','un ananas',1050,1900],['🍈','un melon',1050,2000],['🐱','un chaton',1050,2200],['🍗','un poulet',1100,2200],['📚','une pile de livres',1200,2500]] };
   function masseTxt(g){ return g >= 1000 && g % 1000 === 0 ? (g/1000) + ' kg' : g >= 1000 ? Math.floor(g/1000) + ' kg ' + (g % 1000) + ' g' : g + ' g'; }
   TEMPLATE_FNS.masseTxt = masseTxt;
   TEMPLATE_FNS.masseUnite = function(){ var u = rnd() < .5 ? 'kg' : 'g', o = pick(MASSE_OBJ[u]); return { icon:o[0], nom:o[1], u:u }; };
-  // balance en équilibre : l'objet d'un côté, des masses marquées de l'autre
+  // balance en équilibre : l'objet d'un côté, des masses marquées de l'autre ; leur total est une masse possible pour l'objet
   TEMPLATE_FNS.balance = function(level){
-    var pool = level === 0 ? [1,2,5] : level === 1 ? [10,20,50,100,200,500] : [1000,500,200,100,50];
-    var n = randInt(2, 3), items = [], tot = 0, i;
-    for(i=0;i<n;i++){ var v = pick(pool); items.push(v); tot += v; }
-    if(level === 2 && items.indexOf(1000) === -1){ items[0] = 1000; tot = items.reduce(function(s, v){ return s + v; }, 0); }
-    var o = pick(level === 0 ? MASSE_OBJ.kg : MASSE_OBJ.g);
-    return { icon:o[0], nom:o[1], tot:tot, labels:items.map(function(v){ return level === 0 ? v + ' kg' : masseTxt(v); }), unit:level === 0 ? 'kg' : 'g' };
+    var pool = level === 0 ? [1,2,5] : level === 1 ? [5,10,20,50,100,200,500] : [500,200,100,50];
+    var o = pick(MASSE_OBJ[level === 0 ? 'kg' : level === 1 ? 'g' : 'kgg']), items, tot, g = 0;
+    do {
+      var n = randInt(2, 3), i;
+      items = level === 2 ? [1000] : []; tot = level === 2 ? 1000 : 0;
+      for(i=items.length;i<n;i++){ var v = pick(pool); items.push(v); tot += v; }
+    } while((tot < o[2] || tot > o[3]) && ++g < 800);
+    return { icon:o[0], nom:o[1], tot:tot, pas:Math.min.apply(null, items), labels:items.map(function(v){ return level === 0 ? v + ' kg' : masseTxt(v); }), unit:level === 0 ? 'kg' : 'g' };
   };
   SCENES.balance = { exprs:['icon','items'], texts:[],
     make:function(a){ return { icon:a.icon, items:(a.items || []).slice(0, 4).map(String) }; },
@@ -6752,7 +6921,7 @@ function phrase(tpl, vars){
       { vars:{ P:{obj:'masseUnite()', fields:['icon','nom','u']} }, answer:'P.u', options:['g','kg'],
         question:'Pour peser {P.nom}, quelle unité utilise-t-on ?', sub:'g (gramme) pour ce qui est léger, kg (kilogramme) pour ce qui est lourd.',
         explain:'Pour {P.nom}, on utilise les {P.u == \'kg\' ? \'kilogrammes (kg) : c’est lourd\' : \'grammes (g) : c’est léger\'}.', scene:{ type:'emoji', icon:'P.icon', caption:'?' } },
-      { vars:{ P:{obj:'balance(level)', fields:['icon','nom','tot','labels','unit']} }, answer:'P.tot', extras:['P.tot+P.tot/10','P.tot-P.tot/10','P.tot*2','P.tot+1'],
+      { vars:{ P:{obj:'balance(level)', fields:['icon','nom','tot','pas','labels','unit']} }, answer:'P.tot', extras:['P.tot+P.pas','P.tot-P.pas','P.tot+2*P.pas','P.tot*2'],
         question:'La balance est en équilibre. Combien pèse {P.nom} ?', sub:'Ajoute toutes les masses de l\'autre côté{level==2 ? \' (1 kg = 1 000 g)\' : \'\'}.',
         explain:'{joindre(P.labels, \' + \')} = {P.tot} {P.unit}.', scene:{ type:'balance', icon:'P.icon', items:'P.labels' } },
       { levels:[1,2], vars:{ k:{int:[1,'level==2 ? 9 : 3']}, g:'k*1000' }, answer:'g', extras:['k*100','k*10','g+1000','k'],
@@ -6789,7 +6958,7 @@ function phrase(tpl, vars){
     forms:[
       { vars:{ P:{obj:'contUnite()', fields:['icon','nom','u']} }, answer:'P.u', options:['L','cL'],
         question:'Pour mesurer ce que contient {P.nom}, quelle unité utilise-t-on ?', sub:'L (litre) pour ce qui contient beaucoup, cL (centilitre) pour ce qui contient peu.',
-        explain:'Pour {P.nom}, on utilise les {P.u == \'L\' ? \'litres (L) : il contient beaucoup\' : \'centilitres (cL) : il contient peu\'}.', scene:{ type:'emoji', icon:'P.icon', caption:'?' } },
+        explain:'Pour {P.nom}, on utilise les {P.u == \'L\' ? \'litres (L) : c’est une grande quantité\' : \'centilitres (cL) : c’est une petite quantité\'}.', scene:{ type:'emoji', icon:'P.icon', caption:'?' } },
       { vars:{ P:{obj:'bouteilles(level)', fields:['labels','tot']} }, answer:'P.tot', suffix:' L', extras:['P.tot+1','P.tot-1','P.tot+2','P.tot*2'],
         question:'On vide toutes ces bouteilles dans une bassine. Combien de litres d\'eau y a-t-il dans la bassine ?', sub:'Ajoute ce que contient chaque bouteille{level==2 ? \' (2 bouteilles de 50 cL = 1 L)\' : \'\'}.',
         explain:'{joindre(P.labels, \' + \')} = {P.tot} L.', scene:{ type:'bouteilles', items:'P.labels' } },
@@ -6812,7 +6981,7 @@ function phrase(tpl, vars){
   function sitLab(a){ return a[0] + ' ' + a[1]; }
   function sitLe(a){ var de = a[2]; return de.indexOf('du ') === 0 ? 'le ' + de.slice(3) : de.indexOf('de la ') === 0 ? 'la ' + de.slice(6) : 'l\'' + de.slice(5); }
   TEMPLATE_FNS.situer = function(level){
-    var R = level === 0 ? 1 : 3, C = level === 0 ? 5 : 3, n = R*C, an = shuffle(SIT_ANIMAUX.slice()).slice(0, n), g = [], r, c;
+    var R = level === 0 ? 1 : 3, C = level === 0 ? 6 : 3, n = R*C, an = shuffle(SIT_ANIMAUX.slice()).slice(0, n), g = [], r, c;
     for(r=0;r<R;r++){ g.push([]); for(c=0;c<C;c++) g[r].push(an[r*C + c]); }
     var kinds = level === 0 ? ['g','d','entre'] : level === 1 ? ['g','d','h','b'] : ['entre','entreV','coin','g2','hb'];
     var k = pick(kinds), q, ans;
@@ -6831,8 +7000,8 @@ function phrase(tpl, vars){
       q = 'Qui est deux cases à droite ' + at(r, 0)[2] + ' ' + at(r, 0)[0] + ' ?'; ans = at(r, 2); }
     else { c = randInt(0, 2);
       q = 'Qui est tout en bas, dans la même colonne que ' + sitLe(at(0, c)) + ' ' + at(0, c)[0] + ' ?'; ans = at(2, c); }
-    var wrong = shuffle(an.filter(function(a){ return a !== ans; })).slice(0, 3).map(sitLab);
-    return { grid:g.map(function(row){ return row.map(function(a){ return a[0]; }); }), q:q, ans:sitLab(ans), wrong:wrong };
+    var wrong = shuffle(an.filter(function(a){ return a !== ans && q.indexOf(a[0]) === -1; })).slice(0, 3).map(sitLab);   // jamais un animal cité dans la question
+    return { grid:g.map(function(row){ return row.map(function(a){ return a[0]; }); }), q:q, ans:sitLab(ans), le:sitLe(ans) + ' ' + ans[0], wrong:wrong };
   };
   SCENES.situer = { exprs:['g'], texts:[],
     make:function(a){ return { g:a.g }; },
@@ -6845,9 +7014,9 @@ function phrase(tpl, vars){
     } };
   registerTemplateType({ id:'situer', domain:'repere', label:'Situer un objet', longLabel:'Situer un objet (gauche, droite, dessus, dessous, entre)', defaultLevels:[0,1,2], tag:'Se repérer',
     levels:[ {}, {}, {} ],
-    forms:[ { vars:{ P:{obj:'situer(level)', fields:['grid','q','ans','wrong']} }, answer:'P.ans', wrong:'P.wrong',
-      question:'{P.q}', sub:'Regarde le dessin : ta gauche est la gauche du dessin.', explain:'C\'est {P.ans}.', scene:{ type:'situer', g:'P.grid' } } ],
-    note:'Facile : 5 animaux en ligne : juste à gauche, juste à droite, entre deux. Moyen : grille de 3 × 3 : à gauche, à droite, au-dessus, en dessous. Difficile : entre (en ligne ou en colonne), les coins, deux cases à droite, tout en bas de la colonne.' });
+    forms:[ { vars:{ P:{obj:'situer(level)', fields:['grid','q','ans','le','wrong']} }, answer:'P.ans', wrong:'P.wrong',
+      question:'{P.q}', sub:'Regarde le dessin : ta gauche est la gauche du dessin.', explain:'C\'est {P.le}.', scene:{ type:'situer', g:'P.grid' } } ],
+    note:'Facile : 6 animaux en ligne : juste à gauche, juste à droite, entre deux. Moyen : grille de 3 × 3 : à gauche, à droite, au-dessus, en dessous. Difficile : entre (en ligne ou en colonne), les coins, deux cases à droite, tout en bas de la colonne.' });
 
   // ---------------------------------------------------------------------------------------------
   // 5. EUROS ET CENTIMES
@@ -6974,7 +7143,7 @@ function phrase(tpl, vars){
       else show = (i === 0 && j === 0) ? String(v) : '';
       cells[i+1].push(show);
     } }
-    return { cells:cells, ans:n + dr*10 + dc, n:n, dir:dr === 0 ? (dc < 0 ? 'juste avant' : 'juste après') : (dr < 0 ? 'au-dessus' : 'en dessous') + (dc ? (dc < 0 ? ', à gauche' : ', à droite') : '') };
+    return { cells:cells, ans:n + dr*10 + dc, n:n, dir:dr === 0 ? (dc < 0 ? 'juste avant' : 'juste après') : (dr < 0 ? 'au-dessus' : 'en dessous') + (dc ? (dc < 0 ? ' et à gauche' : ' et à droite') : '') + ' de' };
   };
   SCENES.tab100 = { exprs:['cells'], texts:[],
     make:function(a){ return { cells:a.cells }; },
@@ -6990,7 +7159,7 @@ function phrase(tpl, vars){
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ P:{obj:'tab100(level)', fields:['cells','ans','n','dir']} }, answer:'P.ans', extras:['P.ans+1','P.ans-1','P.ans+10','P.ans-10','P.ans+2'],
       question:'Dans le tableau des nombres, quel nombre se cache sous le « ? » ?', sub:'Dans une ligne, on avance de 1 ; d\'une ligne à la suivante, on avance de 10.',
-      explain:'Le « ? » est {P.dir} de {P.n} : c\'est {P.ans}.', scene:{ type:'tab100', cells:'P.cells' } } ],
+      explain:'Le « ? » est {P.dir} {P.n} : c\'est {P.ans}.', scene:{ type:'tab100', cells:'P.cells' } } ],
     note:'Un morceau du tableau des nombres de 1 à 100 (10 nombres par ligne). Facile : le nombre juste avant ou juste après, voisins écrits. Moyen : aussi au-dessus (−10) et en dessous (+10). Difficile : aussi en diagonale, avec seulement le nombre du milieu écrit.' });
 
   // ---------------------------------------------------------------------------------------------
@@ -7004,7 +7173,7 @@ function phrase(tpl, vars){
       { vars:{ n:{int:['lo','hi']}, r:'n*10' }, answer:'n', extras:['n+1','r','n*100','n+10'],
         question:'Quel nombre, multiplié par 10, donne {r} ?', sub:'Enlève le 0 de droite.', explain:'{n} × 10 = {r}.', eq:'? × 10 = {r}' },
       { vars:{ n:{int:['lo','hi']}, r:'n*10' }, answer:'r', extras:['n','n+10','r+10','n*100'],
-        question:'{n} dizaines, c\'est combien d\'unités ?', sub:'Une dizaine = 10 unités.', explain:'{n} × 10 = {r} unités.', eq:'{n} dizaines = ?' }
+        question:"{nb(n, 'dizaine')}, c'est combien d'unités ?", sub:'Une dizaine = 10 unités.', explain:'{n} × 10 = {r} unités.', eq:"{nb(n, 'dizaine')} = ?" }
     ],
     note:'n × 10, le nombre manquant (? × 10), n dizaines en unités. Facile : n de {lo0} à {hi0} ; Moyen : de {lo1} à {hi1} ; Difficile : de {lo2} à {hi2}.' });
 
@@ -7013,14 +7182,14 @@ function phrase(tpl, vars){
     forms:[
       { vars:{ n:{int:['lo','hi']}, D:'floor(n/10)', d:'floor(n/10)%10' }, where:['D != d || level == 0'], answer:'D', extras:['d','D+1','D-1','n%10','floor(n/100)'],
         question:'Combien y a-t-il de dizaines en tout dans {n} ?', sub:'On compte toutes les dizaines, celles des centaines aussi (1 centaine = 10 dizaines).',
-        explain:'{n} = {D} dizaines et {n%10} unités : il y a {D} dizaines en tout.', eq:'{n}' },
+        explain:"{n} = {nb(D, 'dizaine')} et {nb(n%10, 'unité')} : il y a {nb(D, 'dizaine')} en tout.", eq:'{n}' },
       { vars:{ n:{int:['lo','hi']}, u:'n%10' }, answer:'u', extras:['floor(n/10)','u+1','u+2','10-u'],
         question:'On range {n} cubes par paquets de 10. Combien reste-t-il de cubes tout seuls ?', sub:'Les cubes restants, ce sont les unités.',
-        explain:'{n} = {floor(n/10)} paquets de 10 et {u} cubes restants.', eq:'{n} cubes' },
+        explain:"{n} = {nb(floor(n/10), 'paquet')} de 10 et {nb(u, 'cube restant', 'cubes restants')}.", eq:'{n} cubes' },
       { levels:[1,2], vars:{ n:{int:['lo','hi']}, c:'floor(n/100)', d:'floor(n/10)%10', u:'n%10' }, answer:'d', extras:['floor(n/10)','c','u','d+1'],
-        question:'{n} = {c} centaines + ? dizaines + {u} unités', sub:'Après les centaines, combien reste-t-il de dizaines ?', explain:'{n} = {c} centaines, {d} dizaines et {u} unités.', eq:'{c} c + ? d + {u} u' },
+        question:"{n} = {nb(c, 'centaine')} + ? dizaines + {nb(u, 'unité')}", sub:'Après les centaines, combien reste-t-il de dizaines ?', explain:"{n} = {nb(c, 'centaine')}, {nb(d, 'dizaine')} et {nb(u, 'unité')}.", eq:'{c} c + ? d + {u} u' },
       { levels:[2], vars:{ n:{int:['lo','hi']}, C:'floor(n/100)', D:'floor(n/10)' }, answer:'C', extras:['D','C+1','n%100','floor(n/10)%10'],
-        question:'Combien de paquets de 100 peut-on faire avec {n} cubes ?', sub:'Un paquet de 100, c\'est une centaine.', explain:'{n} = {C} centaines et {n%100} cubes restants.', eq:'{n} cubes' }
+        question:'Combien de paquets de 100 peut-on faire avec {n} cubes ?', sub:'Un paquet de 100, c\'est une centaine.', explain:"{n} = {nb(C, 'centaine')} et {nb(n%100, 'cube restant', 'cubes restants')}.", eq:'{n} cubes' }
     ],
     note:'Nombre de dizaines en tout, unités restantes après des paquets de 10, dizaines restantes après les centaines. Facile : de {lo0} à {hi0} ; Moyen : de {lo1} à {hi1} ; Difficile : de {lo2} à {hi2}, aussi les paquets de 100.' });
 
@@ -7052,7 +7221,10 @@ function phrase(tpl, vars){
       wrong = [n + 1, n - 1 > 0 ? n - 1 : n + 3, k === 'mesure' ? r : 4*r].map(function(v){ return v + ' cm'; }).filter(function(x){ return x !== ans; });
       if(wrong.length < 3) wrong.push((n + 2) + ' cm');
     }
-    return { pts:pts, seg:seg, label:label, q:q, ans:ans, wrong:wrong.slice(0, 3), centre:k !== 'centre' };
+    return { pts:pts, seg:seg, label:label, q:q, ans:ans, wrong:wrong.slice(0, 3), centre:k !== 'centre',
+      exp:{ centre:'C\'est le point ' + ans + ' : il est au milieu, à la même distance de tous les points du cercle.', sur:'C\'est le point ' + ans + ' : il est posé sur la ligne du cercle.',
+        seg:'C\'est ' + ans + '. Le rayon va du centre au cercle ; le diamètre traverse le cercle en passant par le centre.',
+        mesure:'Le diamètre vaut 2 rayons : 2 × ' + r + ' = ' + (2*r) + ' cm.', mesureR:'Le rayon est la moitié du diamètre : la moitié de ' + (2*r) + ', c\'est ' + r + ' cm.' }[k] };
   };
   SCENES.cercle = { exprs:['p'], texts:[],
     make:function(a){ return { p:a.p }; },
@@ -7071,9 +7243,9 @@ function phrase(tpl, vars){
     } };
   registerTemplateType({ id:'cercle', domain:'formes', label:'Le cercle', longLabel:'Le cercle (centre, rayon, diamètre)', defaultLevels:[0,1,2], tag:'Formes',
     levels:[ {}, {}, {} ],
-    forms:[ { vars:{ P:{obj:'cercle(level)', fields:['pts','seg','label','q','ans','wrong','centre']} }, answer:'P.ans', wrong:'P.wrong',
+    forms:[ { vars:{ P:{obj:'cercle(level)', fields:['pts','seg','label','q','ans','wrong','centre','exp']} }, answer:'P.ans', wrong:'P.wrong',
       question:'{P.q}', sub:'Le centre est au milieu ; tous les points du cercle sont à la même distance du centre.',
-      explain:'Réponse : {P.ans}. Le rayon va du centre au cercle ; le diamètre traverse le cercle en passant par le centre : il vaut 2 rayons.', scene:{ type:'cercle', p:'P' } } ],
+      explain:'{P.exp}', scene:{ type:'cercle', p:'P' } } ],
     note:'Facile : trouver le centre, ou un point sur le cercle. Moyen : + reconnaître un rayon, un diamètre (ou ni l\'un ni l\'autre). Difficile : rayon ou diamètre, et calculer l\'un à partir de l\'autre (diamètre = 2 rayons).' });
 
   // ---------------------------------------------------------------------------------------------
@@ -7935,7 +8107,7 @@ function phrase(tpl, vars){
   var SOLID_FACTS = {
     'cube':'il a 6 faces carrées toutes identiques, comme un dé.',
     'pavé droit':'il a 6 faces rectangulaires, comme une boîte à chaussures ou une brique.',
-    'pyramide à base carrée':'il a 1 base carrée et 4 faces triangulaires qui se rejoignent en une pointe.',
+    'pyramide à base carrée':'elle a 1 base carrée et 4 faces triangulaires qui se rejoignent en une pointe.',
     'tétraèdre':'il a 4 faces, toutes des triangles : c\'est la plus simple des pyramides.',
     'octaèdre':'il a 8 faces triangulaires : ce sont deux pyramides à base carrée collées par leur base.',
     'prisme triangulaire':'il a 2 faces triangulaires reliées par 3 rectangles, comme une tente de camping.',
@@ -7944,7 +8116,7 @@ function phrase(tpl, vars){
     'prisme octogonal':'il a 2 faces à 8 côtés reliées par 8 rectangles.',
     'cylindre':'il a 2 disques ronds reliés par une surface qui s\'enroule, comme une boîte de conserve.',
     'cône':'il a une base ronde et une seule pointe, comme un chapeau de sorcière ou un cornet de glace.',
-    'boule':'il est tout rond, sans arête ni sommet, comme un ballon.',
+    'boule':'elle est toute ronde, sans arête ni sommet, comme un ballon.',
     'triangle':'il a 3 côtés et 3 sommets. S\'il a 3 côtés égaux, on l\'appelle un triangle équilatéral.',
     'carré':'il a 4 côtés égaux et 4 angles droits.',
     'rectangle':'il a 4 angles droits et ses côtés opposés sont égaux (le carré est un rectangle particulier).',
@@ -7993,7 +8165,7 @@ function phrase(tpl, vars){
       tag:'Solides',
       question:'Quel est le nom de ce solide ?',
       sub:'Observe bien sa forme en 3D.',
-      explain:'C\'est un(e) ' + meta.label + ' : ' + (SOLID_FACTS[meta.label] || 'observe bien ses faces.'),
+      explain:'C\'est ' + unMot(meta.label) + ' : ' + (SOLID_FACTS[meta.label] || 'observe bien ses faces.'),
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
       choices: labels.map(function(l){ return { label:l, ok:l===meta.label }; })
@@ -8013,9 +8185,9 @@ function phrase(tpl, vars){
     var attrLabel = attr==='faces'?'faces' : attr==='sommets'?'sommets' : 'arêtes';
     return {
       tag:'Solides',
-      question:'Combien de ' + attrLabel + ' a ce solide (' + meta.label + ') ?',
+      question:'Combien ' + deMot(attrLabel) + ' a ce solide (' + meta.label + ') ?',
       sub:'Essaie de bien visualiser toutes les faces, même celles qu\'on ne voit pas directement.',
-      explain: COUNT_DEFS[attr] + ' ' + countTip(key, attr) + ' (Un ' + meta.label + ' a ' + meta.faces + ' faces, ' + meta.aretes + ' arêtes et ' + meta.sommets + ' sommets.)',
+      explain: COUNT_DEFS[attr] + ' ' + countTip(key, attr) + ' (' + unMot(meta.label).replace(/^u/, 'U') + ' a ' + meta.faces + ' faces, ' + meta.aretes + ' arêtes et ' + meta.sommets + ' sommets.)',
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
       // Les distracteurs sont pris AUTOUR de la vraie valeur (plutôt qu'un
@@ -8802,6 +8974,89 @@ function phrase(tpl, vars){
     PACKS.push(entry);
     if(entry.actif) packPlug(entry);
   });
+  /* ===================== UN NIVEAU PAR THÈME (« À mon niveau ») =====================
+     Entrée par défaut du menu : chaque thème (DOMAINS, noyau.js) a SON niveau (Facile, Moyen, Difficile), mémorisé
+     sur l'appareil (clé geo_dom_levels). On peut être en Difficile en Calcul et en Facile en Mesures.
+       - il MONTE après NIV_UP bonnes réponses d'affilée dans ce thème ;
+       - il DESCEND quand NIV_DOWN des NIV_WINDOW dernières réponses du thème sont fausses ;
+       - après un changement, le compte repart de zéro (pas de yo-yo sur une seule réponse).
+     Choisir Facile, Moyen ou Difficile dans le menu impose ce niveau à tous les thèmes (rien ne bouge alors) ; le
+     Chronométré et le mode Manuel utilisent le niveau choisi sur leur écran. `globalLevel` (orchestrateur.js) reste le
+     niveau de la question AFFICHÉE : les activités n'ont rien à savoir de tout ceci. */
+  var NIV_UP = 4, NIV_WINDOW = 5, NIV_DOWN = 3;
+  var levelMode = 'auto';       // 'auto' : un niveau par thème | 'fixed' : le même partout (menu Facile / Moyen / Difficile)
+  var domLevels = null;         // { idThème: { lv:0-2, last:[1,0,…] } }
+  var pendingLevelToast = null; // annoncé avec la question suivante (pas par-dessus la correction)
+  function nivSave(){ try{ localStorage.setItem('geo_dom_levels', JSON.stringify(domLevels)); }catch(e){} }
+  // Premier passage : on part de ce que l'historique montre déjà (10 dernières réponses du thème à chaque niveau).
+  function nivFromHistory(i){
+    var best = 0;
+    [0,1,2].forEach(function(lv){
+      var l = (progEvents || []).filter(function(e){ return e[1]===i && e[4]===lv; }).slice(-10);
+      if(l.length < 5) return;
+      var r = l.reduce(function(s, e){ return s + e[5]; }, 0) / l.length;
+      if(r >= 0.8) best = Math.max(best, Math.min(2, lv + 1)); else if(r >= 0.6) best = Math.max(best, lv);
+    });
+    return best;
+  }
+  function nivLoad(){
+    var raw = {};
+    try{ raw = JSON.parse(localStorage.getItem('geo_dom_levels') || '{}') || {}; }catch(e){}
+    domLevels = {};
+    DOMAINS.forEach(function(d, i){
+      var o = raw[d.id], ok = o && o.lv >= 0 && o.lv <= 2;
+      domLevels[d.id] = { lv: ok ? Math.floor(o.lv) : nivFromHistory(i), last: ok && Array.isArray(o.last) ? o.last.slice(-NIV_WINDOW) : [] };
+    });
+  }
+  function nivReset(){ try{ localStorage.removeItem('geo_dom_levels'); }catch(e){} nivLoad(); }
+  function domLevel(id){ if(!domLevels) nivLoad(); return domLevels[id] ? domLevels[id].lv : 0; }
+  // Thème d'une activité { key, type }.
+  function unitDomain(u){
+    if(u.type){ var d = quizTypeById(u.type); return d ? quizDomainId(d) : DOMAINS[DOMAINS.length-1].id; }
+    return domainOrFallback((familyDef(u.key) || {}).domain);
+  }
+  // Niveau auquel poser une activité maintenant.
+  function levelFor(u){
+    return (levelMode === 'auto' && appMode === 'auto' && practiceMode !== 'countdown') ? domLevel(unitDomain(u)) : globalLevel;
+  }
+  // Toutes les activités posables maintenant, chacune à SON niveau : [{ key, type, id, lv }].
+  function levelUnits(){
+    var units = [];
+    FAMILIES.forEach(function(f){
+      if(f.key==='qcm') QCM_TYPE_DEFS.forEach(function(d){
+        var u = { key:'qcm', type:d.id, id:'qcm|' + d.id }; u.lv = levelFor(u);
+        if(M4_LEVELS[u.lv].types.indexOf(d.id) !== -1) units.push(u);
+      });
+      else { var v = { key:f.key, type:null, id:f.key }; v.lv = levelFor(v); if(familyAvailable(f, v.lv)) units.push(v); }
+    });
+    return units;
+  }
+  // Appelé à chaque réponse (onPracticeAnswered) : fait monter ou descendre le niveau du thème de la question.
+  function nivRecord(correct){
+    if(levelMode !== 'auto' || appMode !== 'auto' || practiceMode === 'countdown') return;
+    var id = DOMAINS[progSkillIndex(currentFamily, currentFamily==='qcm' && m4Current ? m4Current.domain : null)].id;
+    if(!domLevels) nivLoad();
+    var o = domLevels[id];
+    if(!o || o.lv !== globalLevel) return;
+    o.last.push(correct ? 1 : 0); if(o.last.length > NIV_WINDOW) o.last.shift();
+    var dom = DOMAINS.filter(function(d){ return d.id===id; })[0], tail = o.last.slice(-NIV_UP);
+    var wrong = o.last.filter(function(x){ return !x; }).length;
+    if(o.lv < 2 && tail.length === NIV_UP && tail.every(Boolean)){
+      o.lv++; o.last = []; pendingLevelToast = '⬆️ ' + dom.short + ' : tu passes en ' + LEVEL_NAMES[o.lv] + ', bravo !';
+    } else if(o.lv > 0 && wrong >= NIV_DOWN){
+      o.lv--; o.last = []; pendingLevelToast = '💪 ' + dom.short + ' : on reprend en ' + LEVEL_NAMES[o.lv] + ' pour bien s\'entraîner.';
+    }
+    nivSave();
+  }
+  // « ●●○ » à côté du nom de l'activité : le niveau de la question (seulement quand il change d'un thème à l'autre).
+  function levelDots(lv){ return '●●●'.slice(0, lv + 1) + '○○○'.slice(0, 2 - lv); }
+  function updateLevelPill(){
+    var p = document.getElementById('level-pill'); if(!p) return;
+    p.hidden = !(levelMode === 'auto' && appMode === 'auto' && practiceMode !== 'countdown');
+    p.textContent = levelDots(globalLevel);
+    p.setAttribute('role', 'img'); p.setAttribute('aria-label', 'Niveau ' + LEVEL_NAMES[globalLevel]); p.title = 'Niveau ' + LEVEL_NAMES[globalLevel];
+    if(pendingLevelToast){ showSmallToast(pendingLevelToast); pendingLevelToast = null; }
+  }
   /* ===================== QUIZZ (moteur) + ORCHESTRATEUR + CONFIGURATION DES ACTIVITÉS =====================
      Moteur du Quizz : registre des types, niveaux, tirage, affichage, correction.
      Puis l'orchestrateur (niveaux, chrono, séries) et le panneau de configuration.
@@ -8905,8 +9160,8 @@ function phrase(tpl, vars){
   function newQCM(){
     m4Current = genQuestion();
     document.getElementById('practice-family-tag').textContent = m4Current.tag;
-    document.getElementById('m4-question').textContent = m4Current.question;
-    document.getElementById('m4-sub').textContent = m4Current.sub;
+    document.getElementById('m4-question').textContent = milliers(m4Current.question);
+    document.getElementById('m4-sub').textContent = milliers(m4Current.sub);
     m4Current.draw();
     setCoachReaction('neutral');
     var wrap = document.getElementById('m4-choices');
@@ -8928,7 +9183,7 @@ function phrase(tpl, vars){
         c.draw(csvg);
       } else {
         // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
-        b.textContent = /^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1);
+        b.textContent = milliers(/^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
       }
       b.addEventListener('click', function(){ checkQCM(c, b); });
       wrap.appendChild(b);
@@ -8961,7 +9216,7 @@ function phrase(tpl, vars){
      dans #practice-exercise ; génération, correction et dessin restent dans
      le thème qui l'a déclarée. L'orchestrateur ne nomme aucune activité. */
   var globalLevel = 0;
-  var practiceMode = 'free'; // 'free' (Aléatoire) | 'review' (Révision) | 'countdown' (Chronométré)  (utilisé seulement en mode 'auto')
+  var practiceMode = 'free'; // 'seance' (Séance du jour, seance.js) | 'free' (Aléatoire) | 'review' (Révision) | 'countdown' (Chronométré)  (utilisé seulement en mode 'auto')
   var appMode = 'auto'; // 'auto' (Facile/Moyen/Difficile) | 'manual' (activité choisie à la main)
   var manualFamily = null;
   var currentFamily = null;
@@ -9041,7 +9296,7 @@ function phrase(tpl, vars){
       b.className = 'aconf-level-btn' + (levels.indexOf(idx)!==-1 ? ' active' : '');
       b.textContent = short;
       b.title = LEVEL_NAMES[idx];
-      b.setAttribute('aria-label', LEVEL_NAMES[idx]);
+      b.setAttribute('aria-label', short + ' (' + LEVEL_NAMES[idx] + ')');   // le nom accessible contient le texte visible
       b.addEventListener('click', function(){ toggleAconfLevel(def, cfg, idx); });
       toggles.appendChild(b);
     });
@@ -9165,14 +9420,8 @@ function phrase(tpl, vars){
   // Les « unités » du tirage : une par ACTIVITÉ (un écran propre = une unité ; le Quizz en compte une par type de quiz).
   // Chaque activité pèse donc pareil, quel que soit l'écran qui la porte. En Chronométré : seulement les activités chronométrées.
   function drawUnits(){
-    var units = [];
-    FAMILIES.forEach(function(f){
-      if(!familyAvailable(f, globalLevel)) return;
-      if(practiceMode==='countdown' && !f.timed) return;
-      if(f.key==='qcm') M4_LEVELS[globalLevel].types.forEach(function(t){ units.push({ key:'qcm', type:t, id:'qcm|' + t }); });
-      else units.push({ key:f.key, type:null, id:f.key });
-    });
-    return units;
+    var units = levelUnits();   // niveaux.js : chaque activité à son niveau
+    return practiceMode==='countdown' ? units.filter(function(u){ return familyDef(u.key).timed; }) : units;
   }
   function showFamily(key){
     currentFamily = key;
@@ -9242,18 +9491,23 @@ function phrase(tpl, vars){
     var focus = challengeFocusActive() ? progWeakPick() : null;     // {key, type} ou null : activité à travailler (séries)
     var review = null;                                               // unité imposée : {key, type, why} (Révision ou « un peu de tout » du mode Manuel)
     var reviewing = (appMode==='auto' && practiceMode==='review');
+    var lesson = seanceActive() ? seancePick() : null;               // question prévue par la séance du jour
+    if(seanceActive() && !lesson) return;                            // séance finie : son bilan est affiché
+    if(lesson) lesson = seanceFix(lesson);
     var mixing = (appMode==='manual' && manualMix);
     // mode Aléatoire : de temps en temps, une activité nouvelle, peu pratiquée ou ratée (voir progNudgePick)
     var nudge = (!focus && appMode==='auto' && practiceMode==='free' && !countdownRunning) ? progNudgePick() : null;
     for(var tries=0; tries<15; tries++){
       lastFamily = prevShown;   // on évite la famille réellement affichée, pas un essai rejeté
-      if(reviewing) review = progReviewPick();
+      if(lesson) review = lesson;
+      else if(reviewing) review = progReviewPick();
       else if(mixing) review = manualMixPick();
       else review = (nudge && tries===0) ? nudge : null;
       var drawn = (focus || review || (appMode==='manual' && manualFamily)) ? null : pickUnitFresh();
       var key = focus ? focus.key : (review ? review.key : (drawn ? drawn.key : manualFamily));
       forcedQcmType = focus ? (focus.type || null) : ((review && review.type) ? review.type : (drawn ? drawn.type : null));
       lastFamily = key;
+      if(appMode==='auto') globalLevel = levelFor({ key:key, type:forcedQcmType });   // le niveau de CE thème
       if(review) lastUnitId = review.type ? 'qcm|' + review.type : review.key;   // le tirage normal ne répète pas l'activité qui vient de sortir
       // d'abord on retente dans la même famille (elle garde son tour), puis on en change
       var fresh = false;
@@ -9265,7 +9519,10 @@ function phrase(tpl, vars){
       if(fresh) break;
     }
     forcedQcmType = null;
-    if(review && review.why){
+    if(review && review.why && lesson){
+      // séance : une petite icône suffit (la ligne tient sur un téléphone étroit)
+      document.getElementById('practice-family-tag').textContent += { 'raté':' · 🔁', 'suivi':' · 🎯', 'nouveau':' · ✨' }[review.why] || '';
+    } else if(review && review.why){
       document.getElementById('practice-family-tag').textContent += review.why==='raté' ? ' · 🔁 à revoir' : review.why==='peu fait' ? ' · 🌱 peu pratiqué' : ' · ✨ pas encore fait';
     }
     if(focus){
@@ -9275,18 +9532,23 @@ function phrase(tpl, vars){
     seenSigs.push(sig);
     if(seenSigs.length > SEEN_MAX) seenSigs.shift();
     updateLessonButtons();
+    updateLevelPill(); updateSeancePill();
+    voixNouvelleQuestion();
   }
-  function setGlobalLevel(idx){
+  // Menu Facile / Moyen / Difficile : le même niveau pour tous les thèmes.
+  function setGlobalLevel(idx){ levelMode = 'fixed'; globalLevel = idx; levelChanged(); }
+  // Menu « À mon niveau » (par défaut) : un niveau par thème (niveaux.js).
+  function setAutoLevel(){ levelMode = 'auto'; levelChanged(); }
+  function levelChanged(){
     pendingAdvance = null;
     resetSeenQuestions();
-    globalLevel = idx;
     resetFreeStreak();
     if(appMode!=='auto') return;
     if(practiceMode!=='countdown'){
       nextPracticeQuestion();
     } else if(countdownRunning){
       endCountdown(); // le niveau a changé en pleine partie : on clôt la manche en cours
-    }
+    } else { showChronoLevel(); levelBeforeChrono = globalLevel; }
   }
   function setAppMode(mode){
     pendingAdvance = null;
@@ -9326,8 +9588,7 @@ function phrase(tpl, vars){
   // joué : 20 bonnes réponses d'affilée débloquent le personnage du défi Facile, 25 celui du
   // Moyen, 30 celui du Difficile (STREAK_GOALS, voir CHALLENGES / completeChallenge).
   var freeStreak = 0;
-  var levelStreak = 0;      // bonnes réponses d'affilée dans le niveau en cours (avancement automatique)
-  function resetFreeStreak(){ freeStreak = 0; levelStreak = 0; updateStreakPill(); }
+  function resetFreeStreak(){ freeStreak = 0; updateStreakPill(); }
   function nextStreakGoal(){
     for(var i=0;i<STREAK_GOALS.length;i++){ if(STREAK_GOALS[i] > freeStreak && !isChallengeDone(12 + i)) return STREAK_GOALS[i]; }
     return 0;
@@ -9355,9 +9616,11 @@ function phrase(tpl, vars){
   }
   function onPracticeAnswered(correct){
     progRecord(correct);   // historique de progression (progression.js)
+    memoRecord(correct);   // à revoir demain, puis dans 3, 7 et 15 jours (seance.js)
+    nivRecord(correct);    // le niveau du thème monte ou descend (niveaux.js)
+    seanceRecord(correct);
     if(appMode==='auto' && practiceMode==='free'){
-      if(correct){ freeStreak++; levelStreak++; }
-      else { freeStreak = 0; levelStreak = 0; }
+      if(correct) freeStreak++; else freeStreak = 0;
       var goalIdx = correct ? STREAK_GOALS.indexOf(freeStreak) : -1;
       if(goalIdx !== -1){
         // palier atteint : 20 → défi Facile, 25 → Moyen, 30 → Difficile (quel que soit le niveau joué)
@@ -9365,23 +9628,6 @@ function phrase(tpl, vars){
         if(fresh.length) showUnlockAnnouncement(fresh, 'Série de ' + freeStreak + ' sans faute !');
       }
       updateStreakPill();
-      // Avancement automatique en mode Aléatoire : après X bonnes réponses d'affilée DANS CE NIVEAU, niveau supérieur.
-      // La série sans faute (freeStreak) continue, elle, à travers les niveaux.
-      if(correct && levelStreak >= autoAdvanceThreshold && globalLevel < 2 && !countdownRunning){
-        var fromLevel = globalLevel;
-        pendingAdvance = function(){
-          if(appMode!=='auto' || practiceMode!=='free' || globalLevel!==fromLevel) return false;
-          var tabName = ['facile','moyen','difficile'][fromLevel+1];
-          var tabBtn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
-          if(!tabBtn) return false;
-          var keepStreak = freeStreak;
-          tabBtn.click();                                     // change de niveau ET tire la question (remet les séries à zéro...)
-          freeStreak = keepStreak;                            // ...sauf la série sans faute
-          updateStreakPill();
-          showAutoAdvanceToast(LEVEL_NAMES[fromLevel+1]);
-          return true;
-        };
-      }
     }
     if(appMode==='manual' && manualFamily){
       if(!correct){
@@ -9500,8 +9746,7 @@ function phrase(tpl, vars){
         closeInfoDialog();
         countdownPaused = false;
         if(reached){ endCountdown(); return; }
-        var firstBtn = document.querySelector('#practice-mode .level-btn');
-        if(firstBtn) firstBtn.click();    // = repasser sur « Aléatoire » (arrête le chrono et réaffiche l'interface)
+        practiceModeButton('free').click();    // = repasser sur « Aléatoire » (arrête le chrono et réaffiche l'interface)
       });
       row.appendChild(go); row.appendChild(stop);
       body.appendChild(row);
@@ -9536,8 +9781,20 @@ function phrase(tpl, vars){
     updateStreakPill();
   }
 
-  buildLevelRow(document.getElementById('practice-mode'), ['Aléatoire','Révision','Chronométré'], 0, function(idx){
-    practiceMode = ['free','review','countdown'][idx];
+  var PRACTICE_MODES = ['seance','free','review','countdown'];
+  function practiceModeButton(mode){ return document.querySelectorAll('#practice-mode .level-btn')[PRACTICE_MODES.indexOf(mode)]; }
+  // Niveau du chrono : le même pour toute la manche (les objectifs des défis en dépendent). Proposé d'office : le niveau
+  // choisi dans le menu, ou en « À mon niveau » celui du milieu parmi les thèmes.
+  var levelBeforeChrono = 0;
+  function showChronoLevel(){
+    if(levelMode==='auto'){ var l = DOMAINS.map(function(d){ return domLevel(d.id); }).sort(); globalLevel = l[Math.floor(l.length / 2)]; }
+    buildLevelRow(document.getElementById('countdown-level-row'), LEVEL_NAMES, globalLevel, function(i){ globalLevel = i; });
+  }
+  buildLevelRow(document.getElementById('practice-mode'), ['Séance','Aléatoire','Révision','Chrono'], 1, function(idx){
+    if(practiceMode==='countdown' && levelMode==='fixed') globalLevel = levelBeforeChrono;
+    practiceMode = PRACTICE_MODES[idx];
+    levelBeforeChrono = globalLevel;
+    document.getElementById('seance-results').hidden = true;
     resetFreeStreak();
     clearInterval(countdownInterval);
     countdownRunning = false;
@@ -9551,6 +9808,7 @@ function phrase(tpl, vars){
     } else {
       document.getElementById('practice-exercise').hidden = true;
       document.getElementById('countdown-setup').hidden = false;
+      showChronoLevel();
     }
   });
   var COUNTDOWN_DURATIONS = [60,120,180,300];
@@ -9656,7 +9914,6 @@ function phrase(tpl, vars){
   );
   tileRow(document.getElementById('manual-domain-row'), 3, MANUAL_DOMAINS.map(function(d){ return d.icon; }));
 
-  setGlobalLevel(0); // charge la toute première question, niveau Facile
 
   /* ===================== MODULE 6 : BOUTIQUE + BATAILLE =====================
      Personnages 100% originaux et procéduraux (dessinés en SVG, comme le
@@ -9668,12 +9925,12 @@ function phrase(tpl, vars){
   /* Raretés (règle du 04/10/2026) : un personnage DESSINÉ EN SVG est commun, un personnage
      illustré à la main (une image existe dans CUSTOM_IMG) est rare ; les personnages de défi
      (non achetables) ont leur propre rareté. Les points de base dépendent de la rareté : un commun a
-     moins de points. Prix : commun 10 ⭐, rare 20 ⭐ (un clan complet, évolutions comprises, ≈ 900 ⭐). Les couleurs `color` des pastilles
+     moins de points. Prix : commun 10 ⭐, rare 20 ⭐ (tout acheter et tout faire évoluer, hors défis : ≈ 1 500 ⭐ côté Kawaii, ≈ 1 000 ⭐ côté Brainrot). Les couleurs `color` des pastilles
      sont assez foncées pour que le texte blanc posé dessus soit lisible (contraste ≥ 4,5:1) ;
      `glow` est la lumière qui apparaît à la révélation. */
   var RARITY_META = {
-    commun: { label:'Commun', cost:10, color:'#595959', glow:'#B4BCC6', pts:5 },
-    rare:   { label:'Rare',   cost:20, color:'#1D5EA6', glow:'#3D8BFF', pts:9 },
+    commun: { label:'Commun', cost:10, color:'#595959', glow:'#B4BCC6', pts:10 },
+    rare:   { label:'Rare',   cost:20, color:'#1D5EA6', glow:'#3D8BFF', pts:18 },
     defi:   { label:'Défi',   cost:0,        color:'#A3246B', glow:'#FF4FA3', pts:0 }
   };
   var CAT_COLORS   = ['#FFC2D1','#FFE29A','#C9F2C6','#BFE3FF','#E4C9FF','#FFD6B0','#C6FFF2','#F2C6E0',
@@ -9684,9 +9941,9 @@ function phrase(tpl, vars){
   // Chaque personnage a UNE seule caractéristique, ses "points" (pts) : ce
   // sont à la fois sa force d'attaque et son énergie (PV) au combat. Il a
   // aussi un rôle : "classic" (attaque normale), "support" (Soutien : donne
-  // +5 points à tous ses alliés en arrivant sur le terrain) ou "archer"
+  // +10 points à tous ses alliés en arrivant sur le terrain) ou "archer"
   // (attaque sans subir de dégâts en retour). Les points viennent de la rareté
-  // (+ 0, 1 ou 2 selon le numéro, pour que deux personnages ne soient pas identiques).
+  // (+ 0, 2 ou 4 selon le numéro, pour que deux personnages ne soient pas identiques).
   // Rareté des personnages à acheter : liste FIXE (elle ne dépend plus de la présence d'une image, sinon tout
   // deviendrait rare une fois illustré et l'équilibre du jeu changerait). Communs : moins de points, moitié prix.
   var COMMON_IDS = ['cat20','br08','br09','br10','br11','br12','br13','br14','br15','br16','br17','br18','br19','br20'];
@@ -9695,7 +9952,7 @@ function phrase(tpl, vars){
     return {
       id:id, name:name, rarity:rarity, colorIdx:colorIdx, accessory:accessory,
       cost: starter ? 0 : RARITY_META[rarity].cost, starter: !!starter,
-      pts: RARITY_META[rarity].pts + (parseInt(id.replace(/\D/g,''),10) % 3), role:'classic', challenge:-1
+      pts: RARITY_META[rarity].pts + 2 * (parseInt(id.replace(/\D/g,''),10) % 3), role:'classic', challenge:-1
     };
   }
   // Personnage "récompense" : impossible à acheter, il se débloque en
@@ -9780,10 +10037,10 @@ function phrase(tpl, vars){
     ['MiaoStation 5',8,'flame'],['Leone Spaghettoni',9,'bolt'],['Criceto Chiavetta',10,'wings'],['Coccodrillo Bombardino',11,'sprout'],['Volpe Joystickina',8,'bolt'],['Lumaca Stampante',9,'flame'],['Koala Tabletto',11,'wings'],['Bradipo Cassetta',10,'sprout'],['Pappagallo Webcammo',8,'wings'],['Suricato Flashino',9,'sprout'],['Riccio Tostapane',10,'flame'],['Gufo Grammofono',11,'bolt'],['Balena Ondina',8,'horns'],['Scimmia Bassone',9,'antenna'],['Pantera Ghiacciata',10,'propeller']
   ];
   var CAT_REWARDS = CAT_REWARD_DEFS.map(function(d,k){
-    return mkReward('cat'+(21+k), d[0], d[1], d[2], 8 + Math.floor(k*0.5) + (k>=12?2:0), REWARD_ROLES[k%5], k);
+    return mkReward('cat'+(21+k), d[0], d[1], d[2], 20 + k, REWARD_ROLES[k%5], k);
   });
   var BRAIN_REWARDS = BRAIN_REWARD_DEFS.map(function(d,k){
-    return mkReward('br'+(21+k), d[0], d[1], d[2], 8 + Math.floor(k*0.5) + (k>=12?2:0), REWARD_ROLES[k%5], k);
+    return mkReward('br'+(21+k), d[0], d[1], d[2], 20 + k, REWARD_ROLES[k%5], k);
   });
   CAT_SPRITES = CAT_SPRITES.concat(CAT_REWARDS);
   BRAINROT_SPRITES = BRAINROT_SPRITES.concat(BRAIN_REWARDS);
@@ -10136,9 +10393,10 @@ function phrase(tpl, vars){
     }catch(e){}
   }
   /* ---- Évolutions : 2 montées par personnage (0 = de base, 1 = Évolué, 2 = Ultime).
-     Chaque montée coûte le prix d'achat du personnage (10 ⭐ commun, 20 ⭐ rare ; 12 ⭐ pour un personnage
-     de défi, qui est gratuit), ajoute 20 % de ses points de base (au moins +2) et améliore sa compétence. ---- */
-  var EVO_MAX = 2, EVO_BONUS = 0.2, EVO_REWARD_COST = 12;
+     « Évolué » coûte le prix d'achat du personnage (10 ⭐ commun, 20 ⭐ rare ; 12 ⭐ pour un personnage de défi, qui
+     est gratuit) et multiplie ses points de base par 1,4 ; « Ultime » coûte deux fois ce prix et les double.
+     Chaque montée améliore aussi sa compétence. ---- */
+  var EVO_MAX = 2, EVO_MULT = [1, 1.4, 2], EVO_REWARD_COST = 12;
   var EVO_NAMES = ['De base','Évolué','Ultime'];
   var evoCats = {}, evoBrain = {};
   (function loadEvo(){
@@ -10157,13 +10415,13 @@ function phrase(tpl, vars){
   }
   function evoMapFor(sprite){ return CAT_SPRITES.indexOf(sprite) >= 0 ? evoCats : evoBrain; }
   function spriteEvo(sprite){ return evoMapFor(sprite)[sprite.id] || 0; }
-  function evoGain(sprite){ return Math.max(2, Math.round(sprite.pts * EVO_BONUS)); }
   // Points d'un personnage à un niveau d'évolution donné (par défaut : le niveau possédé).
   function spritePts(sprite, level){
     if(level === undefined) level = spriteEvo(sprite);
-    return sprite.pts + level * evoGain(sprite);
+    return Math.round(sprite.pts * EVO_MULT[level]);
   }
-  function evoCost(sprite){ return sprite.rarity === 'defi' ? EVO_REWARD_COST : RARITY_META[sprite.rarity].cost; }
+  // Prix de la prochaine évolution : Évolué = le prix d'achat ; Ultime = deux fois ce prix (un vrai objectif).
+  function evoCost(sprite){ return (sprite.rarity === 'defi' ? EVO_REWARD_COST : RARITY_META[sprite.rarity].cost) * (spriteEvo(sprite) + 1); }
   function tryEvolve(sprite){
     var lvl = spriteEvo(sprite);
     if(lvl >= EVO_MAX || !trySpendStars(evoCost(sprite))) return false;
@@ -10450,11 +10708,11 @@ function phrase(tpl, vars){
       if(lvl >= EVO_MAX){
         evoBtn.disabled = true; evoBtn.classList.add('max');
         evoBtn.textContent = '🌟 Ultime (max)';
-        evoBtn.setAttribute('aria-label', sprite.name + ' est au niveau maximum : Ultime');
+        evoBtn.setAttribute('aria-label', evoBtn.textContent + ' : ' + sprite.name + ' est au niveau maximum');
       } else {
-        var gain = evoGain(sprite), cost = evoCost(sprite);
-        evoBtn.textContent = '⬆ ' + EVO_NAMES[lvl+1] + ' · ' + cost + ' ⭐ (+' + gain + ' ❤️)';
-        evoBtn.setAttribute('aria-label', 'Faire évoluer ' + sprite.name + ' au niveau ' + EVO_NAMES[lvl+1] + ' pour ' + cost + ' étoiles, plus ' + gain + ' points');
+        var cost = evoCost(sprite), now = spritePts(sprite, lvl), next = spritePts(sprite, lvl + 1);
+        evoBtn.textContent = '⬆ ' + EVO_NAMES[lvl+1] + ' · ' + cost + ' ⭐ (❤️ ' + now + ' → ' + next + ')';
+        evoBtn.setAttribute('aria-label', evoBtn.textContent + ' : faire évoluer ' + sprite.name + ', ses points passent de ' + now + ' à ' + next);
         if(stars < cost) evoBtn.disabled = true;
         evoBtn.addEventListener('click', function(e){
           e.stopPropagation();
@@ -10700,6 +10958,7 @@ function phrase(tpl, vars){
     btSel = { cats:{classic:[],support:[],archer:[]}, brainrot:{classic:[],support:[],archer:[]} };
     if(typeof btAdv !== 'undefined'){ btAdv.cats = 1; btAdv.brainrot = 1; }
     if(typeof resetFreeStreak === 'function') resetFreeStreak();
+    if(typeof seanceReset === 'function') seanceReset();
     guideResetContextual();
     saveOwned();
     renderShop();
@@ -11181,16 +11440,16 @@ function phrase(tpl, vars){
      - quand A attaque B : B perd autant de points que A en a, et A perd
        autant de points que B en avait (les deux cartes s'abîment) ;
      - Archer : il attaque sans jamais perdre de points en retour ;
-     - Soutien : il ajoute +5 points à tous ses alliés (ceux déjà sur le
+     - Soutien : il ajoute +10 points à tous ses alliés (ceux déjà sur le
        terrain quand il arrive, puis chaque allié qui arrive ensuite tant
        qu'il est là) ; et, à la fin de chaque tour de son camp, il donne en plus
-       +2 points (BT_SUPPORT_TURN) à chacun de ses alliés présents ;
+       +4 points (BT_SUPPORT_TURN) à chacun de ses alliés présents ;
      - équipe = jusqu'à 3 classiques + 1 soutien + 1 archer (aucun rôle n'est
        obligatoire, il faut au moins 1 carte) ; l'équipe adverse a la même
        composition ; 3 cartes tirées au hasard sont posées sur le terrain, et une carte de la réserve entre
        dès qu'une carte est battue (à 0 point ou moins) ;
      - le camp qui n'a plus aucune carte (terrain + réserve) a perdu ;
-     - évolutions (boutique) : spritePts() ajoute 20 % des points de base par niveau ;
+     - évolutions (boutique) : spritePts() multiplie les points de base (×1,4 Évolué, ×2 Ultime) ;
      - COMPÉTENCES (competences.js) : un personnage rare ou de défi a une compétence dès le départ, un commun
        la gagne au niveau Ultime. Tous les 3 tours du joueur (2 pour une compétence au niveau Ultime), une de ses
        cartes « chargées » reçoit un déclencheur 🎁 (un seul à la fois, conservé tant qu'il n'est pas utilisé).
@@ -11203,7 +11462,7 @@ function phrase(tpl, vars){
     support:{ label:'Soutien',   icon:'💖' },
     archer: { label:'Archer',    icon:'🏹' }
   };
-  var BT_FIELD_SIZE = 3, BT_SUPPORT_BONUS = 5, BT_SUPPORT_TURN = 2;
+  var BT_FIELD_SIZE = 3, BT_SUPPORT_BONUS = 10, BT_SUPPORT_TURN = 4;
   // Vitesse du déroulé (1 = lent, pour bien voir attaques et conséquences ; les tests l'accélèrent).
   var BT_SPEED = 1;
   function btT(ms){ return Math.round(ms * BT_SPEED); }
@@ -11240,7 +11499,7 @@ function phrase(tpl, vars){
     ['cats','brainrot'].forEach(function(side){
       try{
         var raw = JSON.parse(localStorage.getItem('geo_bt_team_'+side) || 'null');
-        if(raw) BT_ROLE_ORDER.forEach(function(r){ if(Array.isArray(raw[r])) btSel[side][r] = raw[r].slice(0, 2); });   // recoupé aux places réelles dans renderBtSetup
+        if(raw) BT_ROLE_ORDER.forEach(function(r){ if(Array.isArray(raw[r])) btSel[side][r] = raw[r].slice(0, 3); });   // recoupé aux places réelles dans renderBtSetup
       }catch(e){}
     });
   })();
@@ -11286,7 +11545,7 @@ function phrase(tpl, vars){
     var sk = skillFor(sprite, evo);
     card._pts.textContent = '❤️ ' + pts + ' points' + (sk ? ' · ' + sk.icon : '');
     card.setAttribute('aria-pressed', picked ? 'true' : 'false');
-    card.setAttribute('aria-label', sprite.name + ', ' + BT_ROLE_META[sprite.role].label + (evo ? ', ' + EVO_NAMES[evo] : '') + ', ' + pts + ' points' + (sk ? ', compétence ' + sk.name : '') + (picked ? ', choisi' : ''));
+    card.setAttribute('aria-label', sprite.name + ' ' + pts + ' points, ' + BT_ROLE_META[sprite.role].label + (evo ? ', ' + EVO_NAMES[evo] : '') + (sk ? ', compétence ' + sk.name : '') + (picked ? ', choisi' : ''));
   }
   // Clic sur un personnage : on le retire s'il est choisi ; sinon on l'ajoute,
   // et si la place est pleine, le PLUS ANCIEN choisi de ce rôle sort (ou, pour les places partagées soutien / archer,
@@ -11372,7 +11631,7 @@ function phrase(tpl, vars){
     advEl.hidden = !adv;
     if(adv) advEl.textContent = btAdvLine(side, btAdv[side]);
     if(BT_DIFFS) document.getElementById('bt-diff-note').textContent = adv
-      ? 'Adversaires : ❤️ ' + btAdvTarget(btAdv[side]) + ' points (+3 à chaque victoire)' + (btAdvBoss(btAdv[side]) ? ' · 👑 combat de palier : adversaire redoutable' : '') + '. Ton équipe : ❤️ ' + total + ' points.'
+      ? 'Adversaires : ❤️ ' + btAdvTarget(btAdv[side]) + ' points (+' + BT_ADV_STEP + ' à chaque victoire)' + (btAdvBoss(btAdv[side]) ? ' · 👑 combat de palier : adversaire redoutable' : '') + '. Ton équipe : ❤️ ' + total + ' points.'
       : (ok ? 'Ton équipe : ❤️ ' + total + ' points. Adversaires : environ ❤️ ' + Math.round(total * BT_DIFFS[btDiff].factor) + ' points. ' + BT_AI_NOTES[btDiff]
             : 'Choisis au moins une carte pour voir les points de tes adversaires.');
     var n = btOwnedCount(side), size = btTeamSize(L);
@@ -11448,9 +11707,9 @@ function phrase(tpl, vars){
   var btDiff = 1;
   try{ var savedDiff = parseInt(localStorage.getItem('geo_bt_diff'),10); if(savedDiff>=0 && savedDiff<BT_DIFFS.length) btDiff = savedDiff; }catch(e){}
   /* ---- Deux modes : Entraînement (difficulté réglable, ci-dessus) et Aventure : les adversaires valent
-     ❤️ 30 points au niveau 1, puis 3 de plus à chaque victoire (une défaite ne fait pas reculer).
+     ❤️ 60 points au niveau 1, puis 6 de plus à chaque victoire (une défaite ne fait pas reculer).
      Un niveau par clan ; tous les 10 niveaux, un nouveau palier (nom propre à chaque clan). ---- */
-  var BT_ADV_BASE = 30, BT_ADV_STEP = 3;
+  var BT_ADV_BASE = 60, BT_ADV_STEP = 6;
   var BT_TIERS = {
     cats:     ['Petit pompon','Patte de velours','Moustache courageuse','Cœur de héros','Étoile câline','Gardien arc-en-ciel','Chevalier des nuages','Champion kawaii','Légende étoilée','Mythe éternel'],
     brainrot: ['Petit bug','Glitch rigolo','Bizarro débutant','Chaos en herbe','Maestro du n\'importe quoi','Turbo brainrot','Méga mélange','Seigneur du chaos','Brainrot légendaire','Brainrot cosmique']
@@ -11494,7 +11753,7 @@ function phrase(tpl, vars){
     cands.sort(function(a,b){ return a.gap - b.gap; });
     var best = cands[0].gap;
     var near = cands.filter(function(c){ return c.gap <= best; });    // ex æquo au plus près
-    if(near.length < 6) near = cands.slice(0, 6).filter(function(c){ return c.gap <= best + 1; });
+    if(near.length < 6) near = cands.slice(0, 6).filter(function(c){ return c.gap <= best + 2; });
     var units = pick_(near).team.map(function(sp){ return btMakeUnit(sp, false); });
     // Aventure : toujours ajusté à la cible. Entraînement : seulement si aucune équipe n'approche la cible à 5 % près
     // (ex. Brainrots communs très faibles en Facile : aucune équipe Kawaii n'est assez faible).
@@ -11950,7 +12209,7 @@ function phrase(tpl, vars){
     var archer = a.sprite.role === 'archer';
     var kills = a.pts >= t.pts, dies = !archer && t.pts >= a.pts, r = Math.random();
     if(ai <= 0) return (kills ? 1 : 0) + r * 3;
-    var sc = (kills ? 4 : 0) + (dies ? -5 : 0) + (archer ? 1 : 0) + a.pts * 0.05 - t.pts * 0.1 + r;
+    var sc = (kills ? 4 : 0) + (dies ? -5 : 0) + (archer ? 1 : 0) + a.pts * 0.025 - t.pts * 0.05 + r;
     if(ai >= 2){
       var prio = t.sprite.role === 'support' ? 3 : t.sprite.role === 'archer' ? 2 : 0;
       sc += prio + (kills ? prio * 0.7 : 0) + (dies ? -2 : 0) + (archer ? 1.5 : 0) - r * 0.8;
@@ -12551,6 +12810,7 @@ function phrase(tpl, vars){
   })();
   var progSaveTimer = null;
   function progSave(){
+    if(saveLocked) return;      // une restauration est en cours (sauvegarde.js)
     try{ localStorage.setItem('geo_history', JSON.stringify(progEvents)); }catch(e){}
   }
   function progSaveSoon(){
@@ -12620,27 +12880,20 @@ function phrase(tpl, vars){
   /* ---- Priorité ACTIVITÉ par activité (mode Révision, mode Aléatoire, séries) ----
      Une « unité » = une activité au niveau en cours (une famille, ou un type de quiz précis).
      Poids : jamais faite à ce niveau = 3 (« nouveau ») ; sinon 0,25 + 4 × (part d'erreurs sur ses 10 dernières
-     réponses) + 1 si la toute dernière était fausse (« raté ») + 1 si moins de 5 réponses (« peu fait »).
+     réponses) + 1 si la toute dernière était fausse (« raté ») + 1 si moins de 5 réponses (« peu fait ») + 3 si la
+     mémoire des erreurs la prévoit aujourd'hui (seance.js).
      Une activité toujours réussie et bien pratiquée garde un poids faible (0,25), pour ne pas tourner en rond.
      - Révision : toutes les questions sont tirées ainsi (progReviewPick, voir plus bas) ;
-     - Aléatoire : environ 15 % des questions vont à une activité à travailler (nouvelle, peu faite ou ratée), le reste
+     - Aléatoire : une activité ratée est reposée une fois 4 questions plus loin ; sinon environ 15 % des questions vont à une activité à travailler (nouvelle, peu faite ou ratée), le reste
        suit le tirage habituel sans remise, égal entre TOUTES les activités (progNudgePick ; à partir de 20 réponses à ce niveau ;
        jamais deux de suite rapprochées (4 questions d'écart), pas juste après une faute, pas la même activité dans les 8 dernières) ;
      - séries sans faute : les 3 questions avant un palier vont aux activités les moins réussies (progWeakPick). */
   var REVIEW_RECENT = 10, REVIEW_NEW_WEIGHT = 3, PROG_FEW = 5, NUDGE_SHARE = 0.15, NUDGE_GAP = 4, NUDGE_MEMORY = 8;
   var nudgeSince = 99, nudgeRecent = [];   // questions depuis la dernière priorité ; activités récemment mises en avant
   var reviewLast = null;
-  function progReviewUnits(){
-    var units = [];
-    FAMILIES.forEach(function(f){
-      if(!familyAvailable(f, globalLevel)) return;
-      if(f.key==='qcm') M4_LEVELS[globalLevel].types.forEach(function(t){ units.push({ key:'qcm', type:t, id:'qcm|' + t }); });
-      else units.push({ key:f.key, type:null, id:f.key });
-    });
-    return units;
-  }
+  function progReviewUnits(){ return levelUnits(); }   // niveaux.js : chaque activité au niveau de son thème
   function progUnitEvents(u, lv){
-    if(lv === undefined) lv = globalLevel;
+    if(lv === undefined) lv = u.lv === undefined ? globalLevel : u.lv;
     return (progEvents || []).filter(function(e){
       return (lv === null || e[4]===lv) && (u.type ? (e[2]==='qcm' && e[3]===u.type) : e[2]===u.key);
     });
@@ -12650,23 +12903,36 @@ function phrase(tpl, vars){
     if(!ev.length) return { w:REVIEW_NEW_WEIGHT, why:'nouveau' };
     var last = ev.slice(-REVIEW_RECENT), errs = last.filter(function(e){ return !e[5]; }).length;
     var few = ev.length < PROG_FEW;
-    var w = 0.25 + 4 * errs / last.length + (last[last.length-1][5] ? 0 : 1) + (few ? 1 : 0);
-    return { w:w, why: errs ? 'raté' : (few ? 'peu fait' : '') };
+    var due = memoIsDue(u.id);                                   // prévue aujourd'hui par la mémoire (seance.js)
+    var w = 0.25 + 4 * errs / last.length + (last[last.length-1][5] ? 0 : 1) + (few ? 1 : 0) + (due ? 3 : 0);
+    return { w:w, why: errs || due ? 'raté' : (few ? 'peu fait' : '') };
   }
   function weightedPick(list){
     var total = list.reduce(function(s,u){ return s + u.w; }, 0), x = rnd() * total;
     for(var i=0;i<list.length;i++){ x -= list[i].w; if(x <= 0) return list[i]; }
     return list[list.length-1];
   }
-  // Mode Aléatoire : environ une question sur sept va à une activité à travailler ; null = tirage habituel.
+  // Mode Aléatoire : null = tirage habituel ; sinon l'activité à mettre en avant (jamais deux priorités rapprochées, jamais
+  // juste après une faute) :
+  //  1) une activité ratée il y a 4 questions ou plus : reposée UNE fois (retryQueue, seance.js) ;
+  //  2) sinon, 15 % des questions (30 % s'il y a des activités à revoir aujourd'hui) vont à une activité à revoir,
+  //     nouvelle, peu faite ou ratée.
   function progNudgePick(){
     nudgeSince++;
+    retryQueue.forEach(function(q){ q.wait--; });
     if(nudgeSince <= NUDGE_GAP) return null;                      // jamais deux « priorités » rapprochées
-    var mine = (progEvents || []).filter(function(e){ return e[4] === globalLevel; });
-    if(mine.length < 20) return null;                             // débutant : le tirage habituel fait déjà tout découvrir
-    if(mine.length && !mine[mine.length-1][5]) return null;       // elle vient de rater : on lui laisse souffler, pas de question difficile en plus
-    if(rnd() >= NUDGE_SHARE) return null;
-    var units = progReviewUnits().map(function(u){ var r = progReviewWeight(u); u.w = r.w; u.why = r.why; return u; })
+    var last = progEvents && progEvents[progEvents.length-1];
+    if(last && !last[5]) return null;                             // elle vient de rater : on lui laisse souffler, pas de question difficile en plus
+    var units = progReviewUnits(), ids = units.map(function(u){ return u.id; });
+    retryQueue = retryQueue.filter(function(q){ return ids.indexOf(q.id) !== -1; });
+    if(retryQueue.length && retryQueue[0].wait <= 0){
+      var q = retryQueue.shift(); retryShown = q.id; nudgeSince = 0;
+      nudgeRecent.push(q.id); if(nudgeRecent.length > NUDGE_MEMORY) nudgeRecent.shift();
+      return { key:q.key, type:q.type, why:'raté' };
+    }
+    if(!progEvents || progEvents.length < 20) return null;        // débutant : le tirage habituel fait déjà tout découvrir
+    if(rnd() >= (memoDueList(units).length ? 2 * NUDGE_SHARE : NUDGE_SHARE)) return null;
+    units = units.map(function(u){ var r = progReviewWeight(u); u.w = r.w; u.why = r.why; return u; })
       .filter(function(u){ return !!u.why; });
     var rested = units.filter(function(u){ return nudgeRecent.indexOf(u.id) === -1; });   // pas la même activité en boucle (si d'autres sont à travailler)
     if(rested.length) units = rested;
@@ -12773,15 +13039,21 @@ function phrase(tpl, vars){
     var ul2 = progMk('ul', 'prog-points prog-acts-focus');
     ul2.appendChild(progMk('li', '', weakActs.length ? '🎯 Activités à travailler : ' + weakActs.map(function(a){ return a.label + ' (' + progPct(a.rate) + ')'; }).join(', ')
       : '🌟 Aucune activité sous 90 % de réussite (parmi celles faites au moins ' + PROG_FEW + ' fois).'));
-    if(fewActs.length) ul2.appendChild(progMk('li', '', '🌱 Peu pratiquées en ' + ['Facile','Moyen','Difficile'][globalLevel] + ' (moins de ' + PROG_FEW + ' réponses) : ' + fewActs.length + ' activité' + (fewActs.length>1?'s':'') + ' — ' +
+    // niveau de chaque thème, notions suivies par la séance, activités à revoir (mémoire des erreurs)
+    ul2.appendChild(progMk('li', 'prog-levels', '🎚️ Niveau par thème : ' + DOMAINS.map(function(d){ return d.icon + ' ' + d.short + ' ' + LEVEL_NAMES[domLevel(d.id)]; }).join(' · ') + '.'));
+    if(seanceInfo.focus.length) ul2.appendChild(progMk('li', '', '📅 Notions suivies en ce moment : ' + seanceInfo.focus.map(function(f){ return progIdLabel(f.id); }).join(', ') + '.'));
+    var memoIds = Object.keys(memo).sort(function(a, b){ return memo[a].due - memo[b].due; }), today = dayNumber();
+    if(memoIds.length) ul2.appendChild(progMk('li', '', '🔁 À revoir : ' + memoIds.slice(0, 6).map(function(id){ var n = memo[id].due - today; return progIdLabel(id) + ' (' + (n <= 0 ? 'aujourd\'hui' : n === 1 ? 'demain' : 'dans ' + n + ' jours') + ')'; }).join(', ') + (memoIds.length > 6 ? '…' : '.')));
+    if(fewActs.length) ul2.appendChild(progMk('li', '', '🌱 Peu pratiquées ' + (levelMode==='auto' ? 'au niveau de leur thème' : 'en ' + LEVEL_NAMES[globalLevel]) + ' (moins de ' + PROG_FEW + ' réponses) : ' + fewActs.length + ' activité' + (fewActs.length>1?'s':'') + ' — ' +
       fewActs.slice(0, 6).map(function(u){ return progActivityLabel([0,0,u.key,u.type||'']); }).join(', ') + (fewActs.length > 6 ? '…' : '')));
     body.appendChild(ul2);
-    body.appendChild(progMk('p', 'muted settings-hint', '🎲 En mode Aléatoire, environ une question sur sept va à une activité nouvelle, peu pratiquée ou ratée ; le mode Révision ne pose que celles-là en priorité.'));
+    body.appendChild(progMk('p', 'muted settings-hint', '📅 La Séance du jour (10 questions) suit 2 notions jusqu\'à ce qu\'elles soient acquises et reprend les activités ratées les jours d\'avant. 🎲 En Aléatoire, une activité ratée revient une fois, 4 questions plus loin.'));
     body.appendChild(progMk('p', 'muted settings-hint', '🎯 Dans les séries sans faute (paliers 20, 25 et 30), les 3 questions avant un palier sont posées sur les activités les moins réussies (il faut au moins 20 réponses enregistrées).'));
     var unknown = stats.filter(function(st){ return st.rateRecent===null; });
     if(unknown.length) body.appendChild(progMk('p', 'muted settings-hint', 'Pas encore assez de réponses (moins de ' + PROG_MIN_RECENT + ') : ' + unknown.map(function(st){ return st.skill.short; }).join(', ') + '.'));
   }
 
+  function progIdLabel(id){ var t = id.indexOf('qcm|') === 0 ? id.slice(4) : ''; return progActivityLabel([0, 0, t ? 'qcm' : id, t]); }
   function progActivityLabel(e){
     if(e[2]==='qcm'){ var d = e[3] ? quizTypeById(e[3]) : null; return d ? (d.longLabel || d.label || e[3]) : 'Quiz'; }
     return FAMILY_TAGS[e[2]] || e[2];
@@ -12879,7 +13151,7 @@ function phrase(tpl, vars){
   document.getElementById('progress-clear').addEventListener('click', function(){ document.getElementById('progress-confirm').hidden = false; });
   document.getElementById('progress-clear-no').addEventListener('click', function(){ document.getElementById('progress-confirm').hidden = true; });
   document.getElementById('progress-clear-yes').addEventListener('click', function(){
-    progEvents = []; progSave();
+    progEvents = []; progSave(); seanceReset();
     document.getElementById('progress-confirm').hidden = true;
     renderProgress();
   });
@@ -12925,9 +13197,9 @@ function phrase(tpl, vars){
       title:'Découvrir le jeu',
       steps:[
         { text:'Bienvenue ! Je te montre en une minute à quoi servent les boutons. Tu pourras revoir ce guide quand tu veux dans les réglages ⚙️.' },
-        { sel:'#menu-btn', text:'Touche ton personnage, en haut à gauche, pour ouvrir le menu : choisis ton niveau (Facile, Moyen ou Difficile), ou le mode Manuel pour choisir toi-même l\'activité.' },
-        { sel:'#practice-mode', text:'Aléatoire : les activités changent toutes seules. Révision : le jeu te repose surtout les exercices ratés ou pas encore faits. Chronométré : tu réponds à un maximum de questions avant la fin du temps.' },
-        { sel:'#streak-pill', text:'La série : réponds juste 20 fois de suite, sans te tromper, pour débloquer un nouveau personnage ! Et si tu continues jusqu\'à 25 puis 30, d\'autres personnages t\'attendent.' },
+        { sel:'#menu-btn', text:'Touche ton personnage, en haut à gauche, pour ouvrir le menu : « À mon niveau » règle la difficulté tout seul, thème par thème. Tu peux aussi choisir Facile, Moyen ou Difficile, ou le mode Manuel pour choisir toi-même l\'activité.' },
+        { sel:'#practice-mode', text:'Séance : 10 questions choisies pour toi chaque jour, avec un bonus de 5 ⭐. Aléatoire : les activités changent toutes seules. Révision : surtout les exercices ratés ou pas encore faits. Chrono : tu réponds à un maximum de questions avant la fin du temps.' },
+        { sel:'#streak-pill', text:'La série (en Aléatoire) : réponds juste 20 fois de suite, sans te tromper, pour débloquer un nouveau personnage ! Et si tu continues jusqu\'à 25 puis 30, d\'autres personnages t\'attendent.' },
         { sel:'#stars-btn', text:'Chaque bonne réponse te donne des étoiles ⭐. Touche ce bouton pour ouvrir la boutique et acheter de nouveaux personnages.' },
         { sel:'#battle-btn', text:'La Bataille : fais combattre tes personnages contre l\'autre clan.' },
         { sel:'#settings-btn', text:'Les réglages : sons, thème, progression de l\'enfant… et le bouton « Guides » pour revoir ces explications.' },
@@ -13202,6 +13474,298 @@ function phrase(tpl, vars){
     if(!lv) heatLayer.classList.remove('surge');
   }
   updateHeat();
+  /* ===================== SAUVEGARDER / RESTAURER LA PROGRESSION =====================
+     Tout ce que le jeu mémorise est sur l'appareil (clés localStorage « geo_… »). Réglages → « 💾 Sauvegarder ou
+     restaurer » en fait une copie (un fichier, ou un code à copier) et la remet en place, sur cet appareil ou un autre.
+     Restaurer REMPLACE tout : on montre d'abord ce que contient la copie, on demande l'accord, et l'état d'avant est
+     gardé de côté (kvb_avant) pour pouvoir annuler. */
+  var SAVE_APP = 'kawaii-vs-brainrot', SAVE_VERSION = 1, SAVE_MAX = 4000000;
+  var saveLocked = false;      // pendant une restauration, plus rien n'est écrit par le jeu avant le rechargement
+  function saveKeys(){ var k = [], i; for(i=0;i<localStorage.length;i++){ var n = localStorage.key(i); if(/^geo_[a-z_]+$/.test(n)) k.push(n); } return k.sort(); }
+  function saveBuild(){
+    progSave();
+    var data = {}; saveKeys().forEach(function(k){ data[k] = localStorage.getItem(k); });
+    return { app:SAVE_APP, v:SAVE_VERSION, date:new Date().toISOString(), data:data };
+  }
+  // Lit une copie ; renvoie l'objet, ou lève une erreur au message lisible.
+  function saveParse(text){
+    var o;
+    if(String(text).length > SAVE_MAX) throw new Error('Cette copie est trop grosse.');
+    try{ o = JSON.parse(String(text).trim()); }catch(e){ throw new Error('Ce n\'est pas une sauvegarde du jeu (ou elle est incomplète).'); }
+    if(!o || o.app !== SAVE_APP || !o.data || typeof o.data !== 'object') throw new Error('Ce n\'est pas une sauvegarde du jeu.');
+    if(o.v > SAVE_VERSION) throw new Error('Cette sauvegarde vient d\'une version plus récente du jeu : mets d\'abord le jeu à jour.');
+    var data = {};
+    Object.keys(o.data).forEach(function(k){ if(/^geo_[a-z_]+$/.test(k) && typeof o.data[k] === 'string') data[k] = o.data[k]; });
+    if(!Object.keys(data).length) throw new Error('Cette sauvegarde est vide.');
+    return { date:o.date, data:data };
+  }
+  // « 45 ⭐, 8 personnages, 483 réponses »
+  function saveSummary(data){
+    function n(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } }
+    var st = parseInt(data.geo_stars, 10) || 0, p = Math.max(1, n('geo_owned_cats')) + Math.max(1, n('geo_owned_brain')), r = n('geo_history');
+    return st + ' ⭐, ' + nb(p, 'personnage') + ', ' + nb(r, 'réponse');
+  }
+  function saveDate(iso){ var d = new Date(iso); return isNaN(d) ? 'date inconnue' : d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
+  function saveApply(data){
+    try{ localStorage.setItem('kvb_avant', JSON.stringify(saveBuild())); }catch(e){}
+    saveLocked = true;
+    saveKeys().forEach(function(k){ localStorage.removeItem(k); });
+    Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+    location.reload();
+  }
+  function saveMark(){ try{ localStorage.setItem('kvb_sauvegarde', new Date().toISOString()); }catch(e){} }
+  function saveDialog(){
+    document.getElementById('settings-overlay').hidden = true;
+    openInfoDialog('💾 Sauvegarder ou restaurer', function(body){
+      function p(txt, cls){ var e = document.createElement('p'); e.className = cls || 'lesson-p'; e.textContent = txt; body.appendChild(e); return e; }
+      function btn(id, txt, cls, fn){ var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn ' + cls; b.textContent = txt; b.style.cssText = 'width:100%;margin-bottom:8px;'; b.addEventListener('click', fn); body.appendChild(b); return b; }
+      var last = null, before = null;
+      try{ last = localStorage.getItem('kvb_sauvegarde'); before = localStorage.getItem('kvb_avant'); }catch(e){}
+      p('La progression est gardée seulement sur cet appareil. Fais une copie de temps en temps, surtout avant de changer de téléphone ou de tablette.');
+      p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(saveBuild().data) + '.', 'muted');
+      btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
+        var o = saveBuild(), url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
+        a.href = url; a.download = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+        saveMark(); msg.textContent = '✔ Fichier prêt, dans les téléchargements. S\'il n\'y est pas, utilise « Copier le code ».';
+      });
+      btn('save-copy', '📋 Copier le code', 'ghost', function(){
+        var code = JSON.stringify(saveBuild());
+        function done(){ saveMark(); msg.textContent = '✔ Code copié : colle-le dans une note ou un message pour toi.'; }
+        function manual(){ area.value = code; area.focus(); area.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} if(ok){ area.value = ''; done(); } else msg.textContent = 'Le code est dans la case ci-dessous : sélectionne-le et copie-le.'; }
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, manual); else manual();
+      });
+      var msg = p('', 'muted'); msg.id = 'save-msg'; msg.setAttribute('role', 'status');
+      var h = document.createElement('h3'); h.textContent = 'Restaurer une copie'; h.style.margin = '14px 0 6px'; body.appendChild(h);
+      var lab = document.createElement('label'); lab.className = 'btn ghost'; lab.style.cssText = 'display:block;text-align:center;margin-bottom:8px;'; lab.htmlFor = 'save-input'; lab.textContent = '📂 Choisir le fichier';
+      var file = document.createElement('input'); file.type = 'file'; file.id = 'save-input'; file.accept = '.json,application/json,text/plain'; file.className = 'vh';
+      body.appendChild(file); body.appendChild(lab);
+      var l2 = document.createElement('label'); l2.className = 'muted'; l2.htmlFor = 'save-code'; l2.textContent = 'ou colle le code ici :'; body.appendChild(l2);
+      var area = document.createElement('textarea'); area.id = 'save-code'; area.rows = 3; area.className = 'save-code'; area.spellcheck = false; body.appendChild(area);
+      btn('save-read', 'Lire ce code', 'ghost', function(){ ask(area.value); });
+      var box = document.createElement('div'); box.id = 'save-confirm'; box.hidden = true; box.setAttribute('role', 'alert'); body.appendChild(box);
+      function ask(text){
+        box.innerHTML = ''; box.hidden = false;
+        var o; try{ o = saveParse(text); }catch(e){ var er = document.createElement('p'); er.className = 'save-error'; er.textContent = '✘ ' + e.message; box.appendChild(er); return; }
+        var q = document.createElement('p'); q.className = 'lesson-p lesson-tip';
+        q.textContent = 'Copie du ' + saveDate(o.date) + ' : ' + saveSummary(o.data) + '. Elle remplace tout ce qui est sur cet appareil (' + saveSummary(saveBuild().data) + '). Continuer ?';
+        box.appendChild(q);
+        var row = document.createElement('div'); row.className = 'btn-row';
+        [['save-yes', 'Oui, restaurer', 'primary', function(){ saveApply(o.data); }], ['save-no', 'Non', 'ghost', function(){ box.hidden = true; area.value = ''; file.value = ''; }]].forEach(function(d){
+          var b = document.createElement('button'); b.type = 'button'; b.id = d[0]; b.textContent = d[1]; b.className = 'btn ' + d[2]; b.addEventListener('click', d[3]); row.appendChild(b); });
+        box.appendChild(row);
+        if(row.scrollIntoView) row.scrollIntoView({ block:'nearest' });
+      }
+      file.addEventListener('change', function(){
+        var f = file.files && file.files[0]; if(!f) return;
+        if(f.size > SAVE_MAX){ ask('x'); return; }
+        var r = new FileReader(); r.onload = function(){ ask(String(r.result)); }; r.readAsText(f);
+      });
+      if(before) btn('save-undo', '↩️ Revenir à l\'état d\'avant la dernière restauration', 'ghost', function(){ ask(before); });
+    });
+  }
+  document.getElementById('open-save-btn').addEventListener('click', saveDialog);
+  // Appli installée : on demande au navigateur de ne pas effacer ces données tout seul (sans question à l'utilisateur).
+  try{ if(navigator.storage && navigator.storage.persist && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) navigator.storage.persist(); }catch(e){}
+  /* ===================== MÉMOIRE DES ERREURS + SÉANCE DU JOUR =====================
+     1) MÉMOIRE (clé geo_memo) : une activité ratée est à revoir LE LENDEMAIN. Réussie ce jour-là, elle est à revoir
+        3 jours, puis 7, puis 15 jours plus tard ; réussie à chaque fois, elle est acquise et sort de la liste. Ratée à
+        nouveau : on recommence au lendemain. Toutes les réponses comptent (séance, Aléatoire, Révision, Manuel, chrono).
+     2) SÉANCE DU JOUR (mode « Séance », clé geo_seance) : 10 questions choisies pour apprendre, pas pour faire le tour :
+          - 2 « notions suivies » (🎯), les mêmes d'un jour à l'autre jusqu'à ce qu'elles soient acquises, 2 fois chacune ;
+          - jusqu'à 3 activités à revoir (🔁), prévues par la mémoire ;
+          - 1 activité jamais faite (✨) ;
+          - des activités bien réussies pour commencer et finir en confiance.
+        Une question ratée est reposée 4 questions plus loin (3 au minimum), une seule fois, et 2 reprises par séance au
+        plus : on ne l'enferme pas dans ce qu'elle rate. Première séance du jour finie : +5 ⭐.
+     3) DÉMARRAGE : la séance si elle n'est pas faite aujourd'hui, sinon Aléatoire.
+     Aléatoire utilise la même mémoire : voir progNudgePick (progression.js). */
+  var MEMO_DAYS = [1, 3, 7, 15];
+  var SEANCE_N = 10, SEANCE_BONUS = 5, SEANCE_RETRY_GAP = 4, SEANCE_RETRY_MIN = 3, SEANCE_RETRY_MAX = 2, FOCUS_N = 2, FOCUS_MAX_SEANCES = 5;
+  function dayNumber(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+
+  // ---- 1) mémoire ----
+  var memo = {};   // { idActivité: { due:jour, step:0-3 } }
+  (function memoLoad(){
+    try{
+      var raw = JSON.parse(localStorage.getItem('geo_memo') || '{}') || {};
+      Object.keys(raw).forEach(function(k){ var o = raw[k]; if(o && o.due > 0 && o.step >= 0) memo[k] = { due:Math.floor(o.due), step:Math.min(MEMO_DAYS.length - 1, Math.floor(o.step)) }; });
+    }catch(e){ memo = {}; }
+  })();
+  function memoSave(){ try{ localStorage.setItem('geo_memo', JSON.stringify(memo)); }catch(e){} }
+  function memoIsDue(id){ return !!(memo && memo[id] && memo[id].due <= dayNumber()); }
+  function memoDueList(units){
+    return units.filter(function(u){ return memoIsDue(u.id); }).sort(function(a, b){ return (memo[a.id].due - memo[b.id].due) || (memo[a.id].step - memo[b.id].step) || (a.id < b.id ? -1 : 1); });
+  }
+  // Activités ratées à reposer un peu plus loin en Aléatoire : [{ id, key, type, wait }] (wait = questions à laisser passer).
+  var retryQueue = [], retryShown = null;
+  function memoRecord(correct){
+    var id = lessonUnitNow(); if(!id) return;
+    var o = memo[id], today = dayNumber();
+    if(!correct){
+      memo[id] = { due:today + MEMO_DAYS[0], step:0 };
+      if(appMode === 'auto' && practiceMode === 'free' && retryShown !== id && retryQueue.length < 2 && !retryQueue.some(function(q){ return q.id === id; }))
+        retryQueue.push({ id:id, key:currentFamily, type:currentFamily === 'qcm' ? m4Current.typeId : null, wait:SEANCE_RETRY_GAP });
+    } else if(o && o.due <= today){
+      if(o.step + 1 >= MEMO_DAYS.length) delete memo[id];
+      else { o.step++; o.due = today + MEMO_DAYS[o.step]; }
+    }
+    retryShown = null;
+    memoSave();
+  }
+
+  // ---- 2) séance ----
+  var seance = null;                                              // { plan:[{id,key,type,why,retry}], i, res:[], done:bool, retries }
+  var seanceInfo = { day:0, doneDay:0, focus:[] };                // focus : [{ id, n }] (n = séances où la notion a été suivie)
+  (function seanceLoad(){
+    try{
+      var raw = JSON.parse(localStorage.getItem('geo_seance') || '{}') || {};
+      seanceInfo.doneDay = +raw.doneDay || 0;
+      if(Array.isArray(raw.focus)) seanceInfo.focus = raw.focus.filter(function(f){ return f && typeof f.id === 'string'; }).map(function(f){ return { id:f.id, n:+f.n || 0 }; }).slice(0, FOCUS_N);
+      // une séance commencée aujourd'hui reprend où elle en était
+      if(raw.cur && raw.day === dayNumber() && Array.isArray(raw.cur.plan) && Array.isArray(raw.cur.res)){ seance = raw.cur; seanceInfo.day = raw.day; }
+    }catch(e){}
+  })();
+  function seanceSave(){
+    try{ localStorage.setItem('geo_seance', JSON.stringify({ day:seanceInfo.day, doneDay:seanceInfo.doneDay, focus:seanceInfo.focus, cur:(seance && !seance.done) ? seance : null })); }catch(e){}
+  }
+  function seanceDoneToday(){ return seanceInfo.doneDay === dayNumber(); }
+  function seanceActive(){ return appMode === 'auto' && practiceMode === 'seance'; }
+  // Acquise : au moins 4 bonnes réponses sur les 5 dernières (à son niveau actuel).
+  function focusMastered(u){ var l = progUnitEvents(u).slice(-5); return l.length >= 5 && progRate(l) >= 0.8; }
+  function seanceFocus(units){
+    var byId = {}; units.forEach(function(u){ byId[u.id] = u; });
+    var put = [];                                                 // notions abandonnées pour l'instant (acquises, ou suivies assez longtemps)
+    seanceInfo.focus = seanceInfo.focus.filter(function(f){
+      var keep = byId[f.id] && !focusMastered(byId[f.id]) && f.n < FOCUS_MAX_SEANCES; if(!keep) put.push(f.id); return keep; });
+    var used = seanceInfo.focus.map(function(f){ return f.id; }), doms = seanceInfo.focus.map(function(f){ return unitDomain(byId[f.id]); });
+    var cand = units.filter(function(u){ return used.indexOf(u.id) === -1 && put.indexOf(u.id) === -1; }).map(function(u){
+      var l = progUnitEvents(u).slice(-REVIEW_RECENT); return { u:u, n:l.length, r:l.length ? progRate(l) : 0.75, x:rnd() };
+    }).filter(function(c){ return !focusMastered(c.u); });
+    // d'abord les moins réussies parmi celles déjà essayées 3 fois, puis les peu faites
+    cand.sort(function(a, b){ return ((b.n >= 3) - (a.n >= 3)) || (a.r - b.r) || (a.x - b.x); });
+    while(seanceInfo.focus.length < FOCUS_N && cand.length){
+      var k = 0; while(k < cand.length && doms.indexOf(unitDomain(cand[k].u)) !== -1) k++;     // deux thèmes différents
+      var c = cand.splice(k < cand.length ? k : 0, 1)[0];
+      seanceInfo.focus.push({ id:c.u.id, n:0 }); doms.push(unitDomain(c.u));
+    }
+    seanceInfo.focus.forEach(function(f){ f.n++; });
+    return seanceInfo.focus.map(function(f){ return byId[f.id]; });
+  }
+  function seanceBuild(){
+    var units = levelUnits(), used = {};
+    function item(u, why){ used[u.id] = 1; return { id:u.id, key:u.key, type:u.type, why:why }; }
+    function free(list){ return shuffle(list.filter(function(u){ return !used[u.id]; })); }
+    var focus = seanceFocus(units).map(function(u){ return item(u, 'suivi'); });
+    var due = memoDueList(units).filter(function(u){ return !used[u.id]; }).slice(0, 3).map(function(u){ return item(u, 'raté'); });
+    var neuf = free(units.filter(function(u){ return !progUnitEvents(u, null).length; })).slice(0, 1).map(function(u){ return item(u, 'nouveau'); });
+    var easyPool = free(units.filter(function(u){ var l = progUnitEvents(u).slice(-REVIEW_RECENT); return l.length >= 2 && progRate(l) >= 0.8; }));
+    var need = SEANCE_N - 2 * focus.length - due.length - neuf.length;
+    var easy = easyPool.slice(0, need).map(function(u){ return item(u, 'réussi'); });
+    var rest = free(units).slice(0, need - easy.length).map(function(u){ return item(u, ''); });
+    var fill = easy.concat(rest), plan = new Array(SEANCE_N);
+    // on commence et on finit en confiance ; les notions suivies sont espacées (2e et 6e, 4e et 8e questions)
+    plan[0] = fill.shift(); plan[SEANCE_N - 1] = fill.shift();
+    if(focus[0]){ plan[1] = focus[0]; plan[5] = Object.assign({}, focus[0]); }
+    if(focus[1]){ plan[3] = focus[1]; plan[7] = Object.assign({}, focus[1]); }
+    var others = due.concat(neuf, fill);
+    for(var i=0;i<SEANCE_N;i++) if(!plan[i]) plan[i] = others.shift() || item(pick(units), '');
+    seance = { plan:plan, i:0, res:[], answered:false, done:false, retries:0 };
+    seanceInfo.day = dayNumber();
+    seanceSave();
+  }
+  // Question à poser maintenant ; null = séance finie (le bilan est affiché). Appelée par nextPracticeQuestion.
+  function seancePick(){
+    if(seance && seance.done && seanceInfo.day === dayNumber()){ showSeanceResults(true); return null; }   // déjà finie : son bilan, « Encore une séance » en relance une
+    if(!seance || seanceInfo.day !== dayNumber()) seanceBuild();
+    if(seance.answered){ seance.i++; seance.answered = false; }
+    if(seance.i >= seance.plan.length){ seanceFinish(); return null; }
+    seanceSave();
+    showSeanceResults(false);
+    return seance.plan[seance.i];
+  }
+  // Activité retirée de la configuration ou plus proposée à ce niveau : on la remplace.
+  function seanceFix(it){
+    var units = levelUnits();
+    if(units.some(function(u){ return u.id === it.id; })) return it;
+    var u = pick(units.filter(function(x){ return !seance.plan.some(function(p){ return p.id === x.id; }); })) || pick(units);
+    return (seance.plan[seance.i] = { id:u.id, key:u.key, type:u.type, why:'' });
+  }
+  function seanceRecord(correct){
+    if(!seanceActive() || !seance || seance.answered) return;
+    var it = seance.plan[seance.i]; if(!it) return;
+    seance.answered = true; seance.res.push(correct ? 1 : 0);
+    if(!correct && !it.retry && seance.retries < SEANCE_RETRY_MAX){
+      var last = seance.plan.length - 1, at = Math.min(seance.i + SEANCE_RETRY_GAP, last);
+      if(at - seance.i >= SEANCE_RETRY_MIN){
+        // elle prend la place de la question la moins importante encore à venir : la séance reste à 10 questions
+        var order = ['réussi', '', 'nouveau', 'suivi', 'raté'], drop = -1, best = 99;
+        for(var k=seance.i + 1;k<=last;k++){ var p = order.indexOf(seance.plan[k].why); if(!seance.plan[k].retry && p < best){ best = p; drop = k; } }
+        var times = seance.plan.filter(function(x){ return x.id === it.id; }).length;     // notion suivie, déjà posée 2 fois dans la séance : jamais une 3e
+        if(times === 1 && drop !== -1){
+          seance.plan.splice(drop, 1); at = Math.min(at, seance.plan.length);
+          seance.plan.splice(at, 0, { id:it.id, key:it.key, type:it.type, why:'raté', retry:true });
+          seance.retries++;
+        }
+      }
+    }
+    seanceSave(); updateSeancePill();
+  }
+  // « Nouvelle activité » : la question passée revient en fin de séance (une fois), sinon elle est remplacée.
+  function seanceSkip(){
+    if(!seanceActive() || !seance || seance.answered) return;
+    var it = seance.plan[seance.i];
+    if(!it.skipped && seance.i < seance.plan.length - 1){ it.skipped = true; seance.plan.splice(seance.i, 1); seance.plan.push(it); }
+    else {
+      var pool = levelUnits().filter(function(u){ return !seance.plan.some(function(p){ return p.id === u.id; }); });
+      if(pool.length){ var u = pick(pool); seance.plan[seance.i] = { id:u.id, key:u.key, type:u.type, why:'' }; }
+    }
+    seanceSave();
+  }
+  function updateSeancePill(){
+    var p = document.getElementById('seance-pill'); if(!p) return;
+    var on = seanceActive() && seance && !seance.done;
+    p.hidden = !on; if(!on) return;
+    p.textContent = '📅 ' + Math.min(seance.i + 1, seance.plan.length) + ' / ' + seance.plan.length;
+    p.setAttribute('role', 'img'); p.setAttribute('aria-label', 'Séance du jour : question ' + Math.min(seance.i + 1, seance.plan.length) + ' sur ' + seance.plan.length);
+  }
+  function showSeanceResults(on){
+    document.getElementById('seance-results').hidden = !on;
+    document.getElementById('practice-exercise').hidden = on;
+  }
+  function seanceFinish(){
+    var good = seance.res.reduce(function(s, x){ return s + x; }, 0), n = seance.res.length, first = !seanceDoneToday();
+    seance.done = true;
+    if(first){ seanceInfo.doneDay = dayNumber(); addStar(SEANCE_BONUS); }
+    seanceSave();
+    document.getElementById('seance-title').textContent = good === n ? '🏆 Séance parfaite !' : '🎉 Séance terminée !';
+    document.getElementById('seance-score').textContent = good + ' bonne' + (good > 1 ? 's' : '') + ' réponse' + (good > 1 ? 's' : '') + ' sur ' + n + (first ? ' · +' + SEANCE_BONUS + ' ⭐ de bonus' : '');
+    var dots = document.getElementById('seance-dots'); dots.innerHTML = '';
+    seance.res.forEach(function(ok){ var s = document.createElement('span'); s.className = ok ? 'ok' : 'ko'; s.textContent = ok ? '✔' : '✘'; dots.appendChild(s); });
+    dots.setAttribute('aria-label', good + ' réussies, ' + (n - good) + ' à revoir');
+    var tomorrow = dayNumber() + 1, seen = {}, back = [];
+    seance.plan.forEach(function(it){ if(!seen[it.id] && memo[it.id] && memo[it.id].due === tomorrow){ seen[it.id] = 1; back.push(unitLabel(it)); } });
+    var p = document.getElementById('seance-next');
+    p.hidden = !back.length; p.textContent = '🔁 Demain, on reverra : ' + back.slice(0, 4).join(', ') + (back.length > 4 ? '…' : '') + '.';
+    showSeanceResults(true);
+    updateSeancePill();
+    playSound('good');
+    document.getElementById('seance-title').focus();
+  }
+  function unitLabel(u){ return progActivityLabel([0, 0, u.key, u.type || '']); }
+  document.getElementById('seance-free').addEventListener('click', function(){ practiceModeButton('free').click(); });
+  document.getElementById('seance-again').addEventListener('click', function(){ seance = null; nextPracticeQuestion(); });
+  // « Effacer ma progression » / « Effacer l'historique »
+  function seanceReset(){
+    memo = {}; retryQueue = []; seance = null; seanceInfo = { day:0, doneDay:0, focus:[] };
+    ['geo_memo','geo_seance'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    nivReset();
+    if(practiceMode === 'seance' && appMode === 'auto') nextPracticeQuestion();
+  }
+
+  // ---- 3) démarrage (dernier fichier chargé : tout le reste est prêt) ----
+  setAutoLevel();                                   // première question, chaque thème à son niveau
+  if(!seanceDoneToday()) practiceModeButton('seance').click();
 })();
 </script>
 <script>

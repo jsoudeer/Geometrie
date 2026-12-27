@@ -288,3 +288,23 @@
   /* Retour d'une réponse (voir makeQuestionFlow) : titre ✔/✘, puis détail, puis explication. */
   .feedback .fb-title{ font-weight:800; }
   .feedback > div:not(.fb-title):not(.explain-line){ font-weight:700; }
+
+  /* ---- Séance du jour (seance.js) et niveau par thème (niveaux.js) ---- */
+  .level-pill{ letter-spacing:1px; }
+  .seance-results{ text-align:center; padding:10px 0; }
+  .seance-results h3{ font-size:22px; margin:6px 0; outline:none; }
+  .seance-dots{ display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:10px 0; }
+  .seance-dots span{ width:25px; height:25px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#fff; }
+  .seance-dots .ok{ background:#196B3E; } .seance-dots .ko{ background:#B02A2A; }
+
+  /* ---- Lecture à voix haute (voix.js) ---- */
+  .coach-row.has-read{ position:relative; }
+  .coach-row.has-read .coach-bubble{ padding-right:50px; }
+  .read-btn{ width:36px; height:36px; padding:0; border-radius:50%; border:2px solid var(--border); background:var(--surface); font-size:17px; line-height:1; cursor:pointer; }
+  .coach-row .read-btn{ position:absolute; right:7px; top:50%; transform:translateY(-50%); }
+  .read-btn:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+  .read-btn.voix-on{ background:var(--accent2); }
+  .lesson-body > .read-btn{ float:right; margin:0 0 6px 8px; }
+  /* ---- Sauvegarde (sauvegarde.js) ---- */
+  .save-code{ width:100%; box-sizing:border-box; font:12px/1.3 monospace; border:2px solid var(--border); border-radius:10px; padding:6px; margin:4px 0 8px; background:var(--surface); color:var(--text); }
+  .save-error{ color:var(--bad); font-weight:800; }

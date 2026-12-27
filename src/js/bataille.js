@@ -5,16 +5,16 @@
      - quand A attaque B : B perd autant de points que A en a, et A perd
        autant de points que B en avait (les deux cartes s'abîment) ;
      - Archer : il attaque sans jamais perdre de points en retour ;
-     - Soutien : il ajoute +5 points à tous ses alliés (ceux déjà sur le
+     - Soutien : il ajoute +10 points à tous ses alliés (ceux déjà sur le
        terrain quand il arrive, puis chaque allié qui arrive ensuite tant
        qu'il est là) ; et, à la fin de chaque tour de son camp, il donne en plus
-       +2 points (BT_SUPPORT_TURN) à chacun de ses alliés présents ;
+       +4 points (BT_SUPPORT_TURN) à chacun de ses alliés présents ;
      - équipe = jusqu'à 3 classiques + 1 soutien + 1 archer (aucun rôle n'est
        obligatoire, il faut au moins 1 carte) ; l'équipe adverse a la même
        composition ; 3 cartes tirées au hasard sont posées sur le terrain, et une carte de la réserve entre
        dès qu'une carte est battue (à 0 point ou moins) ;
      - le camp qui n'a plus aucune carte (terrain + réserve) a perdu ;
-     - évolutions (boutique) : spritePts() ajoute 20 % des points de base par niveau ;
+     - évolutions (boutique) : spritePts() multiplie les points de base (×1,4 Évolué, ×2 Ultime) ;
      - COMPÉTENCES (competences.js) : un personnage rare ou de défi a une compétence dès le départ, un commun
        la gagne au niveau Ultime. Tous les 3 tours du joueur (2 pour une compétence au niveau Ultime), une de ses
        cartes « chargées » reçoit un déclencheur 🎁 (un seul à la fois, conservé tant qu'il n'est pas utilisé).
@@ -27,7 +27,7 @@
     support:{ label:'Soutien',   icon:'💖' },
     archer: { label:'Archer',    icon:'🏹' }
   };
-  var BT_FIELD_SIZE = 3, BT_SUPPORT_BONUS = 5, BT_SUPPORT_TURN = 2;
+  var BT_FIELD_SIZE = 3, BT_SUPPORT_BONUS = 10, BT_SUPPORT_TURN = 4;
   // Vitesse du déroulé (1 = lent, pour bien voir attaques et conséquences ; les tests l'accélèrent).
   var BT_SPEED = 1;
   function btT(ms){ return Math.round(ms * BT_SPEED); }
@@ -64,7 +64,7 @@
     ['cats','brainrot'].forEach(function(side){
       try{
         var raw = JSON.parse(localStorage.getItem('geo_bt_team_'+side) || 'null');
-        if(raw) BT_ROLE_ORDER.forEach(function(r){ if(Array.isArray(raw[r])) btSel[side][r] = raw[r].slice(0, 2); });   // recoupé aux places réelles dans renderBtSetup
+        if(raw) BT_ROLE_ORDER.forEach(function(r){ if(Array.isArray(raw[r])) btSel[side][r] = raw[r].slice(0, 3); });   // recoupé aux places réelles dans renderBtSetup
       }catch(e){}
     });
   })();
@@ -110,7 +110,7 @@
     var sk = skillFor(sprite, evo);
     card._pts.textContent = '❤️ ' + pts + ' points' + (sk ? ' · ' + sk.icon : '');
     card.setAttribute('aria-pressed', picked ? 'true' : 'false');
-    card.setAttribute('aria-label', sprite.name + ', ' + BT_ROLE_META[sprite.role].label + (evo ? ', ' + EVO_NAMES[evo] : '') + ', ' + pts + ' points' + (sk ? ', compétence ' + sk.name : '') + (picked ? ', choisi' : ''));
+    card.setAttribute('aria-label', sprite.name + ' ' + pts + ' points, ' + BT_ROLE_META[sprite.role].label + (evo ? ', ' + EVO_NAMES[evo] : '') + (sk ? ', compétence ' + sk.name : '') + (picked ? ', choisi' : ''));
   }
   // Clic sur un personnage : on le retire s'il est choisi ; sinon on l'ajoute,
   // et si la place est pleine, le PLUS ANCIEN choisi de ce rôle sort (ou, pour les places partagées soutien / archer,
@@ -196,7 +196,7 @@
     advEl.hidden = !adv;
     if(adv) advEl.textContent = btAdvLine(side, btAdv[side]);
     if(BT_DIFFS) document.getElementById('bt-diff-note').textContent = adv
-      ? 'Adversaires : ❤️ ' + btAdvTarget(btAdv[side]) + ' points (+3 à chaque victoire)' + (btAdvBoss(btAdv[side]) ? ' · 👑 combat de palier : adversaire redoutable' : '') + '. Ton équipe : ❤️ ' + total + ' points.'
+      ? 'Adversaires : ❤️ ' + btAdvTarget(btAdv[side]) + ' points (+' + BT_ADV_STEP + ' à chaque victoire)' + (btAdvBoss(btAdv[side]) ? ' · 👑 combat de palier : adversaire redoutable' : '') + '. Ton équipe : ❤️ ' + total + ' points.'
       : (ok ? 'Ton équipe : ❤️ ' + total + ' points. Adversaires : environ ❤️ ' + Math.round(total * BT_DIFFS[btDiff].factor) + ' points. ' + BT_AI_NOTES[btDiff]
             : 'Choisis au moins une carte pour voir les points de tes adversaires.');
     var n = btOwnedCount(side), size = btTeamSize(L);
@@ -272,9 +272,9 @@
   var btDiff = 1;
   try{ var savedDiff = parseInt(localStorage.getItem('geo_bt_diff'),10); if(savedDiff>=0 && savedDiff<BT_DIFFS.length) btDiff = savedDiff; }catch(e){}
   /* ---- Deux modes : Entraînement (difficulté réglable, ci-dessus) et Aventure : les adversaires valent
-     ❤️ 30 points au niveau 1, puis 3 de plus à chaque victoire (une défaite ne fait pas reculer).
+     ❤️ 60 points au niveau 1, puis 6 de plus à chaque victoire (une défaite ne fait pas reculer).
      Un niveau par clan ; tous les 10 niveaux, un nouveau palier (nom propre à chaque clan). ---- */
-  var BT_ADV_BASE = 30, BT_ADV_STEP = 3;
+  var BT_ADV_BASE = 60, BT_ADV_STEP = 6;
   var BT_TIERS = {
     cats:     ['Petit pompon','Patte de velours','Moustache courageuse','Cœur de héros','Étoile câline','Gardien arc-en-ciel','Chevalier des nuages','Champion kawaii','Légende étoilée','Mythe éternel'],
     brainrot: ['Petit bug','Glitch rigolo','Bizarro débutant','Chaos en herbe','Maestro du n\'importe quoi','Turbo brainrot','Méga mélange','Seigneur du chaos','Brainrot légendaire','Brainrot cosmique']
@@ -318,7 +318,7 @@
     cands.sort(function(a,b){ return a.gap - b.gap; });
     var best = cands[0].gap;
     var near = cands.filter(function(c){ return c.gap <= best; });    // ex æquo au plus près
-    if(near.length < 6) near = cands.slice(0, 6).filter(function(c){ return c.gap <= best + 1; });
+    if(near.length < 6) near = cands.slice(0, 6).filter(function(c){ return c.gap <= best + 2; });
     var units = pick_(near).team.map(function(sp){ return btMakeUnit(sp, false); });
     // Aventure : toujours ajusté à la cible. Entraînement : seulement si aucune équipe n'approche la cible à 5 % près
     // (ex. Brainrots communs très faibles en Facile : aucune équipe Kawaii n'est assez faible).
@@ -774,7 +774,7 @@
     var archer = a.sprite.role === 'archer';
     var kills = a.pts >= t.pts, dies = !archer && t.pts >= a.pts, r = Math.random();
     if(ai <= 0) return (kills ? 1 : 0) + r * 3;
-    var sc = (kills ? 4 : 0) + (dies ? -5 : 0) + (archer ? 1 : 0) + a.pts * 0.05 - t.pts * 0.1 + r;
+    var sc = (kills ? 4 : 0) + (dies ? -5 : 0) + (archer ? 1 : 0) + a.pts * 0.025 - t.pts * 0.05 + r;
     if(ai >= 2){
       var prio = t.sprite.role === 'support' ? 3 : t.sprite.role === 'archer' ? 2 : 0;
       sc += prio + (kills ? prio * 0.7 : 0) + (dies ? -2 : 0) + (archer ? 1.5 : 0) - r * 0.8;

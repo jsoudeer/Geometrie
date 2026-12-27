@@ -101,8 +101,8 @@
   function newQCM(){
     m4Current = genQuestion();
     document.getElementById('practice-family-tag').textContent = m4Current.tag;
-    document.getElementById('m4-question').textContent = m4Current.question;
-    document.getElementById('m4-sub').textContent = m4Current.sub;
+    document.getElementById('m4-question').textContent = milliers(m4Current.question);
+    document.getElementById('m4-sub').textContent = milliers(m4Current.sub);
     m4Current.draw();
     setCoachReaction('neutral');
     var wrap = document.getElementById('m4-choices');
@@ -124,7 +124,7 @@
         c.draw(csvg);
       } else {
         // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
-        b.textContent = /^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1);
+        b.textContent = milliers(/^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
       }
       b.addEventListener('click', function(){ checkQCM(c, b); });
       wrap.appendChild(b);
@@ -157,7 +157,7 @@
      dans #practice-exercise ; génération, correction et dessin restent dans
      le thème qui l'a déclarée. L'orchestrateur ne nomme aucune activité. */
   var globalLevel = 0;
-  var practiceMode = 'free'; // 'free' (Aléatoire) | 'review' (Révision) | 'countdown' (Chronométré)  (utilisé seulement en mode 'auto')
+  var practiceMode = 'free'; // 'seance' (Séance du jour, seance.js) | 'free' (Aléatoire) | 'review' (Révision) | 'countdown' (Chronométré)  (utilisé seulement en mode 'auto')
   var appMode = 'auto'; // 'auto' (Facile/Moyen/Difficile) | 'manual' (activité choisie à la main)
   var manualFamily = null;
   var currentFamily = null;
@@ -237,7 +237,7 @@
       b.className = 'aconf-level-btn' + (levels.indexOf(idx)!==-1 ? ' active' : '');
       b.textContent = short;
       b.title = LEVEL_NAMES[idx];
-      b.setAttribute('aria-label', LEVEL_NAMES[idx]);
+      b.setAttribute('aria-label', short + ' (' + LEVEL_NAMES[idx] + ')');   // le nom accessible contient le texte visible
       b.addEventListener('click', function(){ toggleAconfLevel(def, cfg, idx); });
       toggles.appendChild(b);
     });
@@ -361,14 +361,8 @@
   // Les « unités » du tirage : une par ACTIVITÉ (un écran propre = une unité ; le Quizz en compte une par type de quiz).
   // Chaque activité pèse donc pareil, quel que soit l'écran qui la porte. En Chronométré : seulement les activités chronométrées.
   function drawUnits(){
-    var units = [];
-    FAMILIES.forEach(function(f){
-      if(!familyAvailable(f, globalLevel)) return;
-      if(practiceMode==='countdown' && !f.timed) return;
-      if(f.key==='qcm') M4_LEVELS[globalLevel].types.forEach(function(t){ units.push({ key:'qcm', type:t, id:'qcm|' + t }); });
-      else units.push({ key:f.key, type:null, id:f.key });
-    });
-    return units;
+    var units = levelUnits();   // niveaux.js : chaque activité à son niveau
+    return practiceMode==='countdown' ? units.filter(function(u){ return familyDef(u.key).timed; }) : units;
   }
   function showFamily(key){
     currentFamily = key;
@@ -438,18 +432,23 @@
     var focus = challengeFocusActive() ? progWeakPick() : null;     // {key, type} ou null : activité à travailler (séries)
     var review = null;                                               // unité imposée : {key, type, why} (Révision ou « un peu de tout » du mode Manuel)
     var reviewing = (appMode==='auto' && practiceMode==='review');
+    var lesson = seanceActive() ? seancePick() : null;               // question prévue par la séance du jour
+    if(seanceActive() && !lesson) return;                            // séance finie : son bilan est affiché
+    if(lesson) lesson = seanceFix(lesson);
     var mixing = (appMode==='manual' && manualMix);
     // mode Aléatoire : de temps en temps, une activité nouvelle, peu pratiquée ou ratée (voir progNudgePick)
     var nudge = (!focus && appMode==='auto' && practiceMode==='free' && !countdownRunning) ? progNudgePick() : null;
     for(var tries=0; tries<15; tries++){
       lastFamily = prevShown;   // on évite la famille réellement affichée, pas un essai rejeté
-      if(reviewing) review = progReviewPick();
+      if(lesson) review = lesson;
+      else if(reviewing) review = progReviewPick();
       else if(mixing) review = manualMixPick();
       else review = (nudge && tries===0) ? nudge : null;
       var drawn = (focus || review || (appMode==='manual' && manualFamily)) ? null : pickUnitFresh();
       var key = focus ? focus.key : (review ? review.key : (drawn ? drawn.key : manualFamily));
       forcedQcmType = focus ? (focus.type || null) : ((review && review.type) ? review.type : (drawn ? drawn.type : null));
       lastFamily = key;
+      if(appMode==='auto') globalLevel = levelFor({ key:key, type:forcedQcmType });   // le niveau de CE thème
       if(review) lastUnitId = review.type ? 'qcm|' + review.type : review.key;   // le tirage normal ne répète pas l'activité qui vient de sortir
       // d'abord on retente dans la même famille (elle garde son tour), puis on en change
       var fresh = false;
@@ -461,7 +460,10 @@
       if(fresh) break;
     }
     forcedQcmType = null;
-    if(review && review.why){
+    if(review && review.why && lesson){
+      // séance : une petite icône suffit (la ligne tient sur un téléphone étroit)
+      document.getElementById('practice-family-tag').textContent += { 'raté':' · 🔁', 'suivi':' · 🎯', 'nouveau':' · ✨' }[review.why] || '';
+    } else if(review && review.why){
       document.getElementById('practice-family-tag').textContent += review.why==='raté' ? ' · 🔁 à revoir' : review.why==='peu fait' ? ' · 🌱 peu pratiqué' : ' · ✨ pas encore fait';
     }
     if(focus){
@@ -471,18 +473,23 @@
     seenSigs.push(sig);
     if(seenSigs.length > SEEN_MAX) seenSigs.shift();
     updateLessonButtons();
+    updateLevelPill(); updateSeancePill();
+    voixNouvelleQuestion();
   }
-  function setGlobalLevel(idx){
+  // Menu Facile / Moyen / Difficile : le même niveau pour tous les thèmes.
+  function setGlobalLevel(idx){ levelMode = 'fixed'; globalLevel = idx; levelChanged(); }
+  // Menu « À mon niveau » (par défaut) : un niveau par thème (niveaux.js).
+  function setAutoLevel(){ levelMode = 'auto'; levelChanged(); }
+  function levelChanged(){
     pendingAdvance = null;
     resetSeenQuestions();
-    globalLevel = idx;
     resetFreeStreak();
     if(appMode!=='auto') return;
     if(practiceMode!=='countdown'){
       nextPracticeQuestion();
     } else if(countdownRunning){
       endCountdown(); // le niveau a changé en pleine partie : on clôt la manche en cours
-    }
+    } else { showChronoLevel(); levelBeforeChrono = globalLevel; }
   }
   function setAppMode(mode){
     pendingAdvance = null;
@@ -522,8 +529,7 @@
   // joué : 20 bonnes réponses d'affilée débloquent le personnage du défi Facile, 25 celui du
   // Moyen, 30 celui du Difficile (STREAK_GOALS, voir CHALLENGES / completeChallenge).
   var freeStreak = 0;
-  var levelStreak = 0;      // bonnes réponses d'affilée dans le niveau en cours (avancement automatique)
-  function resetFreeStreak(){ freeStreak = 0; levelStreak = 0; updateStreakPill(); }
+  function resetFreeStreak(){ freeStreak = 0; updateStreakPill(); }
   function nextStreakGoal(){
     for(var i=0;i<STREAK_GOALS.length;i++){ if(STREAK_GOALS[i] > freeStreak && !isChallengeDone(12 + i)) return STREAK_GOALS[i]; }
     return 0;
@@ -551,9 +557,11 @@
   }
   function onPracticeAnswered(correct){
     progRecord(correct);   // historique de progression (progression.js)
+    memoRecord(correct);   // à revoir demain, puis dans 3, 7 et 15 jours (seance.js)
+    nivRecord(correct);    // le niveau du thème monte ou descend (niveaux.js)
+    seanceRecord(correct);
     if(appMode==='auto' && practiceMode==='free'){
-      if(correct){ freeStreak++; levelStreak++; }
-      else { freeStreak = 0; levelStreak = 0; }
+      if(correct) freeStreak++; else freeStreak = 0;
       var goalIdx = correct ? STREAK_GOALS.indexOf(freeStreak) : -1;
       if(goalIdx !== -1){
         // palier atteint : 20 → défi Facile, 25 → Moyen, 30 → Difficile (quel que soit le niveau joué)
@@ -561,23 +569,6 @@
         if(fresh.length) showUnlockAnnouncement(fresh, 'Série de ' + freeStreak + ' sans faute !');
       }
       updateStreakPill();
-      // Avancement automatique en mode Aléatoire : après X bonnes réponses d'affilée DANS CE NIVEAU, niveau supérieur.
-      // La série sans faute (freeStreak) continue, elle, à travers les niveaux.
-      if(correct && levelStreak >= autoAdvanceThreshold && globalLevel < 2 && !countdownRunning){
-        var fromLevel = globalLevel;
-        pendingAdvance = function(){
-          if(appMode!=='auto' || practiceMode!=='free' || globalLevel!==fromLevel) return false;
-          var tabName = ['facile','moyen','difficile'][fromLevel+1];
-          var tabBtn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
-          if(!tabBtn) return false;
-          var keepStreak = freeStreak;
-          tabBtn.click();                                     // change de niveau ET tire la question (remet les séries à zéro...)
-          freeStreak = keepStreak;                            // ...sauf la série sans faute
-          updateStreakPill();
-          showAutoAdvanceToast(LEVEL_NAMES[fromLevel+1]);
-          return true;
-        };
-      }
     }
     if(appMode==='manual' && manualFamily){
       if(!correct){
@@ -696,8 +687,7 @@
         closeInfoDialog();
         countdownPaused = false;
         if(reached){ endCountdown(); return; }
-        var firstBtn = document.querySelector('#practice-mode .level-btn');
-        if(firstBtn) firstBtn.click();    // = repasser sur « Aléatoire » (arrête le chrono et réaffiche l'interface)
+        practiceModeButton('free').click();    // = repasser sur « Aléatoire » (arrête le chrono et réaffiche l'interface)
       });
       row.appendChild(go); row.appendChild(stop);
       body.appendChild(row);
@@ -732,8 +722,20 @@
     updateStreakPill();
   }
 
-  buildLevelRow(document.getElementById('practice-mode'), ['Aléatoire','Révision','Chronométré'], 0, function(idx){
-    practiceMode = ['free','review','countdown'][idx];
+  var PRACTICE_MODES = ['seance','free','review','countdown'];
+  function practiceModeButton(mode){ return document.querySelectorAll('#practice-mode .level-btn')[PRACTICE_MODES.indexOf(mode)]; }
+  // Niveau du chrono : le même pour toute la manche (les objectifs des défis en dépendent). Proposé d'office : le niveau
+  // choisi dans le menu, ou en « À mon niveau » celui du milieu parmi les thèmes.
+  var levelBeforeChrono = 0;
+  function showChronoLevel(){
+    if(levelMode==='auto'){ var l = DOMAINS.map(function(d){ return domLevel(d.id); }).sort(); globalLevel = l[Math.floor(l.length / 2)]; }
+    buildLevelRow(document.getElementById('countdown-level-row'), LEVEL_NAMES, globalLevel, function(i){ globalLevel = i; });
+  }
+  buildLevelRow(document.getElementById('practice-mode'), ['Séance','Aléatoire','Révision','Chrono'], 1, function(idx){
+    if(practiceMode==='countdown' && levelMode==='fixed') globalLevel = levelBeforeChrono;
+    practiceMode = PRACTICE_MODES[idx];
+    levelBeforeChrono = globalLevel;
+    document.getElementById('seance-results').hidden = true;
     resetFreeStreak();
     clearInterval(countdownInterval);
     countdownRunning = false;
@@ -747,6 +749,7 @@
     } else {
       document.getElementById('practice-exercise').hidden = true;
       document.getElementById('countdown-setup').hidden = false;
+      showChronoLevel();
     }
   });
   var COUNTDOWN_DURATIONS = [60,120,180,300];
@@ -852,5 +855,4 @@
   );
   tileRow(document.getElementById('manual-domain-row'), 3, MANUAL_DOMAINS.map(function(d){ return d.icon; }));
 
-  setGlobalLevel(0); // charge la toute première question, niveau Facile
 

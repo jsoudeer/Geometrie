@@ -4,8 +4,8 @@ const { withPage, SHOTS } = require('./lib');
 withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, async (page) => {
   const ev = c => page.evaluate(x => window.__t.__eval(x), c);
   let bad = 0; const chk = (ok, msg) => { console.log(ok ? '  ok' : '  ✘', msg); if (!ok) bad++; };
-  // ---------- 1) la série continue pendant la montée de niveau automatique ----------
-  await ev(`autoAdvanceThreshold=5; setAppMode('auto'); setGlobalLevel(0); resetFreeStreak();`);
+  // ---------- 1) la série continue quand le niveau change d'un thème à l'autre ----------
+  await ev(`setAppMode('auto'); domLevel('calcul'); DOMAINS.forEach(function(d, i){ domLevels[d.id].lv = i % 3; }); setAutoLevel(); resetFreeStreak();`);
   const levels = [];
   let at20 = null;
   for (let i = 0; i < 30; i++) {
@@ -15,7 +15,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     if (i === 19) at20 = JSON.parse(await ev(`JSON.stringify([12,13,14].map(function(k){ return isChallengeDone(k); }))`));
   }
   console.log('niveaux :', levels.join(''));
-  chk(levels[4] === 0 && levels[5] === 1 && levels[9] === 1 && levels[10] === 2 && levels[29] === 2, 'montée automatique Facile → Moyen → Difficile (à la question suivante la 5e bonne réponse)');
+  chk(new Set(levels).size === 3, 'niveaux différents d\'une question à l\'autre (un par thème)');
   const done = JSON.parse(await ev(`JSON.stringify([12,13,14].map(function(k){ return isChallengeDone(k); }))`));
   chk(JSON.stringify(at20) === '[true,false,false]', 'à 20 (malgré les montées de niveau) : seul le défi Facile est débloqué : ' + JSON.stringify(at20));
   chk(done.every(Boolean), 'à 30 : les trois défis sont débloqués : ' + JSON.stringify(done));

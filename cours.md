@@ -11,13 +11,45 @@ Au lancement : une carte « 🎓 Maths · CE1 » avec le duo Kawaii VS Brainrot 
 
 ---
 
-## 1. Les trois façons de jouer
+## 1. Les façons de jouer
+
+**Au lancement, la 📅 Séance du jour s'ouvre toute seule** si elle n'est pas encore faite ; ensuite le jeu s'ouvre en Aléatoire. L'écran a quatre boutons : **Séance · Aléatoire · Révision · Chrono** ; le mode Manuel est dans le menu (la mascotte en haut à gauche).
+
+### 📅 La Séance du jour (10 questions)
+Une séance courte, choisie pour **apprendre** :
+
+| Ce qui est posé | Combien | Repère |
+|---|---|---|
+| **Notions suivies** : les deux moins réussies, reprises chaque jour jusqu'à être acquises (4 bonnes réponses sur les 5 dernières) ou pendant 5 séances au plus | 2 notions, 2 fois chacune | 🎯 |
+| **À revoir** : ce qui a été raté un autre jour | 3 au plus | 🔁 |
+| **Nouveauté** : une activité jamais faite | 1 | ✨ |
+| **Pour la confiance** : des activités bien réussies, au début et à la fin | le reste | |
+
+- Une question **ratée** revient **3 ou 4 questions plus loin**, une seule fois ; 2 reprises au plus par séance.
+- À la fin : le bilan, ce que l'on reverra demain, et **+5 ⭐** pour la première séance du jour. On peut en refaire une (sans bonus) ou continuer en Aléatoire.
+- Une séance commencée reprend où elle en était si on ferme le jeu, jusqu'à la fin de la journée.
+
+### 🔁 La mémoire des erreurs (tous les modes)
+Une activité ratée revient **le lendemain** ; réussie, elle revient **3 jours**, puis **7**, puis **15 jours** plus tard ; réussie à chaque fois, elle est acquise. Ratée à nouveau, on repart au lendemain.
+
+### 🌟 « À mon niveau » : un niveau par thème (menu, choisi par défaut)
+Chacun des 9 thèmes a **son** niveau : on peut être en Difficile en Calcul et en Facile en Mesures. Le niveau est gardé d'un jour à l'autre et s'affiche au-dessus de la question : ●○○ Facile, ●●○ Moyen, ●●● Difficile.
+- Il **monte** après **4 bonnes réponses d'affilée** dans le thème.
+- Il **descend** quand **3 des 5 dernières** réponses du thème sont fausses.
+- Le changement se fait à la question suivante, avec un petit message.
+- Choisir **Facile, Moyen ou Difficile** dans le menu met le même niveau partout, et rien ne bouge alors tout seul.
+
+### 🔊 Écouter la question
+Le bouton 🔊, dans la bulle de la question, la lit à voix haute avec les réponses ; il y en a un aussi dans les leçons. Réglages → « Lecture de la question à voix haute » : **Quand je touche 🔊** ou **Automatique**. Après la réponse, il lit l'explication. La voix est celle de l'appareil : s'il n'a pas de voix française, un message propose d'en ajouter une dans ses réglages.
+
+### Tous les modes
 
 | Mode | Comment | Ce qui est proposé |
 |---|---|---|
-| **Aléatoire** (onglets Facile / Moyen / Difficile) | Une activité tirée au hasard à chaque question | Les 6 familles ci-dessous |
+| **Séance** (au lancement) | 10 questions choisies : notions suivies, à revoir, nouveauté, réussies | Toutes les activités |
+| **Aléatoire** | Une activité tirée au hasard à chaque question | Toutes les activités (70) |
 | **Révision** (à côté d'Aléatoire) | Le jeu repose surtout les exercices ratés, avec aussi des exercices jamais faits | Mêmes activités ; étiquette « 🔁 à revoir », « 🌱 peu pratiqué » ou « ✨ pas encore fait » |
-| **Chronométré** (1, 2, 3 ou 5 min) | Un maximum de bonnes réponses avant la fin du temps | Seulement Mesurer, Quizz et Lire l'heure (réponse en un geste) |
+| **Chrono** (1, 2, 3 ou 5 min) | On choisit la **durée** et le **niveau** (Facile, Moyen ou Difficile), puis un maximum de bonnes réponses avant la fin du temps | Seulement Mesurer, Estimer, Quizz et Lire l'heure (réponse en un geste) |
 | **Manuel** | On choisit un **thème** (grille de tuiles) (🔷 Formes & angles, 🦋 Symétrie, 🧭 Repérage, 🧊 Solides & patrons, 🕒 Heure & calendrier, 📏 Mesures, 🔢 Nombres & fractions, ➕ Calcul & problèmes, 🧩 Logique & énigmes), puis une activité de ce thème ou « 🎲 Un peu de tout » (mélange des activités du thème), puis un niveau : **aucun niveau n'est choisi d'office et aucune épreuve n'apparaît** tant qu'on n'a pas touché Facile, Moyen ou Difficile ; ce toucher affiche l'épreuve et replie la liste des activités (bouton « Afficher / Masquer les activités », plus de minuterie) | Toutes les familles |
 
 En chronométré, à la fin : +1 ⭐ pour 2 bonnes réponses (au moins 1 ⭐).
@@ -30,7 +62,7 @@ En chronométré, à la fin : +1 ⭐ pour 2 bonnes réponses (au moins 1 ⭐).
 
 ---
 
-## 2. Les 9 familles d'activités
+## 2. Les activités
 
 ### 📏 Mesurer
 Lire la longueur d'un trait sur une règle graduée (4 choix). Le 0 est toujours visible.
@@ -86,7 +118,7 @@ Après la réponse, le patron se plie **lentement, une face après l'autre** (fa
 
 *Explication :* elle est écrite à partir du pliage réellement calculé (par exemple « une face se pose sur une autre (en trop) et il reste un trou »). La bonne réponse elle-même se déduit du calcul : un patron ajouté ne peut pas être mal étiqueté. Le dessin est fixe pour un patron donné ; seul le choix du patron est tiré au hasard.
 
-### 🧠 Quizz (47 types de questions)
+### 🧠 Quizz (59 types de questions)
 Les types sont rangés dans les **mêmes 9 thèmes** que les autres activités (un seul découpage pour tout le jeu : mode Manuel, réglages, progression) : par exemple le thème 📏 Mesures réunit Mesurer, Estimer une longueur, Unités de longueur et Périmètre. Dans « Activités & difficulté » chaque thème est repliable.
 
 Les questions « (visuel) » proposent des **réponses dessinées** (petits schémas à toucher) au lieu de mots.
@@ -183,16 +215,16 @@ Trois activités interactives, sans chronomètre. On touche les cases ou les par
 
 ## 3. Les personnages, la boutique et la bataille
 
-**Accès** : le menu ☰ ne contient plus que Facile, Moyen, Difficile et Manuel. La **Boutique** s'ouvre en touchant le **compteur d'étoiles** ⭐ (en haut à droite), la **Bataille** avec l'icône ⚔️ à sa droite ; on ferme en retouchant le bouton ou avec « ↩️ Retour aux exercices » (retour au dernier niveau joué).
+**Accès** : le menu (la mascotte, en haut à gauche) contient « À mon niveau », Facile, Moyen, Difficile et Manuel. La **Boutique** s'ouvre en touchant le **compteur d'étoiles** ⭐ (en haut à droite), la **Bataille** avec l'icône ⚔️ à sa droite ; on ferme en retouchant le bouton ou avec « ↩️ Retour aux exercices ».
 
 ### Boutique
 Chaque clan (Team Kawaii / Brainrot) a **35 personnages** : **un seul offert** (le premier : Lavandou / Baguetto Montone), 34 à obtenir (19 à acheter, 15 par défis). La boutique affiche le clan actif (bouton à gauche des ⭐).
 
 | Rareté | Qui ? | Points de base | Prix |
 |---|---|---|---|
-| Commun | Pinceau (Team Kawaii) et les 13 Brainrots de Ranocchio Telefonino à Colibrì Girasole | 5 à 7 ❤️ | 10 ⭐ |
-| Rare | tous les autres personnages à acheter | 9 à 11 ❤️ | 20 ⭐ |
-| **Défi** | Ne s'achète pas : se débloque par un défi | 8 à 17 ❤️ | — |
+| Commun | Pinceau (Team Kawaii) et les 13 Brainrots de Ranocchio Telefonino à Colibrì Girasole | 10 à 14 ❤️ | 10 ⭐ |
+| Rare | tous les autres personnages à acheter | 18 à 22 ❤️ | 20 ⭐ |
+| **Défi** | Ne s'achète pas : se débloque par un défi | 20 à 34 ❤️ | — |
 
 La rareté est fixée personnage par personnage (tous sont maintenant illustrés). Un commun a moins de points qu'un rare et coûte deux fois moins cher : c'est ce qui équilibre le jeu.
 
@@ -208,19 +240,20 @@ Chaque personnage a **une compétence** (attribuée une fois pour toutes, 7 pers
 
 ### Évolutions
 Chaque personnage possédé peut **évoluer deux fois** (bouton « ⬆ Évolué / Ultime » sur sa carte, dans la Boutique) : niveau 0 *De base*, 1 *Évolué*, 2 *Ultime*.
-- **Cérémonie** : à chaque évolution, un écran spécial : le personnage se charge (il tremble, des lumières convergent, un son qui monte), puis **flash**, **ondes de choc** (3 au niveau Ultime, avec secousse de l'écran), explosion de particules, étoiles ★ qui apparaissent une à une avec leur « ding », et les points qui montent (❤️ 8 → 10). Un toucher passe directement à la fin. Le son change selon le clan, et la fanfare est plus grande au niveau Ultime.
+- **Cérémonie** : à chaque évolution, un écran spécial : le personnage se charge (il tremble, des lumières convergent, un son qui monte), puis **flash**, **ondes de choc** (3 au niveau Ultime, avec secousse de l'écran), explosion de particules, étoiles ★ qui apparaissent une à une avec leur « ding », et les points qui montent (❤️ 20 → 28). Un toucher passe directement à la fin. Le son change selon le clan, et la fanfare est plus grande au niveau Ultime.
 - **Admirer** : le bouton 🔍 d'une carte (ou un toucher sur la carte, ou sur la mascotte du clan en haut de la Boutique) ouvre le personnage en grand, en pied. On le **fait tourner du doigt** (effet de profondeur : fond, ombre au sol et particules bougent à des vitesses différentes), un toucher le fait sauter dans une pluie d'étincelles ; ◀ ▶ (ou les flèches du clavier) passent aux autres personnages possédés. Plus il a évolué, plus la scène est riche : particules, halo, rayons, et un anneau d'étoiles qui tourne autour du personnage Ultime.
 - **Images d'évolution** : les 12 premiers chats ont une **nouvelle image** quand ils sont *Évolués* (fond de flammes, d'eau, d'étincelles…) : elle remplace le cadre et les étincelles, seule l'étoile ★ reste. *Ultime* garde pour l'instant l'image Évolué, avec l'effet doré.
 - **Choisir le niveau et la mascotte** : dans *Admirer*, des boutons *De base / ★ Évolué / ★★ Ultime* (les niveaux déjà atteints) changent l'image montrée ; **« ☆ Choisir comme mascotte »** fait de ce personnage la mascotte du clan **avec ce niveau-là** (en haut à gauche et en bas de l'écran). Choisir le niveau le plus haut : la mascotte suivra les évolutions suivantes.
 - **Prix** : le même que son achat (10 ⭐ un commun, 20 ⭐ un rare ; 12 ⭐ pour un personnage de défi, qui est gratuit).
-- **Puissance** : chaque niveau ajoute **20 % des points de base** (au moins +2) : environ ×1,2 puis ×1,4, et elle améliore la compétence (voir plus haut). Le total des deux évolutions coûte donc deux fois le prix d'achat : tout acheter et tout faire évoluer vaut environ 900 ⭐ par clan (300 ⭐ rien que pour les achats, un peu moins chez les Brainrot qui ont plus de communs ; les évolutions des personnages de défi, à 12 ⭐, s'y ajoutent) (plusieurs semaines de jeu).
+- **Puissance** : *Évolué* = points de base **× 1,4**, *Ultime* = points de base **× 2** (un rare : 20 → 28 → 40), et la compétence s'améliore (voir plus haut). Un commun Ultime (20 à 28) dépasse un rare de base.
+- **Prix** : *Évolué* coûte le prix d'achat (10 ou 20 ⭐ ; 12 ⭐ pour un personnage de défi), *Ultime* **le double** (20, 40 ou 24 ⭐). Le bouton dit ce que l'on gagne : « ⬆ Évolué · 20 ⭐ (❤️ 20 → 28) ». Tout acheter et tout faire évoluer demande environ 1 600 ⭐ (Brainrots) à 2 100 ⭐ (Team Kawaii) : c'est un objectif pour plusieurs mois.
 - **Visuel** (sur toutes les cartes et images) : niveau 1 = cadre coloré lumineux + ★ + 4 particules qui montent + halo lumineux derrière le personnage ; niveau 2 = double cadre doré (chats) ou magenta/vert (brainrots) qui pulse, ★★, 7 particules, halo avec rayons qui tournent, personnage un peu plus grand (effet « glitch » chez les brainrots). Chats : rose puis or ; Brainrots : vert néon puis magenta.
 - Les adversaires ne sont jamais évolués (leur total de points suit celui de ton équipe, évolutions comprises).
 - « Effacer ma progression » efface aussi les évolutions.
 
 ### Rôles (une seule caractéristique : les points ❤️, qui sont l'attaque **et** l'énergie)
 - ⚔️ **Classique** : attaque normale.
-- 💖 **Soutien** : donne +5 points à tous ses alliés quand il arrive sur le terrain, puis **+2 points à chaque allié à la fin de chaque tour** de son camp (tant qu'il est là).
+- 💖 **Soutien** : donne **+10 points** à tous ses alliés quand il arrive sur le terrain, puis **+4 points à chaque allié à la fin de chaque tour** de son camp (tant qu'il est là).
 - 🏹 **Archer** : attaque sans jamais perdre de points en retour.
 
 ### Bataille
@@ -230,9 +263,9 @@ Chaque personnage possédé peut **évoluer deux fois** (bouton « ⬆ Évolué 
 
 **Deux modes de combat** (choisis en haut de l'écran Bataille, mémorisés) :
 - **🎯 Entraînement** : le total des points ❤️ de l'équipe adverse vaut celui de la tienne en **Normal**, **20 % de moins en Facile**, **20 % de plus en Difficile**. La difficulté règle aussi **la façon de jouer de l'adversaire** : en Facile il joue presque au hasard ; en Normal il **achève** une carte quand il peut et **évite de perdre** son attaquant ; en Difficile il vise en plus **d'abord tes soutiens, puis tes archers**, et attaque sans risque avec ses archers (même composition que ton équipe, tirée au plus près de la cible ; si aucune équipe n'en approche à 5 % près, les points adverses sont ajustés).
-- **🗺️ Aventure** : un niveau par clan. Au niveau 1, les adversaires valent **❤️ 30 points** ; chaque **victoire** fait passer au niveau suivant, avec **3 points de plus** (une défaite ne fait pas reculer). L'adversaire joue en **Normal**, sauf aux **combats de palier** (niveaux 10, 20, 30… marqués 👑) où il joue en **Difficile**. Pour aller loin, il faut améliorer son équipe (boutique, évolutions). Le niveau est affiché avant et pendant le combat, avec le nom du **palier** (un nouveau tous les 10 niveaux) : Team Kawaii — Petit pompon, Patte de velours, Moustache courageuse, Cœur de héros, Étoile câline, Gardien arc-en-ciel, Chevalier des nuages, Champion kawaii, Légende étoilée, Mythe éternel ; Brainrots — Petit bug, Glitch rigolo, Bizarro débutant, Chaos en herbe, Maestro du n'importe quoi, Turbo brainrot, Méga mélange, Seigneur du chaos, Brainrot légendaire, Brainrot cosmique. « Effacer ma progression » remet l'aventure au niveau 1.
+- **🗺️ Aventure** : un niveau par clan. Au niveau 1, les adversaires valent **❤️ 60 points** ; chaque **victoire** fait passer au niveau suivant, avec **6 points de plus** (une défaite ne fait pas reculer). L'adversaire joue en **Normal**, sauf aux **combats de palier** (niveaux 10, 20, 30… marqués 👑) où il joue en **Difficile**. Pour aller loin, il faut améliorer son équipe (boutique, évolutions). Le niveau est affiché avant et pendant le combat, avec le nom du **palier** (un nouveau tous les 10 niveaux) : Team Kawaii — Petit pompon, Patte de velours, Moustache courageuse, Cœur de héros, Étoile câline, Gardien arc-en-ciel, Chevalier des nuages, Champion kawaii, Légende étoilée, Mythe éternel ; Brainrots — Petit bug, Glitch rigolo, Bizarro débutant, Chaos en herbe, Maestro du n'importe quoi, Turbo brainrot, Méga mélange, Seigneur du chaos, Brainrot légendaire, Brainrot cosmique. « Effacer ma progression » remet l'aventure au niveau 1.
 
-**Places dans l'équipe** (par clan, selon les personnages débloqués de ce clan) : moins de 10 → **5 cartes** (3 classiques, 1 soutien, 1 archer) ; **10 ou plus → 6 cartes** (3 classiques + 3 soutiens ou archers, 2 du même rôle au plus) ; **20 ou plus → 7 cartes** (3 classiques, 2 soutiens, 2 archers). L'adversaire a la même composition. Avec deux soutiens sur le terrain, **les deux soignent** à chaque tour (+2 chacun à chaque allié ; un soutien est soigné par l'autre, pas par lui-même).
+**Places dans l'équipe** (par clan, selon les personnages débloqués de ce clan) : moins de 10 → **5 cartes** (3 classiques, 1 soutien, 1 archer) ; **10 ou plus → 6 cartes** (3 classiques + 3 soutiens ou archers, 2 du même rôle au plus) ; **20 ou plus → 7 cartes** (3 classiques, 2 soutiens, 2 archers). L'adversaire a la même composition. Avec deux soutiens sur le terrain, **les deux soignent** à chaque tour (+4 chacun à chaque allié ; un soutien est soigné par l'autre, pas par lui-même).
 
 **Fin de partie** : « ↩️ Abandonner » disparaît ; **« Nouvelle partie ↻ »** demande si l'on **garde la même équipe** (le combat repart tout de suite) ou si l'on en change ; **« ↩️ Arrêter »**, à côté, ramène aux exercices.
 
@@ -252,11 +285,12 @@ Chaque personnage possédé peut **évoluer deux fois** (bouton « ⬆ Évolué 
 
 ## 4. Réglages utiles
 - **Effets** : Normal, ou Mode Overload (gros sons et effets).
-- **Avancement automatique (mode Manuel)** : passe au niveau suivant après 5 bonnes réponses d'affilée.
+- **Lecture à voix haute** : quand on touche 🔊, ou automatique à chaque question.
 - **Affichage des personnages en Bataille** : tête ou plein pied.
 - **Configurer les activités** : chaque type de Quizz et chaque patron peut être ajouté ou retiré d'un niveau.
-- **Avancement automatique** : après **5 bonnes réponses d'affilée**, on passe au niveau supérieur, en mode **Manuel** comme en mode **Aléatoire** (jamais en Chronométré) ; le changement a lieu à la question suivante, jamais sous les doigts de l'enfant. La série sans faute continue d'un niveau à l'autre.
-- **Effacer ma progression** : remet les étoiles à zéro et fait perdre tous les personnages débloqués **sauf le premier de chaque clan**, qui redevient la mascotte (en deux étapes). Il faut ensuite en débloquer d'autres (avec le bouton « +50 ⭐ » par exemple) pour pouvoir lancer une bataille.
+- **Avancement automatique (mode Manuel)** : après **5 bonnes réponses d'affilée**, on passe au niveau supérieur, à la question suivante. Ailleurs, c'est « À mon niveau » qui règle le niveau, thème par thème.
+- **💾 Sauvegarder ou restaurer** : enregistre dans un fichier (ou copie sous forme de code) les étoiles, les personnages, la progression et les réglages, pour changer d'appareil ou ne rien perdre. Restaurer montre d'abord ce que contient la copie et demande l'accord ; on peut annuler juste après.
+- **Effacer ma progression** : remet les étoiles à zéro et fait perdre tous les personnages débloqués **sauf le premier de chaque clan**, qui redevient la mascotte (en deux étapes). Les niveaux par thème, la séance et la liste « à revoir » repartent aussi de zéro. Il faut ensuite en débloquer d'autres (avec le bouton « +50 ⭐ » par exemple) pour pouvoir lancer une bataille.
 
 ## 5. Un clan = sa propre progression
 - **Une mascotte par clan** : en changeant de clan on retrouve la mascotte de l'autre clan.
@@ -267,16 +301,16 @@ Chaque personnage possédé peut **évoluer deux fois** (bouton « ⬆ Évolué 
 
 ## Répartition des questions (tirage sans remise)
 **Priorité activité par activité** : pour chaque activité (une famille, ou une sorte de question du quiz) au niveau en cours, le jeu regarde ses 10 dernières réponses. Une activité **ratée** pèse lourd, une activité **jamais faite** ou **peu pratiquée** (moins de 5 réponses) aussi, une activité toujours réussie très peu (mais elle reste possible).
-- **Révision** : toutes les questions sont choisies ainsi (9 fois sur 10 parmi les activités à travailler) ; une seule sorte de quiz ratée suffit à faire revenir le quiz. Jamais deux fois de suite le même écran. La révision ne compte ni pour la série sans faute ni pour la montée de niveau automatique.
-- **Aléatoire** : à partir de 20 réponses au niveau en cours, environ **une question sur sept** va à une activité à travailler (jamais deux rapprochées, jamais juste après une faute) (étiquette « 🔁 à revoir », « 🌱 peu pratiqué » ou « ✨ pas encore fait ») ; les autres sont tirées **à égalité entre toutes les activités**. Pas en Chronométré.
+- **Révision** : toutes les questions sont choisies ainsi (9 fois sur 10 parmi les activités à travailler) ; une seule sorte de quiz ratée suffit à faire revenir le quiz. Jamais deux fois de suite le même écran. La révision ne compte pas pour la série sans faute.
+- **Aléatoire** : une activité ratée est reposée environ **quatre questions plus loin** ; en plus, environ **une question sur sept** va à une activité à travailler, d'abord celles que la mémoire des erreurs prévoit pour aujourd'hui (jamais deux rapprochées, jamais juste après une faute) (étiquette « 🔁 à revoir », « 🌱 peu pratiqué » ou « ✨ pas encore fait ») ; les autres sont tirées **à égalité entre toutes les activités**. Pas en Chrono.
 - **Séries sans faute** : les 3 questions avant un palier vont aux **activités** les moins réussies (et non plus aux grands thèmes).
 - **Progression de l'enfant** : la synthèse liste les **activités à travailler** (sous 90 % sur leurs 20 dernières réponses) et celles **peu pratiquées** au niveau en cours.
 
-En mode Aléatoire, chaque activité (mesure, déformation, patron, quiz, horloge lire/régler, ateliers) sort une fois par tour avant qu'aucune ne revienne (le quiz compte triple), et jamais deux fois de suite. Dans le quiz, les **catégories** (formes, repère, solides, temps…) tournent aussi sans remise, puis les types à l'intérieur de chaque catégorie. Une question déjà vue dans la série est retirée (4 essais dans la même activité, puis changement d'activité).
+En mode Aléatoire, chaque activité sort une fois par tour avant qu'aucune ne revienne, et jamais deux fois de suite. Une question déjà vue dans la série est retirée (4 essais dans la même activité, puis changement d'activité).
 
 ## Bataille : choix d'équipe et animations
 - **Choix d'équipe** : trois boutons — « ⚡ Équipe complète (les plus forts) », « 🎲 Au hasard » et « Vider ». Quand la place d'un rôle est pleine, choisir un personnage de plus fait sortir le **plus ancien** choisi de ce rôle.
-- **Combat, au ralenti** (une attaque + la riposte adverse durent ~8 s) : l'attaquant se gonfle et la cible s'encadre (préparation) ; il fonce (ou l'archer tire une flèche) avec un petit arrêt à l'impact ; **un grand effet sonore s'affiche au milieu** (« POW ! », « BAM ! », « PAF ! », « CRAC ! », « BOUM ! » en corps à corps, « ZIIIP ! », « TCHAK ! », « PIOU ! » pour l'archer, « K.O. ! » quand une carte tombe, « HOP ! » à l'arrivée d'un remplaçant, « +2 ❤️ » pour le soutien, « ✖️2 BOOM ! » / « 🎯 N ! » pour un boost) et l'écran tremble ; les points défilent avec un « −8 » flottant ; les cartes battues s'effacent, les remplaçants arrivent. Le descriptif écrit du milieu a disparu (il reste pour les lecteurs d'écran). Chaque carte garde son image pendant tout le combat.
+- **Combat, au ralenti** (une attaque + la riposte adverse durent ~8 s) : l'attaquant se gonfle et la cible s'encadre (préparation) ; il fonce (ou l'archer tire une flèche) avec un petit arrêt à l'impact ; **un grand effet sonore s'affiche au milieu** (« POW ! », « BAM ! », « PAF ! », « CRAC ! », « BOUM ! » en corps à corps, « ZIIIP ! », « TCHAK ! », « PIOU ! » pour l'archer, « K.O. ! » quand une carte tombe, « HOP ! » à l'arrivée d'un remplaçant, « +4 ❤️ » pour le soutien, « ✖️2 BOOM ! » / « 🎯 N ! » pour un boost) et l'écran tremble ; les points défilent avec un « −8 » flottant ; les cartes battues s'effacent, les remplaçants arrivent. Le descriptif écrit du milieu a disparu (il reste pour les lecteurs d'écran). Chaque carte garde son image pendant tout le combat.
 
 ## Reveal d'un nouveau personnage
 **Mise en scène** (même style que la cérémonie d'évolution) : au moment où les couleurs apparaissent, **impact** (flash, ondes de choc, explosion de particules, rayons lumineux qui tournent, particules qui montent derrière et devant le personnage). L'intensité dépend de la rareté : commun = rayons discrets et petite explosion ; rare = plus de particules ; épique et légendaire = 3 ondes de choc, secousse de l'écran, accord final, nom doré brillant.
@@ -288,7 +322,7 @@ En mode Aléatoire, chaque activité (mesure, déformation, patron, quiz, horlog
 
 
 ## Progression de l'enfant (Réglages → 📈 Progression)
-Le jeu garde les 3000 dernières réponses (séparées du bouton « Effacer ma progression »). Trois vues : **Synthèse** (radar de 8 compétences, points forts, à travailler), **Détail** (par activité et niveau), **Activité** (14 derniers jours). La série sans faute continue quand le niveau monte tout seul. Pour les 3 dernières questions avant chaque palier (20, 25, 30), le jeu pioche dans les sujets les plus faibles (il faut au moins 20 réponses enregistrées).
+Le jeu garde les 3000 dernières réponses (séparées du bouton « Effacer ma progression »). Trois vues : **Synthèse** (radar, **niveau de chaque thème**, notions suivies, activités à revoir et leur jour, points forts, à travailler), **Détail** (par activité et niveau), **Activité** (14 derniers jours). La série sans faute (en Aléatoire) continue quand le niveau change. Pour les 3 dernières questions avant chaque palier (20, 25, 30), le jeu pioche dans les sujets les plus faibles (il faut au moins 20 réponses enregistrées).
 
 ## Nouveautés d'activités (01/10/2026)
 - **Déformer** : 5 formes à obtenir, dont le triangle isocèle (2 côtés égaux) et le triangle rectangle (un angle droit).
@@ -305,7 +339,7 @@ Quatre guides en surbrillance (un voile sombre éclaire le vrai bouton expliqué
 
 ## Leçons (bouton « ? ») et animations d'explication
 
-- **Bouton « ? »** à droite de « Nouvelle activité » : il ouvre une **leçon** pour aider à répondre à la question affichée (rappel de cours, astuce, petit dessin), adaptée au niveau. Exemple pour l'heure : 12, 3, 6 et 9 sont sur les quatre bords ; la grande aiguille sur 3 = 15 min, sur 6 = 30 min, sur 9 = 45 min. Les 58 activités ont leur leçon (39 leçons, certaines partagées entre activités proches). Ouvrir une leçon ne coûte rien. Pas de « ? » en Chronométré.
+- **Bouton « ? »** à droite de « Nouvelle activité » : il ouvre une **leçon** pour aider à répondre à la question affichée (rappel de cours, astuce, petit dessin), adaptée au niveau. Exemple pour l'heure : 12, 3, 6 et 9 sont sur les quatre bords ; la grande aiguille sur 3 = 15 min, sur 6 = 30 min, sur 9 = 45 min. Les 70 activités ont leur leçon (51 leçons, certaines partagées entre activités proches). Ouvrir une leçon ne coûte rien. Pas de « ? » en Chronométré.
 - **Pliage de symétrie** : quand la réponse est donnée (bonne ou non), la figure se **plie** sur la ligne rouge : chaque case qui retrouve sa jumelle est entourée en **vert**, une case en trop ou oubliée en **rouge**. Après un échec, l'enfant voit d'abord le pliage sur sa propre figure, puis la figure complétée. Dans « Axes de symétrie », la figure se plie le long de chaque vrai axe ; dans le Quizz « vrai axe ? », une copie de la figure se plie : elle retombe sur elle-même seulement si c'est un axe.
 - **Réglages → Animations d'explication** : Oui / Non pour chacune (patrons qui se plient, pliage de symétrie, forme qui glisse dans Déformer). Désactivée, l'animation saute directement au résultat.
 

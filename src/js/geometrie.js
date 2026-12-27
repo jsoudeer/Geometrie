@@ -749,14 +749,14 @@
   }
 
   var SHAPE_META = {
-    triangle:  { sides:3, vertices:3, label:'triangle',  note:'Le triangle est la seule forme ici avec 3 côtés et 3 sommets : c\'est la forme qui en a le moins.', gen:function(){ return regularPoly(3, rand(0,2*Math.PI)); } },
+    triangle:  { sides:3, vertices:3, label:'triangle',  note:'C\'est la forme à côtés droits qui a le moins de côtés : on ne peut pas en faire avec 2.', gen:function(){ return regularPoly(3, rand(0,2*Math.PI)); } },
     // Rotation volontairement limitée pour le carré et le rectangle : une
     // rotation proche de 45° ferait ressembler un carré à un losange à
     // l'oeil, ce qui entretiendrait exactement la confusion qu'on veut lever.
     carre:     { sides:4, vertices:4, label:'carré',     note:'Le carré a 4 côtés ÉGAUX et 4 angles droits. C\'est ce qui le différencie du losange (angles pas droits) et du rectangle (côtés pas tous égaux).', gen:function(){ return rectPoly(112,112, rand(-0.18,0.18)); } },
     rectangle: { sides:4, vertices:4, label:'rectangle', note:'Le rectangle a 4 angles droits comme le carré, mais ses côtés ne sont pas tous égaux : 2 côtés longs et 2 côtés courts.', gen:function(){ var w=95+rnd()*35; return rectPoly(w, w*0.55, rand(-0.18,0.18)); } },
-    pentagone: { sides:5, vertices:5, label:'pentagone', note:'Le pentagone a 5 côtés et 5 sommets.', gen:function(){ return regularPoly(5, rand(0,2*Math.PI)); } },
-    hexagone:  { sides:6, vertices:6, label:'hexagone',  note:'L\'hexagone a 6 côtés et 6 sommets.', gen:function(){ return regularPoly(6, rand(0,2*Math.PI)); } },
+    pentagone: { sides:5, vertices:5, label:'pentagone', note:'« Penta » veut dire cinq, comme ses 5 côtés.', gen:function(){ return regularPoly(5, rand(0,2*Math.PI)); } },
+    hexagone:  { sides:6, vertices:6, label:'hexagone',  note:'« Hexa » veut dire six, comme ses 6 côtés : c\'est la forme des alvéoles des abeilles.', gen:function(){ return regularPoly(6, rand(0,2*Math.PI)); } },
     cercle:    { sides:0, vertices:0, label:'cercle', isCircle:true, note:'Le cercle est tout rond : contrairement aux autres formes, il n\'a ni côté droit, ni sommet.', gen:function(){ return { r: 55+rnd()*20 }; } },
     losange:   { sides:4, vertices:4, label:'losange',   note:'Le losange a 4 côtés ÉGAUX, comme le carré, mais ses angles ne sont pas droits : il a l\'air "penché".', gen:function(){
       var rx=38+rnd()*16, ry=58+rnd()*16, rot=rand(0,Math.PI/2);
@@ -1166,7 +1166,7 @@
     }
     var cells = span + 1;
     var explain;
-    if(correctShape) explain = 'Le segment passe par ' + cells + ' cases : celle du milieu est la ' + (mid-s0+1) + 'e, et on y trouve le ' + MARKER_LABELS[correctShape] + '.';
+    if(correctShape) explain = 'Le segment passe par ' + cells + ' cases : celle du milieu est la ' + (mid-s0+1) + 'e, et on y trouve ' + leMot(MARKER_LABELS[correctShape]) + '.';
     else explain = 'Le segment passe par ' + cells + ' cases : celle du milieu (la ' + (mid-s0+1) + 'e) est vide. Il y a ' + positions.length + ' formes, une de chaque côté du milieu : aucune n\'est au milieu.';
     return {
       tag:'Milieu',
@@ -1276,7 +1276,7 @@
       tag:'Coordonnées',
       question:'Quelle forme se trouve en ' + targetCoord + ' ?',
       sub:'Retrouve la bonne colonne, puis la bonne ligne.',
-      explain:'En ' + targetCoord + ', on trouve un(e) ' + correctName + '.',
+      explain:'En ' + targetCoord + ', on trouve ' + unMot(correctName) + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1424,12 +1424,12 @@
     } while(tries<20 && assignments.filter(function(t){return t===target;}).length===0);
     if(assignments.filter(function(t){return t===target;}).length===0) assignments[0]=target;
     var count = assignments.filter(function(t){return t===target;}).length;
-    var plural = { triangle:'triangles', carre:'carrés', rectangle:'rectangles', cercle:'cercles' }[target];
+    var sing = MARKER_LABELS[target] || target, plural = sing + 's';
     return {
       tag:'Chasse aux formes',
       question:'Combien de ' + plural + ' vois-tu dans cette image ?',
       sub:'Compte bien toutes les formes, elles ne sont pas toutes pareilles !',
-      explain:'Il y a ' + count + ' ' + plural + ' dans l\'image.',
+      explain:'Il y a ' + nb(count, sing) + ' dans l\'image.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         CHASSE_SLOTS.forEach(function(pos,i){
@@ -1767,12 +1767,12 @@
   registerTemplateType({ id:'sides', domain:'formes', label:'Côtés', longLabel:'Compter les côtés', defaultLevels:[0,1,2], tag:'Côtés', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, n:'shapeSides(k)' }, answer:'n', wrong:'others([0,1,2,3,4,5,6,7,8], n, 3)',
       question:'Combien de côtés a cette forme ?', sub:'{shapeSub(k)}',
-      explain:'Un {shapeLabel(k)} a {n} côtés et {shapeVertices(k)} sommets. {shapeNote(k)}', scene:{ type:'shape', kind:'k' } } ],
+      explain:"Un {shapeLabel(k)} a {nb(n, 'côté')} et {nb(shapeVertices(k), 'sommet')}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Son nombre de côtés en découle de façon fixe (seule la forme est tirée).' });
   registerTemplateType({ id:'vertices', domain:'formes', label:'Sommets', longLabel:'Compter les sommets', defaultLevels:[0,1,2], tag:'Sommets', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, n:'shapeVertices(k)' }, answer:'n', wrong:'others([0,1,2,3,4,5,6,7,8], n, 3)',
       question:'Combien de sommets (angles) a cette forme ?', sub:'{shapeSub(k)}',
-      explain:'Un {shapeLabel(k)} a {shapeSides(k)} côtés et {n} sommets. {shapeNote(k)}', scene:{ type:'shape', kind:'k' } } ],
+      explain:"Un {shapeLabel(k)} a {nb(shapeSides(k), 'côté')} et {nb(n, 'sommet')}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Même principe que « Côtés » : son nombre de sommets en découle de façon fixe.' });
   registerTemplateType({ id:'name', domain:'formes', label:'Nom', longLabel:'Nom de la forme', defaultLevels:[0,1,2], tag:'Nom de la forme', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, nom:'shapeLabel(k)' }, answer:'nom', wrong:'shapeNames(k)',
@@ -2005,7 +2005,7 @@
       { levels:[1], w:0.4, vars:{ w:{int:[3,12]}, ans:'4*w' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*w,ans+1,ans-1], ans, 3))',
         question:'Un carré a des côtés de {w} cm. Quel est son périmètre ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
         explain:'Le carré a 4 côtés égaux : 4 × {w} = {ans} cm.', scene:{ type:'perimRect', w:'w', h:'w', sq:'1' } },
-      { levels:[1], w:0.6, vars:{ w:{int:[3,12]}, h:{int:[2,10]}, ans:'2*(w+h)' }, where:['w!=h'], answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*h,ans+1,ans-1], ans, 3))',
+      { levels:[1], w:0.6, vars:{ w:{int:[3,12]}, h:{int:[2,'w-1']}, ans:'2*(w+h)' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*h,ans+1,ans-1], ans, 3))',
         question:'Un rectangle mesure {w} cm de long et {h} cm de large. Quel est son périmètre ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
         explain:'Le tour : {w} + {h} + {w} + {h} = {ans} cm.', scene:{ type:'perimRect', w:'w', h:'h', sq:'0' } },
       { levels:[2], vars:{ n:{pick:[3,5,6]}, side:{int:[2,9]}, ans:'n*side' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,ans+1,ans-1,ans+side], ans, 3))',

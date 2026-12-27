@@ -17,7 +17,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     o.keys = Object.keys(RARITY_META).join(); return o; })()`);
   chk(rar.badRarity === 0 && rar.rare > 0 && rar.commun > 0 && rar.defi === 30, `rareté : rares (${rar.rare}), communs de la liste fixe (${rar.commun}), défis ${rar.defi}`);
   chk(rar.keys === 'commun,rare,defi', 'raretés existantes : ' + rar.keys);
-  chk(rar.minC >= 5 && rar.maxC <= 7 && rar.minR >= 9 && rar.maxR <= 11 && rar.maxC < rar.minR, `points : communs ${rar.minC}-${rar.maxC}, rares ${rar.minR}-${rar.maxR} (un commun a moins de points)`);
+  chk(rar.minC === 10 && rar.maxC === 14 && rar.minR === 18 && rar.maxR === 22 && rar.maxC < rar.minR, `points : communs ${rar.minC}-${rar.maxC}, rares ${rar.minR}-${rar.maxR} (un commun a moins de points)`);
   chk(rar.cost, 'prix : commun 10 ⭐, rare 20 ⭐');
 
   // --- attribution des compétences

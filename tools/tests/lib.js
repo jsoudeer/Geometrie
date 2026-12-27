@@ -16,7 +16,7 @@ function serve() {
       if (p === '/index_test.html') {
         // Copie de test virtuelle (aucun fichier écrit dans le dépôt) : expose quelques fonctions internes.
         let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-        const hook = "\n  window.__t = { onPracticeAnswered:onPracticeAnswered, completeChallenge:completeChallenge, checkTimedChallenge:checkTimedChallenge, resetProgress:resetProgress, CAT_REWARDS:CAT_REWARDS, BRAIN_REWARDS:BRAIN_REWARDS, CAT_SPRITES:CAT_SPRITES, BRAINROT_SPRITES:BRAINROT_SPRITES, ownedCats:ownedCats, ownedBrain:ownedBrain, setGlobalLevel:setGlobalLevel, startCountdown:startCountdown, endCountdown:endCountdown, getStreak:function(){return freeStreak;}, __eval:function(c){ return eval(c); } };\n  SKIP_COOLDOWN_MS = 0;   // tests : pas d'attente sur « Nouvelle activité » (cooldown_check la remet à 5 s)\n";
+        const hook = "\n  window.__t = { onPracticeAnswered:onPracticeAnswered, completeChallenge:completeChallenge, checkTimedChallenge:checkTimedChallenge, resetProgress:resetProgress, CAT_REWARDS:CAT_REWARDS, BRAIN_REWARDS:BRAIN_REWARDS, CAT_SPRITES:CAT_SPRITES, BRAINROT_SPRITES:BRAINROT_SPRITES, ownedCats:ownedCats, ownedBrain:ownedBrain, setGlobalLevel:setGlobalLevel, startCountdown:startCountdown, endCountdown:endCountdown, getStreak:function(){return freeStreak;}, __eval:function(c){ return eval(c); } };\n  SKIP_COOLDOWN_MS = 0;   // tests : pas d'attente sur « Nouvelle activité » (cooldown_check la remet à 5 s)\n  if(location.search.indexOf('depart') === -1){ practiceModeButton('free').click(); showTab('facile'); }   // tests : Aléatoire en Facile, sauf ?depart (vrai démarrage : séance, à mon niveau)\n";
         const i = html.lastIndexOf('\n})();\n</script>');
         html = html.slice(0, i) + hook + html.slice(i);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(html); return;
@@ -42,7 +42,7 @@ async function withPage(opts, fn) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => { errors.push(e.message); console.log('PAGEERROR:', e.message); });
-  await page.goto(`http://localhost:${port}/${opts.page || 'index.html'}`);
+  await page.goto(`http://localhost:${port}/${opts.page || 'index.html'}${opts.depart ? '?depart' : ''}`);
   await page.waitForTimeout(250);
   const startBtn = await page.$('#splash-start-btn');
   if (startBtn && !opts.splash) { await startBtn.click(); await page.waitForTimeout(250); }

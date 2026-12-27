@@ -28,16 +28,17 @@
     <!-- Titre de la page pour les lecteurs d'écran (le nom du clan n'est plus affiché). -->
     <h1 class="vh" id="appTitle">Kawaii vs Brainrot</h1>
     <!-- L'icône de la mascotte EST le bouton du menu : elle ouvre, juste en
-         dessous d'elle, la colonne Facile / Moyen / Difficile / Manuel. La
+         dessous d'elle, la colonne À mon niveau / Facile / Moyen / Difficile / Manuel. La
          pastille rappelle le niveau en cours. Pendant un défi chronométré, ce
          même bouton sert à quitter le défi. -->
     <div class="brand">
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu : choisir le niveau (niveau actuel : Facile)">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu : choisir le niveau (niveau actuel : à mon niveau)">
         <span class="mascot" id="mascotIcon" aria-hidden="true">🐱</span>
-        <span class="menu-badge" id="menu-badge" aria-hidden="true">🙂</span>
+        <span class="menu-badge" id="menu-badge" aria-hidden="true">🌟</span>
       </button>
       <nav class="tabs menu-dropdown" id="main-nav" aria-label="Choix du niveau" hidden>
-        <button class="tab-btn active" data-tab="facile" type="button" aria-pressed="true"><span class="ic" aria-hidden="true">🙂</span>Facile</button>
+        <button class="tab-btn active" data-tab="auto" type="button" aria-pressed="true"><span class="ic" aria-hidden="true">🌟</span>À mon niveau</button>
+        <button class="tab-btn" data-tab="facile" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🙂</span>Facile</button>
         <button class="tab-btn" data-tab="moyen" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🤔</span>Moyen</button>
         <button class="tab-btn" data-tab="difficile" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🔥</span>Difficile</button>
         <button class="tab-btn" data-tab="manuel" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🎯</span>Manuel</button>
@@ -69,6 +70,13 @@
 
       <hr class="settings-divider">
 
+      <!-- Lecture à voix haute (voix.js) -->
+      <div id="voix-settings">
+        <p class="muted">🔊 Lecture de la question à voix haute :</p>
+        <div class="level-row" id="voix-row"></div>
+        <hr class="settings-divider">
+      </div>
+
       <!-- Animations d'explication : oui / non pour chacune (pedagogie.js, EXPLAIN_ANIMS) -->
       <p class="muted">Animations d'explication :</p>
       <div id="anim-settings"></div>
@@ -77,6 +85,7 @@
 
       <button class="btn ghost" id="open-guides-btn" type="button" style="width:100%;margin-bottom:8px;">📖 Guides</button>
       <button class="btn ghost" id="open-progress-btn" type="button" style="width:100%;margin-bottom:8px;">📈 Progression de l'enfant</button>
+      <button class="btn ghost" id="open-save-btn" type="button" style="width:100%;margin-bottom:8px;">💾 Sauvegarder ou restaurer</button>
       <button class="btn ghost" id="open-activity-config-btn" type="button" style="width:100%;">🎚️ Configurer les activités et leur difficulté</button>
 
       <hr class="settings-divider">
@@ -218,6 +227,8 @@
         <div id="countdown-setup" hidden>
           <p class="muted">Choisis la durée du défi : réponds à un maximum de questions avant la fin du temps !</p>
           <div class="level-row" id="countdown-time-row"></div>
+          <p class="muted">Niveau :</p>
+          <div class="level-row" id="countdown-level-row"></div>
           <div class="btn-row">
             <button class="btn primary" id="countdown-start-btn" type="button">Démarrer ! ⏱️</button>
           </div>
@@ -240,12 +251,26 @@
           </div>
         </div>
 
+        <!-- Séance du jour (seance.js) : bilan après les 10 questions -->
+        <div id="seance-results" class="seance-results" hidden>
+          <h3 id="seance-title" tabindex="-1">🎉 Séance terminée !</h3>
+          <p class="seance-dots" id="seance-dots" role="img" aria-label=""></p>
+          <p id="seance-score"></p>
+          <p class="muted" id="seance-next" hidden></p>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn primary" id="seance-free" type="button">🎲 Continuer en Aléatoire</button>
+            <button class="btn ghost" id="seance-again" type="button">📅 Encore une séance</button>
+          </div>
+        </div>
+
         <!-- Zone d'exercice partagée : chaque activité y ajoute son écran
              (#fam-<clé>) en se déclarant avec registerFamily (noyau.js) ; un
              seul est visible à la fois, choisi par nextPracticeQuestion(). -->
         <div id="practice-exercise">
           <div class="q-tags">
             <span class="qtype-tag" id="practice-family-tag"></span>
+            <span class="qtype-tag level-pill" id="level-pill" hidden></span>
+            <span class="qtype-tag seance-pill" id="seance-pill" hidden></span>
             <span class="qtype-tag streak-pill" id="streak-pill" hidden></span>
           </div>
         </div>
@@ -287,11 +312,11 @@
               <ul>
                 <li>Chaque personnage a des <strong>points ❤️</strong> : c'est sa force d'attaque <em>et</em> son énergie.</li>
                 <li>Quand tu attaques, la carte visée perd autant de points que ton attaquant en a, et ton attaquant perd autant de points que la carte adverse en avait. Une carte à 0 est battue.</li>
-                <li>💖 Le <strong>Soutien</strong> donne +5 points à tous ses alliés quand il arrive sur le terrain, puis <strong>+2 points à chaque allié à la fin de chaque tour</strong> de son camp.</li>
+                <li>💖 Le <strong>Soutien</strong> donne +10 points à tous ses alliés quand il arrive sur le terrain, puis <strong>+4 points à chaque allié à la fin de chaque tour</strong> de son camp.</li>
                 <li>🏹 L'<strong>Archer</strong> attaque de loin : il n'est jamais blessé en retour.</li>
                 <li>🎁 <strong>Compétences</strong> : un personnage <em>rare</em> ou de <em>défi</em> a une compétence dès le départ ; un personnage <em>commun</em> gagne la sienne quand il est au niveau <em>Ultime</em>. Tous les 3 tours, une de tes cartes « chargées » brille : touche-la et réponds à une petite question de maths (compléments, tables, doubles, moitiés, monnaie, heure…). <strong>Bonne réponse = dégâts ×2</strong> ; une erreur = dégâts normaux, sans pénalité. La compétence « Doubler ou fixe » demande de choisir entre « ✖️2 » et un nombre de dégâts fixes : calcule pour prendre le plus grand !</li>
-                <li>⬆ <strong>Évolutions</strong> (Boutique) : chaque personnage peut évoluer 2 fois (Évolué, puis Ultime). Chaque évolution coûte le prix d'achat du personnage et ajoute 20 % de ses points de base (au moins 2). Elle améliore aussi sa compétence : dégâts ×2,5 dès « Évolué », puis une compétence tous les 2 tours en « Ultime ».</li>
-                <li>Ton équipe : jusqu'à 3 classiques, 1 soutien et 1 archer. Soutien et archer ne sont pas obligatoires : à toi de choisir ! L'équipe adverse a la même composition que la tienne. 3 cartes sont posées au hasard sur le terrain ; quand une carte est battue, une autre la remplace.</li>
+                <li>⬆ <strong>Évolutions</strong> (Boutique) : chaque personnage peut évoluer 2 fois (Évolué, puis Ultime). « Évolué » coûte le prix d'achat et multiplie ses points par 1,4 ; « Ultime » coûte deux fois ce prix et double ses points de départ. Une évolution améliore aussi sa compétence : dégâts ×2,5 dès « Évolué », puis une compétence tous les 2 tours en « Ultime ».</li>
+                <li>Ton équipe : 5 cartes (3 classiques, 1 soutien, 1 archer), puis 6 cartes quand tu as 10 personnages du clan, et 7 cartes à 20. Soutien et archer ne sont pas obligatoires : à toi de choisir ! L'équipe adverse a la même composition que la tienne. 3 cartes sont posées au hasard sur le terrain ; quand une carte est battue, une autre la remplace.</li>
               </ul>
             </details>
             <div class="level-row" id="bt-mode-row" role="group" aria-label="Mode de combat"></div>

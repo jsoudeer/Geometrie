@@ -38,7 +38,7 @@
     // la liste avec « ? » à la place de l'élément i (suites à trou)
     masque:function(a, i){ return a.map(function(v, k){ return k === i ? '?' : String(v); }); },
     // « 1 bille », « 5 billes » ; « 5 billes rouges » (accord de la couleur avec le genre de l'objet)
-    nb:function(n, sing, plur){ return n + ' ' + (n > 1 ? plur : sing); },
+    nb:function(n, sing, plur){ return nb(n, sing, plur); },   // nb(1, 'cube') -> « 1 cube », nb(3, 'cube') -> « 3 cubes » (vocabulaire.js)
     nbc:function(n, sing, plur, genre, cm, cf){ return n + ' ' + (n > 1 ? plur : sing) + ' ' + (genre === 'f' ? cf : cm) + (n > 1 ? 's' : ''); },
     others:function(a, except, n){ return shuffle(a.filter(function(x, i){ return x !== except && a.indexOf(x) === i; })).slice(0, n); }
   };
@@ -138,7 +138,7 @@
   }
 
   // ---- personnes, choses, couleurs : les champs d'une valeur « objet » sont lus avec un point (w.nom, o.obj, c.m) ----
-  var PERSON_FIELDS = ['nom','il','Il','at'], THING_FIELDS = ['obj','sing','seuls','chacun','icon','genre','un'], COLOR_FIELDS = ['m','f'];
+  var PERSON_FIELDS = ['nom','il','Il','at','de','que'], THING_FIELDS = ['obj','deObj','sing','seuls','chacun','icon','genre','un'], COLOR_FIELDS = ['m','f'];
   // {obj:'expr', fields:['a','b']} : un objet calculé (souvent par une fonction de TEMPLATE_FNS) dont on lit les champs P.a, P.b
   function specFields(spec){ return spec && spec.obj ? spec.fields : spec && spec.person ? PERSON_FIELDS : spec && spec.thing ? THING_FIELDS : spec && spec.color ? COLOR_FIELDS : null; }
   function drawObject(spec){

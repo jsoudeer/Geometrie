@@ -54,10 +54,10 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   // ---- deux soutiens sur le terrain : les deux soignent (chacun soigne l'autre, pas lui-même)
   const heal = await J(`(function(){ var sd = { field:[${U('classic', 10)}, ${U('support', 8)}, ${U('support', 8)}] }; var b = sd.field.map(function(u){ return u.pts; });
     btSupportTick(sd); return JSON.stringify(sd.field.map(function(u, i){ return u.pts - b[i]; })); })()`);
-  chk(JSON.stringify(heal) === '[4,2,2]', 'deux soutiens : le classique reçoit +4, chaque soutien +2 (de l\'autre) : ' + JSON.stringify(heal));
-  // ---- Aventure : +3 par victoire ; combats de palier en Difficile
+  chk(JSON.stringify(heal) === '[8,4,4]', 'deux soutiens : le classique reçoit +8, chaque soutien +4 (de l\'autre) : ' + JSON.stringify(heal));
+  // ---- Aventure : +6 par victoire ; combats de palier en Difficile
   await ev(`btBackToSetup(); btMode = 'adv'; btAdv.cats = 9; btStart(); 0`);
-  chk(await ev(`bt.ai === 1 && btTotal(bt.en.field.concat(bt.en.reserve)) === 54`), 'Aventure niveau 9 : adversaire Normal, ❤️ 54');
+  chk(await ev(`bt.ai === 1 && btTotal(bt.en.field.concat(bt.en.reserve)) === 108`), 'Aventure niveau 9 : adversaire Normal, ❤️ 108');
   await ev(`btBackToSetup(); btAdv.cats = 10; btStart(); 0`);
   chk(await ev(`bt.ai === 2 && /👑/.test(document.getElementById('bt-adv-badge').textContent)`), 'niveau 10 (palier) : adversaire Difficile, 👑 affiché');
   await ev(`btBackToSetup(); btMode = 'train'; btDiff = 0; btStart(); 0`);

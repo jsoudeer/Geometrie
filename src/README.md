@@ -30,7 +30,13 @@ src/
     lecons.js           le contenu des leçons : une par activité (écran ou type de Quizz), adaptée au niveau
     geometrie.js        Mesurer, Déformer + questions de Quizz de géométrie
     horloge.js          Lire l'heure, Régler l'heure, la question « Durées » et les fiches Lire l'heure, Choisir l'horloge, Calendrier (en bas du fichier)
-    vocabulaire.js      bibliothèques PRENOMS / mascottes / OBJETS / ARTICLES / COULEURS et accords (`phrase`, `accords`) : à utiliser pour tout problème à histoire
+    niveaux.js          un niveau par thème (« À mon niveau ») : `levelMode`, `domLevel(id)`, `levelFor(u)`, `levelUnits()`, `nivRecord` ; avant orchestrateur.js.
+                        `globalLevel` = niveau de la question AFFICHÉE : une activité n'a rien à savoir de ce fichier
+    voix.js             lecture à voix haute : bouton 🔊 posé par registerFamily (`addReadButton`), `voixTexte` (ce qui est dit), `voixQuestion`
+    sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : toutes les clés `geo_…` (`saveKeys` : rien à déclarer pour une nouvelle clé), `saveParse` (vérification), annulation `kvb_avant`
+    seance.js           mémoire des erreurs (`memo`, `memoRecord`, 1/3/7/15 jours), reprise d'une question ratée (`retryQueue`), séance du jour
+                        (`seanceBuild`, `seancePick`, `seanceRecord`, `seanceFinish`) et démarrage du jeu ; DERNIER fichier chargé
+    vocabulaire.js      bibliothèques PRENOMS / mascottes / OBJETS / ARTICLES / COULEURS et accords (`phrase`, `accords`, `nb(n, singulier, pluriel)`, `deMot`, `unMot`, `leMot`, `milliers`) : à utiliser pour tout problème à histoire
     nombres.js          nombres jusqu'à 1000 (blocs, lettres, ±10/100, encadrer, droite graduée) et calcul écrit (additions/soustractions posées, multiplier)
     gabarits.js         moteur de FICHES d'activités arithmétiques : évaluateur d'expressions sûr (pas d'eval), variables, contraintes, fausses réponses, textes, note de réglage générée ; `registerTemplateType(fiche)`
     fiches-nombres.js   les fiches de nombres et problèmes : numération, ordre, ± 10 / 100, encadrer, nombres en lettres, suites, monnaie, Maths de la vie, Problèmes à 2 étapes (variables « personne » / « chose » / « couleur » de vocabulaire.js) ; chargé après fiches-temps.js
@@ -193,6 +199,11 @@ chaque patron du groupe `piege` ne se referme pas, et que tous les autres se ref
 `node tools/tests/a11y_audit.js` passe axe-core (WCAG 2.2 A/AA, équivalent RGAA) sur tous les écrans dans
 les deux clans (installer d'abord `cd tools/tests && npm install --no-save axe-core@4`) ;
 `contrast_audit.js` et `keyboard_check.js` complètent ce qu'un outil automatique ne voit pas.
+
+## Tests : point de départ
+`withPage` (`lib.js`) démarre en Aléatoire + Facile, sans attente ni guides, pour que les tests soient prévisibles.
+`withPage({ depart:true })` garde le vrai démarrage (séance du jour, « À mon niveau ») ; `withPage({ guides:true })` garde les guides.
+Toute nouvelle phrase de question passe par `langue_check.js` (accords, élisions, valeurs plausibles).
 
 ## Vérifier qu'une modification ne casse rien
 

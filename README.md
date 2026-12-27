@@ -1,20 +1,18 @@
-# Kawaii vs Brainrot — app de géométrie CE1
+# Kawaii vs Brainrot — jeu de maths CE1
 
 > Pour travailler sur le projet (humain ou Claude) : lire d'abord `CLAUDE.md`, puis `src/README.md` et `HISTORIQUE.md`.
 
-Application de géométrie pour le CE1 (thème kawaii chats vs. brainrot),
-en un seul fichier HTML autonome (`index.html`), sans dépendance externe.
+Jeu de maths pour le CE1 : 70 activités (nombres, calcul, géométrie, mesures, heure, logique), deux clans de 35 personnages
+à débloquer. Un seul fichier HTML autonome (`index.html`), sans bibliothèque. Rien n'est envoyé : la progression reste sur
+l'appareil.
 
-## Modules
+- **Séance du jour** : 10 questions choisies (notions suivies, à revoir, nouveauté), +5 ⭐.
+- **Aléatoire, Révision, Chrono, Manuel** : jouer librement, retravailler, relever un défi, choisir un thème.
+- **À mon niveau** : chaque thème a son niveau, qui monte et descend.
+- **Boutique, Bataille, Défis** : dépenser les étoiles gagnées.
+- **🔊** : écouter la question. **💾** : sauvegarder ou restaurer la progression (Réglages).
 
-1. **Mesurer** — lecture de règle
-2. **Déformer** — manipulation de formes
-3. **Patron → Cube** — pliage de patron en 3D
-4. **QCM Formes** — quiz multi-types (formes, repérage, solides, énigmes...)
-5. **Horloge** — lecture et réglage de l'heure
-6. **Boutique** — personnages du clan actif (débloqués et à obtenir côte à
-   côte), achat avec les étoiles, personnages « Défi » à débloquer
-7. **Bataille** — combat d'équipes de cartes (voir plus bas)
+Le détail de chaque activité et de chaque règle est dans `cours.md`.
 
 ## Utiliser tes propres images de personnages
 
@@ -71,48 +69,13 @@ buste générique + tête du personnage).
 Le personnage en pied est affiché en bas à droite de l'écran, **sous** les
 boutons de réponse et légèrement transparent, pour ne jamais gêner la lecture ;
 la petite image de la mascotte, en haut à gauche, sert de bouton de **menu** :
-elle ouvre, juste en dessous, la colonne Facile · Moyen · Difficile · Manuel (sa
-pastille rappelle le niveau en cours). Pendant un défi chronométré, toucher la
+elle ouvre, juste en dessous, la colonne À mon niveau · Facile · Moyen · Difficile · Manuel (sa
+pastille rappelle le choix en cours). Pendant un défi chronométré, toucher la
 mascotte arrête le défi.
 
-## Bataille
+## Bataille, boutique et défis
 
-Tu joues avec le **clan actif** (le bouton à gauche des étoiles bascule entre
-Chats Kawaii et Brainrot) contre l'autre clan.
-
-- Une seule caractéristique par personnage : ses **points ❤️**, qui sont à la
-  fois sa force d'attaque et son énergie.
-- Quand A attaque B : B perd autant de points que A en a, et A perd autant de
-  points que B en avait. Une carte à 0 est battue.
-- 💖 **Soutien** : donne +5 points à tous ses alliés (ceux déjà sur le terrain
-  quand il arrive, puis chaque allié qui arrive ensuite tant qu'il est là).
-- 🏹 **Archer** : attaque sans jamais perdre de points en retour.
-- Équipe : **jusqu'à 3 classiques + 1 soutien + 1 archer** (aucun rôle n'est obligatoire, il faut au moins 1 carte ; l'adversaire a la même composition). 3 cartes tirées au hasard
-  sont posées sur le terrain ; quand une carte est battue, une carte de la
-  réserve la remplace. Le camp qui n'a plus aucune carte a perdu (+3 ⭐ pour
-  une victoire).
-
-L'adversaire est choisi pour rester du même niveau que ta meilleure carte
-(équilibrage mesuré par simulation : ~50 % de victoires en tapant au hasard,
-~70 % en jouant attentivement).
-
-## Personnages « Défi » (15 par clan)
-
-Non achetables, ils se débloquent en relevant des défis — un défi réussi
-débloque **le chat ET le brainrot** du même numéro :
-
-| Niveau | 1 min | 2 min | 3 min | 5 min | Série sans faute |
-|---|---|---|---|---|---|
-| Facile | 5 | 8 | 10 | 15 | 20 d'affilée |
-| Moyen | 4 | 6 | 8 | 12 | 20 d'affilée |
-| Difficile | 3 | 5 | 7 | 10 | 20 d'affilée |
-
-Les 4 premières colonnes : nombre de **bonnes réponses** à atteindre en mode
-**Chronométré** avant la fin du temps. La dernière : 20 bonnes réponses
-d'affilée, sans aucune erreur, en mode **Aléatoire** (un compteur 🔥 s'affiche
-au-dessus de la question). Un clic sur la carte d'un personnage « Défi » dans la
-Boutique explique comment le débloquer. **⚙️ Réglages → « Effacer ma
-progression »** remet à zéro étoiles, personnages débloqués et mascotte.
+Règles, points, prix et tableaux des défis : `cours.md`, § 3.
 
 ## Accessibilité (RGAA / WCAG AA)
 
@@ -159,8 +122,7 @@ comparaison « avant / après »).
 
 ## Suite prévue
 
-- Empaquetage en application Windows (Tauri) et Android (Capacitor), pour un
-  usage 100% hors-ligne.
+Voir `PROJETS.md` et `VALEUR_PERSONNAGES.md`.
 
 ## Installer le jeu comme une application
 Le dossier `docs/` contient le site complet (généré par `tools/build.py`) : hébergez-le tel quel
