@@ -5,8 +5,7 @@
 // jamais à la main dans une phrase.
 // Chargé après noyau.js (pickFresh, shuffle, pick).
 
-// Prénoms d'enfants. f:true = fille (accord : elle). Un prénom ne doit pas commencer par une voyelle
-// seulement si une phrase élide devant lui (« d'Emma ») : aucune ne le fait aujourd'hui.
+// Prénoms d'enfants. f:true = fille (accord : elle). Devant un prénom, écrire {w.de} et non « de {w.nom} » (d'Emma).
 var PRENOMS = [
   {nom:'Léa',f:true},   {nom:'Tom',f:false},  {nom:'Léo',f:false},   {nom:'Nina',f:true},
   {nom:'Maya',f:true},  {nom:'Emma',f:true},  {nom:'Lucas',f:false}, {nom:'Jade',f:true},
@@ -75,21 +74,33 @@ function nbObjet(n, o){ return n + ' ' + (n>1 ? o.plur : o.sing); }
 function nbObjetCouleur(n, o, c){ return nbObjet(n, o) + ' ' + c[o.genre] + (n>1 ? 's' : ''); }
 
 // Variables d'accord d'un prénom et d'un objet, utilisables dans phrase() :
-//  {nom} {il} {Il} {at} (a-t-il / a-t-elle)
-//  {obj} (pluriel) {sing} {seuls} (tout seuls / toutes seules) {chacun} (chacun / chacune)
+//  {nom} {il} {Il} {at} (a-t-il / a-t-elle) {de} (de Léa / d'Emma) {que} (que Léa / qu'Emma)
+//  {obj} (pluriel) {deObj} (de billes / d'oranges) {sing} {seuls} (tout seuls / toutes seules) {chacun} (chacun / chacune)
 function accords(prenom, objet){
   var v = {};
   if(prenom){
     v.nom = prenom.nom; v.il = prenom.f ? 'elle' : 'il'; v.Il = prenom.f ? 'Elle' : 'Il';
-    v.at = 'a-t-' + v.il;
+    v.at = 'a-t-' + v.il; v.de = deMot(prenom.nom); v.que = v.de.replace(/^d(e |')/, 'qu$1');
   }
   if(objet){
-    v.obj = objet.plur; v.sing = objet.sing;
+    v.obj = objet.plur; v.deObj = deMot(objet.plur); v.sing = objet.sing;
     v.seuls = objet.genre==='f' ? 'toutes seules' : 'tout seuls';
     v.chacun = objet.genre==='f' ? 'chacune' : 'chacun';
   }
   return v;
 }
+// ---- accords et élisions réutilisables partout (textes des questions et des explications) ----
+// « 0 cube », « 1 cube », « 5 cubes » : en français, le pluriel commence à 2.
+function nb(n, sing, plur){ return n + ' ' + (n >= 2 ? (plur || sing + 's') : sing); }
+// « de Léa », « d'Emma », « d'arêtes » (les mots en h gardent « de » : de Hugo)
+function deMot(mot){ return (/^[aeiouyàâéèêëîïôöûùœ]/i.test(mot) ? 'd\'' : 'de ') + mot; }
+// noms féminins des formes et des solides : « une étoile », « l'étoile », « une boule »
+var FORMES_F = ['étoile', 'boule', 'pyramide', 'pyramide à base carrée'];
+function unMot(mot){ return (FORMES_F.indexOf(mot) !== -1 ? 'une ' : 'un ') + mot; }
+function leMot(mot){ return /^[aeiouyàâéèêëîïôöûùœ]/i.test(mot) ? 'l\'' + mot : (FORMES_F.indexOf(mot) !== -1 ? 'la ' : 'le ') + mot; }
+// À partir de 1 000, un espace entre les milliers et les centaines (à l'affichage seulement).
+function milliers(txt){ return String(txt).replace(/(^|[^\d.,])(\d{1,3})(\d{3})(?!\d)/g, '$1$2\u00a0$3'); }
+
 // Remplace {clé} par vars[clé]. Une clé inconnue est une erreur de gabarit :
 // elle est levée tout de suite (les tests parcourent tous les gabarits).
 function phrase(tpl, vars){

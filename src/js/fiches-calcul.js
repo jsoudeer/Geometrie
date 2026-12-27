@@ -54,7 +54,7 @@
         explain:'La moitié de {m} : {h} + {h} = {m}, donc la moitié est {h}.', eq:'moitié de {m} = ?' },
       // les centaines (Difficile) : double de 300, moitié de 800 (et de 100, 300… : 50, 150)
       { levels:[2], w:0.5, vars:{ c:{int:[1,4]}, n:'c*100', r:'2*n' }, answer:'r', extras:['n','r+100','r-100','c*2'],
-        question:'Quel est le double de {n} ?', sub:'Double de {c} centaines = {2*c} centaines.', explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
+        question:'Quel est le double de {n} ?', sub:"Double de {nb(c, 'centaine')} = {nb(2*c, 'centaine')}.", explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
       { levels:[2], w:0.5, vars:{ m:{int:[1,9],step:100}, h:'m/2' }, answer:'h', extras:['m','h+100','h+50 == m ? h+10 : h+50','h*10'],
         question:'Quelle est la moitié de {m} ?', sub:'Pense aux centaines : la moitié de 8 centaines, c\'est 4 centaines.', explain:'La moitié de {m} : {h} + {h} = {m}.', eq:'moitié de {m} = ?' }
     ],
@@ -254,6 +254,6 @@
         scene:{ type:'emoji', icon:"'🍕'", caption:'' }, figures:{ scene:'fraction', items:'figs', label:'Figure' } },
       { w:'level==0 ? 0.5 : 0.6', vars:{ shape:{pick:['pie','bar']}, n:{pick:'dens'}, k:{int:[1,'n-1']} }, answer:"k+'/'+n", wrong:'fractionWrong(k,n)',
         question:'Quelle fraction de la figure est coloriée ?', sub:'En bas : le nombre total de parts égales. En haut : les parts coloriées.',
-        explain:'La figure est partagée en {n} parts égales et {k} sont coloriées : {k}/{n}.', scene:{ type:'fraction', n:'n', k:'k', shape:'shape' } }
+        explain:'La figure est partagée en {n} parts égales et {k} {k>1 ? \'sont coloriées\' : \'est coloriée\'} : {k}/{n}.', scene:{ type:'fraction', n:'n', k:'k', shape:'shape' } }
     ],
     note:'Un disque ou une bande partagé(e) en parts égales : soit on lit la fraction coloriée, soit on choisit LE DESSIN qui montre la moitié, le quart, les trois quarts ou le tiers. Facile : demis et quarts ; Moyen : + tiers ; Difficile : jusqu\'aux huitièmes, avec des fractions égales (2/4 = 1/2).' });

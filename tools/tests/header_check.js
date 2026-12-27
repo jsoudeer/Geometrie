@@ -36,6 +36,9 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   chk(chrono.running && chrono.topbar && chrono.mode === 'none' && chrono.badge === '✕' && /Quitter/.test(chrono.label), 'chrono : barre du haut gardée, icône = quitter ' + JSON.stringify(chrono));
   await page.screenshot({ path: SHOTS + 'h_chrono.png' });
   await page.click('#menu-btn');
+  await page.waitForTimeout(150);
+  chk(await page.evaluate(() => !document.getElementById('info-overlay').hidden && document.body.classList.contains('chrono-running')), 'l\'icône demande d\'abord l\'accord (chrono en pause)');
+  await page.click('#countdown-quit-confirm');
   await page.waitForTimeout(300);
   const after = await page.evaluate(() => ({ running: document.body.classList.contains('chrono-running'), nav: document.getElementById('main-nav').hidden, exercise: !document.getElementById('practice-exercise').hidden, badge: document.getElementById('menu-badge').textContent }));
   chk(!after.running && after.nav && after.exercise && after.badge === '🤔', 'toucher l\'icône quitte le défi (sans ouvrir le menu) ' + JSON.stringify(after));

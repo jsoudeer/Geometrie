@@ -15,16 +15,22 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   let s = await sel();
   chk(JSON.stringify(s.classic) === JSON.stringify([ids[1], ids[2], ids[3]]), 'le 4e choisi remplace le plus ancien : ' + s.classic.join(','));
   await page.evaluate((id) => { [...document.querySelectorAll('#bt-grid-classic .sprite-card')].find(c => c.getAttribute('aria-label').startsWith('')) ; }, ids[0]);
-  // boutons
+  // l'équipe enregistrée garde ses 3 classiques à la réouverture
+  await ev('saveOwned(); 0'); await page.reload(); await page.waitForFunction(() => window.__t); await page.waitForTimeout(1200); s = await sel();
+  chk(s.classic.length === 3, 'équipe mémorisée : les 3 classiques sont relus à la réouverture (' + s.classic.length + ')');
+  await ev('BT_SPEED = 0.05'); await ev(`(function(){ CAT_SPRITES.forEach(function(x){ ownedCats[x.id]=true; }); BRAINROT_SPRITES.forEach(function(x){ ownedBrain[x.id]=true; }); renderBtSetup(); })()`);
+  await page.evaluate(() => { const b = document.getElementById('btn-commencer') || [...document.querySelectorAll('button')].find(x => /Commencer/.test(x.textContent) && x.offsetParent && x.id !== 'bt-start'); if (b) b.click(); }); await page.waitForTimeout(500);
+  await page.click('#battle-btn');
+  // boutons (tout le clan débloqué : 7 places, 3 classiques, 2 soutiens, 2 archers)
   await page.click('#bt-auto-best'); s = await sel();
-  const best = JSON.parse(await ev(`JSON.stringify(['classic','support','archer'].map(function(r){ var m=btMyList().filter(function(x){return x.role===r;}).map(function(x){return x.pts;}).sort(function(a,b){return b-a;}); return m.slice(0,BT_LIMITS[r]).reduce(function(a,b){return a+b;},0); }))`));
+  const best = JSON.parse(await ev(`JSON.stringify(['classic','support','archer'].map(function(r){ var m=btMyList().filter(function(x){return x.role===r;}).map(function(x){return x.pts;}).sort(function(a,b){return b-a;}); return m.slice(0,btLimits(btSide())[r]).reduce(function(a,b){return a+b;},0); }))`));
   const got = JSON.parse(await ev(`JSON.stringify(['classic','support','archer'].map(function(r){ return btSel[btSide()][r].reduce(function(a,id){ return a+findSprite(btMyList(),id).pts; },0); }))`));
-  chk(JSON.stringify(best) === JSON.stringify(got) && s.classic.length === 3 && s.support.length === 1 && s.archer.length === 1, 'équipe complète (les plus forts) : ' + got.join('/'));
+  chk(JSON.stringify(best) === JSON.stringify(got) && s.classic.length === 3 && s.support.length === 2 && s.archer.length === 2, 'équipe complète (les plus forts) : ' + got.join('/'));
   chk(!(await page.evaluate(() => document.getElementById('bt-start').disabled)), 'bouton commencer actif');
   await page.click('#bt-auto-clear'); s = await sel();
   chk(s.classic.length + s.support.length + s.archer.length === 0, 'vider');
   await page.click('#bt-auto-random'); s = await sel();
-  chk(s.classic.length === 3 && s.support.length === 1 && s.archer.length === 1, 'au hasard : équipe complète');
+  chk(s.classic.length === 3 && s.support.length === 2 && s.archer.length === 2, 'au hasard : équipe complète');
   // cartes de choix persistantes
   const same = await page.evaluate(() => { const a = document.querySelector('#bt-grid-classic .sprite-card'); document.querySelectorAll('#bt-grid-classic .sprite-card')[1].click(); return a === document.querySelector('#bt-grid-classic .sprite-card'); });
   chk(same, 'les cartes de choix ne sont pas recréées au clic');

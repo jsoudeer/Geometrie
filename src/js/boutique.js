@@ -8,12 +8,12 @@
   /* Raretés (règle du 04/10/2026) : un personnage DESSINÉ EN SVG est commun, un personnage
      illustré à la main (une image existe dans CUSTOM_IMG) est rare ; les personnages de défi
      (non achetables) ont leur propre rareté. Les points de base dépendent de la rareté : un commun a
-     moins de points. Prix : commun 10 ⭐, rare 20 ⭐ (un clan complet, évolutions comprises, ≈ 900 ⭐). Les couleurs `color` des pastilles
+     moins de points. Prix : commun 10 ⭐, rare 20 ⭐ (tout acheter et tout faire évoluer, hors défis : ≈ 1 500 ⭐ côté Kawaii, ≈ 1 000 ⭐ côté Brainrot). Les couleurs `color` des pastilles
      sont assez foncées pour que le texte blanc posé dessus soit lisible (contraste ≥ 4,5:1) ;
      `glow` est la lumière qui apparaît à la révélation. */
   var RARITY_META = {
-    commun: { label:'Commun', cost:10, color:'#595959', glow:'#B4BCC6', pts:5 },
-    rare:   { label:'Rare',   cost:20, color:'#1D5EA6', glow:'#3D8BFF', pts:9 },
+    commun: { label:'Commun', cost:10, color:'#595959', glow:'#B4BCC6', pts:10 },
+    rare:   { label:'Rare',   cost:20, color:'#1D5EA6', glow:'#3D8BFF', pts:18 },
     defi:   { label:'Défi',   cost:0,        color:'#A3246B', glow:'#FF4FA3', pts:0 }
   };
   var CAT_COLORS   = ['#FFC2D1','#FFE29A','#C9F2C6','#BFE3FF','#E4C9FF','#FFD6B0','#C6FFF2','#F2C6E0',
@@ -24,9 +24,9 @@
   // Chaque personnage a UNE seule caractéristique, ses "points" (pts) : ce
   // sont à la fois sa force d'attaque et son énergie (PV) au combat. Il a
   // aussi un rôle : "classic" (attaque normale), "support" (Soutien : donne
-  // +5 points à tous ses alliés en arrivant sur le terrain) ou "archer"
+  // +10 points à tous ses alliés en arrivant sur le terrain) ou "archer"
   // (attaque sans subir de dégâts en retour). Les points viennent de la rareté
-  // (+ 0, 1 ou 2 selon le numéro, pour que deux personnages ne soient pas identiques).
+  // (+ 0, 2 ou 4 selon le numéro, pour que deux personnages ne soient pas identiques).
   // Rareté des personnages à acheter : liste FIXE (elle ne dépend plus de la présence d'une image, sinon tout
   // deviendrait rare une fois illustré et l'équilibre du jeu changerait). Communs : moins de points, moitié prix.
   var COMMON_IDS = ['cat20','br08','br09','br10','br11','br12','br13','br14','br15','br16','br17','br18','br19','br20'];
@@ -35,7 +35,7 @@
     return {
       id:id, name:name, rarity:rarity, colorIdx:colorIdx, accessory:accessory,
       cost: starter ? 0 : RARITY_META[rarity].cost, starter: !!starter,
-      pts: RARITY_META[rarity].pts + (parseInt(id.replace(/\D/g,''),10) % 3), role:'classic', challenge:-1
+      pts: RARITY_META[rarity].pts + 2 * (parseInt(id.replace(/\D/g,''),10) % 3), role:'classic', challenge:-1
     };
   }
   // Personnage "récompense" : impossible à acheter, il se débloque en
@@ -120,10 +120,10 @@
     ['MiaoStation 5',8,'flame'],['Leone Spaghettoni',9,'bolt'],['Criceto Chiavetta',10,'wings'],['Coccodrillo Bombardino',11,'sprout'],['Volpe Joystickina',8,'bolt'],['Lumaca Stampante',9,'flame'],['Koala Tabletto',11,'wings'],['Bradipo Cassetta',10,'sprout'],['Pappagallo Webcammo',8,'wings'],['Suricato Flashino',9,'sprout'],['Riccio Tostapane',10,'flame'],['Gufo Grammofono',11,'bolt'],['Balena Ondina',8,'horns'],['Scimmia Bassone',9,'antenna'],['Pantera Ghiacciata',10,'propeller']
   ];
   var CAT_REWARDS = CAT_REWARD_DEFS.map(function(d,k){
-    return mkReward('cat'+(21+k), d[0], d[1], d[2], 8 + Math.floor(k*0.5) + (k>=12?2:0), REWARD_ROLES[k%5], k);
+    return mkReward('cat'+(21+k), d[0], d[1], d[2], 20 + k, REWARD_ROLES[k%5], k);
   });
   var BRAIN_REWARDS = BRAIN_REWARD_DEFS.map(function(d,k){
-    return mkReward('br'+(21+k), d[0], d[1], d[2], 8 + Math.floor(k*0.5) + (k>=12?2:0), REWARD_ROLES[k%5], k);
+    return mkReward('br'+(21+k), d[0], d[1], d[2], 20 + k, REWARD_ROLES[k%5], k);
   });
   CAT_SPRITES = CAT_SPRITES.concat(CAT_REWARDS);
   BRAINROT_SPRITES = BRAINROT_SPRITES.concat(BRAIN_REWARDS);
@@ -476,9 +476,10 @@
     }catch(e){}
   }
   /* ---- Évolutions : 2 montées par personnage (0 = de base, 1 = Évolué, 2 = Ultime).
-     Chaque montée coûte le prix d'achat du personnage (10 ⭐ commun, 20 ⭐ rare ; 12 ⭐ pour un personnage
-     de défi, qui est gratuit), ajoute 20 % de ses points de base (au moins +2) et améliore sa compétence. ---- */
-  var EVO_MAX = 2, EVO_BONUS = 0.2, EVO_REWARD_COST = 12;
+     « Évolué » coûte le prix d'achat du personnage (10 ⭐ commun, 20 ⭐ rare ; 12 ⭐ pour un personnage de défi, qui
+     est gratuit) et multiplie ses points de base par 1,4 ; « Ultime » coûte deux fois ce prix et les double.
+     Chaque montée améliore aussi sa compétence. ---- */
+  var EVO_MAX = 2, EVO_MULT = [1, 1.4, 2], EVO_REWARD_COST = 12;
   var EVO_NAMES = ['De base','Évolué','Ultime'];
   var evoCats = {}, evoBrain = {};
   (function loadEvo(){
@@ -497,13 +498,13 @@
   }
   function evoMapFor(sprite){ return CAT_SPRITES.indexOf(sprite) >= 0 ? evoCats : evoBrain; }
   function spriteEvo(sprite){ return evoMapFor(sprite)[sprite.id] || 0; }
-  function evoGain(sprite){ return Math.max(2, Math.round(sprite.pts * EVO_BONUS)); }
   // Points d'un personnage à un niveau d'évolution donné (par défaut : le niveau possédé).
   function spritePts(sprite, level){
     if(level === undefined) level = spriteEvo(sprite);
-    return sprite.pts + level * evoGain(sprite);
+    return Math.round(sprite.pts * EVO_MULT[level]);
   }
-  function evoCost(sprite){ return sprite.rarity === 'defi' ? EVO_REWARD_COST : RARITY_META[sprite.rarity].cost; }
+  // Prix de la prochaine évolution : Évolué = le prix d'achat ; Ultime = deux fois ce prix (un vrai objectif).
+  function evoCost(sprite){ return (sprite.rarity === 'defi' ? EVO_REWARD_COST : RARITY_META[sprite.rarity].cost) * (spriteEvo(sprite) + 1); }
   function tryEvolve(sprite){
     var lvl = spriteEvo(sprite);
     if(lvl >= EVO_MAX || !trySpendStars(evoCost(sprite))) return false;
@@ -790,11 +791,11 @@
       if(lvl >= EVO_MAX){
         evoBtn.disabled = true; evoBtn.classList.add('max');
         evoBtn.textContent = '🌟 Ultime (max)';
-        evoBtn.setAttribute('aria-label', sprite.name + ' est au niveau maximum : Ultime');
+        evoBtn.setAttribute('aria-label', evoBtn.textContent + ' : ' + sprite.name + ' est au niveau maximum');
       } else {
-        var gain = evoGain(sprite), cost = evoCost(sprite);
-        evoBtn.textContent = '⬆ ' + EVO_NAMES[lvl+1] + ' · ' + cost + ' ⭐ (+' + gain + ' ❤️)';
-        evoBtn.setAttribute('aria-label', 'Faire évoluer ' + sprite.name + ' au niveau ' + EVO_NAMES[lvl+1] + ' pour ' + cost + ' étoiles, plus ' + gain + ' points');
+        var cost = evoCost(sprite), now = spritePts(sprite, lvl), next = spritePts(sprite, lvl + 1);
+        evoBtn.textContent = '⬆ ' + EVO_NAMES[lvl+1] + ' · ' + cost + ' ⭐ (❤️ ' + now + ' → ' + next + ')';
+        evoBtn.setAttribute('aria-label', evoBtn.textContent + ' : faire évoluer ' + sprite.name + ', ses points passent de ' + now + ' à ' + next);
         if(stars < cost) evoBtn.disabled = true;
         evoBtn.addEventListener('click', function(e){
           e.stopPropagation();

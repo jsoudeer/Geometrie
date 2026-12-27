@@ -101,8 +101,8 @@
   function newQCM(){
     m4Current = genQuestion();
     document.getElementById('practice-family-tag').textContent = m4Current.tag;
-    document.getElementById('m4-question').textContent = m4Current.question;
-    document.getElementById('m4-sub').textContent = m4Current.sub;
+    document.getElementById('m4-question').textContent = milliers(m4Current.question);
+    document.getElementById('m4-sub').textContent = milliers(m4Current.sub);
     m4Current.draw();
     setCoachReaction('neutral');
     var wrap = document.getElementById('m4-choices');
@@ -124,7 +124,7 @@
         c.draw(csvg);
       } else {
         // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
-        b.textContent = /^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1);
+        b.textContent = milliers(/^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
       }
       b.addEventListener('click', function(){ checkQCM(c, b); });
       wrap.appendChild(b);
@@ -237,7 +237,7 @@
       b.className = 'aconf-level-btn' + (levels.indexOf(idx)!==-1 ? ' active' : '');
       b.textContent = short;
       b.title = LEVEL_NAMES[idx];
-      b.setAttribute('aria-label', LEVEL_NAMES[idx]);
+      b.setAttribute('aria-label', short + ' (' + LEVEL_NAMES[idx] + ')');   // le nom accessible contient le texte visible
       b.addEventListener('click', function(){ toggleAconfLevel(def, cfg, idx); });
       toggles.appendChild(b);
     });

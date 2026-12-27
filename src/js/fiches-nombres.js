@@ -114,7 +114,7 @@
         explain:'{lo2} < {n} < {up} : {n} est {ok}.', eq:'{n}' },
       { w:'pArrondi', vars:{ n:{int:['lo','hi']}, base:'level==2 && rand() < 0.4 ? 10 : b0', lo2:'floor(n/base)*base', up:'lo2 + base', near:'(n-lo2) < (up-n) ? lo2 : up' }, where:ENC_WHERE,
         answer:'near', extras:['lo2','up','lo2-base','up+base','near + (near==lo2 ? 1 : -1)*floor(base/10)'],
-        question:"Arrondis {n} à {base==100 ? 'la centaine' : 'la dizaine'} la plus proche.", sub:"Entre quels {base==100 ? 'centaines' : 'dizaines'} est-il ? Duquel est-il le plus proche ?",
+        question:"Arrondis {n} à {base==100 ? 'la centaine' : 'la dizaine'} la plus proche.", sub:"Entre quelles {base==100 ? 'centaines' : 'dizaines'} est-il ? De laquelle est-il le plus proche ?",
         explain:'{n} est entre {lo2} et {up}, plus proche de {near}.', eq:'{n} ≈ ?' }
     ],
     note:'Facile : entre quelles dizaines (jusqu\'à 99) ; Moyen : jusqu\'à 999, et arrondir à la dizaine ; Difficile : entre quelles centaines, arrondir à la centaine ou à la dizaine.' });
@@ -158,7 +158,7 @@
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ a:{int:[1,10]}, b:{int:[1,10]}, s:'a+b', w:{person:true}, o:{thing:'jeu'}, c1:{color:true}, c2:{color:true} }, where:['c1.m != c2.m'], answer:'s', extras:['s-2','s-1','s+1','s+2','s+3'],
-        question:'{w.nom} a {nbc(a, o.sing, o.obj, o.genre, c1.m, c1.f)} et {nbc(b, o.sing, o.obj, o.genre, c2.m, c2.f)}. Combien de {o.obj} {w.at} en tout ?',
+        question:'{w.nom} a {nbc(a, o.sing, o.obj, o.genre, c1.m, c1.f)} et {nbc(b, o.sing, o.obj, o.genre, c2.m, c2.f)}. Combien {o.deObj} {w.at} en tout ?',
         sub:CHOIX_SUB, explain:'{a} + {b} = {s} {o.obj}.', scene:icon('o.icon') },
       { vars:{ a:{int:[2,15]}, b:{int:[1,'a-1']}, d:'a-b' }, answer:'d', extras:['d-2','d-1','d+1','d+2','d+3'],
         question:'Un crayon mesure {a} cm. Un autre mesure {b} cm. Quelle est la différence de longueur ?', sub:CHOIX_SUB, explain:'{a} - {b} = {d} cm.', scene:icon("'📏'") },
@@ -167,8 +167,8 @@
       { vars:{ total:{int:[10,20]}, done:{int:[1,'total-1']}, remain:'total-done', w:{person:true} }, answer:'remain', extras:['remain-2','remain-1','remain+1','remain+2','remain+3'],
         question:'Sur le chemin de l\'école, il y a {total} arbres. {w.nom} en a déjà compté {done}. Combien lui en reste-t-il à compter ?', sub:CHOIX_SUB, explain:'{total} - {done} = {remain}.', scene:icon("'🚶'") },
       { vars:{ boxes:{int:[2,6]}, per:{int:[2,5]}, t:'boxes*per', o:{thing:'gourmand'} }, answer:'t', extras:['t-4','t-2','t+2','t+4','t+6'],
-        question:'Il y a {boxes} boîtes de {o.obj}. Chaque boîte contient {per} {o.obj}. Combien de {o.obj} y a-t-il en tout ?', sub:CHOIX_SUB, explain:'{boxes} × {per} = {t} {o.obj}.', scene:icon('o.icon') },
-      { vars:{ paid:{int:[10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', extras:['change-2','change-1','change+1','change+2','change+3'],
+        question:'Il y a {boxes} boîtes {o.deObj}. Chaque boîte contient {per} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', sub:CHOIX_SUB, explain:'{boxes} × {per} = {t} {o.obj}.', scene:icon('o.icon') },
+      { vars:{ paid:{pick:[5,10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', extras:['change-2','change-1','change+1','change+2','change+3'],
         question:'{w.nom} paie avec un billet de {paid}€ {x.un} qui coûte {cost}€. Combien de monnaie va-t-on lui rendre ?', sub:CHOIX_SUB, explain:'{paid}€ - {cost}€ = {change}€.', scene:icon("'💰'") }
     ],
     note:'Le modèle de problème est tiré au hasard parmi 6 scénarios fixes (sans répétition tant qu\'on ne les a pas tous vus), puis les nombres de l\'énoncé sont eux aussi tirés au hasard à l\'intérieur de chaque modèle.' });
@@ -179,7 +179,7 @@
     levels:[ { L:0 }, { L:0 }, { L:1 } ],
     forms:[
       { vars:{ A:{int:['L ? 40 : 10','L ? 90 : 20']}, B:{int:[3,'floor(A/2)']}, C:{int:[3,'L ? 30 : 9']}, r:'A-B+C', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['A-B','A+C','A+B+C','A-B-C'],
-        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {B}, puis {w.il} en gagne {C}. Combien de {o.obj} {w.at} maintenant ?', sub:P2_SUB, explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', scene:icon('o.icon') },
+        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {B}, puis {w.il} en gagne {C}. Combien {o.deObj} {w.at} maintenant ?', sub:P2_SUB, explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', scene:icon('o.icon') },
       { vars:{ A:{int:['L ? 30 : 8','L ? 70 : 15']}, B:{int:[2,'floor(A/2)']}, C:{int:[3,'L ? 25 : 9']}, r:'A-B+C' }, answer:'r', extras:['A-B','A+C','A+B+C','A-B-C'],
         question:'Dans un bus, il y a {A} personnes. À l\'arrêt, {B} personnes descendent et {C} montent. Combien y a-t-il de personnes dans le bus ?', sub:P2_SUB, explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', scene:icon("'🚌'") },
       { vars:{ B:{int:['L ? 12 : 2','L ? 35 : 8']}, C:{int:['L ? 10 : 2','L ? 30 : 8']}, e:{int:[1,'L ? 30 : 8']}, A:'B+C+e', r:'A-B-C', w:{person:true}, x1:{thing:'article'}, x2:{thing:'article'} }, where:['x1.sing != x2.sing'],
@@ -188,12 +188,12 @@
       { vars:{ B:{int:['L ? 20 : 3','L ? 60 : 9']}, C:{int:['L ? 15 : 3','L ? 50 : 9']}, e:{int:[2,'L ? 40 : 9']}, T:'B+C+e', r:'T-B-C', w:{person:true} }, answer:'r', extras:['T-B','T-C','B+C','T+B+C'],
         question:'{w.nom} lit {B} pages lundi et {C} pages mardi. Son livre a {T} pages. Combien de pages lui reste-t-il à lire ?', sub:P2_SUB, explain:'{B} + {C} = {B+C}, puis {T} - {B+C} = {r}.', scene:icon("'📖'") },
       { levels:[0,2], vars:{ b:{int:[3,6]}, p:{int:[3,6]}, e:{int:[2,'b*p-2']}, r:'b*p-e', o:{thing:'gourmand'} }, answer:'r', extras:['b*p','b*p+e','p-e > 0 ? p-e : r+2','b+p-e > 0 ? b+p-e : r+3'],
-        question:'Il y a {b} boîtes de {p} {o.obj}. On mange {e} {o.obj}. Combien de {o.obj} reste-t-il ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} - {e} = {r}.', scene:icon('o.icon') },
+        question:'Il y a {b} boîtes de {p} {o.obj}. On mange {e} {o.obj}. Combien {o.deObj} reste-t-il ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} - {e} = {r}.', scene:icon('o.icon') },
       { levels:[0,2], vars:{ n:{int:[2,5]}, c:{int:[2,5]}, e:{int:[1,15]}, A:'n*c+e', r:'A-n*c', w:{person:true}, x:{thing:'article'} }, answer:'r', extras:['n*c','A-c','A-n','A+n*c'],
         question:'{w.nom} a {A}€. {w.Il} achète {n} {x.obj} à {c}€ {x.chacun}. Combien d\'euros lui reste-t-il ?', sub:P2_SUB, explain:'{n} × {c} = {n*c}, puis {A} - {n*c} = {r}.', scene:icon("'📒'") },
       { levels:[0,2], vars:{ b:{int:[3,6]}, p:{int:[3,6]}, x:{int:[2,9]}, r:'b*p+x', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['b*p','b+p+x','r-x*2 > 0 ? r-x*2 : r+4','r+p'],
-        question:'{w.nom} a {b} paquets de {p} {o.obj} et {x} {o.obj} {o.seuls}. Combien de {o.obj} {w.at} en tout ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} + {x} = {r}.', scene:icon('o.icon') },
+        question:'{w.nom} a {b} paquets de {p} {o.obj} et {x} {o.obj} {o.seuls}. Combien {o.deObj} {w.at} en tout ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} + {x} = {r}.', scene:icon('o.icon') },
       { levels:[0,2], vars:{ p:{int:[2,5]}, k:{int:[2,5]}, u:{int:[2,5]}, r:'p*(k+u)', o:{thing:'fruit'} }, answer:'r', extras:['k+u','p*k','p*u','r+p'],
-        question:'Un panier contient {k} {o.obj}. Un autre en contient {u}. On remplit {p} fois les deux paniers. Combien de {o.obj} en tout ?', sub:P2_SUB, explain:'{k} + {u} = {k+u}, puis {p} × {k+u} = {r}.', scene:icon('o.icon') }
+        question:'Un panier contient {k} {o.obj}. Un autre en contient {u}. On remplit {p} fois chaque panier. Combien {o.deObj} cela fait-il en tout ?', sub:P2_SUB, explain:'{k} + {u} = {k+u}, puis {p} × {k+u} = {r}.', scene:icon('o.icon') }
     ],
     note:'Un énoncé qui demande deux calculs à la suite (perdre puis gagner, deux achats, boîtes de gâteaux…). Moyen : additions et soustractions, nombres jusqu\'à environ 30 ; Difficile : nombres jusqu\'à environ 100 et énoncés avec une multiplication. Les modèles sont tirés sans répétition.' });

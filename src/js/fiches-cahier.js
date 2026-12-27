@@ -79,19 +79,19 @@
         explain:'Il manque une partie : on enlève la partie connue au tout. {T} - {a} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, r]', labels:"[a, '?']" } },
       // état final : on gagne
       { vars:{ a:{int:[2,'hi-3']}, b:{int:[2,'hi-a']}, s:'a+b', w:{person:true}, o:{thing:'jeu'} }, answer:'s', extras:['abs(a-b)','s+1','s-1','s+10'],
-        question:'{w.nom} a {a} {o.obj}. {w.Il} en gagne {b}. Combien de {o.obj} {w.at} maintenant ?', sub:BAR_SUB,
+        question:'{w.nom} a {a} {o.obj}. {w.Il} en gagne {b}. Combien {o.deObj} {w.at} maintenant ?', sub:BAR_SUB,
         explain:'Gagner, c\'est ajouter : {a} + {b} = {s}.', scene:{ type:'barres', tout:"'?'", parts:'[a, b]', labels:'[a, b]' } },
       // état final : on perd
       { vars:{ A:{int:[6,'hi']}, b:{int:[2,'A-2']}, r:'A-b', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['A+b','b','r+1','r-1','r+10'],
-        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {b}. Combien de {o.obj} lui reste-t-il ?', sub:'La barre du haut, c\'est ce qu\'{w.il} avait au début.',
+        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {b}. Combien {o.deObj} lui reste-t-il ?', sub:'La barre du haut, c\'est ce qu\'{w.il} avait au début.',
         explain:'Perdre, c\'est enlever : {A} - {b} = {r}.', scene:{ type:'barres', tout:'A', parts:'[b, r]', labels:"[b, '?']" } },
       // état initial
       { levels:[1,2], vars:{ T:{int:[8,'hi']}, b:{int:[2,'T-3']}, r:'T-b', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['T+b','b','r+1','r-1','r+10'],
-        question:'{w.nom} gagne {b} {o.obj}. Maintenant, {w.il} en a {T}. Combien de {o.obj} {w.nom} avait-{w.il} au début ?', sub:BAR_SUB,
+        question:'{w.nom} gagne {b} {o.obj}. Maintenant, {w.il} en a {T}. Combien {o.deObj} {w.nom} avait-{w.il} au début ?', sub:BAR_SUB,
         explain:'Le début et ce qu\'{w.il} a gagné font le tout : {T} - {b} = {r}.', scene:{ type:'barres', tout:'T', parts:"[r, b]", labels:"['?', b]" } },
       // transformation
       { levels:[1,2], vars:{ T:{int:[8,'hi']}, a:{int:[2,'T-3']}, r:'T-a', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['T+a','a','r+1','r-1','r+10'],
-        question:'{w.nom} avait {a} {o.obj}. Maintenant, {w.il} en a {T}. Combien de {o.obj} {w.nom} a-t-{w.il} gagnés ?', sub:BAR_SUB,
+        question:'{w.nom} avait {a} {o.obj}. Maintenant, {w.il} en a {T}. Combien {o.deObj} {w.nom} a-t-{w.il} gagnés ?', sub:BAR_SUB,
         explain:'Ce qui a été gagné, c\'est la partie qui manque : {T} - {a} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, r]', labels:"[a, '?']" } },
       // plus de 2 parties
       { vars:{ a:{int:[2,'floor(hi/3)']}, b:{int:[2,'floor(hi/3)']}, c:{int:[2,'floor(hi/3)']}, s:'a+b+c' }, answer:'s', extras:['a+b','b+c','s+1','s-1','s+10'],
@@ -102,21 +102,21 @@
         explain:'On enlève les parties connues : {T} - {a} - {b} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, b, r]', labels:"[a, b, '?']" } },
       // comparaison : combien de plus / la plus grande quantité
       { vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'d', extras:['b','a','a+b','d+1','d-1'],
-        question:'{w1.nom} a {a} billes. {w2.nom} en a {b}. Combien de billes {w2.nom} a-t-{w2.il} de plus que {w1.nom} ?', sub:'Compare les deux barres : le « ? » est l\'écart.',
+        question:'{w1.nom} a {a} billes. {w2.nom} en a {b}. Combien de billes {w2.nom} a-t-{w2.il} de plus {w1.que} ?', sub:'Compare les deux barres : le « ? » est l\'écart.',
         explain:'L\'écart entre les deux : {b} - {a} = {d}.', scene:{ type:'barresComp', a:'a', b:'b', la:'a', lb:'b', ld:"'?'", na:'{w1.nom}', nb:'{w2.nom}' } },
       { vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'b', extras:['abs(a-d)','d','a','b+1','b-1'],
-        question:'{w1.nom} a {a} billes. {w2.nom} en a {d} de plus. Combien de billes a {w2.nom} ?', sub:'« De plus » : la barre de {w2.nom} est plus longue.',
+        question:'{w1.nom} a {a} billes. {w2.nom} en a {d} de plus. Combien de billes a {w2.nom} ?', sub:'« De plus » : la barre {w2.de} est plus longue.',
         explain:'{a} + {d} = {b}.', scene:{ type:'barresComp', a:'a', b:'b', la:'a', lb:"'?'", ld:'d', na:'{w1.nom}', nb:'{w2.nom}' } },
       { levels:[1,2], vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'a', extras:['b+d','d','b','a+1','a-1'],
-        question:'{w2.nom} a {b} billes. {w1.nom} en a {d} de moins. Combien de billes a {w1.nom} ?', sub:'« De moins » : la barre de {w1.nom} est plus courte.',
+        question:'{w2.nom} a {b} billes. {w1.nom} en a {d} de moins. Combien de billes a {w1.nom} ?', sub:'« De moins » : la barre {w1.de} est plus courte.',
         explain:'{b} - {d} = {a}.', scene:{ type:'barresComp', a:'a', b:'b', la:"'?'", lb:'b', ld:'d', na:'{w1.nom}', nb:'{w2.nom}' } },
       // plusieurs parties identiques
       { vars:{ n:{int:['nLo','nHi']}, v:{int:[2,'vHi']}, t:'n*v', o:{thing:'gourmand'} }, answer:'t', extras:['n+v','t+v','t-v','t+1'],
-        question:'Il y a {n} sachets de {v} {o.obj}. Combien de {o.obj} y a-t-il en tout ?', sub:'Toutes les parties sont pareilles.',
+        question:'Il y a {n} sachets de {v} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', sub:'Toutes les parties sont pareilles.',
         explain:'{n} parties de {v} : {n} × {v} = {t}.', scene:{ type:'barres', tout:"'?'", parts:'tirages([v], n)', labels:'tirages([v], n)' } },
       // partage
       { vars:{ n:{int:['nLo','nHi']}, v:{int:[2,'vHi']}, t:'n*v', o:{thing:'gourmand'} }, answer:'v', extras:['n','t-n','v+1','v-1','v+2'],
-        question:'On partage {t} {o.obj} en {n} parts égales. Combien y a-t-il de {o.obj} dans chaque part ?', sub:'Les parts sont toutes pareilles.',
+        question:'On partage {t} {o.obj} en {n} parts égales. Combien y a-t-il {o.deObj} dans chaque part ?', sub:'Les parts sont toutes pareilles.',
         explain:'{n} × {v} = {t}, donc chaque part a {v} {o.obj}.', scene:{ type:'barres', tout:'t', parts:'tirages([v], n)', labels:"tirages(['?'], n)" } }
     ],
     note:'Problèmes lus sur un schéma en barres (le tout en haut, les parties en bas, le « ? » est cherché) : chercher le tout ou une partie, état final (gagner/perdre), comparaison (de plus, de moins), parties identiques et partage. Facile : nombres jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1}, + état initial, transformation et 3 parties avec une inconnue ; Difficile : jusqu\'à {hi2}.' });
@@ -124,19 +124,25 @@
   // ---------------------------------------------------------------------------------------------
   // 2. MASSES et 3. CONTENANCES
   // ---------------------------------------------------------------------------------------------
-  var MASSE_OBJ = { kg:[['🐕','un chien'],['🧳','une valise'],['🍉','une pastèque'],['🥔','un sac de pommes de terre'],['🚲','un vélo'],['🎒','un cartable plein']],
-                    g:[['🍎','une pomme'],['✏️','un crayon'],['✉️','une lettre'],['🍓','une fraise'],['🔑','une clé'],['🥚','un œuf'],['🧀','un morceau de fromage']] };
+  // objets et leur masse plausible [min, max] : en kg (kg), en grammes (g), et entre 1 et 2,5 kg (kgg, pour le Difficile)
+  var MASSE_OBJ = {
+    kg:[['🐕','un chien',4,15],['🧳','une valise',5,15],['🍉','une pastèque',2,8],['🥔','un sac de pommes de terre',2,10],['🚲','un vélo',10,15],['🎒','un cartable plein',2,6]],
+    g:[['🍎','une pomme',110,220],['✏️','un crayon',10,20],['✉️','une lettre',20,60],['🍓','une fraise',15,40],['🔑','une clé',15,60],['🥚','un œuf',50,75],
+       ['🧀','un morceau de fromage',100,500],['🍌','une banane',110,200],['📕','un livre',250,900],['📱','un téléphone',150,250]],
+    kgg:[['🍍','un ananas',1050,1900],['🍈','un melon',1050,2000],['🐱','un chaton',1050,2200],['🍗','un poulet',1100,2200],['📚','une pile de livres',1200,2500]] };
   function masseTxt(g){ return g >= 1000 && g % 1000 === 0 ? (g/1000) + ' kg' : g >= 1000 ? Math.floor(g/1000) + ' kg ' + (g % 1000) + ' g' : g + ' g'; }
   TEMPLATE_FNS.masseTxt = masseTxt;
   TEMPLATE_FNS.masseUnite = function(){ var u = rnd() < .5 ? 'kg' : 'g', o = pick(MASSE_OBJ[u]); return { icon:o[0], nom:o[1], u:u }; };
-  // balance en équilibre : l'objet d'un côté, des masses marquées de l'autre
+  // balance en équilibre : l'objet d'un côté, des masses marquées de l'autre ; leur total est une masse possible pour l'objet
   TEMPLATE_FNS.balance = function(level){
-    var pool = level === 0 ? [1,2,5] : level === 1 ? [10,20,50,100,200,500] : [1000,500,200,100,50];
-    var n = randInt(2, 3), items = [], tot = 0, i;
-    for(i=0;i<n;i++){ var v = pick(pool); items.push(v); tot += v; }
-    if(level === 2 && items.indexOf(1000) === -1){ items[0] = 1000; tot = items.reduce(function(s, v){ return s + v; }, 0); }
-    var o = pick(level === 0 ? MASSE_OBJ.kg : MASSE_OBJ.g);
-    return { icon:o[0], nom:o[1], tot:tot, labels:items.map(function(v){ return level === 0 ? v + ' kg' : masseTxt(v); }), unit:level === 0 ? 'kg' : 'g' };
+    var pool = level === 0 ? [1,2,5] : level === 1 ? [5,10,20,50,100,200,500] : [500,200,100,50];
+    var o = pick(MASSE_OBJ[level === 0 ? 'kg' : level === 1 ? 'g' : 'kgg']), items, tot, g = 0;
+    do {
+      var n = randInt(2, 3), i;
+      items = level === 2 ? [1000] : []; tot = level === 2 ? 1000 : 0;
+      for(i=items.length;i<n;i++){ var v = pick(pool); items.push(v); tot += v; }
+    } while((tot < o[2] || tot > o[3]) && ++g < 800);
+    return { icon:o[0], nom:o[1], tot:tot, pas:Math.min.apply(null, items), labels:items.map(function(v){ return level === 0 ? v + ' kg' : masseTxt(v); }), unit:level === 0 ? 'kg' : 'g' };
   };
   SCENES.balance = { exprs:['icon','items'], texts:[],
     make:function(a){ return { icon:a.icon, items:(a.items || []).slice(0, 4).map(String) }; },
@@ -165,7 +171,7 @@
       { vars:{ P:{obj:'masseUnite()', fields:['icon','nom','u']} }, answer:'P.u', options:['g','kg'],
         question:'Pour peser {P.nom}, quelle unité utilise-t-on ?', sub:'g (gramme) pour ce qui est léger, kg (kilogramme) pour ce qui est lourd.',
         explain:'Pour {P.nom}, on utilise les {P.u == \'kg\' ? \'kilogrammes (kg) : c’est lourd\' : \'grammes (g) : c’est léger\'}.', scene:{ type:'emoji', icon:'P.icon', caption:'?' } },
-      { vars:{ P:{obj:'balance(level)', fields:['icon','nom','tot','labels','unit']} }, answer:'P.tot', extras:['P.tot+P.tot/10','P.tot-P.tot/10','P.tot*2','P.tot+1'],
+      { vars:{ P:{obj:'balance(level)', fields:['icon','nom','tot','pas','labels','unit']} }, answer:'P.tot', extras:['P.tot+P.pas','P.tot-P.pas','P.tot+2*P.pas','P.tot*2'],
         question:'La balance est en équilibre. Combien pèse {P.nom} ?', sub:'Ajoute toutes les masses de l\'autre côté{level==2 ? \' (1 kg = 1 000 g)\' : \'\'}.',
         explain:'{joindre(P.labels, \' + \')} = {P.tot} {P.unit}.', scene:{ type:'balance', icon:'P.icon', items:'P.labels' } },
       { levels:[1,2], vars:{ k:{int:[1,'level==2 ? 9 : 3']}, g:'k*1000' }, answer:'g', extras:['k*100','k*10','g+1000','k'],
@@ -202,7 +208,7 @@
     forms:[
       { vars:{ P:{obj:'contUnite()', fields:['icon','nom','u']} }, answer:'P.u', options:['L','cL'],
         question:'Pour mesurer ce que contient {P.nom}, quelle unité utilise-t-on ?', sub:'L (litre) pour ce qui contient beaucoup, cL (centilitre) pour ce qui contient peu.',
-        explain:'Pour {P.nom}, on utilise les {P.u == \'L\' ? \'litres (L) : il contient beaucoup\' : \'centilitres (cL) : il contient peu\'}.', scene:{ type:'emoji', icon:'P.icon', caption:'?' } },
+        explain:'Pour {P.nom}, on utilise les {P.u == \'L\' ? \'litres (L) : c’est une grande quantité\' : \'centilitres (cL) : c’est une petite quantité\'}.', scene:{ type:'emoji', icon:'P.icon', caption:'?' } },
       { vars:{ P:{obj:'bouteilles(level)', fields:['labels','tot']} }, answer:'P.tot', suffix:' L', extras:['P.tot+1','P.tot-1','P.tot+2','P.tot*2'],
         question:'On vide toutes ces bouteilles dans une bassine. Combien de litres d\'eau y a-t-il dans la bassine ?', sub:'Ajoute ce que contient chaque bouteille{level==2 ? \' (2 bouteilles de 50 cL = 1 L)\' : \'\'}.',
         explain:'{joindre(P.labels, \' + \')} = {P.tot} L.', scene:{ type:'bouteilles', items:'P.labels' } },
@@ -225,7 +231,7 @@
   function sitLab(a){ return a[0] + ' ' + a[1]; }
   function sitLe(a){ var de = a[2]; return de.indexOf('du ') === 0 ? 'le ' + de.slice(3) : de.indexOf('de la ') === 0 ? 'la ' + de.slice(6) : 'l\'' + de.slice(5); }
   TEMPLATE_FNS.situer = function(level){
-    var R = level === 0 ? 1 : 3, C = level === 0 ? 5 : 3, n = R*C, an = shuffle(SIT_ANIMAUX.slice()).slice(0, n), g = [], r, c;
+    var R = level === 0 ? 1 : 3, C = level === 0 ? 6 : 3, n = R*C, an = shuffle(SIT_ANIMAUX.slice()).slice(0, n), g = [], r, c;
     for(r=0;r<R;r++){ g.push([]); for(c=0;c<C;c++) g[r].push(an[r*C + c]); }
     var kinds = level === 0 ? ['g','d','entre'] : level === 1 ? ['g','d','h','b'] : ['entre','entreV','coin','g2','hb'];
     var k = pick(kinds), q, ans;
@@ -244,8 +250,8 @@
       q = 'Qui est deux cases à droite ' + at(r, 0)[2] + ' ' + at(r, 0)[0] + ' ?'; ans = at(r, 2); }
     else { c = randInt(0, 2);
       q = 'Qui est tout en bas, dans la même colonne que ' + sitLe(at(0, c)) + ' ' + at(0, c)[0] + ' ?'; ans = at(2, c); }
-    var wrong = shuffle(an.filter(function(a){ return a !== ans; })).slice(0, 3).map(sitLab);
-    return { grid:g.map(function(row){ return row.map(function(a){ return a[0]; }); }), q:q, ans:sitLab(ans), wrong:wrong };
+    var wrong = shuffle(an.filter(function(a){ return a !== ans && q.indexOf(a[0]) === -1; })).slice(0, 3).map(sitLab);   // jamais un animal cité dans la question
+    return { grid:g.map(function(row){ return row.map(function(a){ return a[0]; }); }), q:q, ans:sitLab(ans), le:sitLe(ans) + ' ' + ans[0], wrong:wrong };
   };
   SCENES.situer = { exprs:['g'], texts:[],
     make:function(a){ return { g:a.g }; },
@@ -258,9 +264,9 @@
     } };
   registerTemplateType({ id:'situer', domain:'repere', label:'Situer un objet', longLabel:'Situer un objet (gauche, droite, dessus, dessous, entre)', defaultLevels:[0,1,2], tag:'Se repérer',
     levels:[ {}, {}, {} ],
-    forms:[ { vars:{ P:{obj:'situer(level)', fields:['grid','q','ans','wrong']} }, answer:'P.ans', wrong:'P.wrong',
-      question:'{P.q}', sub:'Regarde le dessin : ta gauche est la gauche du dessin.', explain:'C\'est {P.ans}.', scene:{ type:'situer', g:'P.grid' } } ],
-    note:'Facile : 5 animaux en ligne : juste à gauche, juste à droite, entre deux. Moyen : grille de 3 × 3 : à gauche, à droite, au-dessus, en dessous. Difficile : entre (en ligne ou en colonne), les coins, deux cases à droite, tout en bas de la colonne.' });
+    forms:[ { vars:{ P:{obj:'situer(level)', fields:['grid','q','ans','le','wrong']} }, answer:'P.ans', wrong:'P.wrong',
+      question:'{P.q}', sub:'Regarde le dessin : ta gauche est la gauche du dessin.', explain:'C\'est {P.le}.', scene:{ type:'situer', g:'P.grid' } } ],
+    note:'Facile : 6 animaux en ligne : juste à gauche, juste à droite, entre deux. Moyen : grille de 3 × 3 : à gauche, à droite, au-dessus, en dessous. Difficile : entre (en ligne ou en colonne), les coins, deux cases à droite, tout en bas de la colonne.' });
 
   // ---------------------------------------------------------------------------------------------
   // 5. EUROS ET CENTIMES
@@ -387,7 +393,7 @@
       else show = (i === 0 && j === 0) ? String(v) : '';
       cells[i+1].push(show);
     } }
-    return { cells:cells, ans:n + dr*10 + dc, n:n, dir:dr === 0 ? (dc < 0 ? 'juste avant' : 'juste après') : (dr < 0 ? 'au-dessus' : 'en dessous') + (dc ? (dc < 0 ? ', à gauche' : ', à droite') : '') };
+    return { cells:cells, ans:n + dr*10 + dc, n:n, dir:dr === 0 ? (dc < 0 ? 'juste avant' : 'juste après') : (dr < 0 ? 'au-dessus' : 'en dessous') + (dc ? (dc < 0 ? ' et à gauche' : ' et à droite') : '') + ' de' };
   };
   SCENES.tab100 = { exprs:['cells'], texts:[],
     make:function(a){ return { cells:a.cells }; },
@@ -403,7 +409,7 @@
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ P:{obj:'tab100(level)', fields:['cells','ans','n','dir']} }, answer:'P.ans', extras:['P.ans+1','P.ans-1','P.ans+10','P.ans-10','P.ans+2'],
       question:'Dans le tableau des nombres, quel nombre se cache sous le « ? » ?', sub:'Dans une ligne, on avance de 1 ; d\'une ligne à la suivante, on avance de 10.',
-      explain:'Le « ? » est {P.dir} de {P.n} : c\'est {P.ans}.', scene:{ type:'tab100', cells:'P.cells' } } ],
+      explain:'Le « ? » est {P.dir} {P.n} : c\'est {P.ans}.', scene:{ type:'tab100', cells:'P.cells' } } ],
     note:'Un morceau du tableau des nombres de 1 à 100 (10 nombres par ligne). Facile : le nombre juste avant ou juste après, voisins écrits. Moyen : aussi au-dessus (−10) et en dessous (+10). Difficile : aussi en diagonale, avec seulement le nombre du milieu écrit.' });
 
   // ---------------------------------------------------------------------------------------------
@@ -417,7 +423,7 @@
       { vars:{ n:{int:['lo','hi']}, r:'n*10' }, answer:'n', extras:['n+1','r','n*100','n+10'],
         question:'Quel nombre, multiplié par 10, donne {r} ?', sub:'Enlève le 0 de droite.', explain:'{n} × 10 = {r}.', eq:'? × 10 = {r}' },
       { vars:{ n:{int:['lo','hi']}, r:'n*10' }, answer:'r', extras:['n','n+10','r+10','n*100'],
-        question:'{n} dizaines, c\'est combien d\'unités ?', sub:'Une dizaine = 10 unités.', explain:'{n} × 10 = {r} unités.', eq:'{n} dizaines = ?' }
+        question:"{nb(n, 'dizaine')}, c'est combien d'unités ?", sub:'Une dizaine = 10 unités.', explain:'{n} × 10 = {r} unités.', eq:"{nb(n, 'dizaine')} = ?" }
     ],
     note:'n × 10, le nombre manquant (? × 10), n dizaines en unités. Facile : n de {lo0} à {hi0} ; Moyen : de {lo1} à {hi1} ; Difficile : de {lo2} à {hi2}.' });
 
@@ -426,14 +432,14 @@
     forms:[
       { vars:{ n:{int:['lo','hi']}, D:'floor(n/10)', d:'floor(n/10)%10' }, where:['D != d || level == 0'], answer:'D', extras:['d','D+1','D-1','n%10','floor(n/100)'],
         question:'Combien y a-t-il de dizaines en tout dans {n} ?', sub:'On compte toutes les dizaines, celles des centaines aussi (1 centaine = 10 dizaines).',
-        explain:'{n} = {D} dizaines et {n%10} unités : il y a {D} dizaines en tout.', eq:'{n}' },
+        explain:"{n} = {nb(D, 'dizaine')} et {nb(n%10, 'unité')} : il y a {nb(D, 'dizaine')} en tout.", eq:'{n}' },
       { vars:{ n:{int:['lo','hi']}, u:'n%10' }, answer:'u', extras:['floor(n/10)','u+1','u+2','10-u'],
         question:'On range {n} cubes par paquets de 10. Combien reste-t-il de cubes tout seuls ?', sub:'Les cubes restants, ce sont les unités.',
-        explain:'{n} = {floor(n/10)} paquets de 10 et {u} cubes restants.', eq:'{n} cubes' },
+        explain:"{n} = {nb(floor(n/10), 'paquet')} de 10 et {nb(u, 'cube restant', 'cubes restants')}.", eq:'{n} cubes' },
       { levels:[1,2], vars:{ n:{int:['lo','hi']}, c:'floor(n/100)', d:'floor(n/10)%10', u:'n%10' }, answer:'d', extras:['floor(n/10)','c','u','d+1'],
-        question:'{n} = {c} centaines + ? dizaines + {u} unités', sub:'Après les centaines, combien reste-t-il de dizaines ?', explain:'{n} = {c} centaines, {d} dizaines et {u} unités.', eq:'{c} c + ? d + {u} u' },
+        question:"{n} = {nb(c, 'centaine')} + ? dizaines + {nb(u, 'unité')}", sub:'Après les centaines, combien reste-t-il de dizaines ?', explain:"{n} = {nb(c, 'centaine')}, {nb(d, 'dizaine')} et {nb(u, 'unité')}.", eq:'{c} c + ? d + {u} u' },
       { levels:[2], vars:{ n:{int:['lo','hi']}, C:'floor(n/100)', D:'floor(n/10)' }, answer:'C', extras:['D','C+1','n%100','floor(n/10)%10'],
-        question:'Combien de paquets de 100 peut-on faire avec {n} cubes ?', sub:'Un paquet de 100, c\'est une centaine.', explain:'{n} = {C} centaines et {n%100} cubes restants.', eq:'{n} cubes' }
+        question:'Combien de paquets de 100 peut-on faire avec {n} cubes ?', sub:'Un paquet de 100, c\'est une centaine.', explain:"{n} = {nb(C, 'centaine')} et {nb(n%100, 'cube restant', 'cubes restants')}.", eq:'{n} cubes' }
     ],
     note:'Nombre de dizaines en tout, unités restantes après des paquets de 10, dizaines restantes après les centaines. Facile : de {lo0} à {hi0} ; Moyen : de {lo1} à {hi1} ; Difficile : de {lo2} à {hi2}, aussi les paquets de 100.' });
 
@@ -465,7 +471,10 @@
       wrong = [n + 1, n - 1 > 0 ? n - 1 : n + 3, k === 'mesure' ? r : 4*r].map(function(v){ return v + ' cm'; }).filter(function(x){ return x !== ans; });
       if(wrong.length < 3) wrong.push((n + 2) + ' cm');
     }
-    return { pts:pts, seg:seg, label:label, q:q, ans:ans, wrong:wrong.slice(0, 3), centre:k !== 'centre' };
+    return { pts:pts, seg:seg, label:label, q:q, ans:ans, wrong:wrong.slice(0, 3), centre:k !== 'centre',
+      exp:{ centre:'C\'est le point ' + ans + ' : il est au milieu, à la même distance de tous les points du cercle.', sur:'C\'est le point ' + ans + ' : il est posé sur la ligne du cercle.',
+        seg:'C\'est ' + ans + '. Le rayon va du centre au cercle ; le diamètre traverse le cercle en passant par le centre.',
+        mesure:'Le diamètre vaut 2 rayons : 2 × ' + r + ' = ' + (2*r) + ' cm.', mesureR:'Le rayon est la moitié du diamètre : la moitié de ' + (2*r) + ', c\'est ' + r + ' cm.' }[k] };
   };
   SCENES.cercle = { exprs:['p'], texts:[],
     make:function(a){ return { p:a.p }; },
@@ -484,9 +493,9 @@
     } };
   registerTemplateType({ id:'cercle', domain:'formes', label:'Le cercle', longLabel:'Le cercle (centre, rayon, diamètre)', defaultLevels:[0,1,2], tag:'Formes',
     levels:[ {}, {}, {} ],
-    forms:[ { vars:{ P:{obj:'cercle(level)', fields:['pts','seg','label','q','ans','wrong','centre']} }, answer:'P.ans', wrong:'P.wrong',
+    forms:[ { vars:{ P:{obj:'cercle(level)', fields:['pts','seg','label','q','ans','wrong','centre','exp']} }, answer:'P.ans', wrong:'P.wrong',
       question:'{P.q}', sub:'Le centre est au milieu ; tous les points du cercle sont à la même distance du centre.',
-      explain:'Réponse : {P.ans}. Le rayon va du centre au cercle ; le diamètre traverse le cercle en passant par le centre : il vaut 2 rayons.', scene:{ type:'cercle', p:'P' } } ],
+      explain:'{P.exp}', scene:{ type:'cercle', p:'P' } } ],
     note:'Facile : trouver le centre, ou un point sur le cercle. Moyen : + reconnaître un rayon, un diamètre (ou ni l\'un ni l\'autre). Difficile : rayon ou diamètre, et calculer l\'un à partir de l\'autre (diamètre = 2 rayons).' });
 
   // ---------------------------------------------------------------------------------------------

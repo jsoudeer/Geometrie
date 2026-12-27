@@ -814,7 +814,7 @@
     flow.answer = function(ok, msg){
       if(flow.closed) return 'closed';
       flow.tries++;
-      var explain = line('explain-line', msg.explain);
+      var explain = line('explain-line', msg.explain ? milliers(msg.explain) : '');
       if(ok){
         close(true, line('fb-title', '✔ ' + msg.success) + line('', msg.detail) + explain);
         return 'solved';
@@ -872,7 +872,7 @@
 
   function svgText(x,y,size,txt){
     var t = el('text',{x:x,y:y,'text-anchor':'middle','font-size':size,'font-family':"'Baloo 2', sans-serif",'font-weight':'700',fill:'var(--text)'});
-    t.textContent = txt;
+    t.textContent = milliers(txt);
     return t;
   }
   // ---- Outils de dessin partagés par plusieurs thèmes ----

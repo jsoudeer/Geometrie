@@ -809,7 +809,7 @@
   var SOLID_FACTS = {
     'cube':'il a 6 faces carrées toutes identiques, comme un dé.',
     'pavé droit':'il a 6 faces rectangulaires, comme une boîte à chaussures ou une brique.',
-    'pyramide à base carrée':'il a 1 base carrée et 4 faces triangulaires qui se rejoignent en une pointe.',
+    'pyramide à base carrée':'elle a 1 base carrée et 4 faces triangulaires qui se rejoignent en une pointe.',
     'tétraèdre':'il a 4 faces, toutes des triangles : c\'est la plus simple des pyramides.',
     'octaèdre':'il a 8 faces triangulaires : ce sont deux pyramides à base carrée collées par leur base.',
     'prisme triangulaire':'il a 2 faces triangulaires reliées par 3 rectangles, comme une tente de camping.',
@@ -818,7 +818,7 @@
     'prisme octogonal':'il a 2 faces à 8 côtés reliées par 8 rectangles.',
     'cylindre':'il a 2 disques ronds reliés par une surface qui s\'enroule, comme une boîte de conserve.',
     'cône':'il a une base ronde et une seule pointe, comme un chapeau de sorcière ou un cornet de glace.',
-    'boule':'il est tout rond, sans arête ni sommet, comme un ballon.',
+    'boule':'elle est toute ronde, sans arête ni sommet, comme un ballon.',
     'triangle':'il a 3 côtés et 3 sommets. S\'il a 3 côtés égaux, on l\'appelle un triangle équilatéral.',
     'carré':'il a 4 côtés égaux et 4 angles droits.',
     'rectangle':'il a 4 angles droits et ses côtés opposés sont égaux (le carré est un rectangle particulier).',
@@ -867,7 +867,7 @@
       tag:'Solides',
       question:'Quel est le nom de ce solide ?',
       sub:'Observe bien sa forme en 3D.',
-      explain:'C\'est un(e) ' + meta.label + ' : ' + (SOLID_FACTS[meta.label] || 'observe bien ses faces.'),
+      explain:'C\'est ' + unMot(meta.label) + ' : ' + (SOLID_FACTS[meta.label] || 'observe bien ses faces.'),
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
       choices: labels.map(function(l){ return { label:l, ok:l===meta.label }; })
@@ -887,9 +887,9 @@
     var attrLabel = attr==='faces'?'faces' : attr==='sommets'?'sommets' : 'arêtes';
     return {
       tag:'Solides',
-      question:'Combien de ' + attrLabel + ' a ce solide (' + meta.label + ') ?',
+      question:'Combien ' + deMot(attrLabel) + ' a ce solide (' + meta.label + ') ?',
       sub:'Essaie de bien visualiser toutes les faces, même celles qu\'on ne voit pas directement.',
-      explain: COUNT_DEFS[attr] + ' ' + countTip(key, attr) + ' (Un ' + meta.label + ' a ' + meta.faces + ' faces, ' + meta.aretes + ' arêtes et ' + meta.sommets + ' sommets.)',
+      explain: COUNT_DEFS[attr] + ' ' + countTip(key, attr) + ' (' + unMot(meta.label).replace(/^u/, 'U') + ' a ' + meta.faces + ' faces, ' + meta.aretes + ' arêtes et ' + meta.sommets + ' sommets.)',
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
       // Les distracteurs sont pris AUTOUR de la vraie valeur (plutôt qu'un
