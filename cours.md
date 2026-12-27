@@ -289,7 +289,7 @@ Chaque personnage possédé peut **évoluer deux fois** (bouton « ⬆ Évolué 
 - **Affichage des personnages en Bataille** : tête ou plein pied.
 - **Configurer les activités** : chaque type de Quizz et chaque patron peut être ajouté ou retiré d'un niveau.
 - **Avancement automatique (mode Manuel)** : après **5 bonnes réponses d'affilée**, on passe au niveau supérieur, à la question suivante. Ailleurs, c'est « À mon niveau » qui règle le niveau, thème par thème.
-- **💾 Sauvegarder ou restaurer** : enregistre dans un fichier (ou copie sous forme de code) les étoiles, les personnages, la progression et les réglages, pour changer d'appareil ou ne rien perdre. Restaurer montre d'abord ce que contient la copie et demande l'accord ; on peut annuler juste après.
+- **💾 Sauvegarder ou restaurer** : enregistre dans un fichier (ou copie sous forme de code) les étoiles, les personnages, la progression et les réglages, pour changer d'appareil ou ne rien perdre. Restaurer montre d'abord ce que contient la copie et demande l'accord ; on peut annuler juste après. Dans la version ouverte depuis Claude, seul « Copier le code » est proposé (les téléchargements y sont bloqués).
 - **Effacer ma progression** : remet les étoiles à zéro et fait perdre tous les personnages débloqués **sauf le premier de chaque clan**, qui redevient la mascotte (en deux étapes). Les niveaux par thème, la séance et la liste « à revoir » repartent aussi de zéro. Il faut ensuite en débloquer d'autres (avec le bouton « +50 ⭐ » par exemple) pour pouvoir lancer une bataille.
 
 ## 5. Un clan = sa propre progression
