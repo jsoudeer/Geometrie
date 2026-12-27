@@ -773,6 +773,26 @@
   /* Retour d'une réponse (voir makeQuestionFlow) : titre ✔/✘, puis détail, puis explication. */
   .feedback .fb-title{ font-weight:800; }
   .feedback > div:not(.fb-title):not(.explain-line){ font-weight:700; }
+
+  /* ---- Séance du jour (seance.js) et niveau par thème (niveaux.js) ---- */
+  .level-pill{ letter-spacing:1px; }
+  .seance-results{ text-align:center; padding:10px 0; }
+  .seance-results h3{ font-size:22px; margin:6px 0; outline:none; }
+  .seance-dots{ display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:10px 0; }
+  .seance-dots span{ width:25px; height:25px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#fff; }
+  .seance-dots .ok{ background:#196B3E; } .seance-dots .ko{ background:#B02A2A; }
+
+  /* ---- Lecture à voix haute (voix.js) ---- */
+  .coach-row.has-read{ position:relative; }
+  .coach-row.has-read .coach-bubble{ padding-right:50px; }
+  .read-btn{ width:36px; height:36px; padding:0; border-radius:50%; border:2px solid var(--border); background:var(--surface); font-size:17px; line-height:1; cursor:pointer; }
+  .coach-row .read-btn{ position:absolute; right:7px; top:50%; transform:translateY(-50%); }
+  .read-btn:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+  .read-btn.voix-on{ background:var(--accent2); }
+  .lesson-body > .read-btn{ float:right; margin:0 0 6px 8px; }
+  /* ---- Sauvegarde (sauvegarde.js) ---- */
+  .save-code{ width:100%; box-sizing:border-box; font:12px/1.3 monospace; border:2px solid var(--border); border-radius:10px; padding:6px; margin:4px 0 8px; background:var(--surface); color:var(--text); }
+  .save-error{ color:var(--bad); font-weight:800; }
   /* ============ MODULE 6 : BOUTIQUE + BATAILLE ============ */
   .arena-star-note{
     display:flex; align-items:center; gap:8px; background:var(--surface2);
@@ -1416,16 +1436,17 @@
     <!-- Titre de la page pour les lecteurs d'écran (le nom du clan n'est plus affiché). -->
     <h1 class="vh" id="appTitle">Kawaii vs Brainrot</h1>
     <!-- L'icône de la mascotte EST le bouton du menu : elle ouvre, juste en
-         dessous d'elle, la colonne Facile / Moyen / Difficile / Manuel. La
+         dessous d'elle, la colonne À mon niveau / Facile / Moyen / Difficile / Manuel. La
          pastille rappelle le niveau en cours. Pendant un défi chronométré, ce
          même bouton sert à quitter le défi. -->
     <div class="brand">
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu : choisir le niveau (niveau actuel : Facile)">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu : choisir le niveau (niveau actuel : à mon niveau)">
         <span class="mascot" id="mascotIcon" aria-hidden="true">🐱</span>
-        <span class="menu-badge" id="menu-badge" aria-hidden="true">🙂</span>
+        <span class="menu-badge" id="menu-badge" aria-hidden="true">🌟</span>
       </button>
       <nav class="tabs menu-dropdown" id="main-nav" aria-label="Choix du niveau" hidden>
-        <button class="tab-btn active" data-tab="facile" type="button" aria-pressed="true"><span class="ic" aria-hidden="true">🙂</span>Facile</button>
+        <button class="tab-btn active" data-tab="auto" type="button" aria-pressed="true"><span class="ic" aria-hidden="true">🌟</span>À mon niveau</button>
+        <button class="tab-btn" data-tab="facile" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🙂</span>Facile</button>
         <button class="tab-btn" data-tab="moyen" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🤔</span>Moyen</button>
         <button class="tab-btn" data-tab="difficile" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🔥</span>Difficile</button>
         <button class="tab-btn" data-tab="manuel" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🎯</span>Manuel</button>
@@ -1457,6 +1478,13 @@
 
       <hr class="settings-divider">
 
+      <!-- Lecture à voix haute (voix.js) -->
+      <div id="voix-settings">
+        <p class="muted">🔊 Lecture de la question à voix haute :</p>
+        <div class="level-row" id="voix-row"></div>
+        <hr class="settings-divider">
+      </div>
+
       <!-- Animations d'explication : oui / non pour chacune (pedagogie.js, EXPLAIN_ANIMS) -->
       <p class="muted">Animations d'explication :</p>
       <div id="anim-settings"></div>
@@ -1465,6 +1493,7 @@
 
       <button class="btn ghost" id="open-guides-btn" type="button" style="width:100%;margin-bottom:8px;">📖 Guides</button>
       <button class="btn ghost" id="open-progress-btn" type="button" style="width:100%;margin-bottom:8px;">📈 Progression de l'enfant</button>
+      <button class="btn ghost" id="open-save-btn" type="button" style="width:100%;margin-bottom:8px;">💾 Sauvegarder ou restaurer</button>
       <button class="btn ghost" id="open-activity-config-btn" type="button" style="width:100%;">🎚️ Configurer les activités et leur difficulté</button>
 
       <hr class="settings-divider">
@@ -1606,6 +1635,8 @@
         <div id="countdown-setup" hidden>
           <p class="muted">Choisis la durée du défi : réponds à un maximum de questions avant la fin du temps !</p>
           <div class="level-row" id="countdown-time-row"></div>
+          <p class="muted">Niveau :</p>
+          <div class="level-row" id="countdown-level-row"></div>
           <div class="btn-row">
             <button class="btn primary" id="countdown-start-btn" type="button">Démarrer ! ⏱️</button>
           </div>
@@ -1628,12 +1659,26 @@
           </div>
         </div>
 
+        <!-- Séance du jour (seance.js) : bilan après les 10 questions -->
+        <div id="seance-results" class="seance-results" hidden>
+          <h3 id="seance-title" tabindex="-1">🎉 Séance terminée !</h3>
+          <p class="seance-dots" id="seance-dots" role="img" aria-label=""></p>
+          <p id="seance-score"></p>
+          <p class="muted" id="seance-next" hidden></p>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn primary" id="seance-free" type="button">🎲 Continuer en Aléatoire</button>
+            <button class="btn ghost" id="seance-again" type="button">📅 Encore une séance</button>
+          </div>
+        </div>
+
         <!-- Zone d'exercice partagée : chaque activité y ajoute son écran
              (#fam-<clé>) en se déclarant avec registerFamily (noyau.js) ; un
              seul est visible à la fois, choisi par nextPracticeQuestion(). -->
         <div id="practice-exercise">
           <div class="q-tags">
             <span class="qtype-tag" id="practice-family-tag"></span>
+            <span class="qtype-tag level-pill" id="level-pill" hidden></span>
+            <span class="qtype-tag seance-pill" id="seance-pill" hidden></span>
             <span class="qtype-tag streak-pill" id="streak-pill" hidden></span>
           </div>
         </div>
@@ -1891,9 +1936,8 @@
   });
   updateSfxHint();
 
-  /* ---- Avancement automatique (modes Manuel et Aléatoire) : toujours actif, il monte de niveau
-     après autoAdvanceThreshold bonnes réponses d'affilée (plus de réglage dans l'interface ;
-     les tests peuvent relever le seuil pour l'éviter). ---- */
+  /* ---- Mode Manuel : on passe au niveau suivant après autoAdvanceThreshold bonnes réponses d'affilée (les tests
+     peuvent relever le seuil pour l'éviter). Dans les autres modes, le niveau est réglé thème par thème : niveaux.js. ---- */
   var autoAdvanceThreshold = 5;
 
   document.getElementById('settings-btn').addEventListener('click', function(){
@@ -2006,12 +2050,12 @@
 
   var DIFFICULTY_TABS = { facile:0, moyen:1, difficile:2 };
   // Menu : l'icône de la mascotte (en haut à gauche) ouvre, juste sous elle,
-  // la colonne Facile / Moyen / Difficile / Manuel, posée par-dessus la page.
+  // la colonne À mon niveau / Facile / Moyen / Difficile / Manuel, posée par-dessus la page.
   // Elle se referme dès qu'on a choisi, en touchant ailleurs, ou avec Échap
   // (le focus revient alors sur l'icône). Flèches haut/bas pour s'y déplacer.
   // Pendant un défi chronométré, la même icône sert à QUITTER le défi.
-  var MENU_BADGES = { facile:'🙂', moyen:'🤔', difficile:'🔥', manuel:'🎯' };
-  var MENU_NAMES = { facile:'Facile', moyen:'Moyen', difficile:'Difficile', manuel:'Manuel' };
+  var MENU_BADGES = { auto:'🌟', facile:'🙂', moyen:'🤔', difficile:'🔥', manuel:'🎯' };
+  var MENU_NAMES = { auto:'à mon niveau', facile:'Facile', moyen:'Moyen', difficile:'Difficile', manuel:'Manuel' };
   function menuItems(){ return [].slice.call(document.querySelectorAll('#main-nav .tab-btn')); }
   function isMenuOpen(){ return !document.getElementById('main-nav').hidden; }
   function setMenuOpen(open, focusItem){
@@ -2033,8 +2077,8 @@
       btn.removeAttribute('aria-expanded');
       btn.title = 'Quitter le défi';
     } else {
-      badge.textContent = MENU_BADGES[lastPracticeTab] || '🙂';
-      btn.setAttribute('aria-label', 'Menu : choisir le niveau (niveau actuel : ' + (MENU_NAMES[lastPracticeTab] || 'Facile') + ')');
+      badge.textContent = MENU_BADGES[lastPracticeTab];
+      btn.setAttribute('aria-label', 'Menu : choisir le niveau (niveau actuel : ' + MENU_NAMES[lastPracticeTab] + ')');
       btn.setAttribute('aria-expanded', isMenuOpen() ? 'true' : 'false');
       btn.title = 'Choisir le niveau';
     }
@@ -2062,7 +2106,7 @@
   // Navigation : les exercices (Facile/Moyen/Difficile/Manuel) passent par le
   // menu ; la Boutique (compteur d'étoiles) et la Bataille (icône ⚔️) s'ouvrent
   // depuis l'en-tête et se referment en retouchant leur bouton ou « Retour ».
-  var lastPracticeTab = 'facile';
+  var lastPracticeTab = 'auto';
   function showTab(tab){
     document.querySelectorAll('.tab-btn').forEach(function(b){
       var on = b.getAttribute('data-tab') === tab;
@@ -2074,12 +2118,12 @@
     document.getElementById('battle-btn').classList.toggle('active', tab==='battle');
     setMenuOpen(false);
     document.querySelectorAll('.tabpanel').forEach(function(p){ p.hidden = true; });
-    if(tab in DIFFICULTY_TABS){
+    if(tab === 'auto' || tab in DIFFICULTY_TABS){
       lastPracticeTab = tab;
       document.getElementById('tab-practice').hidden = false;
       document.getElementById('mascot-dock').hidden = false;
       setAppMode('auto');
-      setGlobalLevel(DIFFICULTY_TABS[tab]);
+      if(tab === 'auto') setAutoLevel(); else setGlobalLevel(DIFFICULTY_TABS[tab]);
     } else if(tab === 'manuel'){
       lastPracticeTab = tab;
       document.getElementById('tab-practice').hidden = false;
@@ -2285,6 +2329,7 @@
     overlay.classList.add('splash-hide');
     setTimeout(function(){ overlay.hidden = true; }, 400);
     playSound('good');
+    voixNouvelleQuestion();      // lecture automatique (si activée) : la première question, dès ce toucher
   });
 
   // Hasard des QUESTIONS : tout passe par rnd() (jamais Math.random() directement), pour pouvoir
@@ -2682,6 +2727,7 @@
       if(!flow.closed && flow.tries > 0){ flow.closed = true; onPracticeAnswered(false); }
       else if(!flow.closed){
         skipRun++;
+        seanceSkip();
         if(countdownRunning){
           countdownEndAt -= SKIP_CHRONO_COST_MS; updateCountdownHud();
           showSmallToast('⏱️ Question passée : −' + (SKIP_CHRONO_COST_MS / 1000) + ' s');
@@ -2876,6 +2922,7 @@
       var next = [].slice.call(row.children).filter(function(b){ return /-(next|new)$/.test(b.id); })[0];
       if(next){ row.insertBefore(next, row.firstChild); addLessonButton(row, next); }   // « ? » (leçon, pedagogie.js) juste à droite
     }
+    addReadButton(wrap);   // 🔊 dans la bulle de la question (voix.js)
     return wrap;
   }
   // Empreinte d'une question à choix (Quizz, Lire l'heure) pour l'anti-répétition.
@@ -3022,7 +3069,11 @@
     openInfoDialog('❓ ' + lesson.title, function(body){
       body.classList.add('lesson-body');
       lesson.build(body, LESSON_UI, globalLevel, unit);
-    }, function(){ document.getElementById('info-body').classList.remove('lesson-body'); });
+      if(VOIX_OK){
+        var txt = [lesson.title].concat([].map.call(body.querySelectorAll('p, li'), function(e){ return e.textContent; })).map(voixTexte).join('. ');
+        body.insertBefore(voixBouton('Écouter la leçon', function(){ return txt; }), body.firstChild);
+      }
+    }, function(){ voixStop(); document.getElementById('info-body').classList.remove('lesson-body'); });
   }
   // Ajoute le bouton « ? » dans la rangée de boutons d'un écran, juste après « Nouvelle activité » (appelé par registerFamily).
   function addLessonButton(row, next){
@@ -3036,6 +3087,107 @@
     row.insertBefore(b, next.nextSibling);
     return b;
   }
+  /* ===================== LECTURE À VOIX HAUTE (🔊) =====================
+     Un bouton 🔊 dans la bulle de chaque question la lit avec la voix française de l'appareil (synthèse vocale du
+     navigateur : rien n'est envoyé par le jeu, aucune bibliothèque). Avant la réponse : la question, la consigne et les
+     réponses écrites. Après la réponse : la correction. Une leçon (« ? ») se lit aussi. Toucher 🔊 pendant la lecture
+     l'arrête. Réglages → « Lecture à voix haute » : au toucher (par défaut) ou automatique (clé geo_voix).
+     voixTexte(s) transforme l'écriture mathématique en mots : « 7 × 8 = ? » → « 7 fois 8 égale combien ». */
+  var VOIX_OK = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  var voixAuto = false;
+  try{ voixAuto = localStorage.getItem('geo_voix') === 'auto'; }catch(e){}
+  var VOIX_UNITES = { mm:'millimètre', cm:'centimètre', dm:'décimètre', m:'mètre', km:'kilomètre', g:'gramme', kg:'kilogramme', L:'litre', cL:'centilitre', mL:'millilitre', h:'heure', min:'minute', c:'centime' };
+  var VOIX_FRACTIONS = { '1/2':'un demi', '1/3':'un tiers', '2/3':'deux tiers', '1/4':'un quart', '2/4':'deux quarts', '3/4':'trois quarts' };
+  var VOIX_SIGNES = { '<':'plus petit que', '>':'plus grand que', '=':'égal à' };
+  function voixTexte(s){
+    s = String(s).trim();
+    if(VOIX_SIGNES[s]) return VOIX_SIGNES[s];
+    if(Object.prototype.hasOwnProperty.call(VOIX_UNITES, s)) return VOIX_UNITES[s];
+    s = s.replace(/(\d)[\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1')                                   // 1 000 → 1000
+      .replace(/➡️?/g, ' à droite, ').replace(/⬅️?/g, ' à gauche, ').replace(/⬆️?/g, ' en haut, ').replace(/⬇️?/g, ' en bas, ')
+      .replace(/→/g, ' vers ')
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}●○]/gu, ' ')
+      .replace(/(\d+)\/(\d+)/g, function(m, a, b){ return VOIX_FRACTIONS[m] || a + ' sur ' + b; })
+      .replace(/« ?\? ?»/g, 'point d\'interrogation')
+      .replace(/(^|[+×÷=<>−-]\s*)\?(?=\s*([+×÷=<>−-]|$|dizaine|cm|cL|g\b|m\b))/g, '$1combien')      // une case à trouver
+      .replace(/(\d+)\s*€\s*(\d+)\s*c\b/g, '$1 euros $2 centimes').replace(/€/g, ' euros')
+      .replace(/(\d+) h (\d+)/g, function(m, h, mn){ return h + ' heure' + (+h > 1 ? 's ' : ' ') + mn; })
+      .replace(/(\d+)\s?(mm|cm|dm|km|kg|cL|mL|min|m|g|L|h|c)(?![\wÀ-ÿ])/g, function(m, n, u){ return n + ' ' + VOIX_UNITES[u] + (+n > 1 ? 's' : ''); })
+      .replace(/(combien|de|en) (mm|cm|km|kg|cL|g|m|L)(?![\wÀ-ÿ'’])/g, function(m, a, u){ return a + ' ' + VOIX_UNITES[u] + 's'; })
+      .replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/\+/g, ' plus ').replace(/≈/g, ' environ ')
+      .replace(/(\d|combien)\s*[−-]\s*(?=\d|combien)/g, '$1 moins ')
+      .replace(/=/g, ' égale ').replace(/</g, ' plus petit que ').replace(/>/g, ' plus grand que ')
+      .replace(/[«»"()\[\]]/g, ' ').replace(/ …/g, ' … ');
+    return s.replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim();
+  }
+  function voixFrancaise(){
+    var l = window.speechSynthesis.getVoices() || [], fr = l.filter(function(v){ return /^fr/i.test(v.lang); });
+    if(!fr.length) return l.length ? false : null;        // false : des voix, mais aucune française ; null : liste pas encore connue
+    var best = fr.filter(function(v){ return v.localService && /^fr[-_]FR/i.test(v.lang); })[0] || fr.filter(function(v){ return v.localService; })[0];
+    return best || fr[0];
+  }
+  function voixStop(){
+    if(!VOIX_OK) return;
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    document.querySelectorAll('.voix-on').forEach(function(b){ b.classList.remove('voix-on'); });
+  }
+  function voixDire(texte, btn, discret){
+    if(!VOIX_OK || !texte) return;
+    voixStop();
+    var v = voixFrancaise();
+    if(v === false){ if(!discret) showSmallToast('🔇 Pas de voix française sur cet appareil (à ajouter dans ses réglages).'); return; }
+    var u = new window.SpeechSynthesisUtterance(texte);
+    u.lang = 'fr-FR'; u.rate = 0.92; if(v) u.voice = v;
+    if(btn){ btn.classList.add('voix-on'); u.onend = u.onerror = function(){ btn.classList.remove('voix-on'); }; }
+    window.speechSynthesis.speak(u);
+  }
+  // Ce qu'il y a à lire dans l'activité affichée.
+  function voixQuestion(){
+    var fam = document.getElementById('fam-' + currentFamily); if(!fam) return '';
+    var fb = fam.querySelector('.feedback.show.tappable');
+    if(fb) return [].map.call(fb.children, function(d){ return voixTexte(d.textContent); }).filter(function(t){ return t && !/^Touche ici/.test(t); }).join('. ');
+    var parts = [fam.querySelector('.coach-bubble')].concat([].slice.call(fam.querySelectorAll('.coach-row ~ p.muted')).slice(0, 1))
+      .filter(function(e){ return e && !e.hidden; }).map(function(e){ return voixTexte(e.textContent); });
+    var ch = [].filter.call(fam.querySelectorAll('.choice-btn'), function(b){ return !b.classList.contains('visual') && b.textContent.trim(); }).map(function(b){ return voixTexte(b.textContent); });
+    if(ch.length > 1) parts.push('Réponses : ' + ch.slice(0, -1).join(', ') + ', ou ' + ch[ch.length - 1] + '.');
+    return parts.join(' ');
+  }
+  function voixBouton(label, texte){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'read-btn'; b.textContent = '🔊';
+    b.setAttribute('aria-label', label); b.title = label;
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(b.classList.contains('voix-on')){ voixStop(); return; }
+      voixDire(texte(), b);
+    });
+    return b;
+  }
+  // Ajouté à la bulle de la question de chaque écran (appelé par registerFamily).
+  function addReadButton(wrap){
+    var row = wrap.querySelector('.coach-row'); if(!row || !VOIX_OK) return;
+    row.classList.add('has-read');
+    row.appendChild(voixBouton('Écouter la question', voixQuestion));
+  }
+  // Nouvelle question : la lecture en cours s'arrête ; en automatique, on lit la nouvelle (une fois le jeu commencé).
+  function voixNouvelleQuestion(){
+    voixStop();
+    var splash = document.getElementById('splash-overlay');
+    if(!voixAuto || !VOIX_OK || (splash && !splash.hidden && !splash.classList.contains('splash-hide')) || document.getElementById('tab-practice').hidden || document.getElementById('practice-exercise').hidden) return;
+    var fam = document.getElementById('fam-' + currentFamily);
+    voixDire(voixQuestion(), fam && fam.querySelector('.read-btn'), true);
+  }
+  window.addEventListener('pagehide', voixStop);
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) voixStop(); });
+  if(VOIX_OK) try{ window.speechSynthesis.getVoices(); }catch(e){}      // certains navigateurs ne chargent la liste qu'à la première demande
+  (function(){
+    var box = document.getElementById('voix-settings'); if(!box) return;
+    box.hidden = !VOIX_OK;
+    buildLevelRow(document.getElementById('voix-row'), ['Quand je touche 🔊','Automatique'], voixAuto ? 1 : 0, function(i){
+      voixAuto = i === 1; try{ localStorage.setItem('geo_voix', voixAuto ? 'auto' : 'touch'); }catch(e){}
+      if(!voixAuto) voixStop();
+    });
+  })();
 // ===================== Bibliothèques de vocabulaire =====================
 // Prénoms, objets, articles et couleurs utilisés par les problèmes écrits
 // (`vie`, `probleme2`). Ajouter un élément = une ligne dans la liste ; les accords
@@ -8775,6 +8927,89 @@ function phrase(tpl, vars){
     PACKS.push(entry);
     if(entry.actif) packPlug(entry);
   });
+  /* ===================== UN NIVEAU PAR THÈME (« À mon niveau ») =====================
+     Entrée par défaut du menu : chaque thème (DOMAINS, noyau.js) a SON niveau (Facile, Moyen, Difficile), mémorisé
+     sur l'appareil (clé geo_dom_levels). On peut être en Difficile en Calcul et en Facile en Mesures.
+       - il MONTE après NIV_UP bonnes réponses d'affilée dans ce thème ;
+       - il DESCEND quand NIV_DOWN des NIV_WINDOW dernières réponses du thème sont fausses ;
+       - après un changement, le compte repart de zéro (pas de yo-yo sur une seule réponse).
+     Choisir Facile, Moyen ou Difficile dans le menu impose ce niveau à tous les thèmes (rien ne bouge alors) ; le
+     Chronométré et le mode Manuel utilisent le niveau choisi sur leur écran. `globalLevel` (orchestrateur.js) reste le
+     niveau de la question AFFICHÉE : les activités n'ont rien à savoir de tout ceci. */
+  var NIV_UP = 4, NIV_WINDOW = 5, NIV_DOWN = 3;
+  var levelMode = 'auto';       // 'auto' : un niveau par thème | 'fixed' : le même partout (menu Facile / Moyen / Difficile)
+  var domLevels = null;         // { idThème: { lv:0-2, last:[1,0,…] } }
+  var pendingLevelToast = null; // annoncé avec la question suivante (pas par-dessus la correction)
+  function nivSave(){ try{ localStorage.setItem('geo_dom_levels', JSON.stringify(domLevels)); }catch(e){} }
+  // Premier passage : on part de ce que l'historique montre déjà (10 dernières réponses du thème à chaque niveau).
+  function nivFromHistory(i){
+    var best = 0;
+    [0,1,2].forEach(function(lv){
+      var l = (progEvents || []).filter(function(e){ return e[1]===i && e[4]===lv; }).slice(-10);
+      if(l.length < 5) return;
+      var r = l.reduce(function(s, e){ return s + e[5]; }, 0) / l.length;
+      if(r >= 0.8) best = Math.max(best, Math.min(2, lv + 1)); else if(r >= 0.6) best = Math.max(best, lv);
+    });
+    return best;
+  }
+  function nivLoad(){
+    var raw = {};
+    try{ raw = JSON.parse(localStorage.getItem('geo_dom_levels') || '{}') || {}; }catch(e){}
+    domLevels = {};
+    DOMAINS.forEach(function(d, i){
+      var o = raw[d.id], ok = o && o.lv >= 0 && o.lv <= 2;
+      domLevels[d.id] = { lv: ok ? Math.floor(o.lv) : nivFromHistory(i), last: ok && Array.isArray(o.last) ? o.last.slice(-NIV_WINDOW) : [] };
+    });
+  }
+  function nivReset(){ try{ localStorage.removeItem('geo_dom_levels'); }catch(e){} nivLoad(); }
+  function domLevel(id){ if(!domLevels) nivLoad(); return domLevels[id] ? domLevels[id].lv : 0; }
+  // Thème d'une activité { key, type }.
+  function unitDomain(u){
+    if(u.type){ var d = quizTypeById(u.type); return d ? quizDomainId(d) : DOMAINS[DOMAINS.length-1].id; }
+    return domainOrFallback((familyDef(u.key) || {}).domain);
+  }
+  // Niveau auquel poser une activité maintenant.
+  function levelFor(u){
+    return (levelMode === 'auto' && appMode === 'auto' && practiceMode !== 'countdown') ? domLevel(unitDomain(u)) : globalLevel;
+  }
+  // Toutes les activités posables maintenant, chacune à SON niveau : [{ key, type, id, lv }].
+  function levelUnits(){
+    var units = [];
+    FAMILIES.forEach(function(f){
+      if(f.key==='qcm') QCM_TYPE_DEFS.forEach(function(d){
+        var u = { key:'qcm', type:d.id, id:'qcm|' + d.id }; u.lv = levelFor(u);
+        if(M4_LEVELS[u.lv].types.indexOf(d.id) !== -1) units.push(u);
+      });
+      else { var v = { key:f.key, type:null, id:f.key }; v.lv = levelFor(v); if(familyAvailable(f, v.lv)) units.push(v); }
+    });
+    return units;
+  }
+  // Appelé à chaque réponse (onPracticeAnswered) : fait monter ou descendre le niveau du thème de la question.
+  function nivRecord(correct){
+    if(levelMode !== 'auto' || appMode !== 'auto' || practiceMode === 'countdown') return;
+    var id = DOMAINS[progSkillIndex(currentFamily, currentFamily==='qcm' && m4Current ? m4Current.domain : null)].id;
+    if(!domLevels) nivLoad();
+    var o = domLevels[id];
+    if(!o || o.lv !== globalLevel) return;
+    o.last.push(correct ? 1 : 0); if(o.last.length > NIV_WINDOW) o.last.shift();
+    var dom = DOMAINS.filter(function(d){ return d.id===id; })[0], tail = o.last.slice(-NIV_UP);
+    var wrong = o.last.filter(function(x){ return !x; }).length;
+    if(o.lv < 2 && tail.length === NIV_UP && tail.every(Boolean)){
+      o.lv++; o.last = []; pendingLevelToast = '⬆️ ' + dom.short + ' : tu passes en ' + LEVEL_NAMES[o.lv] + ', bravo !';
+    } else if(o.lv > 0 && wrong >= NIV_DOWN){
+      o.lv--; o.last = []; pendingLevelToast = '💪 ' + dom.short + ' : on reprend en ' + LEVEL_NAMES[o.lv] + ' pour bien s\'entraîner.';
+    }
+    nivSave();
+  }
+  // « ●●○ » à côté du nom de l'activité : le niveau de la question (seulement quand il change d'un thème à l'autre).
+  function levelDots(lv){ return '●●●'.slice(0, lv + 1) + '○○○'.slice(0, 2 - lv); }
+  function updateLevelPill(){
+    var p = document.getElementById('level-pill'); if(!p) return;
+    p.hidden = !(levelMode === 'auto' && appMode === 'auto' && practiceMode !== 'countdown');
+    p.textContent = levelDots(globalLevel);
+    p.setAttribute('role', 'img'); p.setAttribute('aria-label', 'Niveau ' + LEVEL_NAMES[globalLevel]); p.title = 'Niveau ' + LEVEL_NAMES[globalLevel];
+    if(pendingLevelToast){ showSmallToast(pendingLevelToast); pendingLevelToast = null; }
+  }
   /* ===================== QUIZZ (moteur) + ORCHESTRATEUR + CONFIGURATION DES ACTIVITÉS =====================
      Moteur du Quizz : registre des types, niveaux, tirage, affichage, correction.
      Puis l'orchestrateur (niveaux, chrono, séries) et le panneau de configuration.
@@ -8934,7 +9169,7 @@ function phrase(tpl, vars){
      dans #practice-exercise ; génération, correction et dessin restent dans
      le thème qui l'a déclarée. L'orchestrateur ne nomme aucune activité. */
   var globalLevel = 0;
-  var practiceMode = 'free'; // 'free' (Aléatoire) | 'review' (Révision) | 'countdown' (Chronométré)  (utilisé seulement en mode 'auto')
+  var practiceMode = 'free'; // 'seance' (Séance du jour, seance.js) | 'free' (Aléatoire) | 'review' (Révision) | 'countdown' (Chronométré)  (utilisé seulement en mode 'auto')
   var appMode = 'auto'; // 'auto' (Facile/Moyen/Difficile) | 'manual' (activité choisie à la main)
   var manualFamily = null;
   var currentFamily = null;
@@ -9138,14 +9373,8 @@ function phrase(tpl, vars){
   // Les « unités » du tirage : une par ACTIVITÉ (un écran propre = une unité ; le Quizz en compte une par type de quiz).
   // Chaque activité pèse donc pareil, quel que soit l'écran qui la porte. En Chronométré : seulement les activités chronométrées.
   function drawUnits(){
-    var units = [];
-    FAMILIES.forEach(function(f){
-      if(!familyAvailable(f, globalLevel)) return;
-      if(practiceMode==='countdown' && !f.timed) return;
-      if(f.key==='qcm') M4_LEVELS[globalLevel].types.forEach(function(t){ units.push({ key:'qcm', type:t, id:'qcm|' + t }); });
-      else units.push({ key:f.key, type:null, id:f.key });
-    });
-    return units;
+    var units = levelUnits();   // niveaux.js : chaque activité à son niveau
+    return practiceMode==='countdown' ? units.filter(function(u){ return familyDef(u.key).timed; }) : units;
   }
   function showFamily(key){
     currentFamily = key;
@@ -9215,18 +9444,23 @@ function phrase(tpl, vars){
     var focus = challengeFocusActive() ? progWeakPick() : null;     // {key, type} ou null : activité à travailler (séries)
     var review = null;                                               // unité imposée : {key, type, why} (Révision ou « un peu de tout » du mode Manuel)
     var reviewing = (appMode==='auto' && practiceMode==='review');
+    var lesson = seanceActive() ? seancePick() : null;               // question prévue par la séance du jour
+    if(seanceActive() && !lesson) return;                            // séance finie : son bilan est affiché
+    if(lesson) lesson = seanceFix(lesson);
     var mixing = (appMode==='manual' && manualMix);
     // mode Aléatoire : de temps en temps, une activité nouvelle, peu pratiquée ou ratée (voir progNudgePick)
     var nudge = (!focus && appMode==='auto' && practiceMode==='free' && !countdownRunning) ? progNudgePick() : null;
     for(var tries=0; tries<15; tries++){
       lastFamily = prevShown;   // on évite la famille réellement affichée, pas un essai rejeté
-      if(reviewing) review = progReviewPick();
+      if(lesson) review = lesson;
+      else if(reviewing) review = progReviewPick();
       else if(mixing) review = manualMixPick();
       else review = (nudge && tries===0) ? nudge : null;
       var drawn = (focus || review || (appMode==='manual' && manualFamily)) ? null : pickUnitFresh();
       var key = focus ? focus.key : (review ? review.key : (drawn ? drawn.key : manualFamily));
       forcedQcmType = focus ? (focus.type || null) : ((review && review.type) ? review.type : (drawn ? drawn.type : null));
       lastFamily = key;
+      if(appMode==='auto') globalLevel = levelFor({ key:key, type:forcedQcmType });   // le niveau de CE thème
       if(review) lastUnitId = review.type ? 'qcm|' + review.type : review.key;   // le tirage normal ne répète pas l'activité qui vient de sortir
       // d'abord on retente dans la même famille (elle garde son tour), puis on en change
       var fresh = false;
@@ -9238,7 +9472,10 @@ function phrase(tpl, vars){
       if(fresh) break;
     }
     forcedQcmType = null;
-    if(review && review.why){
+    if(review && review.why && lesson){
+      // séance : une petite icône suffit (la ligne tient sur un téléphone étroit)
+      document.getElementById('practice-family-tag').textContent += { 'raté':' · 🔁', 'suivi':' · 🎯', 'nouveau':' · ✨' }[review.why] || '';
+    } else if(review && review.why){
       document.getElementById('practice-family-tag').textContent += review.why==='raté' ? ' · 🔁 à revoir' : review.why==='peu fait' ? ' · 🌱 peu pratiqué' : ' · ✨ pas encore fait';
     }
     if(focus){
@@ -9248,18 +9485,23 @@ function phrase(tpl, vars){
     seenSigs.push(sig);
     if(seenSigs.length > SEEN_MAX) seenSigs.shift();
     updateLessonButtons();
+    updateLevelPill(); updateSeancePill();
+    voixNouvelleQuestion();
   }
-  function setGlobalLevel(idx){
+  // Menu Facile / Moyen / Difficile : le même niveau pour tous les thèmes.
+  function setGlobalLevel(idx){ levelMode = 'fixed'; globalLevel = idx; levelChanged(); }
+  // Menu « À mon niveau » (par défaut) : un niveau par thème (niveaux.js).
+  function setAutoLevel(){ levelMode = 'auto'; levelChanged(); }
+  function levelChanged(){
     pendingAdvance = null;
     resetSeenQuestions();
-    globalLevel = idx;
     resetFreeStreak();
     if(appMode!=='auto') return;
     if(practiceMode!=='countdown'){
       nextPracticeQuestion();
     } else if(countdownRunning){
       endCountdown(); // le niveau a changé en pleine partie : on clôt la manche en cours
-    }
+    } else { showChronoLevel(); levelBeforeChrono = globalLevel; }
   }
   function setAppMode(mode){
     pendingAdvance = null;
@@ -9299,8 +9541,7 @@ function phrase(tpl, vars){
   // joué : 20 bonnes réponses d'affilée débloquent le personnage du défi Facile, 25 celui du
   // Moyen, 30 celui du Difficile (STREAK_GOALS, voir CHALLENGES / completeChallenge).
   var freeStreak = 0;
-  var levelStreak = 0;      // bonnes réponses d'affilée dans le niveau en cours (avancement automatique)
-  function resetFreeStreak(){ freeStreak = 0; levelStreak = 0; updateStreakPill(); }
+  function resetFreeStreak(){ freeStreak = 0; updateStreakPill(); }
   function nextStreakGoal(){
     for(var i=0;i<STREAK_GOALS.length;i++){ if(STREAK_GOALS[i] > freeStreak && !isChallengeDone(12 + i)) return STREAK_GOALS[i]; }
     return 0;
@@ -9328,9 +9569,11 @@ function phrase(tpl, vars){
   }
   function onPracticeAnswered(correct){
     progRecord(correct);   // historique de progression (progression.js)
+    memoRecord(correct);   // à revoir demain, puis dans 3, 7 et 15 jours (seance.js)
+    nivRecord(correct);    // le niveau du thème monte ou descend (niveaux.js)
+    seanceRecord(correct);
     if(appMode==='auto' && practiceMode==='free'){
-      if(correct){ freeStreak++; levelStreak++; }
-      else { freeStreak = 0; levelStreak = 0; }
+      if(correct) freeStreak++; else freeStreak = 0;
       var goalIdx = correct ? STREAK_GOALS.indexOf(freeStreak) : -1;
       if(goalIdx !== -1){
         // palier atteint : 20 → défi Facile, 25 → Moyen, 30 → Difficile (quel que soit le niveau joué)
@@ -9338,23 +9581,6 @@ function phrase(tpl, vars){
         if(fresh.length) showUnlockAnnouncement(fresh, 'Série de ' + freeStreak + ' sans faute !');
       }
       updateStreakPill();
-      // Avancement automatique en mode Aléatoire : après X bonnes réponses d'affilée DANS CE NIVEAU, niveau supérieur.
-      // La série sans faute (freeStreak) continue, elle, à travers les niveaux.
-      if(correct && levelStreak >= autoAdvanceThreshold && globalLevel < 2 && !countdownRunning){
-        var fromLevel = globalLevel;
-        pendingAdvance = function(){
-          if(appMode!=='auto' || practiceMode!=='free' || globalLevel!==fromLevel) return false;
-          var tabName = ['facile','moyen','difficile'][fromLevel+1];
-          var tabBtn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
-          if(!tabBtn) return false;
-          var keepStreak = freeStreak;
-          tabBtn.click();                                     // change de niveau ET tire la question (remet les séries à zéro...)
-          freeStreak = keepStreak;                            // ...sauf la série sans faute
-          updateStreakPill();
-          showAutoAdvanceToast(LEVEL_NAMES[fromLevel+1]);
-          return true;
-        };
-      }
     }
     if(appMode==='manual' && manualFamily){
       if(!correct){
@@ -9473,8 +9699,7 @@ function phrase(tpl, vars){
         closeInfoDialog();
         countdownPaused = false;
         if(reached){ endCountdown(); return; }
-        var firstBtn = document.querySelector('#practice-mode .level-btn');
-        if(firstBtn) firstBtn.click();    // = repasser sur « Aléatoire » (arrête le chrono et réaffiche l'interface)
+        practiceModeButton('free').click();    // = repasser sur « Aléatoire » (arrête le chrono et réaffiche l'interface)
       });
       row.appendChild(go); row.appendChild(stop);
       body.appendChild(row);
@@ -9509,8 +9734,20 @@ function phrase(tpl, vars){
     updateStreakPill();
   }
 
-  buildLevelRow(document.getElementById('practice-mode'), ['Aléatoire','Révision','Chronométré'], 0, function(idx){
-    practiceMode = ['free','review','countdown'][idx];
+  var PRACTICE_MODES = ['seance','free','review','countdown'];
+  function practiceModeButton(mode){ return document.querySelectorAll('#practice-mode .level-btn')[PRACTICE_MODES.indexOf(mode)]; }
+  // Niveau du chrono : le même pour toute la manche (les objectifs des défis en dépendent). Proposé d'office : le niveau
+  // choisi dans le menu, ou en « À mon niveau » celui du milieu parmi les thèmes.
+  var levelBeforeChrono = 0;
+  function showChronoLevel(){
+    if(levelMode==='auto'){ var l = DOMAINS.map(function(d){ return domLevel(d.id); }).sort(); globalLevel = l[Math.floor(l.length / 2)]; }
+    buildLevelRow(document.getElementById('countdown-level-row'), LEVEL_NAMES, globalLevel, function(i){ globalLevel = i; });
+  }
+  buildLevelRow(document.getElementById('practice-mode'), ['Séance','Aléatoire','Révision','Chrono'], 1, function(idx){
+    if(practiceMode==='countdown' && levelMode==='fixed') globalLevel = levelBeforeChrono;
+    practiceMode = PRACTICE_MODES[idx];
+    levelBeforeChrono = globalLevel;
+    document.getElementById('seance-results').hidden = true;
     resetFreeStreak();
     clearInterval(countdownInterval);
     countdownRunning = false;
@@ -9524,6 +9761,7 @@ function phrase(tpl, vars){
     } else {
       document.getElementById('practice-exercise').hidden = true;
       document.getElementById('countdown-setup').hidden = false;
+      showChronoLevel();
     }
   });
   var COUNTDOWN_DURATIONS = [60,120,180,300];
@@ -9629,7 +9867,6 @@ function phrase(tpl, vars){
   );
   tileRow(document.getElementById('manual-domain-row'), 3, MANUAL_DOMAINS.map(function(d){ return d.icon; }));
 
-  setGlobalLevel(0); // charge la toute première question, niveau Facile
 
   /* ===================== MODULE 6 : BOUTIQUE + BATAILLE =====================
      Personnages 100% originaux et procéduraux (dessinés en SVG, comme le
@@ -10674,6 +10911,7 @@ function phrase(tpl, vars){
     btSel = { cats:{classic:[],support:[],archer:[]}, brainrot:{classic:[],support:[],archer:[]} };
     if(typeof btAdv !== 'undefined'){ btAdv.cats = 1; btAdv.brainrot = 1; }
     if(typeof resetFreeStreak === 'function') resetFreeStreak();
+    if(typeof seanceReset === 'function') seanceReset();
     guideResetContextual();
     saveOwned();
     renderShop();
@@ -12525,6 +12763,7 @@ function phrase(tpl, vars){
   })();
   var progSaveTimer = null;
   function progSave(){
+    if(saveLocked) return;      // une restauration est en cours (sauvegarde.js)
     try{ localStorage.setItem('geo_history', JSON.stringify(progEvents)); }catch(e){}
   }
   function progSaveSoon(){
@@ -12594,27 +12833,20 @@ function phrase(tpl, vars){
   /* ---- Priorité ACTIVITÉ par activité (mode Révision, mode Aléatoire, séries) ----
      Une « unité » = une activité au niveau en cours (une famille, ou un type de quiz précis).
      Poids : jamais faite à ce niveau = 3 (« nouveau ») ; sinon 0,25 + 4 × (part d'erreurs sur ses 10 dernières
-     réponses) + 1 si la toute dernière était fausse (« raté ») + 1 si moins de 5 réponses (« peu fait »).
+     réponses) + 1 si la toute dernière était fausse (« raté ») + 1 si moins de 5 réponses (« peu fait ») + 3 si la
+     mémoire des erreurs la prévoit aujourd'hui (seance.js).
      Une activité toujours réussie et bien pratiquée garde un poids faible (0,25), pour ne pas tourner en rond.
      - Révision : toutes les questions sont tirées ainsi (progReviewPick, voir plus bas) ;
-     - Aléatoire : environ 15 % des questions vont à une activité à travailler (nouvelle, peu faite ou ratée), le reste
+     - Aléatoire : une activité ratée est reposée une fois 4 questions plus loin ; sinon environ 15 % des questions vont à une activité à travailler (nouvelle, peu faite ou ratée), le reste
        suit le tirage habituel sans remise, égal entre TOUTES les activités (progNudgePick ; à partir de 20 réponses à ce niveau ;
        jamais deux de suite rapprochées (4 questions d'écart), pas juste après une faute, pas la même activité dans les 8 dernières) ;
      - séries sans faute : les 3 questions avant un palier vont aux activités les moins réussies (progWeakPick). */
   var REVIEW_RECENT = 10, REVIEW_NEW_WEIGHT = 3, PROG_FEW = 5, NUDGE_SHARE = 0.15, NUDGE_GAP = 4, NUDGE_MEMORY = 8;
   var nudgeSince = 99, nudgeRecent = [];   // questions depuis la dernière priorité ; activités récemment mises en avant
   var reviewLast = null;
-  function progReviewUnits(){
-    var units = [];
-    FAMILIES.forEach(function(f){
-      if(!familyAvailable(f, globalLevel)) return;
-      if(f.key==='qcm') M4_LEVELS[globalLevel].types.forEach(function(t){ units.push({ key:'qcm', type:t, id:'qcm|' + t }); });
-      else units.push({ key:f.key, type:null, id:f.key });
-    });
-    return units;
-  }
+  function progReviewUnits(){ return levelUnits(); }   // niveaux.js : chaque activité au niveau de son thème
   function progUnitEvents(u, lv){
-    if(lv === undefined) lv = globalLevel;
+    if(lv === undefined) lv = u.lv === undefined ? globalLevel : u.lv;
     return (progEvents || []).filter(function(e){
       return (lv === null || e[4]===lv) && (u.type ? (e[2]==='qcm' && e[3]===u.type) : e[2]===u.key);
     });
@@ -12624,23 +12856,36 @@ function phrase(tpl, vars){
     if(!ev.length) return { w:REVIEW_NEW_WEIGHT, why:'nouveau' };
     var last = ev.slice(-REVIEW_RECENT), errs = last.filter(function(e){ return !e[5]; }).length;
     var few = ev.length < PROG_FEW;
-    var w = 0.25 + 4 * errs / last.length + (last[last.length-1][5] ? 0 : 1) + (few ? 1 : 0);
-    return { w:w, why: errs ? 'raté' : (few ? 'peu fait' : '') };
+    var due = memoIsDue(u.id);                                   // prévue aujourd'hui par la mémoire (seance.js)
+    var w = 0.25 + 4 * errs / last.length + (last[last.length-1][5] ? 0 : 1) + (few ? 1 : 0) + (due ? 3 : 0);
+    return { w:w, why: errs || due ? 'raté' : (few ? 'peu fait' : '') };
   }
   function weightedPick(list){
     var total = list.reduce(function(s,u){ return s + u.w; }, 0), x = rnd() * total;
     for(var i=0;i<list.length;i++){ x -= list[i].w; if(x <= 0) return list[i]; }
     return list[list.length-1];
   }
-  // Mode Aléatoire : environ une question sur sept va à une activité à travailler ; null = tirage habituel.
+  // Mode Aléatoire : null = tirage habituel ; sinon l'activité à mettre en avant (jamais deux priorités rapprochées, jamais
+  // juste après une faute) :
+  //  1) une activité ratée il y a 4 questions ou plus : reposée UNE fois (retryQueue, seance.js) ;
+  //  2) sinon, 15 % des questions (30 % s'il y a des activités à revoir aujourd'hui) vont à une activité à revoir,
+  //     nouvelle, peu faite ou ratée.
   function progNudgePick(){
     nudgeSince++;
+    retryQueue.forEach(function(q){ q.wait--; });
     if(nudgeSince <= NUDGE_GAP) return null;                      // jamais deux « priorités » rapprochées
-    var mine = (progEvents || []).filter(function(e){ return e[4] === globalLevel; });
-    if(mine.length < 20) return null;                             // débutant : le tirage habituel fait déjà tout découvrir
-    if(mine.length && !mine[mine.length-1][5]) return null;       // elle vient de rater : on lui laisse souffler, pas de question difficile en plus
-    if(rnd() >= NUDGE_SHARE) return null;
-    var units = progReviewUnits().map(function(u){ var r = progReviewWeight(u); u.w = r.w; u.why = r.why; return u; })
+    var last = progEvents && progEvents[progEvents.length-1];
+    if(last && !last[5]) return null;                             // elle vient de rater : on lui laisse souffler, pas de question difficile en plus
+    var units = progReviewUnits(), ids = units.map(function(u){ return u.id; });
+    retryQueue = retryQueue.filter(function(q){ return ids.indexOf(q.id) !== -1; });
+    if(retryQueue.length && retryQueue[0].wait <= 0){
+      var q = retryQueue.shift(); retryShown = q.id; nudgeSince = 0;
+      nudgeRecent.push(q.id); if(nudgeRecent.length > NUDGE_MEMORY) nudgeRecent.shift();
+      return { key:q.key, type:q.type, why:'raté' };
+    }
+    if(!progEvents || progEvents.length < 20) return null;        // débutant : le tirage habituel fait déjà tout découvrir
+    if(rnd() >= (memoDueList(units).length ? 2 * NUDGE_SHARE : NUDGE_SHARE)) return null;
+    units = units.map(function(u){ var r = progReviewWeight(u); u.w = r.w; u.why = r.why; return u; })
       .filter(function(u){ return !!u.why; });
     var rested = units.filter(function(u){ return nudgeRecent.indexOf(u.id) === -1; });   // pas la même activité en boucle (si d'autres sont à travailler)
     if(rested.length) units = rested;
@@ -12747,15 +12992,21 @@ function phrase(tpl, vars){
     var ul2 = progMk('ul', 'prog-points prog-acts-focus');
     ul2.appendChild(progMk('li', '', weakActs.length ? '🎯 Activités à travailler : ' + weakActs.map(function(a){ return a.label + ' (' + progPct(a.rate) + ')'; }).join(', ')
       : '🌟 Aucune activité sous 90 % de réussite (parmi celles faites au moins ' + PROG_FEW + ' fois).'));
-    if(fewActs.length) ul2.appendChild(progMk('li', '', '🌱 Peu pratiquées en ' + ['Facile','Moyen','Difficile'][globalLevel] + ' (moins de ' + PROG_FEW + ' réponses) : ' + fewActs.length + ' activité' + (fewActs.length>1?'s':'') + ' — ' +
+    // niveau de chaque thème, notions suivies par la séance, activités à revoir (mémoire des erreurs)
+    ul2.appendChild(progMk('li', 'prog-levels', '🎚️ Niveau par thème : ' + DOMAINS.map(function(d){ return d.icon + ' ' + d.short + ' ' + LEVEL_NAMES[domLevel(d.id)]; }).join(' · ') + '.'));
+    if(seanceInfo.focus.length) ul2.appendChild(progMk('li', '', '📅 Notions suivies en ce moment : ' + seanceInfo.focus.map(function(f){ return progIdLabel(f.id); }).join(', ') + '.'));
+    var memoIds = Object.keys(memo).sort(function(a, b){ return memo[a].due - memo[b].due; }), today = dayNumber();
+    if(memoIds.length) ul2.appendChild(progMk('li', '', '🔁 À revoir : ' + memoIds.slice(0, 6).map(function(id){ var n = memo[id].due - today; return progIdLabel(id) + ' (' + (n <= 0 ? 'aujourd\'hui' : n === 1 ? 'demain' : 'dans ' + n + ' jours') + ')'; }).join(', ') + (memoIds.length > 6 ? '…' : '.')));
+    if(fewActs.length) ul2.appendChild(progMk('li', '', '🌱 Peu pratiquées ' + (levelMode==='auto' ? 'au niveau de leur thème' : 'en ' + LEVEL_NAMES[globalLevel]) + ' (moins de ' + PROG_FEW + ' réponses) : ' + fewActs.length + ' activité' + (fewActs.length>1?'s':'') + ' — ' +
       fewActs.slice(0, 6).map(function(u){ return progActivityLabel([0,0,u.key,u.type||'']); }).join(', ') + (fewActs.length > 6 ? '…' : '')));
     body.appendChild(ul2);
-    body.appendChild(progMk('p', 'muted settings-hint', '🎲 En mode Aléatoire, environ une question sur sept va à une activité nouvelle, peu pratiquée ou ratée ; le mode Révision ne pose que celles-là en priorité.'));
+    body.appendChild(progMk('p', 'muted settings-hint', '📅 La Séance du jour (10 questions) suit 2 notions jusqu\'à ce qu\'elles soient acquises et reprend les activités ratées les jours d\'avant. 🎲 En Aléatoire, une activité ratée revient une fois, 4 questions plus loin.'));
     body.appendChild(progMk('p', 'muted settings-hint', '🎯 Dans les séries sans faute (paliers 20, 25 et 30), les 3 questions avant un palier sont posées sur les activités les moins réussies (il faut au moins 20 réponses enregistrées).'));
     var unknown = stats.filter(function(st){ return st.rateRecent===null; });
     if(unknown.length) body.appendChild(progMk('p', 'muted settings-hint', 'Pas encore assez de réponses (moins de ' + PROG_MIN_RECENT + ') : ' + unknown.map(function(st){ return st.skill.short; }).join(', ') + '.'));
   }
 
+  function progIdLabel(id){ var t = id.indexOf('qcm|') === 0 ? id.slice(4) : ''; return progActivityLabel([0, 0, t ? 'qcm' : id, t]); }
   function progActivityLabel(e){
     if(e[2]==='qcm'){ var d = e[3] ? quizTypeById(e[3]) : null; return d ? (d.longLabel || d.label || e[3]) : 'Quiz'; }
     return FAMILY_TAGS[e[2]] || e[2];
@@ -12853,7 +13104,7 @@ function phrase(tpl, vars){
   document.getElementById('progress-clear').addEventListener('click', function(){ document.getElementById('progress-confirm').hidden = false; });
   document.getElementById('progress-clear-no').addEventListener('click', function(){ document.getElementById('progress-confirm').hidden = true; });
   document.getElementById('progress-clear-yes').addEventListener('click', function(){
-    progEvents = []; progSave();
+    progEvents = []; progSave(); seanceReset();
     document.getElementById('progress-confirm').hidden = true;
     renderProgress();
   });
@@ -12899,9 +13150,9 @@ function phrase(tpl, vars){
       title:'Découvrir le jeu',
       steps:[
         { text:'Bienvenue ! Je te montre en une minute à quoi servent les boutons. Tu pourras revoir ce guide quand tu veux dans les réglages ⚙️.' },
-        { sel:'#menu-btn', text:'Touche ton personnage, en haut à gauche, pour ouvrir le menu : choisis ton niveau (Facile, Moyen ou Difficile), ou le mode Manuel pour choisir toi-même l\'activité.' },
-        { sel:'#practice-mode', text:'Aléatoire : les activités changent toutes seules. Révision : le jeu te repose surtout les exercices ratés ou pas encore faits. Chronométré : tu réponds à un maximum de questions avant la fin du temps.' },
-        { sel:'#streak-pill', text:'La série : réponds juste 20 fois de suite, sans te tromper, pour débloquer un nouveau personnage ! Et si tu continues jusqu\'à 25 puis 30, d\'autres personnages t\'attendent.' },
+        { sel:'#menu-btn', text:'Touche ton personnage, en haut à gauche, pour ouvrir le menu : « À mon niveau » règle la difficulté tout seul, thème par thème. Tu peux aussi choisir Facile, Moyen ou Difficile, ou le mode Manuel pour choisir toi-même l\'activité.' },
+        { sel:'#practice-mode', text:'Séance : 10 questions choisies pour toi chaque jour, avec un bonus de 5 ⭐. Aléatoire : les activités changent toutes seules. Révision : surtout les exercices ratés ou pas encore faits. Chrono : tu réponds à un maximum de questions avant la fin du temps.' },
+        { sel:'#streak-pill', text:'La série (en Aléatoire) : réponds juste 20 fois de suite, sans te tromper, pour débloquer un nouveau personnage ! Et si tu continues jusqu\'à 25 puis 30, d\'autres personnages t\'attendent.' },
         { sel:'#stars-btn', text:'Chaque bonne réponse te donne des étoiles ⭐. Touche ce bouton pour ouvrir la boutique et acheter de nouveaux personnages.' },
         { sel:'#battle-btn', text:'La Bataille : fais combattre tes personnages contre l\'autre clan.' },
         { sel:'#settings-btn', text:'Les réglages : sons, thème, progression de l\'enfant… et le bouton « Guides » pour revoir ces explications.' },
@@ -13176,5 +13427,297 @@ function phrase(tpl, vars){
     if(!lv) heatLayer.classList.remove('surge');
   }
   updateHeat();
+  /* ===================== SAUVEGARDER / RESTAURER LA PROGRESSION =====================
+     Tout ce que le jeu mémorise est sur l'appareil (clés localStorage « geo_… »). Réglages → « 💾 Sauvegarder ou
+     restaurer » en fait une copie (un fichier, ou un code à copier) et la remet en place, sur cet appareil ou un autre.
+     Restaurer REMPLACE tout : on montre d'abord ce que contient la copie, on demande l'accord, et l'état d'avant est
+     gardé de côté (kvb_avant) pour pouvoir annuler. */
+  var SAVE_APP = 'kawaii-vs-brainrot', SAVE_VERSION = 1, SAVE_MAX = 4000000;
+  var saveLocked = false;      // pendant une restauration, plus rien n'est écrit par le jeu avant le rechargement
+  function saveKeys(){ var k = [], i; for(i=0;i<localStorage.length;i++){ var n = localStorage.key(i); if(/^geo_[a-z_]+$/.test(n)) k.push(n); } return k.sort(); }
+  function saveBuild(){
+    progSave();
+    var data = {}; saveKeys().forEach(function(k){ data[k] = localStorage.getItem(k); });
+    return { app:SAVE_APP, v:SAVE_VERSION, date:new Date().toISOString(), data:data };
+  }
+  // Lit une copie ; renvoie l'objet, ou lève une erreur au message lisible.
+  function saveParse(text){
+    var o;
+    if(String(text).length > SAVE_MAX) throw new Error('Cette copie est trop grosse.');
+    try{ o = JSON.parse(String(text).trim()); }catch(e){ throw new Error('Ce n\'est pas une sauvegarde du jeu (ou elle est incomplète).'); }
+    if(!o || o.app !== SAVE_APP || !o.data || typeof o.data !== 'object') throw new Error('Ce n\'est pas une sauvegarde du jeu.');
+    if(o.v > SAVE_VERSION) throw new Error('Cette sauvegarde vient d\'une version plus récente du jeu : mets d\'abord le jeu à jour.');
+    var data = {};
+    Object.keys(o.data).forEach(function(k){ if(/^geo_[a-z_]+$/.test(k) && typeof o.data[k] === 'string') data[k] = o.data[k]; });
+    if(!Object.keys(data).length) throw new Error('Cette sauvegarde est vide.');
+    return { date:o.date, data:data };
+  }
+  // « 45 ⭐, 8 personnages, 483 réponses »
+  function saveSummary(data){
+    function n(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } }
+    var st = parseInt(data.geo_stars, 10) || 0, p = Math.max(1, n('geo_owned_cats')) + Math.max(1, n('geo_owned_brain')), r = n('geo_history');
+    return st + ' ⭐, ' + nb(p, 'personnage') + ', ' + nb(r, 'réponse');
+  }
+  function saveDate(iso){ var d = new Date(iso); return isNaN(d) ? 'date inconnue' : d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
+  function saveApply(data){
+    try{ localStorage.setItem('kvb_avant', JSON.stringify(saveBuild())); }catch(e){}
+    saveLocked = true;
+    saveKeys().forEach(function(k){ localStorage.removeItem(k); });
+    Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+    location.reload();
+  }
+  function saveMark(){ try{ localStorage.setItem('kvb_sauvegarde', new Date().toISOString()); }catch(e){} }
+  function saveDialog(){
+    document.getElementById('settings-overlay').hidden = true;
+    openInfoDialog('💾 Sauvegarder ou restaurer', function(body){
+      function p(txt, cls){ var e = document.createElement('p'); e.className = cls || 'lesson-p'; e.textContent = txt; body.appendChild(e); return e; }
+      function btn(id, txt, cls, fn){ var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn ' + cls; b.textContent = txt; b.style.cssText = 'width:100%;margin-bottom:8px;'; b.addEventListener('click', fn); body.appendChild(b); return b; }
+      var last = null, before = null;
+      try{ last = localStorage.getItem('kvb_sauvegarde'); before = localStorage.getItem('kvb_avant'); }catch(e){}
+      p('La progression est gardée seulement sur cet appareil. Fais une copie de temps en temps, surtout avant de changer de téléphone ou de tablette.');
+      p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(saveBuild().data) + '.', 'muted');
+      btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
+        var o = saveBuild(), url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
+        a.href = url; a.download = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+        saveMark(); msg.textContent = '✔ Fichier prêt, dans les téléchargements. S\'il n\'y est pas, utilise « Copier le code ».';
+      });
+      btn('save-copy', '📋 Copier le code', 'ghost', function(){
+        var code = JSON.stringify(saveBuild());
+        function done(){ saveMark(); msg.textContent = '✔ Code copié : colle-le dans une note ou un message pour toi.'; }
+        function manual(){ area.value = code; area.focus(); area.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} if(ok){ area.value = ''; done(); } else msg.textContent = 'Le code est dans la case ci-dessous : sélectionne-le et copie-le.'; }
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, manual); else manual();
+      });
+      var msg = p('', 'muted'); msg.id = 'save-msg'; msg.setAttribute('role', 'status');
+      var h = document.createElement('h3'); h.textContent = 'Restaurer une copie'; h.style.margin = '14px 0 6px'; body.appendChild(h);
+      var lab = document.createElement('label'); lab.className = 'btn ghost'; lab.style.cssText = 'display:block;text-align:center;margin-bottom:8px;'; lab.htmlFor = 'save-input'; lab.textContent = '📂 Choisir le fichier';
+      var file = document.createElement('input'); file.type = 'file'; file.id = 'save-input'; file.accept = '.json,application/json,text/plain'; file.className = 'vh';
+      body.appendChild(file); body.appendChild(lab);
+      var l2 = document.createElement('label'); l2.className = 'muted'; l2.htmlFor = 'save-code'; l2.textContent = 'ou colle le code ici :'; body.appendChild(l2);
+      var area = document.createElement('textarea'); area.id = 'save-code'; area.rows = 3; area.className = 'save-code'; area.spellcheck = false; body.appendChild(area);
+      btn('save-read', 'Lire ce code', 'ghost', function(){ ask(area.value); });
+      var box = document.createElement('div'); box.id = 'save-confirm'; box.hidden = true; box.setAttribute('role', 'alert'); body.appendChild(box);
+      function ask(text){
+        box.innerHTML = ''; box.hidden = false;
+        var o; try{ o = saveParse(text); }catch(e){ var er = document.createElement('p'); er.className = 'save-error'; er.textContent = '✘ ' + e.message; box.appendChild(er); return; }
+        var q = document.createElement('p'); q.className = 'lesson-p lesson-tip';
+        q.textContent = 'Copie du ' + saveDate(o.date) + ' : ' + saveSummary(o.data) + '. Elle remplace tout ce qui est sur cet appareil (' + saveSummary(saveBuild().data) + '). Continuer ?';
+        box.appendChild(q);
+        var row = document.createElement('div'); row.className = 'btn-row';
+        [['save-yes', 'Oui, restaurer', 'primary', function(){ saveApply(o.data); }], ['save-no', 'Non', 'ghost', function(){ box.hidden = true; area.value = ''; file.value = ''; }]].forEach(function(d){
+          var b = document.createElement('button'); b.type = 'button'; b.id = d[0]; b.textContent = d[1]; b.className = 'btn ' + d[2]; b.addEventListener('click', d[3]); row.appendChild(b); });
+        box.appendChild(row);
+        if(row.scrollIntoView) row.scrollIntoView({ block:'nearest' });
+      }
+      file.addEventListener('change', function(){
+        var f = file.files && file.files[0]; if(!f) return;
+        if(f.size > SAVE_MAX){ ask('x'); return; }
+        var r = new FileReader(); r.onload = function(){ ask(String(r.result)); }; r.readAsText(f);
+      });
+      if(before) btn('save-undo', '↩️ Revenir à l\'état d\'avant la dernière restauration', 'ghost', function(){ ask(before); });
+    });
+  }
+  document.getElementById('open-save-btn').addEventListener('click', saveDialog);
+  // Appli installée : on demande au navigateur de ne pas effacer ces données tout seul (sans question à l'utilisateur).
+  try{ if(navigator.storage && navigator.storage.persist && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) navigator.storage.persist(); }catch(e){}
+  /* ===================== MÉMOIRE DES ERREURS + SÉANCE DU JOUR =====================
+     1) MÉMOIRE (clé geo_memo) : une activité ratée est à revoir LE LENDEMAIN. Réussie ce jour-là, elle est à revoir
+        3 jours, puis 7, puis 15 jours plus tard ; réussie à chaque fois, elle est acquise et sort de la liste. Ratée à
+        nouveau : on recommence au lendemain. Toutes les réponses comptent (séance, Aléatoire, Révision, Manuel, chrono).
+     2) SÉANCE DU JOUR (mode « Séance », clé geo_seance) : 10 questions choisies pour apprendre, pas pour faire le tour :
+          - 2 « notions suivies » (🎯), les mêmes d'un jour à l'autre jusqu'à ce qu'elles soient acquises, 2 fois chacune ;
+          - jusqu'à 3 activités à revoir (🔁), prévues par la mémoire ;
+          - 1 activité jamais faite (✨) ;
+          - des activités bien réussies pour commencer et finir en confiance.
+        Une question ratée est reposée 4 questions plus loin (3 au minimum), une seule fois, et 2 reprises par séance au
+        plus : on ne l'enferme pas dans ce qu'elle rate. Première séance du jour finie : +5 ⭐.
+     3) DÉMARRAGE : la séance si elle n'est pas faite aujourd'hui, sinon Aléatoire.
+     Aléatoire utilise la même mémoire : voir progNudgePick (progression.js). */
+  var MEMO_DAYS = [1, 3, 7, 15];
+  var SEANCE_N = 10, SEANCE_BONUS = 5, SEANCE_RETRY_GAP = 4, SEANCE_RETRY_MIN = 3, SEANCE_RETRY_MAX = 2, FOCUS_N = 2, FOCUS_MAX_SEANCES = 5;
+  function dayNumber(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+
+  // ---- 1) mémoire ----
+  var memo = {};   // { idActivité: { due:jour, step:0-3 } }
+  (function memoLoad(){
+    try{
+      var raw = JSON.parse(localStorage.getItem('geo_memo') || '{}') || {};
+      Object.keys(raw).forEach(function(k){ var o = raw[k]; if(o && o.due > 0 && o.step >= 0) memo[k] = { due:Math.floor(o.due), step:Math.min(MEMO_DAYS.length - 1, Math.floor(o.step)) }; });
+    }catch(e){ memo = {}; }
+  })();
+  function memoSave(){ try{ localStorage.setItem('geo_memo', JSON.stringify(memo)); }catch(e){} }
+  function memoIsDue(id){ return !!(memo && memo[id] && memo[id].due <= dayNumber()); }
+  function memoDueList(units){
+    return units.filter(function(u){ return memoIsDue(u.id); }).sort(function(a, b){ return (memo[a.id].due - memo[b.id].due) || (memo[a.id].step - memo[b.id].step) || (a.id < b.id ? -1 : 1); });
+  }
+  // Activités ratées à reposer un peu plus loin en Aléatoire : [{ id, key, type, wait }] (wait = questions à laisser passer).
+  var retryQueue = [], retryShown = null;
+  function memoRecord(correct){
+    var id = lessonUnitNow(); if(!id) return;
+    var o = memo[id], today = dayNumber();
+    if(!correct){
+      memo[id] = { due:today + MEMO_DAYS[0], step:0 };
+      if(appMode === 'auto' && practiceMode === 'free' && retryShown !== id && retryQueue.length < 2 && !retryQueue.some(function(q){ return q.id === id; }))
+        retryQueue.push({ id:id, key:currentFamily, type:currentFamily === 'qcm' ? m4Current.typeId : null, wait:SEANCE_RETRY_GAP });
+    } else if(o && o.due <= today){
+      if(o.step + 1 >= MEMO_DAYS.length) delete memo[id];
+      else { o.step++; o.due = today + MEMO_DAYS[o.step]; }
+    }
+    retryShown = null;
+    memoSave();
+  }
+
+  // ---- 2) séance ----
+  var seance = null;                                              // { plan:[{id,key,type,why,retry}], i, res:[], done:bool, retries }
+  var seanceInfo = { day:0, doneDay:0, focus:[] };                // focus : [{ id, n }] (n = séances où la notion a été suivie)
+  (function seanceLoad(){
+    try{
+      var raw = JSON.parse(localStorage.getItem('geo_seance') || '{}') || {};
+      seanceInfo.doneDay = +raw.doneDay || 0;
+      if(Array.isArray(raw.focus)) seanceInfo.focus = raw.focus.filter(function(f){ return f && typeof f.id === 'string'; }).map(function(f){ return { id:f.id, n:+f.n || 0 }; }).slice(0, FOCUS_N);
+      // une séance commencée aujourd'hui reprend où elle en était
+      if(raw.cur && raw.day === dayNumber() && Array.isArray(raw.cur.plan) && Array.isArray(raw.cur.res)){ seance = raw.cur; seanceInfo.day = raw.day; }
+    }catch(e){}
+  })();
+  function seanceSave(){
+    try{ localStorage.setItem('geo_seance', JSON.stringify({ day:seanceInfo.day, doneDay:seanceInfo.doneDay, focus:seanceInfo.focus, cur:(seance && !seance.done) ? seance : null })); }catch(e){}
+  }
+  function seanceDoneToday(){ return seanceInfo.doneDay === dayNumber(); }
+  function seanceActive(){ return appMode === 'auto' && practiceMode === 'seance'; }
+  // Acquise : au moins 4 bonnes réponses sur les 5 dernières (à son niveau actuel).
+  function focusMastered(u){ var l = progUnitEvents(u).slice(-5); return l.length >= 5 && progRate(l) >= 0.8; }
+  function seanceFocus(units){
+    var byId = {}; units.forEach(function(u){ byId[u.id] = u; });
+    var put = [];                                                 // notions abandonnées pour l'instant (acquises, ou suivies assez longtemps)
+    seanceInfo.focus = seanceInfo.focus.filter(function(f){
+      var keep = byId[f.id] && !focusMastered(byId[f.id]) && f.n < FOCUS_MAX_SEANCES; if(!keep) put.push(f.id); return keep; });
+    var used = seanceInfo.focus.map(function(f){ return f.id; }), doms = seanceInfo.focus.map(function(f){ return unitDomain(byId[f.id]); });
+    var cand = units.filter(function(u){ return used.indexOf(u.id) === -1 && put.indexOf(u.id) === -1; }).map(function(u){
+      var l = progUnitEvents(u).slice(-REVIEW_RECENT); return { u:u, n:l.length, r:l.length ? progRate(l) : 0.75, x:rnd() };
+    }).filter(function(c){ return !focusMastered(c.u); });
+    // d'abord les moins réussies parmi celles déjà essayées 3 fois, puis les peu faites
+    cand.sort(function(a, b){ return ((b.n >= 3) - (a.n >= 3)) || (a.r - b.r) || (a.x - b.x); });
+    while(seanceInfo.focus.length < FOCUS_N && cand.length){
+      var k = 0; while(k < cand.length && doms.indexOf(unitDomain(cand[k].u)) !== -1) k++;     // deux thèmes différents
+      var c = cand.splice(k < cand.length ? k : 0, 1)[0];
+      seanceInfo.focus.push({ id:c.u.id, n:0 }); doms.push(unitDomain(c.u));
+    }
+    seanceInfo.focus.forEach(function(f){ f.n++; });
+    return seanceInfo.focus.map(function(f){ return byId[f.id]; });
+  }
+  function seanceBuild(){
+    var units = levelUnits(), used = {};
+    function item(u, why){ used[u.id] = 1; return { id:u.id, key:u.key, type:u.type, why:why }; }
+    function free(list){ return shuffle(list.filter(function(u){ return !used[u.id]; })); }
+    var focus = seanceFocus(units).map(function(u){ return item(u, 'suivi'); });
+    var due = memoDueList(units).filter(function(u){ return !used[u.id]; }).slice(0, 3).map(function(u){ return item(u, 'raté'); });
+    var neuf = free(units.filter(function(u){ return !progUnitEvents(u, null).length; })).slice(0, 1).map(function(u){ return item(u, 'nouveau'); });
+    var easyPool = free(units.filter(function(u){ var l = progUnitEvents(u).slice(-REVIEW_RECENT); return l.length >= 2 && progRate(l) >= 0.8; }));
+    var need = SEANCE_N - 2 * focus.length - due.length - neuf.length;
+    var easy = easyPool.slice(0, need).map(function(u){ return item(u, 'réussi'); });
+    var rest = free(units).slice(0, need - easy.length).map(function(u){ return item(u, ''); });
+    var fill = easy.concat(rest), plan = new Array(SEANCE_N);
+    // on commence et on finit en confiance ; les notions suivies sont espacées (2e et 6e, 4e et 8e questions)
+    plan[0] = fill.shift(); plan[SEANCE_N - 1] = fill.shift();
+    if(focus[0]){ plan[1] = focus[0]; plan[5] = Object.assign({}, focus[0]); }
+    if(focus[1]){ plan[3] = focus[1]; plan[7] = Object.assign({}, focus[1]); }
+    var others = due.concat(neuf, fill);
+    for(var i=0;i<SEANCE_N;i++) if(!plan[i]) plan[i] = others.shift() || item(pick(units), '');
+    seance = { plan:plan, i:0, res:[], answered:false, done:false, retries:0 };
+    seanceInfo.day = dayNumber();
+    seanceSave();
+  }
+  // Question à poser maintenant ; null = séance finie (le bilan est affiché). Appelée par nextPracticeQuestion.
+  function seancePick(){
+    if(seance && seance.done && seanceInfo.day === dayNumber()){ showSeanceResults(true); return null; }   // déjà finie : son bilan, « Encore une séance » en relance une
+    if(!seance || seanceInfo.day !== dayNumber()) seanceBuild();
+    if(seance.answered){ seance.i++; seance.answered = false; }
+    if(seance.i >= seance.plan.length){ seanceFinish(); return null; }
+    seanceSave();
+    showSeanceResults(false);
+    return seance.plan[seance.i];
+  }
+  // Activité retirée de la configuration ou plus proposée à ce niveau : on la remplace.
+  function seanceFix(it){
+    var units = levelUnits();
+    if(units.some(function(u){ return u.id === it.id; })) return it;
+    var u = pick(units.filter(function(x){ return !seance.plan.some(function(p){ return p.id === x.id; }); })) || pick(units);
+    return (seance.plan[seance.i] = { id:u.id, key:u.key, type:u.type, why:'' });
+  }
+  function seanceRecord(correct){
+    if(!seanceActive() || !seance || seance.answered) return;
+    var it = seance.plan[seance.i]; if(!it) return;
+    seance.answered = true; seance.res.push(correct ? 1 : 0);
+    if(!correct && !it.retry && seance.retries < SEANCE_RETRY_MAX){
+      var last = seance.plan.length - 1, at = Math.min(seance.i + SEANCE_RETRY_GAP, last);
+      if(at - seance.i >= SEANCE_RETRY_MIN){
+        // elle prend la place de la question la moins importante encore à venir : la séance reste à 10 questions
+        var order = ['réussi', '', 'nouveau', 'suivi', 'raté'], drop = -1, best = 99;
+        for(var k=seance.i + 1;k<=last;k++){ var p = order.indexOf(seance.plan[k].why); if(!seance.plan[k].retry && p < best){ best = p; drop = k; } }
+        var times = seance.plan.filter(function(x){ return x.id === it.id; }).length;     // notion suivie, déjà posée 2 fois dans la séance : jamais une 3e
+        if(times === 1 && drop !== -1){
+          seance.plan.splice(drop, 1); at = Math.min(at, seance.plan.length);
+          seance.plan.splice(at, 0, { id:it.id, key:it.key, type:it.type, why:'raté', retry:true });
+          seance.retries++;
+        }
+      }
+    }
+    seanceSave(); updateSeancePill();
+  }
+  // « Nouvelle activité » : la question passée revient en fin de séance (une fois), sinon elle est remplacée.
+  function seanceSkip(){
+    if(!seanceActive() || !seance || seance.answered) return;
+    var it = seance.plan[seance.i];
+    if(!it.skipped && seance.i < seance.plan.length - 1){ it.skipped = true; seance.plan.splice(seance.i, 1); seance.plan.push(it); }
+    else {
+      var pool = levelUnits().filter(function(u){ return !seance.plan.some(function(p){ return p.id === u.id; }); });
+      if(pool.length){ var u = pick(pool); seance.plan[seance.i] = { id:u.id, key:u.key, type:u.type, why:'' }; }
+    }
+    seanceSave();
+  }
+  function updateSeancePill(){
+    var p = document.getElementById('seance-pill'); if(!p) return;
+    var on = seanceActive() && seance && !seance.done;
+    p.hidden = !on; if(!on) return;
+    p.textContent = '📅 ' + Math.min(seance.i + 1, seance.plan.length) + ' / ' + seance.plan.length;
+    p.setAttribute('role', 'img'); p.setAttribute('aria-label', 'Séance du jour : question ' + Math.min(seance.i + 1, seance.plan.length) + ' sur ' + seance.plan.length);
+  }
+  function showSeanceResults(on){
+    document.getElementById('seance-results').hidden = !on;
+    document.getElementById('practice-exercise').hidden = on;
+  }
+  function seanceFinish(){
+    var good = seance.res.reduce(function(s, x){ return s + x; }, 0), n = seance.res.length, first = !seanceDoneToday();
+    seance.done = true;
+    if(first){ seanceInfo.doneDay = dayNumber(); addStar(SEANCE_BONUS); }
+    seanceSave();
+    document.getElementById('seance-title').textContent = good === n ? '🏆 Séance parfaite !' : '🎉 Séance terminée !';
+    document.getElementById('seance-score').textContent = good + ' bonne' + (good > 1 ? 's' : '') + ' réponse' + (good > 1 ? 's' : '') + ' sur ' + n + (first ? ' · +' + SEANCE_BONUS + ' ⭐ de bonus' : '');
+    var dots = document.getElementById('seance-dots'); dots.innerHTML = '';
+    seance.res.forEach(function(ok){ var s = document.createElement('span'); s.className = ok ? 'ok' : 'ko'; s.textContent = ok ? '✔' : '✘'; dots.appendChild(s); });
+    dots.setAttribute('aria-label', good + ' réussies, ' + (n - good) + ' à revoir');
+    var tomorrow = dayNumber() + 1, seen = {}, back = [];
+    seance.plan.forEach(function(it){ if(!seen[it.id] && memo[it.id] && memo[it.id].due === tomorrow){ seen[it.id] = 1; back.push(unitLabel(it)); } });
+    var p = document.getElementById('seance-next');
+    p.hidden = !back.length; p.textContent = '🔁 Demain, on reverra : ' + back.slice(0, 4).join(', ') + (back.length > 4 ? '…' : '') + '.';
+    showSeanceResults(true);
+    updateSeancePill();
+    playSound('good');
+    document.getElementById('seance-title').focus();
+  }
+  function unitLabel(u){ return progActivityLabel([0, 0, u.key, u.type || '']); }
+  document.getElementById('seance-free').addEventListener('click', function(){ practiceModeButton('free').click(); });
+  document.getElementById('seance-again').addEventListener('click', function(){ seance = null; nextPracticeQuestion(); });
+  // « Effacer ma progression » / « Effacer l'historique »
+  function seanceReset(){
+    memo = {}; retryQueue = []; seance = null; seanceInfo = { day:0, doneDay:0, focus:[] };
+    ['geo_memo','geo_seance'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    nivReset();
+    if(practiceMode === 'seance' && appMode === 'auto') nextPracticeQuestion();
+  }
+
+  // ---- 3) démarrage (dernier fichier chargé : tout le reste est prêt) ----
+  setAutoLevel();                                   // première question, chaque thème à son niveau
+  if(!seanceDoneToday()) practiceModeButton('seance').click();
 })();
 </script>

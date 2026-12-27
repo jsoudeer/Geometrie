@@ -1,0 +1,93 @@
+  /* ===================== SAUVEGARDER / RESTAURER LA PROGRESSION =====================
+     Tout ce que le jeu mémorise est sur l'appareil (clés localStorage « geo_… »). Réglages → « 💾 Sauvegarder ou
+     restaurer » en fait une copie (un fichier, ou un code à copier) et la remet en place, sur cet appareil ou un autre.
+     Restaurer REMPLACE tout : on montre d'abord ce que contient la copie, on demande l'accord, et l'état d'avant est
+     gardé de côté (kvb_avant) pour pouvoir annuler. */
+  var SAVE_APP = 'kawaii-vs-brainrot', SAVE_VERSION = 1, SAVE_MAX = 4000000;
+  var saveLocked = false;      // pendant une restauration, plus rien n'est écrit par le jeu avant le rechargement
+  function saveKeys(){ var k = [], i; for(i=0;i<localStorage.length;i++){ var n = localStorage.key(i); if(/^geo_[a-z_]+$/.test(n)) k.push(n); } return k.sort(); }
+  function saveBuild(){
+    progSave();
+    var data = {}; saveKeys().forEach(function(k){ data[k] = localStorage.getItem(k); });
+    return { app:SAVE_APP, v:SAVE_VERSION, date:new Date().toISOString(), data:data };
+  }
+  // Lit une copie ; renvoie l'objet, ou lève une erreur au message lisible.
+  function saveParse(text){
+    var o;
+    if(String(text).length > SAVE_MAX) throw new Error('Cette copie est trop grosse.');
+    try{ o = JSON.parse(String(text).trim()); }catch(e){ throw new Error('Ce n\'est pas une sauvegarde du jeu (ou elle est incomplète).'); }
+    if(!o || o.app !== SAVE_APP || !o.data || typeof o.data !== 'object') throw new Error('Ce n\'est pas une sauvegarde du jeu.');
+    if(o.v > SAVE_VERSION) throw new Error('Cette sauvegarde vient d\'une version plus récente du jeu : mets d\'abord le jeu à jour.');
+    var data = {};
+    Object.keys(o.data).forEach(function(k){ if(/^geo_[a-z_]+$/.test(k) && typeof o.data[k] === 'string') data[k] = o.data[k]; });
+    if(!Object.keys(data).length) throw new Error('Cette sauvegarde est vide.');
+    return { date:o.date, data:data };
+  }
+  // « 45 ⭐, 8 personnages, 483 réponses »
+  function saveSummary(data){
+    function n(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } }
+    var st = parseInt(data.geo_stars, 10) || 0, p = Math.max(1, n('geo_owned_cats')) + Math.max(1, n('geo_owned_brain')), r = n('geo_history');
+    return st + ' ⭐, ' + nb(p, 'personnage') + ', ' + nb(r, 'réponse');
+  }
+  function saveDate(iso){ var d = new Date(iso); return isNaN(d) ? 'date inconnue' : d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
+  function saveApply(data){
+    try{ localStorage.setItem('kvb_avant', JSON.stringify(saveBuild())); }catch(e){}
+    saveLocked = true;
+    saveKeys().forEach(function(k){ localStorage.removeItem(k); });
+    Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+    location.reload();
+  }
+  function saveMark(){ try{ localStorage.setItem('kvb_sauvegarde', new Date().toISOString()); }catch(e){} }
+  function saveDialog(){
+    document.getElementById('settings-overlay').hidden = true;
+    openInfoDialog('💾 Sauvegarder ou restaurer', function(body){
+      function p(txt, cls){ var e = document.createElement('p'); e.className = cls || 'lesson-p'; e.textContent = txt; body.appendChild(e); return e; }
+      function btn(id, txt, cls, fn){ var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn ' + cls; b.textContent = txt; b.style.cssText = 'width:100%;margin-bottom:8px;'; b.addEventListener('click', fn); body.appendChild(b); return b; }
+      var last = null, before = null;
+      try{ last = localStorage.getItem('kvb_sauvegarde'); before = localStorage.getItem('kvb_avant'); }catch(e){}
+      p('La progression est gardée seulement sur cet appareil. Fais une copie de temps en temps, surtout avant de changer de téléphone ou de tablette.');
+      p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(saveBuild().data) + '.', 'muted');
+      btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
+        var o = saveBuild(), url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
+        a.href = url; a.download = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+        saveMark(); msg.textContent = '✔ Fichier prêt, dans les téléchargements. S\'il n\'y est pas, utilise « Copier le code ».';
+      });
+      btn('save-copy', '📋 Copier le code', 'ghost', function(){
+        var code = JSON.stringify(saveBuild());
+        function done(){ saveMark(); msg.textContent = '✔ Code copié : colle-le dans une note ou un message pour toi.'; }
+        function manual(){ area.value = code; area.focus(); area.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} if(ok){ area.value = ''; done(); } else msg.textContent = 'Le code est dans la case ci-dessous : sélectionne-le et copie-le.'; }
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, manual); else manual();
+      });
+      var msg = p('', 'muted'); msg.id = 'save-msg'; msg.setAttribute('role', 'status');
+      var h = document.createElement('h3'); h.textContent = 'Restaurer une copie'; h.style.margin = '14px 0 6px'; body.appendChild(h);
+      var lab = document.createElement('label'); lab.className = 'btn ghost'; lab.style.cssText = 'display:block;text-align:center;margin-bottom:8px;'; lab.htmlFor = 'save-input'; lab.textContent = '📂 Choisir le fichier';
+      var file = document.createElement('input'); file.type = 'file'; file.id = 'save-input'; file.accept = '.json,application/json,text/plain'; file.className = 'vh';
+      body.appendChild(file); body.appendChild(lab);
+      var l2 = document.createElement('label'); l2.className = 'muted'; l2.htmlFor = 'save-code'; l2.textContent = 'ou colle le code ici :'; body.appendChild(l2);
+      var area = document.createElement('textarea'); area.id = 'save-code'; area.rows = 3; area.className = 'save-code'; area.spellcheck = false; body.appendChild(area);
+      btn('save-read', 'Lire ce code', 'ghost', function(){ ask(area.value); });
+      var box = document.createElement('div'); box.id = 'save-confirm'; box.hidden = true; box.setAttribute('role', 'alert'); body.appendChild(box);
+      function ask(text){
+        box.innerHTML = ''; box.hidden = false;
+        var o; try{ o = saveParse(text); }catch(e){ var er = document.createElement('p'); er.className = 'save-error'; er.textContent = '✘ ' + e.message; box.appendChild(er); return; }
+        var q = document.createElement('p'); q.className = 'lesson-p lesson-tip';
+        q.textContent = 'Copie du ' + saveDate(o.date) + ' : ' + saveSummary(o.data) + '. Elle remplace tout ce qui est sur cet appareil (' + saveSummary(saveBuild().data) + '). Continuer ?';
+        box.appendChild(q);
+        var row = document.createElement('div'); row.className = 'btn-row';
+        [['save-yes', 'Oui, restaurer', 'primary', function(){ saveApply(o.data); }], ['save-no', 'Non', 'ghost', function(){ box.hidden = true; area.value = ''; file.value = ''; }]].forEach(function(d){
+          var b = document.createElement('button'); b.type = 'button'; b.id = d[0]; b.textContent = d[1]; b.className = 'btn ' + d[2]; b.addEventListener('click', d[3]); row.appendChild(b); });
+        box.appendChild(row);
+        if(row.scrollIntoView) row.scrollIntoView({ block:'nearest' });
+      }
+      file.addEventListener('change', function(){
+        var f = file.files && file.files[0]; if(!f) return;
+        if(f.size > SAVE_MAX){ ask('x'); return; }
+        var r = new FileReader(); r.onload = function(){ ask(String(r.result)); }; r.readAsText(f);
+      });
+      if(before) btn('save-undo', '↩️ Revenir à l\'état d\'avant la dernière restauration', 'ghost', function(){ ask(before); });
+    });
+  }
+  document.getElementById('open-save-btn').addEventListener('click', saveDialog);
+  // Appli installée : on demande au navigateur de ne pas effacer ces données tout seul (sans question à l'utilisateur).
+  try{ if(navigator.storage && navigator.storage.persist && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) navigator.storage.persist(); }catch(e){}

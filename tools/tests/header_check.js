@@ -12,7 +12,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   await page.click('#menu-btn');
   chk(!(await navHidden()) && await attr('menu-btn', 'aria-expanded') === 'true', 'toucher l\'icône ouvre le menu');
   const box = await page.evaluate(() => { const b = document.getElementById('menu-btn').getBoundingClientRect(), n = document.getElementById('main-nav').getBoundingClientRect(), items = [...document.querySelectorAll('#main-nav .tab-btn')].map(x => x.getBoundingClientRect()); return { below: n.top >= b.bottom, left: Math.abs(n.left - b.left) < 2, vertical: items.every((r, i) => i === 0 || r.top > items[i - 1].bottom - 1), count: items.length }; });
-  chk(box.below && box.left && box.vertical && box.count === 4, 'quatre choix en colonne, sous l\'icône ' + JSON.stringify(box));
+  chk(box.below && box.left && box.vertical && box.count === 5, 'cinq choix en colonne, sous l\'icône ' + JSON.stringify(box));
   await page.screenshot({ path: SHOTS + 'h_menu_open.png' });
   await page.click('.tab-btn[data-tab="moyen"]');
   chk(await navHidden(), 'le menu se referme après un choix');

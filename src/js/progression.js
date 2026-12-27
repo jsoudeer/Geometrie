@@ -23,6 +23,7 @@
   })();
   var progSaveTimer = null;
   function progSave(){
+    if(saveLocked) return;      // une restauration est en cours (sauvegarde.js)
     try{ localStorage.setItem('geo_history', JSON.stringify(progEvents)); }catch(e){}
   }
   function progSaveSoon(){
@@ -92,27 +93,20 @@
   /* ---- Priorité ACTIVITÉ par activité (mode Révision, mode Aléatoire, séries) ----
      Une « unité » = une activité au niveau en cours (une famille, ou un type de quiz précis).
      Poids : jamais faite à ce niveau = 3 (« nouveau ») ; sinon 0,25 + 4 × (part d'erreurs sur ses 10 dernières
-     réponses) + 1 si la toute dernière était fausse (« raté ») + 1 si moins de 5 réponses (« peu fait »).
+     réponses) + 1 si la toute dernière était fausse (« raté ») + 1 si moins de 5 réponses (« peu fait ») + 3 si la
+     mémoire des erreurs la prévoit aujourd'hui (seance.js).
      Une activité toujours réussie et bien pratiquée garde un poids faible (0,25), pour ne pas tourner en rond.
      - Révision : toutes les questions sont tirées ainsi (progReviewPick, voir plus bas) ;
-     - Aléatoire : environ 15 % des questions vont à une activité à travailler (nouvelle, peu faite ou ratée), le reste
+     - Aléatoire : une activité ratée est reposée une fois 4 questions plus loin ; sinon environ 15 % des questions vont à une activité à travailler (nouvelle, peu faite ou ratée), le reste
        suit le tirage habituel sans remise, égal entre TOUTES les activités (progNudgePick ; à partir de 20 réponses à ce niveau ;
        jamais deux de suite rapprochées (4 questions d'écart), pas juste après une faute, pas la même activité dans les 8 dernières) ;
      - séries sans faute : les 3 questions avant un palier vont aux activités les moins réussies (progWeakPick). */
   var REVIEW_RECENT = 10, REVIEW_NEW_WEIGHT = 3, PROG_FEW = 5, NUDGE_SHARE = 0.15, NUDGE_GAP = 4, NUDGE_MEMORY = 8;
   var nudgeSince = 99, nudgeRecent = [];   // questions depuis la dernière priorité ; activités récemment mises en avant
   var reviewLast = null;
-  function progReviewUnits(){
-    var units = [];
-    FAMILIES.forEach(function(f){
-      if(!familyAvailable(f, globalLevel)) return;
-      if(f.key==='qcm') M4_LEVELS[globalLevel].types.forEach(function(t){ units.push({ key:'qcm', type:t, id:'qcm|' + t }); });
-      else units.push({ key:f.key, type:null, id:f.key });
-    });
-    return units;
-  }
+  function progReviewUnits(){ return levelUnits(); }   // niveaux.js : chaque activité au niveau de son thème
   function progUnitEvents(u, lv){
-    if(lv === undefined) lv = globalLevel;
+    if(lv === undefined) lv = u.lv === undefined ? globalLevel : u.lv;
     return (progEvents || []).filter(function(e){
       return (lv === null || e[4]===lv) && (u.type ? (e[2]==='qcm' && e[3]===u.type) : e[2]===u.key);
     });
@@ -122,23 +116,36 @@
     if(!ev.length) return { w:REVIEW_NEW_WEIGHT, why:'nouveau' };
     var last = ev.slice(-REVIEW_RECENT), errs = last.filter(function(e){ return !e[5]; }).length;
     var few = ev.length < PROG_FEW;
-    var w = 0.25 + 4 * errs / last.length + (last[last.length-1][5] ? 0 : 1) + (few ? 1 : 0);
-    return { w:w, why: errs ? 'raté' : (few ? 'peu fait' : '') };
+    var due = memoIsDue(u.id);                                   // prévue aujourd'hui par la mémoire (seance.js)
+    var w = 0.25 + 4 * errs / last.length + (last[last.length-1][5] ? 0 : 1) + (few ? 1 : 0) + (due ? 3 : 0);
+    return { w:w, why: errs || due ? 'raté' : (few ? 'peu fait' : '') };
   }
   function weightedPick(list){
     var total = list.reduce(function(s,u){ return s + u.w; }, 0), x = rnd() * total;
     for(var i=0;i<list.length;i++){ x -= list[i].w; if(x <= 0) return list[i]; }
     return list[list.length-1];
   }
-  // Mode Aléatoire : environ une question sur sept va à une activité à travailler ; null = tirage habituel.
+  // Mode Aléatoire : null = tirage habituel ; sinon l'activité à mettre en avant (jamais deux priorités rapprochées, jamais
+  // juste après une faute) :
+  //  1) une activité ratée il y a 4 questions ou plus : reposée UNE fois (retryQueue, seance.js) ;
+  //  2) sinon, 15 % des questions (30 % s'il y a des activités à revoir aujourd'hui) vont à une activité à revoir,
+  //     nouvelle, peu faite ou ratée.
   function progNudgePick(){
     nudgeSince++;
+    retryQueue.forEach(function(q){ q.wait--; });
     if(nudgeSince <= NUDGE_GAP) return null;                      // jamais deux « priorités » rapprochées
-    var mine = (progEvents || []).filter(function(e){ return e[4] === globalLevel; });
-    if(mine.length < 20) return null;                             // débutant : le tirage habituel fait déjà tout découvrir
-    if(mine.length && !mine[mine.length-1][5]) return null;       // elle vient de rater : on lui laisse souffler, pas de question difficile en plus
-    if(rnd() >= NUDGE_SHARE) return null;
-    var units = progReviewUnits().map(function(u){ var r = progReviewWeight(u); u.w = r.w; u.why = r.why; return u; })
+    var last = progEvents && progEvents[progEvents.length-1];
+    if(last && !last[5]) return null;                             // elle vient de rater : on lui laisse souffler, pas de question difficile en plus
+    var units = progReviewUnits(), ids = units.map(function(u){ return u.id; });
+    retryQueue = retryQueue.filter(function(q){ return ids.indexOf(q.id) !== -1; });
+    if(retryQueue.length && retryQueue[0].wait <= 0){
+      var q = retryQueue.shift(); retryShown = q.id; nudgeSince = 0;
+      nudgeRecent.push(q.id); if(nudgeRecent.length > NUDGE_MEMORY) nudgeRecent.shift();
+      return { key:q.key, type:q.type, why:'raté' };
+    }
+    if(!progEvents || progEvents.length < 20) return null;        // débutant : le tirage habituel fait déjà tout découvrir
+    if(rnd() >= (memoDueList(units).length ? 2 * NUDGE_SHARE : NUDGE_SHARE)) return null;
+    units = units.map(function(u){ var r = progReviewWeight(u); u.w = r.w; u.why = r.why; return u; })
       .filter(function(u){ return !!u.why; });
     var rested = units.filter(function(u){ return nudgeRecent.indexOf(u.id) === -1; });   // pas la même activité en boucle (si d'autres sont à travailler)
     if(rested.length) units = rested;
@@ -245,15 +252,21 @@
     var ul2 = progMk('ul', 'prog-points prog-acts-focus');
     ul2.appendChild(progMk('li', '', weakActs.length ? '🎯 Activités à travailler : ' + weakActs.map(function(a){ return a.label + ' (' + progPct(a.rate) + ')'; }).join(', ')
       : '🌟 Aucune activité sous 90 % de réussite (parmi celles faites au moins ' + PROG_FEW + ' fois).'));
-    if(fewActs.length) ul2.appendChild(progMk('li', '', '🌱 Peu pratiquées en ' + ['Facile','Moyen','Difficile'][globalLevel] + ' (moins de ' + PROG_FEW + ' réponses) : ' + fewActs.length + ' activité' + (fewActs.length>1?'s':'') + ' — ' +
+    // niveau de chaque thème, notions suivies par la séance, activités à revoir (mémoire des erreurs)
+    ul2.appendChild(progMk('li', 'prog-levels', '🎚️ Niveau par thème : ' + DOMAINS.map(function(d){ return d.icon + ' ' + d.short + ' ' + LEVEL_NAMES[domLevel(d.id)]; }).join(' · ') + '.'));
+    if(seanceInfo.focus.length) ul2.appendChild(progMk('li', '', '📅 Notions suivies en ce moment : ' + seanceInfo.focus.map(function(f){ return progIdLabel(f.id); }).join(', ') + '.'));
+    var memoIds = Object.keys(memo).sort(function(a, b){ return memo[a].due - memo[b].due; }), today = dayNumber();
+    if(memoIds.length) ul2.appendChild(progMk('li', '', '🔁 À revoir : ' + memoIds.slice(0, 6).map(function(id){ var n = memo[id].due - today; return progIdLabel(id) + ' (' + (n <= 0 ? 'aujourd\'hui' : n === 1 ? 'demain' : 'dans ' + n + ' jours') + ')'; }).join(', ') + (memoIds.length > 6 ? '…' : '.')));
+    if(fewActs.length) ul2.appendChild(progMk('li', '', '🌱 Peu pratiquées ' + (levelMode==='auto' ? 'au niveau de leur thème' : 'en ' + LEVEL_NAMES[globalLevel]) + ' (moins de ' + PROG_FEW + ' réponses) : ' + fewActs.length + ' activité' + (fewActs.length>1?'s':'') + ' — ' +
       fewActs.slice(0, 6).map(function(u){ return progActivityLabel([0,0,u.key,u.type||'']); }).join(', ') + (fewActs.length > 6 ? '…' : '')));
     body.appendChild(ul2);
-    body.appendChild(progMk('p', 'muted settings-hint', '🎲 En mode Aléatoire, environ une question sur sept va à une activité nouvelle, peu pratiquée ou ratée ; le mode Révision ne pose que celles-là en priorité.'));
+    body.appendChild(progMk('p', 'muted settings-hint', '📅 La Séance du jour (10 questions) suit 2 notions jusqu\'à ce qu\'elles soient acquises et reprend les activités ratées les jours d\'avant. 🎲 En Aléatoire, une activité ratée revient une fois, 4 questions plus loin.'));
     body.appendChild(progMk('p', 'muted settings-hint', '🎯 Dans les séries sans faute (paliers 20, 25 et 30), les 3 questions avant un palier sont posées sur les activités les moins réussies (il faut au moins 20 réponses enregistrées).'));
     var unknown = stats.filter(function(st){ return st.rateRecent===null; });
     if(unknown.length) body.appendChild(progMk('p', 'muted settings-hint', 'Pas encore assez de réponses (moins de ' + PROG_MIN_RECENT + ') : ' + unknown.map(function(st){ return st.skill.short; }).join(', ') + '.'));
   }
 
+  function progIdLabel(id){ var t = id.indexOf('qcm|') === 0 ? id.slice(4) : ''; return progActivityLabel([0, 0, t ? 'qcm' : id, t]); }
   function progActivityLabel(e){
     if(e[2]==='qcm'){ var d = e[3] ? quizTypeById(e[3]) : null; return d ? (d.longLabel || d.label || e[3]) : 'Quiz'; }
     return FAMILY_TAGS[e[2]] || e[2];
@@ -351,7 +364,7 @@
   document.getElementById('progress-clear').addEventListener('click', function(){ document.getElementById('progress-confirm').hidden = false; });
   document.getElementById('progress-clear-no').addEventListener('click', function(){ document.getElementById('progress-confirm').hidden = true; });
   document.getElementById('progress-clear-yes').addEventListener('click', function(){
-    progEvents = []; progSave();
+    progEvents = []; progSave(); seanceReset();
     document.getElementById('progress-confirm').hidden = true;
     renderProgress();
   });

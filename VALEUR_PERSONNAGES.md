@@ -1,9 +1,10 @@
-# Valeur des personnages : constat et propositions (à décider, 10/10/2026)
+# Valeur des personnages : constat et propositions (10/10/2026)
 
-Rien n'est encore codé. Ce document sert à choisir. Objectifs : un **plus grand sentiment de progression** et des moyens de
+**État au 27/12/2026 : A et C sont faits** (HISTORIQUE §90). **B (expérience), D (récompenses de palier) et E (économie à
+mesurer) restent à décider.** Le tableau du § 1 décrit la situation d'avant. Objectifs : un **plus grand sentiment de progression** et des moyens de
 **faire monter le niveau de son équipe** (en particulier pour l'Aventure : 30 ❤️ au niveau 1, +3 par victoire).
 
-## 1. Aujourd'hui (mesuré dans le jeu)
+## 1. Avant le 27/12/2026 (mesuré dans le jeu)
 
 | Rareté | Combien (par clan) | Points de base | Après 2 évolutions (Ultime) | Prix d'achat | Prix d'une évolution |
 |---|---|---|---|---|---|
@@ -24,7 +25,7 @@ Rien n'est encore codé. Ce document sert à choisir. Objectifs : un **plus gran
 
 ## 2. Propositions (combinables)
 
-### A. Agrandir l'échelle et creuser les écarts (recommandé)
+### A. Agrandir l'échelle et creuser les écarts (FAIT)
 Des nombres plus grands donnent l'impression de progresser, et restent dans le programme du CE1 (nombres jusqu'à 1 000,
 additions et comparaisons).
 
@@ -48,7 +49,7 @@ additions et comparaisons).
   ne jouent pas ne progressent pas).
 - Coût : une sauvegarde de plus par carte (`geo_xp_cats` / `_brainrot`), à remettre à zéro avec la progression.
 
-### C. Évolutions plus lisibles
+### C. Évolutions plus lisibles (FAIT)
 - Prix d'une évolution = **prix d'achat** (inchangé) mais **Ultime = 2 × ce prix** : l'Ultime devient un vrai objectif.
 - Afficher avant d'acheter : « ❤️ 20 → 28 » (au lieu de « +2 »).
 
@@ -63,14 +64,8 @@ additions et comparaisons).
 - Repère à vérifier par simulation (`tools/tests/sim.js`) : une équipe de départ complète (5 cartes) en ≈ 60-80 bonnes
   réponses ; une première Ultime en ≈ 40 bonnes réponses de plus.
 
-## 3. Ce qu'il faudrait faire (une fois le choix fait)
-1. Valeurs : `RARITY_META` (pts), `evoGain` / `spritePts` (boutique.js), points des défis (`mkReward`), soutien
-   (`BT_SUPPORT_BONUS`, `BT_SUPPORT_TURN`), Aventure (`BT_ADV_BASE`, `BT_ADV_STEP`).
-2. Pas de migration de sauvegarde : les points se calculent depuis la rareté et l'évolution (l'enfant garde ses cartes et
-   ses évolutions). Le niveau d'Aventure atteint reste valable (la cible est recalculée).
-3. Tests à adapter : `competences_check`, `skills_check`, `bataille_diff_check`, `aventure_check`, `bataille_ia_check`,
-   `kawaii_check` ; simulation d'équilibre (`sim.js`).
-4. `cours.md` (tableau des raretés, évolutions, soutien, Aventure).
+## 3. Où c'est dans le code
+`RARITY_META`, `EVO_MULT`, `spritePts`, `evoCost`, `mkReward` (boutique.js) ; `BT_SUPPORT_BONUS`, `BT_SUPPORT_TURN`, `BT_ADV_BASE`,
+`BT_ADV_STEP` (bataille.js). Pas de migration : les points se calculent depuis la rareté et l'évolution.
 
-**Recommandation** : A + C tout de suite (le plus visible pour l'enfant), puis D (récompenses de palier), puis B si l'on veut
-une progression continue.
+**Suite conseillée** : D (récompenses de palier), puis B si l'on veut une progression continue.

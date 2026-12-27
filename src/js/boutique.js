@@ -1041,6 +1041,7 @@
     btSel = { cats:{classic:[],support:[],archer:[]}, brainrot:{classic:[],support:[],archer:[]} };
     if(typeof btAdv !== 'undefined'){ btAdv.cats = 1; btAdv.brainrot = 1; }
     if(typeof resetFreeStreak === 'function') resetFreeStreak();
+    if(typeof seanceReset === 'function') seanceReset();
     guideResetContextual();
     saveOwned();
     renderShop();

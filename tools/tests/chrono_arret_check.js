@@ -8,7 +8,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   // comme l'enfant : on touche « Chronométré » (3e bouton), puis on lance
   const start = async (score) => {
     await ev(`appMode='auto'; globalLevel=0; countdownSeconds=60; 0`);
-    await page.evaluate(() => document.querySelectorAll('#practice-mode .level-btn')[2].click());
+    await page.evaluate(() => document.querySelectorAll('#practice-mode .level-btn')[3].click());
     await ev(`startCountdown(); countdownScore={correct:${score},total:${score}}; 0`);
   };
   // 1. objectif non atteint : demande d'accord, pause, « Continuer » reprend

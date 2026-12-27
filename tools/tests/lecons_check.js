@@ -45,7 +45,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   chk(/12, 3, 6 et 9/.test(clock) && /3 = 15 min/.test(clock) && /6 = 30 min/.test(clock) && /9 = 45 min/.test(clock), 'leçon de l\'heure : repères 3/6/9 et minutes');
   await page.keyboard.press('Escape');
   // caché en Chronométré
-  await page.evaluate(() => document.querySelectorAll('#practice-mode .level-btn')[2].click());
+  await page.evaluate(() => document.querySelectorAll('#practice-mode .level-btn')[3].click());
   await ev('startCountdown(); 0');
   chk(await page.evaluate(() => [...document.querySelectorAll('.lesson-btn')].every(b => b.hidden)), 'Chronométré : pas de bouton « ? »');
   await ev('endCountdown(); 0');

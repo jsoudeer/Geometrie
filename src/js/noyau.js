@@ -44,9 +44,8 @@
   });
   updateSfxHint();
 
-  /* ---- Avancement automatique (modes Manuel et Aléatoire) : toujours actif, il monte de niveau
-     après autoAdvanceThreshold bonnes réponses d'affilée (plus de réglage dans l'interface ;
-     les tests peuvent relever le seuil pour l'éviter). ---- */
+  /* ---- Mode Manuel : on passe au niveau suivant après autoAdvanceThreshold bonnes réponses d'affilée (les tests
+     peuvent relever le seuil pour l'éviter). Dans les autres modes, le niveau est réglé thème par thème : niveaux.js. ---- */
   var autoAdvanceThreshold = 5;
 
   document.getElementById('settings-btn').addEventListener('click', function(){
@@ -159,12 +158,12 @@
 
   var DIFFICULTY_TABS = { facile:0, moyen:1, difficile:2 };
   // Menu : l'icône de la mascotte (en haut à gauche) ouvre, juste sous elle,
-  // la colonne Facile / Moyen / Difficile / Manuel, posée par-dessus la page.
+  // la colonne À mon niveau / Facile / Moyen / Difficile / Manuel, posée par-dessus la page.
   // Elle se referme dès qu'on a choisi, en touchant ailleurs, ou avec Échap
   // (le focus revient alors sur l'icône). Flèches haut/bas pour s'y déplacer.
   // Pendant un défi chronométré, la même icône sert à QUITTER le défi.
-  var MENU_BADGES = { facile:'🙂', moyen:'🤔', difficile:'🔥', manuel:'🎯' };
-  var MENU_NAMES = { facile:'Facile', moyen:'Moyen', difficile:'Difficile', manuel:'Manuel' };
+  var MENU_BADGES = { auto:'🌟', facile:'🙂', moyen:'🤔', difficile:'🔥', manuel:'🎯' };
+  var MENU_NAMES = { auto:'à mon niveau', facile:'Facile', moyen:'Moyen', difficile:'Difficile', manuel:'Manuel' };
   function menuItems(){ return [].slice.call(document.querySelectorAll('#main-nav .tab-btn')); }
   function isMenuOpen(){ return !document.getElementById('main-nav').hidden; }
   function setMenuOpen(open, focusItem){
@@ -186,8 +185,8 @@
       btn.removeAttribute('aria-expanded');
       btn.title = 'Quitter le défi';
     } else {
-      badge.textContent = MENU_BADGES[lastPracticeTab] || '🙂';
-      btn.setAttribute('aria-label', 'Menu : choisir le niveau (niveau actuel : ' + (MENU_NAMES[lastPracticeTab] || 'Facile') + ')');
+      badge.textContent = MENU_BADGES[lastPracticeTab];
+      btn.setAttribute('aria-label', 'Menu : choisir le niveau (niveau actuel : ' + MENU_NAMES[lastPracticeTab] + ')');
       btn.setAttribute('aria-expanded', isMenuOpen() ? 'true' : 'false');
       btn.title = 'Choisir le niveau';
     }
@@ -215,7 +214,7 @@
   // Navigation : les exercices (Facile/Moyen/Difficile/Manuel) passent par le
   // menu ; la Boutique (compteur d'étoiles) et la Bataille (icône ⚔️) s'ouvrent
   // depuis l'en-tête et se referment en retouchant leur bouton ou « Retour ».
-  var lastPracticeTab = 'facile';
+  var lastPracticeTab = 'auto';
   function showTab(tab){
     document.querySelectorAll('.tab-btn').forEach(function(b){
       var on = b.getAttribute('data-tab') === tab;
@@ -227,12 +226,12 @@
     document.getElementById('battle-btn').classList.toggle('active', tab==='battle');
     setMenuOpen(false);
     document.querySelectorAll('.tabpanel').forEach(function(p){ p.hidden = true; });
-    if(tab in DIFFICULTY_TABS){
+    if(tab === 'auto' || tab in DIFFICULTY_TABS){
       lastPracticeTab = tab;
       document.getElementById('tab-practice').hidden = false;
       document.getElementById('mascot-dock').hidden = false;
       setAppMode('auto');
-      setGlobalLevel(DIFFICULTY_TABS[tab]);
+      if(tab === 'auto') setAutoLevel(); else setGlobalLevel(DIFFICULTY_TABS[tab]);
     } else if(tab === 'manuel'){
       lastPracticeTab = tab;
       document.getElementById('tab-practice').hidden = false;
@@ -438,6 +437,7 @@
     overlay.classList.add('splash-hide');
     setTimeout(function(){ overlay.hidden = true; }, 400);
     playSound('good');
+    voixNouvelleQuestion();      // lecture automatique (si activée) : la première question, dès ce toucher
   });
 
   // Hasard des QUESTIONS : tout passe par rnd() (jamais Math.random() directement), pour pouvoir
@@ -835,6 +835,7 @@
       if(!flow.closed && flow.tries > 0){ flow.closed = true; onPracticeAnswered(false); }
       else if(!flow.closed){
         skipRun++;
+        seanceSkip();
         if(countdownRunning){
           countdownEndAt -= SKIP_CHRONO_COST_MS; updateCountdownHud();
           showSmallToast('⏱️ Question passée : −' + (SKIP_CHRONO_COST_MS / 1000) + ' s');
@@ -1029,6 +1030,7 @@
       var next = [].slice.call(row.children).filter(function(b){ return /-(next|new)$/.test(b.id); })[0];
       if(next){ row.insertBefore(next, row.firstChild); addLessonButton(row, next); }   // « ? » (leçon, pedagogie.js) juste à droite
     }
+    addReadButton(wrap);   // 🔊 dans la bulle de la question (voix.js)
     return wrap;
   }
   // Empreinte d'une question à choix (Quizz, Lire l'heure) pour l'anti-répétition.

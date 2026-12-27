@@ -11,7 +11,7 @@ const { withPage } = require('./lib');
     chk(top && main && top.r <= main.x && top.w < 90, 'paysage : la barre du haut est une barre verticale à gauche (' + Math.round(top.w) + ' px)');
     chk(top.h > top.w * 3, 'paysage : la barre est haute et étroite');
     const mb = await page.evaluate(() => [...document.querySelectorAll('#practice-mode .level-btn')].map(b => { const r = b.getBoundingClientRect(); return [r.x, r.y]; }));
-    chk(mb.length === 3 && mb.every(p => p[0] === mb[0][0]) && mb[1][1] > mb[0][1] && mb[2][1] > mb[1][1], 'paysage : les 3 modes sont empilés dans une barre à gauche');
+    chk(mb.length === 4 && mb.every((p, i) => p[0] === mb[0][0] && (i === 0 || p[1] > mb[i - 1][1])), 'paysage : les 4 modes sont empilés dans une barre à gauche');
     const q = await rect(page, '#fam-qcm .q-top'), a = await rect(page, '#fam-qcm .q-bottom');
     chk(q && a && q.r <= a.x + 1 && Math.abs(q.y - a.y) < 40, 'paysage : énoncé et figure à gauche, réponses à droite');
     chk(modes && modes.r <= q.x, 'paysage : les modes sont à gauche de l\'énoncé');

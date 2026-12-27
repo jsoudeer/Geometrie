@@ -5,7 +5,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   const ev = c => page.evaluate(x => window.__t.__eval(x), c);
   let bad = 0; const chk = (ok, msg) => { console.log(ok ? '  ok' : '  ✘', msg); if (!ok) bad++; };
   const vis = id => page.evaluate(i => !document.getElementById(i).hidden, id);
-  chk(await page.evaluate(() => [...document.querySelectorAll('.tab-btn')].map(b => b.dataset.tab).join(',')) === 'facile,moyen,difficile,manuel', 'menu : facile, moyen, difficile, manuel');
+  chk(await page.evaluate(() => [...document.querySelectorAll('.tab-btn')].map(b => b.dataset.tab).join(',')) === 'auto,facile,moyen,difficile,manuel', 'menu : à mon niveau, facile, moyen, difficile, manuel');
   await page.click('#stars-btn');
   chk(await vis('tab-shop') && !(await vis('tab-practice')) && !(await vis('tab-battle')), 'compteur d\'étoiles → boutique');
   await page.click('#battle-btn');
@@ -31,6 +31,6 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   })()`));
   // chaque soutien donne +2 à chacun de ses alliés, pas à lui-même (deux soutiens : chacun soigne l'autre)
   const nSup = r.roles.filter(x => x === 'support').length;
-  chk(r.did && r.diffs.every((d, i) => d === 2 * (nSup - (r.roles[i] === 'support' ? 1 : 0))), 'soutiens : +2 aux alliés chacun, rien pour eux-mêmes : ' + JSON.stringify(r));
+  chk(r.did && r.diffs.every((d, i) => d === 4 * (nSup - (r.roles[i] === 'support' ? 1 : 0))), 'soutiens : +4 aux alliés chacun, rien pour eux-mêmes : ' + JSON.stringify(r));
   console.log(bad ? 'ÉCHEC' : 'OK');
 });

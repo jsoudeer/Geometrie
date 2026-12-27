@@ -4,8 +4,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   const ev = c => page.evaluate(x => window.__t.__eval(x), c);
   let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘', m); if (!ok) bad++; };
   const labels = await page.evaluate(() => [...document.querySelectorAll('#practice-mode .level-btn')].map(b => b.textContent.trim()));
-  chk(labels.join('|').replace(/✔ /g, '') === 'Aléatoire|Révision|Chronométré', 'les trois boutons : ' + labels.join(' | '));
-  await page.click('#practice-mode .level-btn:nth-child(2)');
+  chk(labels.join('|').replace(/✔ /g, '') === 'Séance|Aléatoire|Révision|Chrono', 'les quatre boutons : ' + labels.join(' | '));
+  await page.click('#practice-mode .level-btn:nth-child(3)');
   chk(await ev('practiceMode') === 'review' && await ev('appMode') === 'auto', 'clic sur Révision : mode révision');
   chk(!(await page.evaluate(() => document.getElementById('practice-exercise').hidden)), 'une question est affichée');
   // Historique fabriqué (niveau 0) : mesure tout faux, déformer tout juste, le reste jamais fait
@@ -39,14 +39,14 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   for (let i = 0; i < 200; i++) { await ev('nextPracticeQuestion()'); if (await ev('currentFamily') === 'qcm') { qcmSeen++; if (await ev('m4Current.typeId === window.__tt')) hit++; } }
   chk(qcmSeen > 15 && hit > qcmSeen * 0.2, 'quiz : le type raté est bien posé (' + hit + '/' + qcmSeen + ')');
   // la révision ne touche ni à la série sans faute ni à la montée de niveau automatique
-  await ev(`freeStreak=0; levelStreak=0; for(var i=0;i<12;i++) onPracticeAnswered(true);`);
+  await ev(`freeStreak=0; for(var i=0;i<12;i++) onPracticeAnswered(true);`);
   chk(await ev('freeStreak') === 0 && await ev('globalLevel') === 0, 'pas de série sans faute ni de changement de niveau en révision');
   // retour à Aléatoire / passage en Chronométré
-  await page.click('#practice-mode .level-btn:nth-child(1)');
-  chk(await ev('practiceMode') === 'free', 'retour à Aléatoire');
-  await page.click('#practice-mode .level-btn:nth-child(3)');
-  chk(await ev('practiceMode') === 'countdown' && !(await page.evaluate(() => document.getElementById('countdown-setup').hidden)), 'Chronométré fonctionne toujours');
   await page.click('#practice-mode .level-btn:nth-child(2)');
+  chk(await ev('practiceMode') === 'free', 'retour à Aléatoire');
+  await page.click('#practice-mode .level-btn:nth-child(4)');
+  chk(await ev('practiceMode') === 'countdown' && !(await page.evaluate(() => document.getElementById('countdown-setup').hidden)), 'Chronométré fonctionne toujours');
+  await page.click('#practice-mode .level-btn:nth-child(3)');
   chk(await ev('practiceMode') === 'review' && (await page.evaluate(() => document.getElementById('countdown-setup').hidden)) && !(await page.evaluate(() => document.getElementById('practice-exercise').hidden)), 'de Chronométré vers Révision : les questions reviennent');
   // changer de niveau en révision reste en révision
   await ev('setGlobalLevel(1)');

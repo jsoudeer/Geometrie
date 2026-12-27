@@ -128,7 +128,11 @@
     openInfoDialog('❓ ' + lesson.title, function(body){
       body.classList.add('lesson-body');
       lesson.build(body, LESSON_UI, globalLevel, unit);
-    }, function(){ document.getElementById('info-body').classList.remove('lesson-body'); });
+      if(VOIX_OK){
+        var txt = [lesson.title].concat([].map.call(body.querySelectorAll('p, li'), function(e){ return e.textContent; })).map(voixTexte).join('. ');
+        body.insertBefore(voixBouton('Écouter la leçon', function(){ return txt; }), body.firstChild);
+      }
+    }, function(){ voixStop(); document.getElementById('info-body').classList.remove('lesson-body'); });
   }
   // Ajoute le bouton « ? » dans la rangée de boutons d'un écran, juste après « Nouvelle activité » (appelé par registerFamily).
   function addLessonButton(row, next){
