@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réglages de l'équipe</title>
+<meta name="claude:search" content="Page de réglages des personnages d'un jeu de maths pour enfants, en deux clans : Kawaii et Brainrots. On garde ou retire chaque personnage, on change l'ordre de la liste, le nom, le rôle au combat (attaquant, archer, soutien), le défi de maths posé avant un boost, la façon de l'obtenir et les points. Liste colorée avec portraits, enregistrement automatique. Autres noms : éditeur d'équipe, roster editor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6f0,#231a26);--card:light-dark(#fff,#33273a);--ink:light-dark(#43281f,#fbeee6);--soft:light-dark(#7a5a50,#cdb6c4);--line:light-dark(#ecd3cb,#54415e);--rose:#ff8fb3;--teal:light-dark(#0b7a75,#5fd6cf);--on:light-dark(#fff,#10201f);--warn:light-dark(#a3183c,#ff9db4);--d:'Baloo 2',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--rose);color:#3d1322;padding:22px max(4vw,16px) 14px}
+header>*,main,#bar>div{max-width:1080px;margin-inline:auto}
+h1{font:800 clamp(30px,5vw,44px)/1.05 var(--d);margin:0 auto 6px}
+header p{margin:0 auto 12px;max-width:1080px}
+#clans{display:flex;gap:8px}
+button,select,input{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:12px}
+button{cursor:pointer;font-weight:700}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#clans button{border:0;background:#ffffff8c;color:#3d1322;padding:0 18px;font:700 18px var(--d)}
+#clans [aria-pressed=true]{background:#3d1322;color:#fff}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+#bar>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 150px;border:1px solid var(--line);background:var(--card);padding:0 12px}
+#filter{border:1px solid var(--line);background:var(--card);padding:0 8px}
+.b{border:1px solid var(--line);background:var(--card);padding:0 14px}.b:disabled{opacity:.45;cursor:default}
+#state{font-weight:700;font-size:14px;color:var(--soft);flex:1 1 100%}
+main{padding:16px max(4vw,16px) 60px}
+#sum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;padding:0;list-style:none}#sum b{font:800 24px/1 var(--d);margin-right:5px}
+#errs{margin:0 0 12px;padding:10px 14px 10px 32px;border:2px solid var(--warn);color:var(--warn);border-radius:14px;font-weight:700}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#list li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;grid-template-columns:44px 84px minmax(0,1fr);gap:4px 12px;align-items:start}
+#list li.off{background:none;border-style:dashed}#list li.off .face{filter:grayscale(1);opacity:.55}#list li.off .f{display:none}
+#list li.drag{opacity:.4}#list li.over{box-shadow:0 -4px 0 var(--teal)}
+.ord,.face{grid-row:1/3}.ord{display:grid;justify-items:center}.ord button{width:44px;border:0;background:none;font-size:18px;line-height:1;touch-action:manipulation}.ord button:disabled{opacity:.25}
+.ord input{width:44px;min-height:36px;text-align:center;border:1px solid var(--line);background:none;padding:0;font:700 17px var(--d)}
+.face{width:84px;height:84px;align-self:center;border-radius:16px;overflow:hidden;background:var(--line);cursor:zoom-in}.face i{width:100%;height:100%;display:block}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.name{flex:1 1 130px;border:1px solid transparent;background:none;font:700 21px var(--d)!important;padding:0 8px;margin-left:-8px}.name:hover,.name:focus{border-color:var(--line)}
+.sw{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0 2px}.sw i{width:46px;height:26px;border-radius:13px;background:var(--soft);position:relative;opacity:.6}.sw i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true] i{background:var(--teal);opacity:1}.sw[aria-checked=true] i::after{left:23px}.sw span{width:56px;text-align:left}
+.tag{background:var(--rose);color:#3d1322;border-radius:9px;font:700 14px/22px var(--d);padding:0 8px}
+.f{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr)) 78px;gap:8px 10px;margin-top:4px}
+.f label,.f fieldset{display:grid;gap:2px;font-size:14px;color:var(--soft);font-weight:700;border:0;margin:0;padding:0;align-content:start}legend{padding:0}
+.f select,.f input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;font-weight:400}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}.seg button{border:0;border-radius:0;background:none;padding:0 11px;min-height:42px;font-size:15px;color:var(--ink)}.seg [aria-pressed=true]{background:var(--teal);color:var(--on)}
+#end{margin-top:28px;display:grid;gap:10px;justify-items:start}h2{font:700 24px/1.1 var(--d);margin:0}#end p{margin:0;max-width:65ch}
+#end select{border:1px solid var(--line);background:var(--card);padding:0 10px;margin-left:6px}
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:18px;width:min(94vw,980px);max-height:92vh;overflow:auto}dialog::backdrop{background:#1c0d18b3}
+#views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0}#views figure{margin:0;text-align:center;font-weight:700}#views div{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#6d7fa8}#views i{display:block;width:100%;height:100%}#views figure{max-width:330px}#views figure:first-child div{background:#fbe6d2}
+@media(max-width:760px){.f{grid-template-columns:repeat(2,minmax(0,1fr))}.f fieldset{grid-column:1/-1}.seg button{flex:1}}
+@media(max-width:520px){#list li{grid-template-columns:44px 64px minmax(0,1fr);gap:4px 8px}.face{width:64px;height:64px}.ord,.face{grid-row:1}.b{padding:0 10px}#list li{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Réglages de l'équipe</h1><p>Garde, retire, range et règle les personnages du jeu. Touche un portrait pour voir ses niveaux.</p><div id="clans" role="group" aria-label="Clan"></div></header>
+<div id="bar"><div><input id="q" type="search" placeholder="Chercher un nom" aria-label="Chercher un nom"><select id="filter" aria-label="Montrer"><option value="">Tous</option><option value="new">Nouveaux</option><option value="on">Gardés</option><option value="off">Retirés</option><option value="classic">Attaquants</option><option value="archer">Archers</option><option value="support">Soutiens</option></select><button class="b" id="undo" disabled>Annuler</button><div id="state" role="status">Chargement…</div></div></div>
+<main><ul id="sum"></ul><ul id="errs" hidden></ul><ol id="list"></ol>
+<section id="end"><h2>Mettre dans le jeu</h2><label>Offert au début de la partie<select id="start"></select></label><p id="how">Tes choix sont enregistrés ici au fur et à mesure. Quand tout te plaît, écris « applique l'équipe » à Claude dans la conversation : il les met dans le jeu.</p><div class="top"><button class="b" id="copy">Copier les réglages</button><button class="b" id="reset">Revenir à l'équipe du jeu</button></div></section></main>
+<dialog id="dlg" aria-labelledby="dn"><h2 id="dn"></h2><div id="views"></div><button class="b" id="dc">Fermer</button></dialog>
+<script type="module">
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ROLES=[['classic','Attaquant'],['archer','Archer'],['support','Soutien']],CLANS={cats:'Kawaii',brainrot:'Brainrots'},F=['id','on','name','role','skill','rarity','challenge','pts','depart'];
+const isNew=s=>/^cat(3[6-9]|4\d)$/.test(s.id),copy=o=>JSON.parse(JSON.stringify(o));
+let cat,game,eq,clan='cats',undo=[],db=null,ready=false,busy=false,dirty={},seen='';
+const say=t=>{if(seen!==t)$('#state').textContent=seen=t};
+// Réglages enregistrés + catalogue du jeu : on garde les personnages connus, les nouveaux vont à la fin.
+const slim=l=>l.map(s=>Object.fromEntries(F.map(k=>[k,s[k]])));
+function merge(c,saved){const by=Object.fromEntries(game[c].map(s=>[s.id,s])),out=[];for(const r of Array.isArray(saved)?saved:[]){const b=by[r?.id];if(!b)continue;delete by[r.id];const o={...b};for(const k of F)if(typeof r[k]===typeof b[k])o[k]=r[k];out.push(o)}return out.concat(game[c].filter(s=>by[s.id]))}
+function errors(){const e=[];for(const c in CLANS){const on=eq[c].filter(s=>s.on),n={};
+ for(const [r,l] of ROLES)if(on.filter(s=>s.role===r).length<3)e.push([c,`Il faut au moins 3 personnages « ${l} ».`]);
+ for(const s of on){const k=s.name.trim();if(!k)e.push([c,'Un personnage n\'a pas de nom.']);if(/[<>&"\\]/.test(k))e.push([c,`« ${k} » contient un signe interdit.`]);if(n[k]&&k)e.push([c,`Le nom « ${k} » est pris deux fois.`]);n[k]=1;if(!(Number.isInteger(s.pts)&&s.pts>=5&&s.pts<=60))e.push([c,`${k} : les points vont de 5 à 60.`])}}
+ const all=[...eq.cats,...eq.brainrot].filter(s=>s.on),a=new Set(eq.cats.filter(s=>s.on).map(s=>s.name.trim()));eq.brainrot.filter(s=>s.on&&a.has(s.name.trim())).forEach(s=>e.push(['brainrot',`Le nom « ${s.name.trim()} » existe dans les deux clans.`]));return e}
+function change(fn,redraw=true){undo.push(copy(eq));if(undo.length>60)undo.shift();fn();saveSoon();redraw?draw():info()}
+// Case n° i d'une planche d'images de c colonnes et l lignes.
+const tile=(f,i,c,l)=>`background:url(${f}.webp) ${i%c/(c-1)*100}% ${l>1?Math.floor(i/c)/(l-1)*100:0}%/${c*100}% ${l*100}%`;
+const find=id=>eq[clan].find(s=>s.id===id);
+function info(){const on=eq[clan].filter(s=>s.on),n=r=>on.filter(s=>s.role===r).length;
+ $('#sum').innerHTML=`<li><b>${on.length}</b>gardés sur ${eq[clan].length}</li>`+ROLES.map(([r,l])=>`<li><b>${n(r)}</b>${l.toLowerCase()}${n(r)>1?'s':''}</li>`).join('');
+ const e=errors();$('#errs').hidden=!e.length;$('#errs').innerHTML=e.map(([c,t])=>`<li>${CLANS[c]} : ${esc(t)}</li>`).join('');$('#undo').disabled=!undo.length;
+ $('#start').innerHTML=on.filter(s=>s.rarity!=='defi').map(s=>`<option value="${s.id}"${s.depart?' selected':''}>${esc(s.name)}</option>`).join('')}
+const opt=(v,t,on)=>`<option value="${esc(v)}"${on?' selected':''}>${esc(t)}</option>`;
+function row(s,i){const N=eq[clan].length,q=esc(s.name);return `<li data-id="${s.id}" class="${s.on?'':'off'}"><div class="ord"><button data-a="up" aria-label="Monter ${q}"${i?'':' disabled'}>▲</button><input data-f="pos" id="p-${s.id}" inputmode="numeric" value="${i+1}" aria-label="Place de ${q} dans la liste"><button data-a="down" aria-label="Descendre ${q}"${i<N-1?'':' disabled'}>▼</button></div>
+<div class="face" role="button" tabindex="0" data-a="view" draggable="true" aria-label="Voir ${q} en grand"><i style="${tile('visages',s.v,10,Math.ceil((game.cats.length+game.brainrot.length)/10))}"></i></div>
+<div><div class="top"><input class="name" data-f="name" id="n-${s.id}" maxlength="26" value="${q}" aria-label="Nom">${isNew(s)?'<span class="tag">Nouveau</span>':''}${s.depart?'<span class="tag">Offert au début</span>':''}<button class="sw" role="switch" data-a="on" id="o-${s.id}" aria-checked="${s.on}" aria-label="Garder ${q} dans le jeu"><i></i><span>${s.on?'Gardé':'Retiré'}</span></button></div></div>
+<div class="f" style="grid-column:${matchMedia('(max-width:520px)').matches?'1/-1':'3'}"><fieldset><legend>Rôle</legend><div class="seg">${ROLES.map(([r,l])=>`<button data-r="${r}" id="r-${s.id}-${r}" aria-pressed="${s.role===r}">${l}</button>`).join('')}</div></fieldset>
+<label>Défi avant le boost<select data-f="skill" id="k-${s.id}">${cat.competences.map(k=>opt(k.id,k.name,s.skill===k.id)).join('')}</select></label>
+<label>Pour l'obtenir<select data-f="get" id="g-${s.id}">${opt('commun','Commun, 10 étoiles',s.rarity==='commun')+opt('rare','Rare, 20 étoiles',s.rarity==='rare')+cat.defis.map((d,k)=>opt(k,d,s.rarity==='defi'&&s.challenge===k)).join('')}</select></label>
+<label>Points<input data-f="pts" id="t-${s.id}" type="number" min="5" max="60" value="${s.pts}"></label></div></li>`}
+function draw(){const fo=document.activeElement?.id,q=$('#q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),f=$('#filter').value;
+ $('#clans').innerHTML=Object.entries(CLANS).map(([k,l])=>`<button id="c-${k}" data-c="${k}" aria-pressed="${k===clan}">${l}</button>`).join('');
+ const ok=s=>(!q||s.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))&&(!f||(f==='new'?isNew(s):f==='on'?s.on:f==='off'?!s.on:s.on&&s.role===f));
+ $('#list').innerHTML=eq[clan].map((s,i)=>ok(s)?row(s,i):'').join('')||'<li style="display:block">Aucun personnage ici.</li>';info();if(fo)document.getElementById(fo)?.focus({preventScroll:true})}
+function move(id,to){const l=eq[clan],i=l.findIndex(s=>s.id===id);to=Math.max(0,Math.min(l.length-1,to));if(i<0||i===to)return draw();change(()=>l.splice(to,0,l.splice(i,1)[0]))}
+// Monter / descendre : par rapport au voisin affiché (utile quand la liste est filtrée).
+function step(li,d){const v=d<0?li.previousElementSibling:li.nextElementSibling;if(!v?.dataset.id)return;const id=li.dataset.id;move(id,eq[clan].findIndex(s=>s.id===v.dataset.id));const b=document.querySelector(`[data-id="${id}"] [data-a=${d<0?'up':'down'}]`);b?.focus({preventScroll:true});document.querySelector(`[data-id="${id}"]`)?.scrollIntoView({block:'nearest'})}
+function toStart(id){eq[clan].forEach(s=>s.depart=s.id===id)}
+const free=()=>eq[clan].find(s=>s.on&&s.rarity!=='defi');
+$('#clans').onclick=e=>{const c=e.target.dataset.c;if(c&&eq){clan=c;draw()}};
+$('#q').oninput=$('#filter').onchange=()=>eq&&draw();
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-r]'),li=b?.closest('li');if(!li)return;const s=find(li.dataset.id),a=b.dataset.a;
+ if(b.dataset.r)return s.role===b.dataset.r||change(()=>s.role=b.dataset.r);
+ if(a==='up')step(li,-1);if(a==='down')step(li,1);if(a==='view')view(s);
+ if(a==='on')change(()=>{s.on=!s.on;if(!s.on&&s.depart){const n=free();if(n)toStart(n.id)}if(s.on&&s.rarity==='defi'){const o=eq[clan].find(x=>x!==s&&x.on&&x.rarity==='defi'&&x.challenge===s.challenge);if(o){s.rarity='rare';s.challenge=-1}}})});
+$('#list').addEventListener('keydown',e=>{if(e.target.matches('.face')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
+$('#list').addEventListener('change',e=>{const k=e.target.dataset.f,s=find(e.target.closest('li')?.dataset.id);if(!k||!s)return;const v=e.target.value;
+ if(k==='pos'){const n=parseInt(v,10);return n?move(s.id,n-1):draw()}
+ if(k==='name'){const t=v.trim().replace(/\s+/g,' ');return t&&t!==s.name?change(()=>s.name=t):draw()}
+ if(k==='pts'){const n=Math.round(+v);return n?change(()=>s.pts=Math.max(5,Math.min(60,n))):draw()}
+ if(k==='skill')return change(()=>s.skill=v);
+ // Un défi ne donne qu'un personnage : s'il est déjà pris, les deux échangent leur façon d'être obtenus.
+ if(k==='get'){let m='';change(()=>{const old=[s.rarity,s.challenge];if(v==='rare'||v==='commun'){s.rarity=v;s.challenge=-1}else{const o=eq[clan].find(x=>x!==s&&x.rarity==='defi'&&x.challenge===+v);if(o){[o.rarity,o.challenge]=old;if(o.on)m=`${o.name} avait ce défi : les deux ont été échangés.`}s.rarity='defi';s.challenge=+v;if(s.depart){const n=free();if(n)toStart(n.id)}}});if(m)say(m)}});
+$('#start').onchange=e=>change(()=>toStart(e.target.value));
+let drag=null;const L=$('#list');
+L.addEventListener('dragstart',e=>{const li=e.target.closest?.('li');if(!li)return;drag=li.dataset.id;li.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag)});
+const clear=()=>L.querySelectorAll('.over,.drag').forEach(x=>x.classList.remove('over','drag'));
+L.addEventListener('dragover',e=>{const li=e.target.closest('li');if(!drag||!li?.dataset.id)return;e.preventDefault();L.querySelector('.over')?.classList.remove('over');li.classList.add('over')});
+L.addEventListener('drop',e=>{const li=e.target.closest('li');if(!drag||!li?.dataset.id)return;e.preventDefault();const l=eq[clan],a=l.findIndex(s=>s.id===drag),b=l.findIndex(s=>s.id===li.dataset.id);const id=drag;drag=null;clear();move(id,a<b?b-1:b)});
+L.addEventListener('dragend',()=>{drag=null;clear()});
+function view(s){$('#dn').textContent=s.name;const g=game[clan].find(x=>x.id===s.id),n=g.vues,l=Math.ceil(Math.max(...game[clan].map(x=>x.p+x.vues))/12);$('#views').innerHTML=Array.from({length:n},(_,i)=>`<figure><div><i style="${tile('vues-'+clan,g.p+i,12,l)}"></i></div>${['De base','Évolué','Ultime'][i]}</figure>`).join('');$('#dlg').showModal()}
+$('#dc').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+$('#undo').onclick=()=>{eq=undo.pop();saveSoon();draw()};
+$('#reset').onclick=()=>{change(()=>eq=copy(game));say('Équipe du jeu remise. « Annuler » revient en arrière.')};
+$('#copy').onclick=async()=>{const t=JSON.stringify({cats:slim(eq.cats),brainrot:slim(eq.brainrot)});try{await navigator.clipboard.writeText(t);say('Réglages copiés.')}catch{say('La copie est refusée par ce navigateur.')}};
+// Enregistrement : un document par clan, une écriture à la fois ; jamais avant d'avoir lu ce qui est déjà enregistré.
+const KEY='equipe-brouillon';let timer;
+function saveSoon(){try{localStorage.setItem(KEY,JSON.stringify({cats:slim(eq.cats),brainrot:slim(eq.brainrot)}))}catch{}for(const c in CLANS)dirty[c]=1;say(db?'Enregistrement…':ready?'Gardé sur cet appareil seulement.':'Connexion…');clearTimeout(timer);timer=setTimeout(flush,700)}
+const last={};
+async function flush(){if(!db||!ready||busy)return;busy=true;try{for(const c in CLANS)if(dirty[c]){delete dirty[c];const l=slim(eq[c]),t=JSON.stringify(l);if(t===last[c])continue;try{await db.doc('equipe/'+c).set({liste:l,maj:Date.now()});last[c]=t}catch(x){dirty[c]=1;throw x}}say('Enregistré.')}catch{say('Pas enregistré : nouvel essai dans quelques secondes.');clearTimeout(timer);timer=setTimeout(flush,5000)}busy=false;if(Object.keys(dirty).length&&seen==='Enregistré.')flush()}
+async function start(hot){
+ try{[cat]=await(await fetch('equipe.json')).json()}catch{return say('La liste des personnages ne s\'est pas chargée. Recharge la page.')}
+ game=cat.equipe;eq=copy(game);if(hot?.clan)clan=hot.clan;draw();$('#list').inert=true;$('#end').inert=true;say('Lecture de tes réglages…');
+ let local=null;try{local=JSON.parse(localStorage.getItem(KEY))}catch{}
+ const open=t=>{ready=true;$('#list').inert=$('#end').inert=false;draw();say(t)};
+ const late=setTimeout(()=>{if(!ready&&!db)open0()},10000);
+ const open0=()=>{if(local)for(const c in CLANS)eq[c]=merge(c,local[c]);open('Gardé sur cet appareil seulement : utilise « Copier les réglages ».')};
+ const d=await(window.claude?.use?.('db')??null);if(!d){clearTimeout(late);if(!ready)open0();return}
+ try{const got={};for(const c in CLANS)got[c]=await d.doc('equipe/'+c).get();
+  if(ready)undo=[];for(const c in CLANS)if(got[c].exists){eq[c]=merge(c,got[c].data().liste);last[c]=JSON.stringify(slim(eq[c]))}
+  if(Object.values(got).some(g=>g.metadata?.fromCache))return clearTimeout(late),open('Hors ligne : recharge la page pour enregistrer.');
+  db=d;clearTimeout(late);open(got.cats.exists?'Tes réglages sont chargés.':'Prêt. Tes changements s\'enregistrent tout seuls.')}
+ catch{clearTimeout(late);open0()}
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({clan}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

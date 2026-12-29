@@ -538,3 +538,9 @@ Suite d'un bilan d'ensemble (mesures : ~7 % des questions avaient un défaut de 
 
 ## 91. Essais de génération de personnages par IA (29/12/2026)
 - Aucun changement dans le jeu. Trois images FLUX (Hugging Face) et une Nano Banana (Gemini) dans `wip/essais-2026-12-29/` ; Nano Banana nettement meilleur. Bilan, consignes, poids, API et suite : `IMAGES_IA.md`.
+
+## 92. Douze nouveaux personnages Kawaii et réglages de l'équipe (29/12/2026)
+- **Douze nouveaux** (cat36 à cat47 : Châtaigne, Chamalou, Chavalier, Abrachat, Super Chaussette, Chabatta, Pompitou, Corgivre, Potapin, Lunapin, Capybulle, Capyjama), rares (20 ⭐), avec une image propre aux trois niveaux. Images détourées des évolutions : `t:1` dans `CUSTOM_IMG` (pas de bords fondus).
+- **Une seule source pour l'équipe : `src/js/equipe.js`** (gardé ou retiré, ordre, nom, rôle, compétence, obtention, points, offert au départ). Remplace les listes de `boutique.js` et `SKILL_BY_ID`. Un personnage retiré n'est ni affiché ni embarqué ; s'il avait été gagné il reste dans la sauvegarde et revient si on le remet. Un défi sans personnage compte comme obtenu. Le personnage offert est toujours possédé et remplace une mascotte retirée. Une équipe de bataille enregistrée oublie les personnages qui ont changé de rôle.
+- **Page de réglages** (artefact privé « Réglages de l'équipe », source `tools/equipe.html`) : enregistre dans sa base (`equipe/cats`, `equipe/brainrot`, champ `liste`). Quand l'utilisateur dit « applique l'équipe » : lire les deux documents (`db_get`), écrire `{cats:[…], brainrot:[…]}` dans un fichier, `python3 tools/equipe.py appliquer <fichier>` (contrôle puis reconstruit), tester, fusionner, puis `python3 tools/equipe.py page <dossier>` et republier la page.
+- `embed.py` encode en parallèle. Tests : `equipe_check` (nouveau) ; les autres jouent avec une équipe fixe (`tools/tests/equipe_reference.json`), donc un réglage ne les casse pas ; `lib.js` ne dépend plus d'un chemin absolu.

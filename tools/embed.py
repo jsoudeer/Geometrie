@@ -15,6 +15,8 @@ Procédure complète pour ajouter des personnages : voir HISTORIQUE.md §5
 les paires <id>.png / <id>_full.png dans assets/, puis on lance ce script).
 """
 import base64, glob, io, os, subprocess, sys
+from concurrent.futures import ProcessPoolExecutor
+import equipe
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,19 +31,21 @@ def b64(im, **kw):
 
 def ids_with_pair():
     """Personnages illustrés : <id>.png (visage) obligatoire, <id>_full.png (en pied) facultatif."""
-    found = []
+    found, actifs = [], {s['id'] for clan in equipe.lire().values() for s in clan if s['on']}   # retirés du jeu : pas embarqués
     for side in ('cats', 'brainrot'):
         for face in sorted(glob.glob(os.path.join(ROOT, 'assets', side, '*.png'))):
             cid = os.path.basename(face)[:-4]
-            if '_' in cid:
+            if '_' in cid or cid not in actifs:
                 continue   # _full, _evo1… : rangés avec leur personnage
             found.append((cid, side))
     # cats d'abord (cat01…), puis brainrot (br01…), comme dans le catalogue
     return sorted(found, key=lambda t: (t[1] != 'cats', t[0]))
 
 
-parts, total = [], 0
-for cid, side in ids_with_pair():
+def personnage(arg):
+    """Encode toutes les images d'un personnage : (ligne JS, octets)."""
+    cid, side = arg
+    total = 0
     base = os.path.join(ROOT, 'assets', side, cid)
     face = Image.open(base + '.png').convert('RGB')
     fa = b64(face, quality=80, method=6)
@@ -60,12 +64,19 @@ for cid, side in ids_with_pair():
             continue
         eu = base + '_evo%d_full.png' % lv
         e_face = b64(Image.open(ef).convert('RGB'), quality=74, method=6)
-        # fond sombre étincelant gardé (bords fondus en CSS : .evo-art-img), sans transparence : bien plus léger
-        e_full = Image.open(eu if os.path.exists(eu) else ef).convert('RGB')
-        e_full = b64(e_full.resize((round(e_full.width * 400 / e_full.height), 400), Image.LANCZOS), quality=70, method=6)
+        plein = Image.open(eu if os.path.exists(eu) else ef)
+        detoure = plein.mode == 'RGBA'   # personnage détouré (t:1 dans le jeu) : gardé transparent
+        # sinon fond sombre étincelant gardé (bords fondus en CSS : .evo-art-img), sans transparence : bien plus léger
+        e_full = plein if detoure else plein.convert('RGB')
+        e_full = b64(e_full.resize((round(e_full.width * 400 / e_full.height), 400), Image.LANCZOS), quality=70, method=6, alpha_quality=60)
         total += len(e_face) + len(e_full)
-        rec += ',e%d:{f:"%s",u:"%s"}' % (lv, e_face, e_full)
-    parts.append('"%s":{%s}' % (cid, rec))
+        rec += ',e%d:{f:"%s",u:"%s"%s}' % (lv, e_face, e_full, ',t:1' if detoure else '')
+    return '"%s":{%s}' % (cid, rec), total
+
+
+with ProcessPoolExecutor() as ex:   # même résultat qu'à la suite, plus vite
+    faits = list(ex.map(personnage, ids_with_pair()))
+parts, total = [f[0] for f in faits], sum(f[1] for f in faits)
 
 splash = b64(Image.open(os.path.join(ROOT, 'assets', 'branding', 'splash.png')).convert('RGB'), quality=80, method=6)
 total += len(splash)

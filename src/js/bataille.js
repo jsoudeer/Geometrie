@@ -40,7 +40,7 @@
     { owned:10, limits:{ classic:3, support:2, archer:2, special:3 } },
     { owned:0,  limits:{ classic:3, support:1, archer:1, special:2 } }
   ];
-  function btOwnedCount(side){ var o = side==='cats' ? ownedCats : ownedBrain; return Object.keys(o).filter(function(k){ return o[k]; }).length; }
+  function btOwnedCount(side){ var o = side==='cats' ? ownedCats : ownedBrain; return (side==='cats' ? CAT_SPRITES : BRAINROT_SPRITES).filter(function(s){ return o[s.id]; }).length; }
   function btLimits(side){
     var n = btOwnedCount(side || btSide());
     for(var i=0;i<BT_SLOT_STEPS.length;i++) if(n >= BT_SLOT_STEPS[i].owned) return BT_SLOT_STEPS[i].limits;
@@ -161,12 +161,11 @@
     if(!document.getElementById('bt-grid-classic')) return;
     var side = btSide(), sel = btSel[side], owned = btMyOwned(), L = btLimits(side);
     var ok = true, missing = [];
-    BT_ROLE_ORDER.forEach(function(role){ sel[role] = sel[role].filter(function(id){ return !!owned[id]; }); });
+    // on oublie les personnages choisis qui ne sont plus possédés, plus dans le jeu, ou qui ont changé de rôle
+    BT_ROLE_ORDER.forEach(function(role){ sel[role] = sel[role].filter(function(id){ var s = findSprite(btMyList(), id); return !!owned[id] && !!s && s.role === role; }); });
     btFitLimits(sel, L, null);
     var specialFull = sel.support.length + sel.archer.length >= L.special;
     BT_ROLE_ORDER.forEach(function(role){
-      // on oublie les personnages choisis qui ne sont plus possédés (ex : effacement de la progression)
-      sel[role] = sel[role].filter(function(id){ return !!owned[id]; });
       var container = document.getElementById('bt-grid-'+role);
       var mine = btMyList().filter(function(s){ return s.role===role && owned[s.id]; });
       var full = sel[role].length >= L[role] || (role !== 'classic' && specialFull);

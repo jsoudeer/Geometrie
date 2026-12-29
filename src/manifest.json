@@ -31,6 +31,7 @@
     "js/paquets.js",
     "js/niveaux.js",
     "js/orchestrateur.js",
+    "js/equipe.js",
     "js/boutique.js",
     "js/competences.js",
     "js/admiration.js",

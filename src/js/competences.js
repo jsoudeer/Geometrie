@@ -6,8 +6,8 @@
        - un personnage RARE ou de DÉFI a sa compétence dès le départ ;
        - un personnage COMMUN gagne la sienne quand il atteint le niveau maximal (Ultime) ;
        - monter de niveau l'améliore (SKILL_LEVELS) : dégâts ×2 → ×2,5, puis déclenchement tous les 2 tours.
-     Chaque personnage a UNE compétence, attribuée une fois pour toutes (SKILL_BY_ID, tirée au hasard, chaque
-     compétence 7 fois). Ajouter une compétence = une entrée dans SKILLS + une ligne par personnage ci-dessous.
+     Chaque personnage a UNE compétence, attribuée dans equipe.js (champ skill).
+     Ajouter une compétence = une entrée dans SKILLS, puis la donner à des personnages.
      `ask(lvl)` : question de la compétence selon son niveau (0, 1, 2) → { text, options:[{label, ok}], explain }.
      La compétence « boost » (compare ×m et N dégâts fixes) est traitée à part par la Bataille. */
   var SKILL_LEVELS = [
@@ -93,30 +93,12 @@
         return { text:'Continue la suite : ' + seq.join(', ') + ', … ?', options:skOptions(c, [c + Math.abs(s), c - Math.abs(s), c + 1]), explain:'On avance de ' + Math.abs(s) + (s < 0 ? ' en reculant' : '') + ' à chaque fois : ' + seq.join(', ') + ', ' + c + '.' };
       } }
   };
-  var SKILL_BY_ID = {
-    cat01:'double', cat02:'complement', cat03:'table', cat04:'table', cat05:'table',
-    cat06:'partage', cat07:'plusgrand', cat08:'complement', cat09:'heure', cat10:'monnaie',
-    cat11:'partage', cat12:'monnaie', cat13:'plusgrand', cat14:'heure', cat15:'moitie',
-    cat16:'suite', cat17:'moitie', cat18:'partage', cat19:'plusgrand', cat20:'table',
-    cat21:'table', cat22:'double', cat23:'moitie', cat24:'plusgrand', cat25:'partage',
-    cat26:'boost', cat27:'suite', cat28:'suite', cat29:'boost', cat30:'partage',
-    cat31:'complement', cat32:'boost', cat33:'heure', cat34:'suite', cat35:'suite',
-    br01:'boost', br02:'double', br03:'boost', br04:'double', br05:'monnaie',
-    br06:'moitie', br07:'monnaie', br08:'heure', br09:'monnaie', br10:'moitie',
-    br11:'double', br12:'complement', br13:'complement', br14:'table', br15:'double',
-    br16:'complement', br17:'monnaie', br18:'complement', br19:'suite', br20:'partage',
-    br21:'heure', br22:'moitie', br23:'double', br24:'monnaie', br25:'plusgrand',
-    br26:'plusgrand', br27:'boost', br28:'boost', br29:'heure', br30:'moitie',
-    br31:'plusgrand', br32:'suite', br33:'partage', br34:'heure', br35:'table'
-  };
   // Compétence active d'un personnage à un niveau : un commun ne l'a qu'au niveau maximal. Renvoie l'objet SKILLS ou null.
   function skillFor(sprite, level){
-    var id = SKILL_BY_ID[sprite.id];
-    if(!id) return null;
     if(sprite.rarity === 'commun' && level < EVO_MAX) return null;
-    return SKILLS[id];
+    return SKILLS[sprite.skill];
   }
-  function skillOf(sprite){ return SKILLS[SKILL_BY_ID[sprite.id]] || null; }
+  function skillOf(sprite){ return SKILLS[sprite.skill]; }
   // Ligne descriptive pour la Boutique : « 🧩 Complément (×2,5) » ou « 🔒 Compétence : au niveau Ultime ».
   function skillLine(sprite, level){
     var sk = skillFor(sprite, level);

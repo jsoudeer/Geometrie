@@ -47,7 +47,8 @@ src/
     orchestrateur.js    moteur du Quizz, niveaux, chrono, séries, configuration des activités
     images-data.js      images des personnages en base64 (GÉNÉRÉ par tools/embed.py ; e1 / e2 = images d'évolution, voir tools/evo.py)
                         (chargé EN PREMIER : définit CUSTOM_IMG et SPLASH_IMG, lus par noyau.js)
-    boutique.js         personnages, évolutions (spritePts, tryEvolve, applyEvoLook), défis, boutique, mascotte
+    equipe.js           L'ÉQUIPE : une ligne par personnage (gardé ou non, ordre, nom, rôle, compétence, rareté ou défi, points, offert). Écrit par tools/equipe.py
+    boutique.js         catalogue construit depuis equipe.js, évolutions (spritePts, tryEvolve, applyEvoLook), défis, boutique, mascotte
     competences.js      compétences des personnages (SKILLS, skillFor, skillLine) : 10 questions de maths, niveaux, compétence d'un commun à l'Ultime
     admiration.js       showAdmire (portrait en grand, inclinaison, particules), showEvolution (cérémonie), sons et particules partagés (fxBurst, fxAmbient)
     bataille.js         combat de cartes (effets sonores btSfx, compétences btMakeProc/btSkillResult, vitesse BT_SPEED)

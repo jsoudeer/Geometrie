@@ -146,7 +146,7 @@ Bataille et Mascotte.
 - **Un seul fichier par personnage et par niveau** : le visage est découpé dans l'image en pied par trois nombres (centre x, centre y, taille), voir le tableau `C`.
 - Images à 512 px : 1,7 Mo pour les 36 (1,3 Mo à 400 px).
 - **Décidé par l'utilisateur : visages pour la sélection de l'équipe, personnages en pied pour le combat** (arène plein écran, sans cartes).
-- À décider : images dans `index.html` ou chargées à part.
+- Images embarquées dans `index.html`, seulement pour les personnages gardés (choix par défaut ; à revoir si le jeu devient trop lourd : ≈ 6,8 Mo avec les 82).
 
 ## 11. Contrôle qualité (29/12/2026)
 **L'utilisateur autorise à être exigeant : refaire une image qui a un défaut, quitte à dépenser plus.** Regarder chaque image en grand (600 px ou plus),
@@ -162,3 +162,9 @@ pas seulement en planche. 14 images sur 36 refaites ; consignes dans `wip/person
 
 Méthode : pour l'Ultime, joindre **la base puis l'Évolué du personnage** (et non plus cat01) ; demander deux versions et choisir ; pour un petit défaut,
 renvoyer l'image avec « Change absolutely nothing else » (antenne de Lunapin enlevée ainsi).
+
+## 12. Dans le jeu (29/12/2026)
+**Décidé par l'utilisateur : les nouveaux s'ajoutent aux anciens.** cat36 à cat47, dans l'ordre du § 8 ; le dalmatien s'appelle **Pompitou** dans le jeu
+(cat35 s'appelait déjà Pimpon). `tools/nouveaux.py` fabrique les fichiers de `assets/cats/` : visage posé sur le décor de son thème
+(`wip/personnages-2026-12-29/decors/`, dessinés par la maquette, avec les boîtes de cadrage), personnage en pied détouré.
+Reste à faire : la Bataille en arène avec les personnages en pied (§ 10), pas encore dans le jeu.
