@@ -23,7 +23,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   const att = await J(`(function(){ var all=CAT_SPRITES.concat(BRAINROT_SPRITES), cnt={}, miss=0;
     all.forEach(function(s){ var id=s.skill; if(!id||!SKILLS[id]) miss++; else cnt[id]=(cnt[id]||0)+1; });
     return { miss:miss, cnt:cnt, n:all.length, kinds:Object.keys(SKILLS).length }; })()`);
-  chk(att.miss === 0 && att.n === 82, 'les 82 personnages ont une compétence attribuée');
+  chk(att.miss === 0 && att.n === 94, 'les 94 personnages ont une compétence attribuée');
   chk(att.kinds === 10 && Object.keys(att.cnt).length === 10 && Object.values(att.cnt).every(n => n >= 5), 'chaque compétence est portée par au moins 5 personnages : ' + JSON.stringify(att.cnt));
 
   // --- qui a sa compétence quand ?
