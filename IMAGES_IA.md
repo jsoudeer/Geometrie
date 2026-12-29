@@ -81,6 +81,8 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | 29/12/2026 | 3 | environ 0,17 $ (calculé d'après les jetons) | Postou base, Évolué, Ultime ; aucune reprise |
 | 29/12/2026 | 18 | environ 0,89 $ (calculé d'après les jetons) | § 8 : six nouveaux personnages en trois niveaux ; aucune reprise |
 | 29/12/2026 | 5 | environ 0,31 $ (calculé d'après les jetons) | § 9 : essai du style flamboyant (Abrachat, Châtaigne) ; aucune reprise |
+| 29/12/2026 | 25 | environ 1,41 $ (calculé d'après les jetons) | § 9 : série 1 passée en flamboyant (10), série 2 (15) ; aucune reprise |
+| **Total** | **51** | **environ 2,77 $** | |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
@@ -99,18 +101,24 @@ Images dans `wip/personnages-2026-12-29/` (`<nom>-base|evolue|ultime.png`), cons
 | Pimpon | dalmatien | pompier | quatre pattes |
 | Potapin | lapin bélier | fermier | debout |
 | Capybulle | capybara | eau, bain chaud | allongé |
+| Abrachat | chat bleu nuit et blanc | magicien (RPG) | debout |
+| Super Chaussette | chat roux à pattes blanches | super-héros | debout |
+| Chabatta | chat doré comme un pain | boulanger | allongé |
+| Corgivre | corgi bleu glacé | glace | quatre pattes |
+| Lunapin | lapin gris perle | astronaute, lune | debout |
+| Capyjama | capybara | sommeil | allongé |
 
-Méthode : la base part de `nb3-postou-base.png` comme référence de trait seulement ; Évolué et Ultime partent de la base du personnage.
+Méthode (premiers essais en style doux, Évolués et Ultimes gardés dans `style-doux/` ; **remplacés par le § 9**) : la base part de `nb3-postou-base.png` comme référence de trait seulement ; Évolué et Ultime partent de la base du personnage.
 Limite vue : visage et angle changent peu d'un niveau à l'autre (net sur Châtaigne) ; demander une pose et un angle différents si on veut plus de contraste.
 
 Idées proposées par Claude, **pas encore validées** :
 
 | Animal | Idées |
 |---|---|
-| Chat | Abrachat (magicien, debout), Super Chaussette (super-héros aux pattes blanches, debout), Chabatta (boulanger, allongé comme une miche), Chaloupe (marin, quatre pattes), Chakura (printemps, cerisier, quatre pattes), Flochat (hiver, neige, quatre pattes), Chatelune (lune, allongé) |
-| Chien | Shibushido (shiba samouraï, debout), Corgivre (corgi, glace, quatre pattes), Teckléclair (teckel, foudre, quatre pattes), Toudoux (chien berger en laine, allongé), Avalou (saint-bernard secouriste, quatre pattes) |
-| Lapin | Lapinceau (peintre, debout), Lunapin (lapin astronaute, debout), Tulapin (tulipes, quatre pattes) |
-| Capybara | Capyjama (sommeil, allongé), Capytaine (pirate, debout), Capycine (jardin d'été, fleurs, allongé) |
+| Chat | Chaloupe (marin, quatre pattes), Chakura (printemps, cerisier, quatre pattes), Flochat (hiver, neige, quatre pattes), Chatelune (lune, allongé) |
+| Chien | Shibushido (shiba samouraï, debout), Teckléclair (teckel, foudre, quatre pattes), Toudoux (chien berger en laine, allongé), Avalou (saint-bernard secouriste, quatre pattes) |
+| Lapin | Lapinceau (peintre, debout), Tulapin (tulipes, quatre pattes) |
+| Capybara | Capytaine (pirate, debout), Capycine (jardin d'été, fleurs, allongé) |
 
 ## 9. Style « flamboyant » (essai du 29/12/2026, inspiré de Lavandou, Cœurette et Pétale)
 Ce qui rend ces trois chats (cat01 à cat03) flamboyants : **le rendu change en évoluant**. Base = dessin simple, contour foncé, aplats.
@@ -118,9 +126,13 @@ Ce qui rend ces trois chats (cat01 à cat03) flamboyants : **le rendu change en 
 une couleur dominante forte, lumière et particules sur fond noir.
 
 Recette testée : base en style doux (§ 8), puis Évolué et Ultime avec **deux images jointes** : la base (identité) et `cat01_evo1_full.png` (rendu
-seulement). Consignes exactes : `wip/personnages-2026-12-29/consignes-flamboyant.py`. Images du même dossier : `abrachat-*.png`, `chataigne-flamboyant-*.png`.
+seulement). Consignes exactes : `wip/personnages-2026-12-29/consignes-flamboyant.py`. Série 2 et reste de la série 1 : `consignes-serie2.py`.
 - La transparence tient, lueur comprise, sur fond clair comme sur fond nuit ; l'effet est plus fort sur fond sombre.
 - Des étincelles et feuilles restent autour du personnage : elles font partie de l'image.
-- Environ 0,065 $ par image Évolué ou Ultime ; 43 à 53 Ko dans le jeu, contre 21 à 40 Ko en style doux.
+- Environ 0,065 $ par image Évolué ou Ultime ; 30 à 61 Ko dans le jeu (bases : 16 à 21 Ko). Les 12 personnages en trois niveaux :
+  environ 1,3 Mo, soit 1,7 Mo une fois encodés dans `index.html` (4,6 Mo aujourd'hui), visages non compris.
 - À améliorer : Abrachat Évolué et Ultime se ressemblent trop ; réserver un changement de pose et de silhouette à l'Ultime.
-- **À décider par l'utilisateur** : passer toute l'équipe à cette recette (série 1 : 10 images, environ 0,65 $) ou garder deux styles.
+- **Décidé par l'utilisateur : toute l'équipe en flamboyant** (base douce, Évolué et Ultime flamboyants). Fait pour les 12 personnages du § 8.
+- Décrire pour l'Ultime une **pose et une silhouette différentes** (« very different from levels 1 and 2 ») : c'est ce qui marche le mieux.
+- Pour un animal autre que le chat, préciser « not a cat », car l'image de rendu jointe est un chat.
+- Petits défauts vus : couleur des yeux qui change entre Évolué et Ultime (Super Chaussette, Potapin, Chamalou) ; la fixer dans la consigne.
