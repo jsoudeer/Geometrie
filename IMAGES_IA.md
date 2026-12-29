@@ -70,7 +70,7 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 
 ## 6. Ordre de travail conseillé
 1. ~~Tester l'API, puis Postou en trois niveaux~~ (fait) ; style validé. **Nouvelle direction (§ 8) : on repart de zéro pour les personnages**, les points 3 à 5 sont à revoir selon elle.
-2. Maquette « détouré + décors ».
+2. ~~Maquette « détouré + décors »~~ (faite, § 10, à valider).
 3. Images en pied manquantes : Vroumi (cat14), Bondi (cat16), Fossile (cat25), et Postou (cat13) si l'essai n'est pas retenu.
 4. Un Brainrot 3D repassé en 2D ; s'il plaît, le reste de l'équipe par petites séries.
 5. Niveaux Évolué et Ultime des autres personnages.
@@ -136,3 +136,12 @@ seulement). Consignes exactes : `wip/personnages-2026-12-29/consignes-flamboyant
 - Décrire pour l'Ultime une **pose et une silhouette différentes** (« very different from levels 1 and 2 ») : c'est ce qui marche le mieux.
 - Pour un animal autre que le chat, préciser « not a cat », car l'image de rendu jointe est un chat.
 - Petits défauts vus : couleur des yeux qui change entre Évolué et Ultime (Super Chaussette, Potapin, Chamalou) ; la fixer dans la consigne.
+
+## 10. Maquette hors du jeu (29/12/2026, à valider par l'utilisateur)
+`wip/maquette-2026-12-29/index.html` (aussi publiée en page privée « Maquette équipe Kawaii ») : 12 personnages × 3 niveaux, écrans Admirer,
+Bataille et Mascotte.
+- **7 décors dessinés par le code** (canvas, sans bibliothèque) : automne, braises, océan, nuit, neige, potager, éclat. Une seule fonction
+  `scene(ctx, l, h, décor, niveau, temps)` : animée en grand, une image figée dans les cartes ; plus riche et plus sombre à chaque niveau.
+- **Un seul fichier par personnage et par niveau** : le visage est découpé dans l'image en pied par trois nombres (centre x, centre y, taille), voir le tableau `C`.
+- Images à 512 px : 1,7 Mo pour les 36 (1,3 Mo à 400 px).
+- À décider : carte de Bataille en visage ou en pied, avec ou sans décor ; images dans `index.html` ou chargées à part.
