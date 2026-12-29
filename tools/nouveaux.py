@@ -1,31 +1,45 @@
 #!/usr/bin/env python3
-"""Personnages détourés de wip/personnages-2026-12-29/ -> assets/cats/cat36…cat47 (trois niveaux).
+"""Personnages détourés de wip/ -> assets/ (trois niveaux) : douze Kawaii (cat36…cat47), douze Brainrots (br36…br47).
 
-    python3 tools/nouveaux.py
+    python3 tools/nouveaux.py [cats|brainrot]      sans argument : les deux séries
 
-Visage : carré recadré (boîte cx, cy, côté en fractions, dans <nom>.json) posé sur le décor de son thème (<nom>-<niveau>.png,
-dessinés par la maquette wip/maquette-2026-12-29/), 256 px. En pied : l'image détourée, rognée au contenu, 560 px de haut au plus.
-Ensuite : python3 tools/embed.py."""
-import json, os
+Visage : carré recadré (boîte cx, cy, côté en fractions de l'image) posé sur le décor de son thème, 256 px. Décors dessinés par la
+maquette wip/maquette-2026-12-29/. En pied : l'image détourée, rognée au contenu, 560 px au plus. Ensuite : python3 tools/embed.py."""
+import json, os, sys
+from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'wip', 'personnages-2026-12-29')
-OUT = os.path.join(ROOT, 'assets', 'cats')
-NOMS = ['chataigne', 'chamalou', 'chavalier', 'abrachat', 'chaussette', 'chabatta', 'pimpon', 'corgivre', 'potapin', 'lunapin', 'capybulle', 'capyjama']
+CATS = ['chataigne', 'chamalou', 'chavalier', 'abrachat', 'chaussette', 'chabatta', 'pimpon', 'corgivre', 'potapin', 'lunapin', 'capybulle', 'capyjama']
+BRAINROT = ['ippo', 'feni', 'polpo', 'toro', 'lama', 'zebra', 'rino', 'tucano', 'pipi', 'bruco', 'trico', 'cangu']
+
+
+def travaux(clan):
+    """(image, décor, boîte, sortie) pour chaque personnage et chaque niveau."""
+    src = os.path.join(ROOT, 'wip', 'personnages-2026-12-29' if clan == 'cats' else 'brainrots-2026-12-29')
+    decors = os.path.join(src, 'decors')
+    cadres = None if clan == 'cats' else json.load(open(os.path.join(decors, 'cadres.json')))
+    for i, nom in enumerate(CATS if clan == 'cats' else BRAINROT):
+        decor, boites = (cadres[nom]['decor'], cadres[nom]['boites']) if cadres else (nom, json.load(open(os.path.join(decors, nom + '.json'))))
+        for lv, niveau in enumerate(('base', 'evolue', 'ultime')):
+            sortie = '%s%d%s' % ('cat' if clan == 'cats' else 'br', 36 + i, '_evo%d' % lv if lv else '')
+            yield os.path.join(src, '%s-%s.png' % (nom, niveau)), os.path.join(decors, '%s-%d.png' % (decor, lv)), boites[lv], os.path.join(ROOT, 'assets', clan, sortie)
+
+
+def fabriquer(t):
+    image, decor, (cx, cy, s), base = t
+    im = Image.open(image).convert('RGBA')
+    w, h = im.size
+    box = tuple(round(v) for v in ((cx - s / 2) * w, (cy - s / 2) * h, (cx + s / 2) * w, (cy + s / 2) * h))
+    fond = Image.open(decor).convert('RGBA').resize((256, 256), Image.LANCZOS)
+    fond.alpha_composite(im.crop(box).resize((256, 256), Image.LANCZOS))
+    fond.convert('RGB').save(base + '.png', optimize=True)
+    plein = im.crop(im.getchannel('A').point(lambda a: 255 if a > 12 else 0).getbbox())
+    plein.thumbnail((560, 560), Image.LANCZOS)
+    plein.save(base + '_full.png', optimize=True)
+
 
 if __name__ == '__main__':
-    decors = os.path.join(SRC, "decors")
-    for i, nom in enumerate(NOMS):
-        boites = json.load(open(os.path.join(decors, nom + '.json')))
-        for lv, niveau in enumerate(('base', 'evolue', 'ultime')):
-            im = Image.open(os.path.join(SRC, '%s-%s.png' % (nom, niveau))).convert('RGBA')
-            w, h = im.size
-            cx, cy, s = boites[lv]
-            box = tuple(round(v) for v in ((cx - s / 2) * w, (cy - s / 2) * h, (cx + s / 2) * w, (cy + s / 2) * h))
-            fond = Image.open(os.path.join(decors, '%s-%d.png' % (nom, lv))).convert('RGBA').resize((256, 256), Image.LANCZOS)
-            fond.alpha_composite(im.crop(box).resize((256, 256), Image.LANCZOS))
-            base = os.path.join(OUT, 'cat%d%s' % (36 + i, '_evo%d' % lv if lv else ''))
-            fond.convert('RGB').save(base + '.png', optimize=True)
-            plein = im.crop(im.getchannel('A').point(lambda a: 255 if a > 12 else 0).getbbox())
-            plein.thumbnail((560, 560), Image.LANCZOS)
-            plein.save(base + '_full.png', optimize=True)
+    clans = sys.argv[1:] or ['cats', 'brainrot']
+    if set(clans) - {'cats', 'brainrot'}: raise SystemExit(__doc__)
+    with ProcessPoolExecutor() as ex:
+        list(ex.map(fabriquer, [t for c in clans for t in travaux(c)]))

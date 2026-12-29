@@ -92,6 +92,18 @@
     {"id": "br32", "on": true, "name": "Gufo Grammofono", "role": "support", "skill": "suite", "rarity": "defi", "challenge": 11, "pts": 31, "depart": false, "colorIdx": 11, "accessory": "bolt"},
     {"id": "br33", "on": true, "name": "Balena Ondina", "role": "classic", "skill": "partage", "rarity": "defi", "challenge": 12, "pts": 32, "depart": false, "colorIdx": 8, "accessory": "horns"},
     {"id": "br34", "on": true, "name": "Scimmia Bassone", "role": "archer", "skill": "heure", "rarity": "defi", "challenge": 13, "pts": 33, "depart": false, "colorIdx": 9, "accessory": "antenna"},
-    {"id": "br35", "on": true, "name": "Pantera Ghiacciata", "role": "classic", "skill": "table", "rarity": "defi", "challenge": 14, "pts": 34, "depart": false, "colorIdx": 10, "accessory": "propeller"}
+    {"id": "br35", "on": true, "name": "Pantera Ghiacciata", "role": "classic", "skill": "table", "rarity": "defi", "challenge": 14, "pts": 34, "depart": false, "colorIdx": 10, "accessory": "propeller"},
+    {"id": "br36", "on": true, "name": "Ippopotamo Lavatrice", "role": "support", "skill": "moitie", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 0, "accessory": "none"},
+    {"id": "br37", "on": true, "name": "Fenicottero Ombrellone", "role": "archer", "skill": "plusgrand", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 1, "accessory": "none"},
+    {"id": "br38", "on": true, "name": "Polpo Lampadario", "role": "support", "skill": "table", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 2, "accessory": "none"},
+    {"id": "br39", "on": true, "name": "Toro Popcornino", "role": "classic", "skill": "double", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 3, "accessory": "none"},
+    {"id": "br40", "on": true, "name": "Lama Fisarmonica", "role": "support", "skill": "suite", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 4, "accessory": "none"},
+    {"id": "br41", "on": true, "name": "Zebra Pianoforte", "role": "archer", "skill": "complement", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 5, "accessory": "none"},
+    {"id": "br42", "on": true, "name": "Rinoceronte Betoniera", "role": "classic", "skill": "partage", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 6, "accessory": "none"},
+    {"id": "br43", "on": true, "name": "Tucano Frullatore", "role": "archer", "skill": "moitie", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 7, "accessory": "none"},
+    {"id": "br44", "on": true, "name": "Pipistrello Discoteca", "role": "classic", "skill": "suite", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 0, "accessory": "none"},
+    {"id": "br45", "on": true, "name": "Bruco Trenino", "role": "support", "skill": "heure", "rarity": "rare", "challenge": -1, "pts": 18, "depart": false, "colorIdx": 1, "accessory": "none"},
+    {"id": "br46", "on": true, "name": "Tricheco Teiera", "role": "classic", "skill": "partage", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 2, "accessory": "none"},
+    {"id": "br47", "on": true, "name": "Canguro Distributore", "role": "archer", "skill": "monnaie", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 3, "accessory": "none"}
   ]
   };
