@@ -11,6 +11,7 @@ dans `wip/essais-2026-12-29/`.
 | idem, 20 étapes | `flux-postou-evolue.webp` | Moyen : pose inchangée, écusson bizarre sous l'enveloppe. L'utilisateur n'est pas convaincu. |
 | **Nano Banana** (application Gemini, par l'utilisateur) | `nanobanana-postou-evolue-ciel.jpg`, `…-detoure.png` | **Très bon** : vraie pose de vol, uniforme soigné, style 2D conservé, vraie transparence (halos compris). |
 | Découpe automatique de cette dernière | `nanobanana-postou-evolue-seul.png` | Bon ; reste un peu de lumière à nettoyer autour de l'enveloppe. |
+| **Nano Banana 3 par l'API**, 3 images, aucune reprise | `nb3-postou-base.png`, `nb3-postou-evolue.png`, `nb3-postou-ultime.png` | **Très bon** : même visage sur les trois niveaux, tenue complète, pattes d'animal, vraie transparence sans détourage. À valider par l'utilisateur. |
 
 **Constat : Nano Banana est nettement meilleur que FLUX.** Hugging Face gratuit : 5 min de calcul par jour, 0,9 min comptée
 pour une image en 28 étapes (environ 5 images par jour) ; licence « dev » à vérifier avant tout usage commercial. Seul le connecteur
@@ -48,17 +49,27 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 > enveloppe lumineuse dans la gueule, lettres scintillantes autour de lui. Fond bleu nuit étoilé, format carré, personnage entier,
 > aucun texte.
 
-## 5. API Gemini (à tester)
-- Hôte `generativelanguage.googleapis.com`, clé dans l'en-tête `x-goog-api-key`. La clé est un **secret réseau** de l'environnement
-  claude.ai/code : elle est ajoutée toute seule aux requêtes. **Ne jamais la demander, l'afficher ni l'écrire dans le dépôt (public).**
-- Premier essai : lister les modèles, sans rien générer. **Demander l'accord avant toute génération payante**, annoncer le nombre
-  d'images et le coût, puis tenir le compte ici (§ 7).
-- Prix relevés sur des sites tiers, à confirmer chez Google : environ 0,034 $ par image de 1024 px (Nano Banana 3 ou 2.1), pas d'offre
-  gratuite par l'API, achat minimum 10 $. Collection entière : environ 170 images, 350 avec les ratés, soit environ 12 $.
-- Inconnu : l'API rend-elle un fond transparent ? Sinon, fond uni bien contrasté puis détourage (`tools/kawaii.py`, `cutout`).
+## 5. API Gemini (testée le 29/12/2026, elle fonctionne)
+- Hôte `generativelanguage.googleapis.com`, clé dans l'en-tête `x-goog-api-key` (sans « Bearer »). La clé est un **secret réseau** de
+  l'environnement claude.ai/code « Geometrie » : elle est ajoutée toute seule aux requêtes. **Ne jamais la demander, l'afficher ni
+  l'écrire dans le dépôt (public).**
+- **Demander l'accord avant toute génération payante**, annoncer le nombre d'images et le coût, puis tenir le compte ici (§ 7).
+- Modèle retenu : `gemini-nano-banana-3`. Lister les modèles (gratuit) : `GET /v1beta/models?pageSize=1000`.
+- Requête : `POST /v1beta/models/gemini-nano-banana-3:generateContent`, images de référence en `inlineData` puis la consigne en `text`, avec
+  `"generationConfig":{"responseModalities":["IMAGE"],"imageConfig":{"aspectRatio":"1:1","imageSize":"1K","background":"TRANSPARENT"}}`.
+  Réponse : PNG 1024 px avec vraie transparence, en base64 dans `inlineData` ; 10 s pour la première image.
+- **Coût calculé : environ 0,055 $ par image** : 0,034 $ l'image, le reste en « réflexion » (1 200 à 3 400 jetons) et en images jointes.
+  Tarifs relevés par recherche web (la page de Google est bloquée depuis la session) : 1,50 $ le million de jetons en entrée, 7,50 $ en
+  réflexion, 30 $ en image. Collection : environ 9 $ pour 170 images, 19 $ pour 350. Mode différé (« batch ») annoncé à moitié prix, non testé.
+- Consignes utilisées, en anglais : style du § 4, tenue complète, pose, puis « whole character inside the frame with a margin, transparent
+  background, no ground shadow, no scenery, no floating objects, no sparkles, no halo, no white sticker border, no text ». Base : buste
+  Grok en référence. Évolué et Ultime : la nouvelle base (visage, style) + `nanobanana-postou-evolue-seul.png` (pose, uniforme).
+- Progression des niveaux : base = tenue simple, debout ; Évolué = vol, liserés dorés, cape courte ; Ultime = nouvelle silhouette (ailes
+  en papier à lettres, casquette, épaulettes, longue cape).
+- Poids dans le jeu (400 px de haut, WebP 78, `alpha_quality=60`) : 21, 26 et 35 Ko.
 
 ## 6. Ordre de travail conseillé
-1. Tester l'API, puis Postou en trois niveaux (base, Évolué, Ultime) et faire valider le style.
+1. ~~Tester l'API, puis Postou en trois niveaux~~ (fait) ; faire valider le style par l'utilisateur.
 2. Maquette « détouré + décors ».
 3. Images en pied manquantes : Vroumi (cat14), Bondi (cat16), Fossile (cat25), et Postou (cat13) si l'essai n'est pas retenu.
 4. Un Brainrot 3D repassé en 2D ; s'il plaît, le reste de l'équipe par petites séries.
@@ -67,4 +78,4 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 ## 7. Dépenses API
 | Date | Images | Coût | Notes |
 |---|---|---|---|
-| — | 0 | 0 $ | pas encore commencé |
+| 29/12/2026 | 3 | environ 0,17 $ (calculé d'après les jetons) | Postou base, Évolué, Ultime ; aucune reprise |
