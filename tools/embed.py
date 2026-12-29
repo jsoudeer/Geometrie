@@ -68,7 +68,7 @@ def personnage(arg):
         detoure = plein.mode == 'RGBA'   # personnage détouré (t:1 dans le jeu) : gardé transparent
         # sinon fond sombre étincelant gardé (bords fondus en CSS : .evo-art-img), sans transparence : bien plus léger
         e_full = plein if detoure else plein.convert('RGB')
-        e_full = b64(e_full.resize((round(e_full.width * 400 / e_full.height), 400), Image.LANCZOS), quality=70, method=6, alpha_quality=60)
+        e_full = b64(e_full.resize((round(e_full.width * 400 / e_full.height), 400), Image.LANCZOS), quality=60, method=6, alpha_quality=40)
         total += len(e_face) + len(e_full)
         rec += ',e%d:{f:"%s",u:"%s"%s}' % (lv, e_face, e_full, ',t:1' if detoure else '')
     return '"%s":{%s}' % (cid, rec), total

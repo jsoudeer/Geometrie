@@ -55,7 +55,19 @@
     {"id": "cat32", "on": true, "name": "Fiole", "role": "support", "skill": "boost", "rarity": "defi", "challenge": 11, "pts": 31, "depart": false, "colorIdx": 11, "accessory": "moon"},
     {"id": "cat33", "on": true, "name": "Astro", "role": "classic", "skill": "heure", "rarity": "defi", "challenge": 12, "pts": 32, "depart": false, "colorIdx": 9, "accessory": "star"},
     {"id": "cat34", "on": true, "name": "Mielou", "role": "archer", "skill": "suite", "rarity": "defi", "challenge": 13, "pts": 33, "depart": false, "colorIdx": 10, "accessory": "wizard"},
-    {"id": "cat35", "on": true, "name": "Pimpon", "role": "classic", "skill": "suite", "rarity": "defi", "challenge": 14, "pts": 34, "depart": false, "colorIdx": 8, "accessory": "crown"}
+    {"id": "cat35", "on": true, "name": "Pimpon", "role": "classic", "skill": "suite", "rarity": "defi", "challenge": 14, "pts": 34, "depart": false, "colorIdx": 8, "accessory": "crown"},
+    {"id": "cat48", "on": true, "name": "Chakura", "role": "support", "skill": "moitie", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 0, "accessory": "none"},
+    {"id": "cat49", "on": true, "name": "Chapitaine", "role": "classic", "skill": "monnaie", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 1, "accessory": "none"},
+    {"id": "cat50", "on": true, "name": "Foudrou", "role": "archer", "skill": "double", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 2, "accessory": "none"},
+    {"id": "cat51", "on": true, "name": "Pharachat", "role": "support", "skill": "boost", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 3, "accessory": "none"},
+    {"id": "cat52", "on": true, "name": "Chamouraï", "role": "classic", "skill": "moitie", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 4, "accessory": "none"},
+    {"id": "cat53", "on": true, "name": "Chamane", "role": "support", "skill": "partage", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 5, "accessory": "none"},
+    {"id": "cat54", "on": true, "name": "Toubibou", "role": "support", "skill": "complement", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 6, "accessory": "none"},
+    {"id": "cat55", "on": true, "name": "Wafficier", "role": "classic", "skill": "heure", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 7, "accessory": "none"},
+    {"id": "cat56", "on": true, "name": "Soleillou", "role": "archer", "skill": "double", "rarity": "rare", "challenge": -1, "pts": 18, "depart": false, "colorIdx": 0, "accessory": "none"},
+    {"id": "cat57", "on": true, "name": "Lapin des Bois", "role": "archer", "skill": "plusgrand", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 1, "accessory": "none"},
+    {"id": "cat58", "on": true, "name": "Rockarotte", "role": "archer", "skill": "boost", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 2, "accessory": "none"},
+    {"id": "cat59", "on": true, "name": "Capyglace", "role": "support", "skill": "monnaie", "rarity": "rare", "challenge": -1, "pts": 18, "depart": false, "colorIdx": 3, "accessory": "none"}
   ],
   "brainrot": [
     {"id": "br01", "on": true, "name": "Baguetto Montone", "role": "classic", "skill": "boost", "rarity": "rare", "challenge": -1, "pts": 20, "depart": true, "colorIdx": 0, "accessory": "spiky"},
@@ -104,6 +116,18 @@
     {"id": "br44", "on": true, "name": "Pipistrello Discoteca", "role": "classic", "skill": "suite", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 0, "accessory": "none"},
     {"id": "br45", "on": true, "name": "Bruco Trenino", "role": "support", "skill": "heure", "rarity": "rare", "challenge": -1, "pts": 18, "depart": false, "colorIdx": 1, "accessory": "none"},
     {"id": "br46", "on": true, "name": "Tricheco Teiera", "role": "classic", "skill": "partage", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 2, "accessory": "none"},
-    {"id": "br47", "on": true, "name": "Canguro Distributore", "role": "archer", "skill": "monnaie", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 3, "accessory": "none"}
+    {"id": "br47", "on": true, "name": "Canguro Distributore", "role": "archer", "skill": "monnaie", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 3, "accessory": "none"},
+    {"id": "br48", "on": true, "name": "Giraffa Telescopio", "role": "archer", "skill": "plusgrand", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 0, "accessory": "none"},
+    {"id": "br49", "on": true, "name": "Struzzo Mongolfiera", "role": "archer", "skill": "suite", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 1, "accessory": "none"},
+    {"id": "br50", "on": true, "name": "Cammello Divano", "role": "support", "skill": "heure", "rarity": "rare", "challenge": -1, "pts": 18, "depart": false, "colorIdx": 2, "accessory": "none"},
+    {"id": "br51", "on": true, "name": "Aragosta Motocicletta", "role": "classic", "skill": "double", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 3, "accessory": "none"},
+    {"id": "br52", "on": true, "name": "Medusa Carosello", "role": "support", "skill": "table", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 4, "accessory": "none"},
+    {"id": "br53", "on": true, "name": "Pavone Tavolozza", "role": "support", "skill": "partage", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 5, "accessory": "none"},
+    {"id": "br54", "on": true, "name": "Formichiere Trombone", "role": "archer", "skill": "boost", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 6, "accessory": "none"},
+    {"id": "br55", "on": true, "name": "Ragno Batteria", "role": "classic", "skill": "table", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 7, "accessory": "none"},
+    {"id": "br56", "on": true, "name": "Gorilla Cassaforte", "role": "classic", "skill": "monnaie", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 0, "accessory": "none"},
+    {"id": "br57", "on": true, "name": "Armadillo Mappamondo", "role": "classic", "skill": "suite", "rarity": "rare", "challenge": -1, "pts": 20, "depart": false, "colorIdx": 1, "accessory": "none"},
+    {"id": "br58", "on": true, "name": "Scorpione Escavatore", "role": "archer", "skill": "complement", "rarity": "rare", "challenge": -1, "pts": 22, "depart": false, "colorIdx": 2, "accessory": "none"},
+    {"id": "br59", "on": true, "name": "Alce Biblioteca", "role": "support", "skill": "table", "rarity": "rare", "challenge": -1, "pts": 18, "depart": false, "colorIdx": 3, "accessory": "none"}
   ]
   };

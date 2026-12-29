@@ -86,7 +86,8 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | 29/12/2026 | 10 | environ 0,54 $ (calculé d'après les jetons) | § 13 : deux Brainrots en cinq styles |
 | 29/12/2026 | 10 | environ 0,59 $ (calculé d'après les jetons) | § 13 : évolutions des deux Brainrots, deux versions par niveau (quatre pour l'Évolué de Fenicottero) |
 | 29/12/2026 | 32 | environ 1,75 $ (calculé d'après les jetons) | § 13 : dix autres Brainrots, trois niveaux (30 images et 2 reprises) |
-| **Total** | **132** | **environ 7,22 $** | |
+| 29/12/2026 | 85 | environ 4,79 $ (calculé d'après les jetons) | § 14 : série 3, 24 personnages à trois niveaux (72 images et 13 reprises) |
+| **Total** | **217** | **environ 12,01 $** | |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
@@ -181,3 +182,11 @@ Essais de style : `wip/brainrots-2026-12-29/styles/`. Trois niveaux retenus : `i
 Les douze sont dans le jeu (br36 à br47) ; l'utilisateur fera sa sélection dans la page de réglages. Cadrage des visages et décors : `decors/cadres.json`.
 Leçon : dire que l'objet **est** le corps (hublot = ventre, tuyau = queue, manche = cou) donne une vraie fusion, au lieu d'un objet posé sur la tête.
 Leçon : pour l'Évolué, exiger « NOT a copy with added effects: redraw in a NEW POSE », sinon le modèle recopie la base et ajoute seulement des effets.
+
+## 14. Série 3 : douze de plus par clan (29/12/2026)
+Mêmes règles que les séries 2 (Kawaii flamboyants, Brainrots film animé 3D). Images et consignes : `wip/serie3-2026-12-29/` (WebP qualité 95, bien plus léger que le PNG).
+- **Kawaii (cat48 à cat59)** : Chakura (printemps), Chapitaine (pirate), Foudrou (orage), Pharachat, Chamouraï, Chamane (forêt), Toubibou (médecin), Wafficier (policier), Soleillou (été), Lapin des Bois (archer), Rockarotte (rock), Capyglace (glaces).
+- **Brainrots (br48 à br59)** : Giraffa Telescopio, Struzzo Mongolfiera, Cammello Divano, Aragosta Motocicletta, Medusa Carosello, Pavone Tavolozza, Formichiere Trombone, Ragno Batteria, Gorilla Cassaforte, Armadillo Mappamondo, Scorpione Escavatore, Alce Biblioteca.
+
+Leçons : écrire « There is NO separate … » quand l'animal se pose sur l'objet au lieu d'en être un ; pas de corde ni de fumée qui sort du cadre ; « fill at most 80 percent of the frame » ;
+pour un Ultime trop sage, chiffrer la taille des effets (« twice as wide as the head ») ; vérifier que rien ne barre le visage (corde d'arc).
