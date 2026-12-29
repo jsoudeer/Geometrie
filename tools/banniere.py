@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère, à partir des images en pied déjà présentes dans assets/ (aucune nouvelle image) :
   assets/branding/banniere.png  1920×640 : 3 chats kawaii | 3 brainrots, titre, « VS » et bandeau au centre ;
-  assets/branding/splash.png    1280×720 : même duel, sans titre (le titre est en HTML), coupé droit au milieu
+  wip/accueil-ancien.png        1280×720 (l'accueil du jeu est maintenant une image Gemini, voir IMAGES_IA.md § 16) : même duel, sans titre (le titre est en HTML), coupé droit au milieu
                                 (l'écran d'accueil scinde l'image en deux moitiés qui s'entrechoquent).
 Usage : python3 tools/banniere.py   (puis python3 tools/embed.py pour embarquer l'image d'accueil)
 Les personnages se changent dans les listes CATS_* / BRAINS_* ci-dessous."""
@@ -122,8 +122,8 @@ def build_splash():
     bg = background(W, H, 640, 640, scale=.8)
     characters(bg, CATS_SPLASH, BRAINS_SPLASH, H - 30)
     vs_badge(bg, 640, 120, 82)
-    bg.convert('RGB').save(f'{ROOT}/assets/branding/splash.png', optimize=True)
-    print('assets/branding/splash.png', W, H)
+    bg.convert('RGB').save(f'{ROOT}/wip/accueil-ancien.png', optimize=True)
+    print('wip/accueil-ancien.png', W, H)
 
 if __name__ == '__main__':
     build_banner(); build_splash()

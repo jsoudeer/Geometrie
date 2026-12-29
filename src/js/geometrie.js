@@ -1861,7 +1861,7 @@
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ s:'symVisuelGen(level)', figs:'symFigs(s)', left:'at(s,0)' }, answer:'0',
       question:"Quel dessin complète la figure pour qu'elle soit symétrique par rapport à la ligne rouge ?",
-      sub:'Imagine un miroir posé sur la ligne : ce qui est loin de la ligne à gauche est loin de la ligne à droite.',
+      sub:'Imagine un miroir posé sur la ligne rouge.',
       explain:'Avec un miroir sur la ligne, chaque case coloriée à gauche a sa case « jumelle » à droite, à la même hauteur et à la même distance de la ligne : la colonne près de la ligne reste près de la ligne.',
       scene:{ type:'symLeft', g:'left' }, figures:{ scene:'symHalf', items:'figs', label:'Dessin' } } ],
     note:'Une moitié de figure sur une grille et une ligne rouge (miroir) ; on choisit, parmi 4 dessins, la moitié symétrique. Les pièges : la même moitié sans miroir, la moitié retournée en hauteur, et une case fausse. Moyen : 5 cases ; Difficile : 7 cases (Facile, si activé : 4 cases sur 3 lignes).' });

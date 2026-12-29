@@ -200,3 +200,8 @@ Images, cadrages et consignes : `wip/evolutions-2026-12-29/` ; `tools/nouveaux.p
 Leçons : donner la base (et l'Évolué) en référence et décrire l'animal en toutes lettres ; répéter l'humeur du personnage (Ventilo grognon) sinon il sourit ;
 « cercle magique » fait apparaître des symboles, demander un simple anneau de poussière d'étoiles.
 **Poids** : avec les 118 personnages `index.html` fait 17,5 Mo, au-dessus des 16 Mo d'une page Claude ; avec les 80 gardés il fait 16,2 millions d'octets et passe.
+
+## 16. Image d'accueil (29/12/2026)
+**Choisi par l'utilisateur, « pour l'instant » : le face à face.** Les trois propositions sont gardées dans `wip/accueil-2026-12-29/` (`face-a-face`, `course`, `portrait`,
+2720×1530), avec l'image précédente (`ancienne.webp`) et les consignes. Pour en changer : réduire l'image choisie en 1280×720 dans `assets/branding/splash.png`, puis `python3 tools/embed.py`.
+Contrainte : l'accueil coupe l'image en deux au milieu (les moitiés s'entrechoquent), donc un clan de chaque côté et aucun visage sur la coupe.
