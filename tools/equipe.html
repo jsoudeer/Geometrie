@@ -65,7 +65,7 @@ dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);paddi
 {
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ROLES=[['classic','Attaquant'],['archer','Archer'],['support','Soutien']],CLANS={cats:'Kawaii',brainrot:'Brainrots'},F=['id','on','name','role','skill','rarity','challenge','pts','depart'];
-const isNew=s=>/^cat(3[6-9]|4\d)$/.test(s.id),copy=o=>JSON.parse(JSON.stringify(o));
+const isNew=s=>/^(cat|br)(3[6-9]|[45]\d)$/.test(s.id),copy=o=>JSON.parse(JSON.stringify(o));
 let cat,game,eq,clan='cats',undo=[],db=null,ready=false,busy=false,dirty={},seen='';
 const say=t=>{if(seen!==t)$('#state').textContent=seen=t};
 // Réglages enregistrés + catalogue du jeu : on garde les personnages connus, les nouveaux vont à la fin.
