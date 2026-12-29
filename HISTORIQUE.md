@@ -555,3 +555,10 @@ Suite d'un bilan d'ensemble (mesures : ~7 % des questions avaient un défaut de 
 - `tools/nouveaux.py` : ordre et cadrages de la série 3 dans `wip/serie3-2026-12-29/cadres.json`.
 - `embed.py` : images en pied des évolutions en qualité 60 (au lieu de 70), transparence 40 (au lieu de 60). `index.html` : environ 13,8 Mo.
   **Limite : un artefact ne dépasse pas 16 Mo.** Avant une autre série, retirer des personnages (page de réglages) ou sortir les images du fichier unique.
+
+## 95. Évolutions des anciens et reclassement proposé (29/12/2026)
+52 images d'évolution ajoutées aux 32 anciens gardés (IMAGES_IA § 15) : tous les personnages gardés ont leurs trois niveaux. `evo_images_check.js` vérifie
+l'Ultime de Flammèche, puis le repli en lui retirant son image.
+**Reclassement proposé, en attente de l'accord de l'utilisateur** : `wip/equipe-proposition.py` écrit la liste des deux clans pour `tools/equipe.py appliquer`.
+Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaquants, 11 archers, 11 soutiens, chaque défi du boost porté par 4 personnages.
+En l'appliquant, mettre à jour les comptes de `kawaii_check.js` (noms des anciens retirés compris).
