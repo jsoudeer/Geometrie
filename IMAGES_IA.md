@@ -82,7 +82,8 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | 29/12/2026 | 18 | environ 0,89 $ (calculé d'après les jetons) | § 8 : six nouveaux personnages en trois niveaux ; aucune reprise |
 | 29/12/2026 | 5 | environ 0,31 $ (calculé d'après les jetons) | § 9 : essai du style flamboyant (Abrachat, Châtaigne) ; aucune reprise |
 | 29/12/2026 | 25 | environ 1,41 $ (calculé d'après les jetons) | § 9 : série 1 passée en flamboyant (10), série 2 (15) ; aucune reprise |
-| **Total** | **51** | **environ 2,77 $** | |
+| 29/12/2026 | 29 | environ 1,57 $ (calculé d'après les jetons) | Contrôle qualité : 14 images refaites, souvent en deux versions |
+| **Total** | **80** | **environ 4,34 $** | |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
@@ -135,7 +136,7 @@ seulement). Consignes exactes : `wip/personnages-2026-12-29/consignes-flamboyant
 - **Décidé par l'utilisateur : toute l'équipe en flamboyant** (base douce, Évolué et Ultime flamboyants). Fait pour les 12 personnages du § 8.
 - Décrire pour l'Ultime une **pose et une silhouette différentes** (« very different from levels 1 and 2 ») : c'est ce qui marche le mieux.
 - Pour un animal autre que le chat, préciser « not a cat », car l'image de rendu jointe est un chat.
-- Petits défauts vus : couleur des yeux qui change entre Évolué et Ultime (Super Chaussette, Potapin, Chamalou) ; la fixer dans la consigne.
+- Petits défauts vus : couleur des yeux qui change entre Évolué et Ultime (Super Chaussette, Potapin, Chamalou) ; la fixer dans la consigne (corrigé, voir § 11).
 
 ## 10. Maquette hors du jeu (29/12/2026, à valider par l'utilisateur)
 `wip/maquette-2026-12-29/index.html` (aussi publiée en page privée « Maquette équipe Kawaii ») : 12 personnages × 3 niveaux, écrans Admirer,
@@ -144,4 +145,20 @@ Bataille et Mascotte.
   `scene(ctx, l, h, décor, niveau, temps)` : animée en grand, une image figée dans les cartes ; plus riche et plus sombre à chaque niveau.
 - **Un seul fichier par personnage et par niveau** : le visage est découpé dans l'image en pied par trois nombres (centre x, centre y, taille), voir le tableau `C`.
 - Images à 512 px : 1,7 Mo pour les 36 (1,3 Mo à 400 px).
-- À décider : carte de Bataille en visage ou en pied, avec ou sans décor ; images dans `index.html` ou chargées à part.
+- **Décidé par l'utilisateur : visages pour la sélection de l'équipe, personnages en pied pour le combat** (arène plein écran, sans cartes).
+- À décider : images dans `index.html` ou chargées à part.
+
+## 11. Contrôle qualité (29/12/2026)
+**L'utilisateur autorise à être exigeant : refaire une image qui a un défaut, quitte à dépenser plus.** Regarder chaque image en grand (600 px ou plus),
+pas seulement en planche. 14 images sur 36 refaites ; consignes dans `wip/personnages-2026-12-29/consignes-reprises.py`, anciennes versions dans l'historique git.
+
+À vérifier à chaque fois :
+- l'animal se reconnaît du premier coup dès la base (Châtaigne faisait renard, Corgivre fennec) : décrire l'anatomie de la race ;
+- grosse tête, petit corps, y compris pour l'Ultime (Chavalier était devenu élancé) ;
+- pas de cheveux humains : décrire la crinière dans la matière du thème (flammes, brioche) ;
+- rien qui flotte sans raison ni objet que personne ne tient ; tenue gardée d'un niveau à l'autre ;
+- même couleur d'yeux et même regard (les capybaras gardent les yeux mi-clos) ; un signe distinctif suivi sur les trois niveaux
+  (chaussettes bleue et jaune de Super Chaussette).
+
+Méthode : pour l'Ultime, joindre **la base puis l'Évolué du personnage** (et non plus cat01) ; demander deux versions et choisir ; pour un petit défaut,
+renvoyer l'image avec « Change absolutely nothing else » (antenne de Lunapin enlevée ainsi).

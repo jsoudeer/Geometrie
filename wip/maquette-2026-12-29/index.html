@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Maquette équipe Kawaii</title>
-<meta name="claude:search" content="Maquette interactive d'un jeu pour enfants : douze animaux kawaii en trois niveaux d'évolution, posés sur des décors animés. On choisit un personnage, un niveau et un décor, puis on le voit en grand, en carte de bataille et en mascotte d'un écran d'exercice. Style pastel rose, trois écrans de téléphone.">
+<meta name="claude:search" content="Maquette interactive d'un jeu pour enfants : douze animaux kawaii en trois niveaux d'évolution, posés sur des décors animés. On choisit un personnage, un niveau et un décor, puis on le voit en grand, en combat dans une arène et en mascotte d'un écran d'exercice. Style pastel rose, trois écrans de téléphone.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff6f0;--ink:#47302b;--soft:#7d5a55;--rose:#ff8fae;--pale:#fde6ee;--line:#b96b86;--mint:#7fd9c2;--good:#17683f;--d:'Baloo 2',ui-rounded,'Nunito',sans-serif}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,b,button{font-family:var(--d)}
 h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
@@ -33,24 +33,25 @@ section>p{font-size:15px;color:var(--soft);min-height:3em;justify-self:stretch;t
 #adm .plate{position:absolute;left:14px;right:14px;bottom:16px;background:#fff;border-radius:22px;padding:10px 14px;text-align:center}
 #adm .plate b{font-size:28px;line-height:1.1;display:block}
 @keyframes fl{50%{transform:translateY(-12px)}}
-/* Bataille */
-#bat{padding:14px 12px;display:flex;flex-direction:column;gap:8px}
-#bat h3{font:800 16px/1.2 var(--d);margin:4px 0 0}
-.field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fc{position:relative;padding:0;height:206px;border-radius:16px;overflow:hidden;display:block;background:var(--pale);transition:transform .25s}
-#foes .fc{background:#ffeed9;height:180px;cursor:default}
-.fc canvas{position:absolute;inset:0;width:100%;height:100%}
-.fc .art{position:absolute;inset:0 0 auto}
-.fc .art img{position:absolute;width:136px;height:136px;max-width:none;left:50%;top:10px;transform:translateX(-50%)}
-.fc .art .face{width:100%;height:auto;aspect-ratio:1;margin-top:22px;border-radius:0;-webkit-mask:linear-gradient(#0000,#000 12% 78%,#0000);mask:linear-gradient(#0000,#000 12% 78%,#0000)}
-.fc .art .old{width:88px;height:88px;top:14px;border-radius:12px}
-.fc .txt{position:absolute;left:4px;right:4px;bottom:4px;background:#fff;border-radius:11px;padding:3px 2px;font-size:14px;line-height:1.15;text-align:center}
-.fc .txt i{font:800 17px/1.2 var(--d);display:block;color:#a3183c}
-.fc .st{position:absolute;right:5px;top:5px;background:#ffd84d;border-radius:9px;padding:0 6px;font:800 13px/18px var(--d);z-index:1}
-.fc.go{transform:translateY(-34px) scale(1.08);z-index:3}
-.fc.hit{animation:hit .4s}.fc.out{opacity:.35}
-@keyframes hit{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-#say{font-weight:800;min-height:48px}
+/* Bataille : sélection (visages) puis arène (en pied) */
+#bat>div{position:absolute;inset:0}
+#sel{padding:12px 12px 0}#sel h3{font:800 20px/1.2 var(--d);margin:0 0 8px;text-align:center}
+#pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#pick button{position:relative;height:120px;padding:0;overflow:hidden;border-radius:16px;background:var(--pale)}
+#pick button[aria-pressed=true]{border:4px solid var(--good)}
+#pick canvas{position:absolute;inset:0;width:100%;height:100%}
+#pick .face{position:absolute;left:50%;top:0;width:98px;height:98px;margin-left:-49px;border-radius:0;-webkit-mask:linear-gradient(#0000,#000 9% 82%,#0000);mask:linear-gradient(#0000,#000 9% 82%,#0000)}
+#pick i{position:absolute;left:4px;right:4px;bottom:4px;background:#fff;border-radius:9px;font:700 13px/20px var(--d);white-space:nowrap}
+#pick .ok{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--good);color:#fff;font:800 14px/22px var(--d);z-index:1}
+#go{display:block;width:100%;margin-top:9px;background:var(--rose);font-size:18px}#go:disabled{opacity:.45;cursor:default}
+#arena canvas{position:absolute;inset:0;width:100%;height:100%}
+.f{position:absolute;padding:0;border:0;background:none;border-radius:20px;transition:transform .28s,opacity .3s;min-height:0}
+.f img{width:100%;height:100%;object-fit:contain;display:block}
+.f span{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);background:#fff;border-radius:11px;padding:1px 9px;font:700 14px/20px var(--d);white-space:nowrap;text-align:center}
+.f u{text-decoration:none;color:#a3183c;display:block;font-weight:800}
+#mine .f{cursor:pointer}.f.go{transform:translateY(-150px) scale(1.1);z-index:5}.f.hit{animation:hit .4s}.f.out{opacity:.25}
+@keyframes hit{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#say{position:absolute;left:12px;right:12px;top:43%;background:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;text-align:center}
 /* Exercice */
 #exo{padding:14px}
 .sheet{position:absolute;inset:62px 10px 10px;background:#fff;border:1px solid #f3cbd8;border-radius:22px;padding:14px}
@@ -77,9 +78,9 @@ section>p{font-size:15px;color:var(--soft);min-height:3em;justify-self:stretch;t
 <main id="stage"><div class="wrap" id="screens">
 <section><h2>Admirer</h2><p>Le décor s'enrichit et s'assombrit à chaque niveau.</p>
 <div class="phone" id="adm"><canvas></canvas><div class="float"><img alt=""></div><div class="plate"><b></b><span></span></div></div></section>
-<section><h2>Bataille</h2><p>Touche une carte de ton équipe pour attaquer.</p>
-<div class="phone" id="bat"><h3>Adversaires</h3><div class="field" id="foes"></div><div id="say" role="status">À toi ! Touche une de tes cartes.</div><h3>Ton équipe</h3><div class="field" id="mine"></div></div>
-<div class="row" id="sty" role="group" aria-label="Style de carte"></div></section>
+<section><h2>Bataille</h2><p>Choisis trois visages, puis touche tes personnages pour attaquer.</p>
+<div class="phone" id="bat"><div id="sel"><h3>Choisis ton équipe</h3><div id="pick"></div><button id="go">Au combat</button></div><div id="arena" hidden><canvas></canvas><div id="foes"></div><div id="say" role="status"></div><div id="mine"></div></div></div>
+<div class="row" id="sty" role="group" aria-label="Écran de Bataille"></div></section>
 <section><h2>Mascotte</h2><p>Plus de carré noir autour. Touche-la, elle saute.</p>
 <div class="phone" id="exo"><div class="top"><span class="face" id="av"></span><span>⭐ 12</span></div><div class="sheet"><div class="q">Combien font 3 fois 2 ?</div><div class="calc">2 + 2 + 2</div><div class="ans"><button>4</button><button>9</button><button>7</button><button>6</button></div><button class="new">Nouvelle activité</button></div><button id="masc"><img alt=""></button></div></section>
 </div></main>
@@ -88,24 +89,24 @@ section>p{font-size:15px;color:var(--soft);min-height:3em;justify-self:stretch;t
 {
 // id, nom, thème, décor conseillé, points, visages [centre x, centre y, taille] (part de l'image) pour base, Évolué, Ultime
 const C=[
-['chataigne','Châtaigne','chat et automne','automne',24,[.56,.4,.64],[.35,.36,.52],[.31,.38,.5]],
-['chamalou','Chamalou','chat et feu','braises',22,[.4,.52,.56],[.35,.5,.54],[.35,.44,.5]],
-['chavalier','Chavalier','chat chevalier','eclat',30,[.54,.36,.6],[.44,.36,.52],[.4,.36,.34]],
-['abrachat','Abrachat','chat magicien','nuit',26,[.51,.34,.6],[.46,.34,.54],[.49,.34,.54]],
-['chaussette','Super Chaussette','chat super-héros','eclat',28,[.5,.33,.52],[.49,.33,.5],[.48,.36,.5]],
-['chabatta','Chabatta','chat boulanger','eclat',21,[.4,.42,.58],[.35,.42,.54],[.37,.36,.5]],
+['chataigne','Châtaigne','chat et automne','automne',24,[.42,.39,.6],[.35,.36,.52],[.31,.38,.5]],
+['chamalou','Chamalou','chat et feu','braises',22,[.4,.52,.56],[.35,.5,.54],[.5,.45,.54]],
+['chavalier','Chavalier','chat chevalier','eclat',30,[.54,.36,.6],[.44,.36,.52],[.49,.37,.48]],
+['abrachat','Abrachat','chat magicien','nuit',26,[.51,.34,.6],[.46,.34,.54],[.48,.35,.54]],
+['chaussette','Super Chaussette','chat super-héros','eclat',28,[.5,.33,.52],[.6,.32,.5],[.49,.33,.52]],
+['chabatta','Chabatta','chat boulanger','eclat',21,[.4,.42,.58],[.4,.44,.6],[.41,.34,.54]],
 ['pimpon','Pimpon','dalmatien pompier','braises',27,[.5,.35,.66],[.48,.35,.62],[.43,.36,.44]],
-['corgivre','Corgivre','corgi et glace','neige',25,[.47,.38,.62],[.45,.38,.6],[.31,.35,.44]],
-['potapin','Potapin','lapin fermier','prairie',23,[.6,.36,.58],[.55,.33,.52],[.52,.34,.5]],
+['corgivre','Corgivre','corgi et glace','neige',25,[.4,.36,.54],[.4,.38,.54],[.31,.35,.44]],
+['potapin','Potapin','lapin fermier','prairie',23,[.6,.36,.58],[.55,.33,.52],[.48,.34,.54]],
 ['lunapin','Lunapin','lapin et lune','nuit',24,[.48,.36,.6],[.46,.36,.58],[.49,.36,.52]],
-['capybulle','Capybulle','capybara et eau','ocean',29,[.37,.5,.6],[.7,.27,.44],[.46,.48,.54]],
-['capyjama','Capyjama','capybara et sommeil','nuit',20,[.43,.4,.52],[.44,.38,.54],[.4,.36,.4]]];
+['capybulle','Capybulle','capybara et eau','ocean',29,[.37,.5,.6],[.36,.45,.6],[.46,.48,.54]],
+['capyjama','Capyjama','capybara et sommeil','nuit',20,[.43,.4,.52],[.44,.38,.54],[.42,.4,.52]]];
 const L=[['base','De base'],['evolue','Évolué'],['ultime','Ultime']];
 const D={auto:'Conseillé',automne:'Automne',braises:'Braises',ocean:'Océan',nuit:'Nuit',neige:'Neige',prairie:'Potager',eclat:'Éclat'};
-const S={face:'Visage et décor',full:'En pied et décor',flat:'Visage, fond uni'};
+const S={sel:'Sélection',arena:'Combat'};
 const G={automne:['#ffe9c7','#f7b267','#a8452a','#f39a45','#35102f','#c9482b'],braises:['#ffe8da','#ffb79c','#6e1c30','#ff8446','#1b0a26','#cf3a2b'],ocean:['#def5ff','#8fd6ee','#175f9c','#5fd0dc','#07123b','#157fa6'],nuit:['#ddd8ff','#fbdcef','#292968','#9169cc','#0a0a30','#50308f'],neige:['#eef9ff','#b9dff6','#2c5198','#a3daf3','#0a1642','#3478ae'],prairie:['#d5f2ff','#fff4cc','#23786f','#f2d97a','#0b3338','#5da34c'],eclat:['#fff3d2','#ffc976','#b83245','#ffb844','#350c3f','#e24c30']};
 const $=q=>document.querySelector(q),src=(c,l)=>`img/${c[0]}-${L[l][0]}.webp`,TAU=Math.PI*2;
-let cur=C[10],lv=2,dc='auto',st='face';
+let T=3,cur=C[10],lv=2,dc='auto',st='sel',pick=['capybulle','chavalier','chabatta'];
 const deco=c=>dc==='auto'?c[3]:dc;
 const face=(c,l)=>{const[x,y,s]=c[5+l],p=v=>Math.max(0,Math.min(1,(v-s/2)/(1-s)))*100;return`background-image:url(${src(c,l)});background-size:${100/s}%;background-position:${p(x)}% ${p(y)}%`};
 const r=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
@@ -146,16 +147,21 @@ function scene(x,w,h,k,l,t){
 const paint=(cv,k,l,t)=>{const w=cv.clientWidth,h=cv.clientHeight,p=Math.min(2,devicePixelRatio||1);if(!w)return;if(cv.width!==Math.round(w*p)){cv.width=Math.round(w*p);cv.height=Math.round(h*p)}const x=cv.getContext('2d');x.setTransform(p,0,0,p,0,0);scene(x,w,h,k,l,t)};
 // ---- Bataille simplifiée
 const foes0=[['Gallina Sveglietta','galli',31],['Tartaruga Portatile','tarta',26],['Squalo Canestro','squalo',28]];
-let foes,busy=false;const reset=()=>{foes=foes0.map(f=>[...f])};reset();
-const team=()=>{const i=C.indexOf(cur);return[[cur,lv],[C[(i+3)%12],1],[C[(i+7)%12],0]]};
-const pts=(c,l)=>c[4]+l*8;
-function drawFoes(){$('#foes').innerHTML=foes.map(f=>`<div class="fc${f[2]?'':' out'}"><div class="art"><img class="old" alt="" src="img/${f[1]}.webp"></div><div class="txt">${f[0]}<i>❤️ ${f[2]}</i></div></div>`).join('')}
-function drawMine(){$('#mine').innerHTML=team().map(([c,l],i)=>`<button class="fc" data-i="${i}">${st==='flat'?'':'<canvas></canvas>'}${l?`<span class="st">${'★'.repeat(l)}</span>`:''}<div class="art">${st==='full'?`<img alt="" src="${src(c,l)}">`:`<span class="face" style="${face(c,l)}"></span>`}</div><div class="txt">${c[1]}<i>❤️ ${pts(c,l)}</i></div></button>`).join('');
- document.querySelectorAll('#mine .fc').forEach((b,i)=>{const[c,l]=team()[i],cv=b.querySelector('canvas');if(cv)paint(cv,i?c[3]:deco(c),l,3)})}
-$('#mine').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b||busy)return;busy=true;const[c,l]=team()[b.dataset.i],j=foes.findIndex(f=>f[2]),dmg=Math.min(foes[j][2],6+l*5);b.classList.add('go');
- setTimeout(()=>{b.classList.remove('go');foes[j][2]-=dmg;drawFoes();$('#foes').children[j].classList.add('hit');const win=foes.every(f=>!f[2]);$('#say').textContent=win?'Victoire ! La Team Kawaii gagne.':`${c[1]} attaque ${foes[j][0]} : ${dmg} points de moins.`;setTimeout(()=>{if(win){reset();drawFoes()}busy=false},win?1800:250)},300)});
+let foes,busy=false;const reset=()=>{foes=foes0.map(f=>[...f]);$('#say').textContent='À toi ! Touche un de tes personnages.'};reset();
+const team=()=>pick.map(k=>C.find(c=>c[0]===k)),pts=c=>c[4]+lv*8;
+const pos=(i,w,x,y)=>`left:${x[i]}%;top:${y[i]}px;width:${w}px;height:${w}px`;
+function drawFoes(){$('#foes').innerHTML=foes.map((f,i)=>`<div class="f${f[2]?'':' out'}" style="${pos(i,98,[2,35,68],[34,14,34])}"><img alt="" src="img/${f[1]}.webp"><span>${f[0].split(' ')[0]}<u>❤️ ${f[2]}</u></span></div>`).join('')}
+function drawPick(){$('#pick').innerHTML=C.map(c=>`<button data-v="${c[0]}" aria-pressed="${pick.includes(c[0])}"><canvas></canvas><span class="face" style="${face(c,lv)}"></span>${pick.includes(c[0])?'<span class="ok">✓</span>':''}<i>${c[1].replace('Super ','')}</i></button>`).join('');
+ document.querySelectorAll('#pick canvas').forEach((cv,i)=>paint(cv,C[i][3],lv,3));$('#go').disabled=pick.length!==3;$('#go').textContent=pick.length===3?'Au combat':`Encore ${3-pick.length} à choisir`}
+function drawMine(){const fight=st==='arena'&&pick.length===3;$('#sel').hidden=fight;$('#arena').hidden=!fight;if(!fight)return drawPick();
+ $('#mine').innerHTML=team().map((c,i)=>`<button class="f" data-i="${i}" style="${pos(i,148,[-3,29,60],[350,424,350])};z-index:${i===1?2:1}"><img alt="" src="${src(c,lv)}"><span>${c[1]}<u>❤️ ${pts(c)}</u></span></button>`).join('')}
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;pick=pick.includes(v)?pick.filter(k=>k!==v):pick.length<3?[...pick,v]:pick;drawPick();$(`#pick [data-v=${v}]`).focus({preventScroll:true})});
+$('#go').addEventListener('click',()=>{st='arena';reset();drawFoes();render()});
+$('#mine').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b||busy)return;busy=true;const c=team()[b.dataset.i],j=foes.findIndex(f=>f[2]),dmg=Math.min(foes[j][2],6+lv*5);b.classList.add('go');
+ setTimeout(()=>{b.classList.remove('go');foes[j][2]-=dmg;drawFoes();$('#foes').children[j].classList.add('hit');const win=foes.every(f=>!f[2]);$('#say').textContent=win?'Victoire ! La Team Kawaii gagne.':`${c[1]} attaque ${foes[j][0].split(' ')[0]} : ${dmg} points de moins.`;setTimeout(()=>{if(win){reset();drawFoes()}busy=false},win?1800:200)},320)});
 $('#masc').addEventListener('click',()=>{const m=$('#masc');m.classList.remove('jump');void m.offsetWidth;m.classList.add('jump');setTimeout(()=>m.classList.remove('jump'),850)});
 // ---- choix
+const anim=()=>{paint($('#adm canvas'),deco(cur),lv,T);if(!$('#arena').hidden)paint($('#arena canvas'),dc==='auto'?team()[0][3]:dc,lv,T)};
 const press=(box,v)=>document.querySelectorAll(box+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 function render(){
  $('#who').innerHTML=C.map(c=>`<button data-v="${c[0]}" aria-pressed="${c===cur}"><span class="face" style="${face(c,lv)}"></span>${c[1]}</button>`).join('');
@@ -163,17 +169,16 @@ function render(){
  $('#adm img').src=src(cur,lv);$('#adm img').alt=cur[1]+', '+L[lv][1];$('#adm b').textContent=cur[1];$('#adm .plate span').textContent=`${L[lv][1]} · ${cur[2]}`;
  $('#masc img').src=src(cur,lv);$('#masc').setAttribute('aria-label',cur[1]+', ta mascotte');$('#av').style.cssText=face(cur,lv);
  $('#sizes').innerHTML=[96,60,44].map(s=>`<figure><span class="face" style="${face(cur,lv)};width:${s}px;height:${s}px"></span>visage ${s} px</figure>`).join('')+[152,110,64].map(s=>`<figure><img alt="" src="${src(cur,lv)}" width="${s}" height="${s}">en pied ${s} px</figure>`).join('');
- drawMine();paint($('#adm canvas'),deco(cur),lv,T)}
+ drawMine();anim()}
 $('#lvl').insertAdjacentHTML('beforeend',L.map((l,i)=>`<button data-v="${i}">${l[1]}</button>`).join(''));
 $('#dec').insertAdjacentHTML('beforeend',Object.entries(D).map(([k,n])=>`<button data-v="${k}">${n}</button>`).join(''));
 $('#sty').innerHTML=Object.entries(S).map(([k,n])=>`<button data-v="${k}">${n}</button>`).join('');
 const on=(box,f)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=$('#who').scrollLeft;f(b.dataset.v);render();$('#who').scrollLeft=s;$(`${box} [data-v="${b.dataset.v}"]`).focus({preventScroll:true})});
-let T=3;
-on('#who',v=>{cur=C.find(c=>c[0]===v)});on('#lvl',v=>{lv=+v});on('#dec',v=>{dc=v});on('#sty',v=>{st=v});
+on('#who',v=>{cur=C.find(c=>c[0]===v)});on('#lvl',v=>{lv=+v});on('#dec',v=>{dc=v});on('#sty',v=>{if(v==='sel'||pick.length===3)st=v});
 drawFoes();render();{const b=$('#who [aria-pressed=true]');$('#who').scrollLeft=b.offsetLeft-$('#who').offsetLeft-120}
-const ro=new ResizeObserver(()=>{drawMine();paint($('#adm canvas'),deco(cur),lv,T)});ro.observe($('#screens'));
-let seen=true,last=0;const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting});io.observe($('#adm'));
-const loop=n=>{requestAnimationFrame(loop);if(!seen||n-last<30)return;T+=Math.min(.1,(n-last)/1000);last=n;paint($('#adm canvas'),deco(cur),lv,T)};
+const ro=new ResizeObserver(()=>{drawMine();anim()});ro.observe($('#screens'));
+let seen=true,last=0;const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting});io.observe($('#screens'));
+const loop=n=>{requestAnimationFrame(loop);if(!seen||n-last<30)return;T+=Math.min(.1,(n-last)/1000);last=n;anim()};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(loop);
 }
 </script></body></html>
