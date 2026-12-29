@@ -88,7 +88,8 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | 29/12/2026 | 32 | environ 1,75 $ (calculé d'après les jetons) | § 13 : dix autres Brainrots, trois niveaux (30 images et 2 reprises) |
 | 29/12/2026 | 85 | environ 4,79 $ (calculé d'après les jetons) | § 14 : série 3, 24 personnages à trois niveaux (72 images et 13 reprises) |
 | 29/12/2026 | 54 | environ 3,07 $ | Évolutions manquantes de 32 anciens (52 images) ; 2 reprises (Merlinou, Ventilo) |
-| **Total** | **271** | **environ 15,08 $** | |
+| 29/12/2026 | 3 | environ 0,23 $ | Trois propositions d'image d'accueil (16:9, 2K) ; `wip/accueil-2026-12-29/` |
+| **Total** | **274** | **environ 15,31 $** | |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
