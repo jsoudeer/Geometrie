@@ -549,3 +549,9 @@ Suite d'un bilan d'ensemble (mesures : ~7 % des questions avaient un défaut de 
 - **br36 à br47** : un animal dont le corps EST un objet, style film animé 3D, une image propre aux trois niveaux (IMAGES_IA.md § 13). Rares (20 ⭐), 18 à 22 points, rôles et défis du boost répartis. Total : 94 personnages, 47 par clan.
 - `tools/nouveaux.py` fabrique les deux séries (`cats`, `brainrot`) en parallèle ; les Kawaii ressortent à l'identique.
 - `index.html` passe de 6,8 à 9,5 Mo. La sélection de l'utilisateur (page de réglages) le réduira : un personnage retiré n'est pas embarqué.
+
+## 94. Série 3 : 24 personnages de plus (29/12/2026)
+- **cat48 à cat59 et br48 à br59** (IMAGES_IA.md § 14), rares, trois niveaux illustrés. Total : 118 personnages, 59 par clan.
+- `tools/nouveaux.py` : ordre et cadrages de la série 3 dans `wip/serie3-2026-12-29/cadres.json`.
+- `embed.py` : images en pied des évolutions en qualité 60 (au lieu de 70), transparence 40 (au lieu de 60). `index.html` : environ 13,8 Mo.
+  **Limite : un artefact ne dépasse pas 16 Mo.** Avant une autre série, retirer des personnages (page de réglages) ou sortir les images du fichier unique.

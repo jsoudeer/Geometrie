@@ -27,13 +27,13 @@ let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', 
     localStorage.setItem('geo_mascot_cats', 'cat01'); localStorage.setItem('geo_bt_team_cats', '{"classic":["cat01","cat02","cat03"],"support":[],"archer":[]}');
   } }, async page => {
     const ev = x => page.evaluate(x => window.__t.__eval(x), x), J = async x => JSON.parse(await ev('JSON.stringify(' + x + ')'));
-    chk(await ev("CAT_SPRITES[0].id==='cat47' && !findAnySprite('cat01') && CAT_SPRITES.length===45"), 'retirés absents, ordre suivi');
+    chk(await ev("CAT_SPRITES[0].id==='cat47' && !findAnySprite('cat01') && CAT_SPRITES.length===57"), 'retirés absents, ordre suivi');
     chk(await ev("!!ownedCats.cat36 && mascotIds.cats==='cat36'"), 'le nouveau personnage offert est donné, et remplace la mascotte retirée');
     chk(await ev("btOwnedCount('cats')") === 3, 'le compte des personnages débloqués ignore les retirés');
     await page.click('#stars-btn'); await page.waitForTimeout(300);
     const t = await page.textContent('#shop-grid');
     chk(/Rosette/.test(t) && !/Lavandou|Flocon/.test(t) && t.indexOf('Capyjama') < t.indexOf('Rosette'), 'Boutique : nom modifié, retirés invisibles');
-    chk((await page.textContent('#shop-collection-count')).startsWith('3 / 45'), 'compteur : ' + await page.textContent('#shop-collection-count'));
+    chk((await page.textContent('#shop-collection-count')).startsWith('3 / 57'), 'compteur : ' + await page.textContent('#shop-collection-count'));
     await page.click('#battle-btn'); await page.waitForTimeout(300);
     const s = await J('btSel.cats');
     chk(s.classic.join() === 'cat03' && !/Rosette/.test(await page.textContent('#bt-grid-classic')) && /Rosette/.test(await page.textContent('#bt-grid-archer')), 'équipe gardée : ni retiré, ni rôle changé : ' + JSON.stringify(s));
