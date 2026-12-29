@@ -11,7 +11,7 @@ dans `wip/essais-2026-12-29/`.
 | idem, 20 étapes | `flux-postou-evolue.webp` | Moyen : pose inchangée, écusson bizarre sous l'enveloppe. L'utilisateur n'est pas convaincu. |
 | **Nano Banana** (application Gemini, par l'utilisateur) | `nanobanana-postou-evolue-ciel.jpg`, `…-detoure.png` | **Très bon** : vraie pose de vol, uniforme soigné, style 2D conservé, vraie transparence (halos compris). |
 | Découpe automatique de cette dernière | `nanobanana-postou-evolue-seul.png` | Bon ; reste un peu de lumière à nettoyer autour de l'enveloppe. |
-| **Nano Banana 3 par l'API**, 3 images, aucune reprise | `nb3-postou-base.png`, `nb3-postou-evolue.png`, `nb3-postou-ultime.png` | **Très bon** : même visage sur les trois niveaux, tenue complète, pattes d'animal, vraie transparence sans détourage. À valider par l'utilisateur. |
+| **Nano Banana 3 par l'API**, 3 images, aucune reprise | `nb3-postou-base.png`, `nb3-postou-evolue.png`, `nb3-postou-ultime.png` | **Très bon** : même visage sur les trois niveaux, tenue complète, pattes d'animal, vraie transparence sans détourage. Style validé par l'utilisateur. |
 
 **Constat : Nano Banana est nettement meilleur que FLUX.** Hugging Face gratuit : 5 min de calcul par jour, 0,9 min comptée
 pour une image en 28 étapes (environ 5 images par jour) ; licence « dev » à vérifier avant tout usage commercial. Seul le connecteur
@@ -69,7 +69,7 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 - Poids dans le jeu (400 px de haut, WebP 78, `alpha_quality=60`) : 21, 26 et 35 Ko.
 
 ## 6. Ordre de travail conseillé
-1. ~~Tester l'API, puis Postou en trois niveaux~~ (fait) ; faire valider le style par l'utilisateur.
+1. ~~Tester l'API, puis Postou en trois niveaux~~ (fait) ; style validé. **Nouvelle direction (§ 8) : on repart de zéro pour les personnages**, les points 3 à 5 sont à revoir selon elle.
 2. Maquette « détouré + décors ».
 3. Images en pied manquantes : Vroumi (cat14), Bondi (cat16), Fossile (cat25), et Postou (cat13) si l'essai n'est pas retenu.
 4. Un Brainrot 3D repassé en 2D ; s'il plaît, le reste de l'équipe par petites séries.
@@ -79,3 +79,34 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | Date | Images | Coût | Notes |
 |---|---|---|---|
 | 29/12/2026 | 3 | environ 0,17 $ (calculé d'après les jetons) | Postou base, Évolué, Ultime ; aucune reprise |
+| 29/12/2026 | 18 | environ 0,89 $ (calculé d'après les jetons) | § 8 : six nouveaux personnages en trois niveaux ; aucune reprise |
+
+## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
+**On ne reprend pas forcément les personnages actuels.** Recette :
+- un **animal mignon** : le chat en priorité, puis chien, lapin, capybara ;
+- **+ un thème** : élément naturel (eau, feu…), saison, rôle de RPG (magicien, guerrier…), métier du quotidien (facteur, jardinier…) ou super-héros ;
+- association cohérente si possible (chien et courrier, lapin et carottes) ; nom qui sonne bien ;
+- **panachage des poses** : debout, à quatre pattes, allongé ; le plus kawaii possible ; trois niveaux (base, Évolué, Ultime).
+
+Images dans `wip/personnages-2026-12-29/` (`<nom>-base|evolue|ultime.png`), consignes exactes dans `consignes.py` du même dossier. **À valider par l'utilisateur ; rien dans le jeu.**
+
+| Fait | Animal | Thème | Pose |
+|---|---|---|---|
+| Châtaigne | chat | automne | quatre pattes |
+| Chamalou | chat guimauve | feu | allongé |
+| Chavalier | chat tigré | chevalier (RPG) | debout |
+| Pimpon | dalmatien | pompier | quatre pattes |
+| Potapin | lapin bélier | fermier | debout |
+| Capybulle | capybara | eau, bain chaud | allongé |
+
+Méthode : la base part de `nb3-postou-base.png` comme référence de trait seulement ; Évolué et Ultime partent de la base du personnage.
+Limite vue : visage et angle changent peu d'un niveau à l'autre (net sur Châtaigne) ; demander une pose et un angle différents si on veut plus de contraste.
+
+Idées proposées par Claude, **pas encore validées** :
+
+| Animal | Idées |
+|---|---|
+| Chat | Abrachat (magicien, debout), Super Chaussette (super-héros aux pattes blanches, debout), Chabatta (boulanger, allongé comme une miche), Chaloupe (marin, quatre pattes), Chakura (printemps, cerisier, quatre pattes), Flochat (hiver, neige, quatre pattes), Chatelune (lune, allongé) |
+| Chien | Shibushido (shiba samouraï, debout), Corgivre (corgi, glace, quatre pattes), Teckléclair (teckel, foudre, quatre pattes), Toudoux (chien berger en laine, allongé), Avalou (saint-bernard secouriste, quatre pattes) |
+| Lapin | Lapinceau (peintre, debout), Lunapin (lapin astronaute, debout), Tulapin (tulipes, quatre pattes) |
+| Capybara | Capyjama (sommeil, allongé), Capytaine (pirate, debout), Capycine (jardin d'été, fleurs, allongé) |
