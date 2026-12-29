@@ -83,7 +83,8 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | 29/12/2026 | 5 | environ 0,31 $ (calculé d'après les jetons) | § 9 : essai du style flamboyant (Abrachat, Châtaigne) ; aucune reprise |
 | 29/12/2026 | 25 | environ 1,41 $ (calculé d'après les jetons) | § 9 : série 1 passée en flamboyant (10), série 2 (15) ; aucune reprise |
 | 29/12/2026 | 29 | environ 1,57 $ (calculé d'après les jetons) | Contrôle qualité : 14 images refaites, souvent en deux versions |
-| **Total** | **80** | **environ 4,34 $** | |
+| 29/12/2026 | 10 | environ 0,54 $ (calculé d'après les jetons) | § 13 : deux Brainrots en cinq styles |
+| **Total** | **90** | **environ 4,88 $** | |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
@@ -168,3 +169,9 @@ renvoyer l'image avec « Change absolutely nothing else » (antenne de Lunapin e
 (cat35 s'appelait déjà Pimpon). `tools/nouveaux.py` fabrique les fichiers de `assets/cats/` : visage posé sur le décor de son thème
 (`wip/personnages-2026-12-29/decors/`, dessinés par la maquette, avec les boîtes de cadrage), personnage en pied détouré.
 Reste à faire : la Bataille en arène avec les personnages en pied (§ 10), pas encore dans le jeu.
+
+## 13. Brainrots : choix du style (29/12/2026, en attente de l'utilisateur)
+Concept de l'utilisateur : **un animal mélangé à un objet**. Deux personnages inédits, Ippopotamo Lavatrice (hippopotame + lave-linge) et Fenicottero
+Ombrellone (flamant + parapluie), chacun en cinq styles : 1 film animé 3D, 2 photo absurde, 3 pâte à modeler, 4 sticker graffiti, 5 carte années 90.
+Images et consignes : `wip/brainrots-2026-12-29/`. Pas d'évolution avant le choix du style.
+Leçon : dire que l'objet **est** le corps (hublot = ventre, tuyau = queue, manche = cou) donne une vraie fusion, au lieu d'un objet posé sur la tête.
