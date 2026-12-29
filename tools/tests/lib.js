@@ -5,7 +5,10 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const ROOT = '/home/claude/geometrie';
+const ROOT = path.resolve(__dirname, '../..');
+// Équipe des tests : fixe (equipe_reference.json), pour que les réglages de l'équipe (src/js/equipe.js) ne cassent pas les
+// tests des autres sujets. withPage({ equipe:null }) = la vraie équipe ; withPage({ equipe:{…} }) = une équipe d'essai.
+let EQUIPE = JSON.parse(fs.readFileSync(path.join(__dirname, 'equipe_reference.json'), 'utf8'));
 const TYPES = { '.html':'text/html; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.js':'text/javascript', '.css':'text/css' };
 
 function serve() {
@@ -17,6 +20,7 @@ function serve() {
         // Copie de test virtuelle (aucun fichier écrit dans le dépôt) : expose quelques fonctions internes.
         let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
         const hook = "\n  window.__t = { onPracticeAnswered:onPracticeAnswered, completeChallenge:completeChallenge, checkTimedChallenge:checkTimedChallenge, resetProgress:resetProgress, CAT_REWARDS:CAT_REWARDS, BRAIN_REWARDS:BRAIN_REWARDS, CAT_SPRITES:CAT_SPRITES, BRAINROT_SPRITES:BRAINROT_SPRITES, ownedCats:ownedCats, ownedBrain:ownedBrain, setGlobalLevel:setGlobalLevel, startCountdown:startCountdown, endCountdown:endCountdown, getStreak:function(){return freeStreak;}, __eval:function(c){ return eval(c); } };\n  SKIP_COOLDOWN_MS = 0;   // tests : pas d'attente sur « Nouvelle activité » (cooldown_check la remet à 5 s)\n  if(location.search.indexOf('depart') === -1){ practiceModeButton('free').click(); showTab('facile'); }   // tests : Aléatoire en Facile, sauf ?depart (vrai démarrage : séance, à mon niveau)\n";
+        if (EQUIPE) { const a = html.indexOf('var EQUIPE = {'), z = html.indexOf('\n  };\n', a); if (a < 0 || z < 0) throw new Error('EQUIPE introuvable'); html = html.slice(0, a) + 'var EQUIPE = ' + JSON.stringify(EQUIPE) + ';\n' + html.slice(z + 6); }
         const i = html.lastIndexOf('\n})();\n</script>');
         html = html.slice(0, i) + hook + html.slice(i);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(html); return;
@@ -32,6 +36,7 @@ function serve() {
 
 async function withPage(opts, fn) {
   if (typeof opts === 'function') { fn = opts; opts = {}; }
+  if ('equipe' in opts) EQUIPE = opts.equipe;
   const { srv, port } = await serve();
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 390, height: 780 } });

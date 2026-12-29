@@ -9,25 +9,22 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
 
   // --- raretés et points
   const rar = await J(`(function(){ var all=CAT_SPRITES.concat(BRAINROT_SPRITES), o={ badRarity:0, badPts:0, commun:0, rare:0, defi:0, minC:99, maxC:0, minR:99, maxR:0 };
-    all.forEach(function(s){ var com = COMMON_IDS.indexOf(s.id) !== -1; o[s.rarity]++;
-      if(s.rarity!=='defi' && (com ? 'commun' : 'rare') !== s.rarity) o.badRarity++;
+    all.forEach(function(s){ o[s.rarity]++; if(!RARITY_META[s.rarity]) o.badRarity++;
       if(s.rarity==='commun'){ o.minC=Math.min(o.minC,s.pts); o.maxC=Math.max(o.maxC,s.pts); }
       if(s.rarity==='rare'){ o.minR=Math.min(o.minR,s.pts); o.maxR=Math.max(o.maxR,s.pts); } });
     o.cost = all.filter(function(s){ return s.rarity!=='defi' && !s.starter; }).every(function(s){ return s.cost===(s.rarity==='rare'?20:10); });
     o.keys = Object.keys(RARITY_META).join(); return o; })()`);
-  chk(rar.badRarity === 0 && rar.rare > 0 && rar.commun > 0 && rar.defi === 30, `rareté : rares (${rar.rare}), communs de la liste fixe (${rar.commun}), défis ${rar.defi}`);
+  chk(rar.badRarity === 0 && rar.rare > 0 && rar.commun > 0 && rar.defi === 30, `rareté : rares (${rar.rare}), communs (${rar.commun}), défis ${rar.defi}`);
   chk(rar.keys === 'commun,rare,defi', 'raretés existantes : ' + rar.keys);
   chk(rar.minC === 10 && rar.maxC === 14 && rar.minR === 18 && rar.maxR === 22 && rar.maxC < rar.minR, `points : communs ${rar.minC}-${rar.maxC}, rares ${rar.minR}-${rar.maxR} (un commun a moins de points)`);
   chk(rar.cost, 'prix : commun 10 ⭐, rare 20 ⭐');
 
   // --- attribution des compétences
-  const att = await J(`(function(){ var all=CAT_SPRITES.concat(BRAINROT_SPRITES), cnt={}, miss=0, same=0;
-    all.forEach(function(s){ var id=SKILL_BY_ID[s.id]; if(!id||!SKILLS[id]) miss++; else cnt[id]=(cnt[id]||0)+1; });
-    for(var i=1;i<=35;i++){ var n=(i<10?'0':'')+i; if(SKILL_BY_ID['cat'+n]===SKILL_BY_ID['br'+n]) same++; }
-    return { miss:miss, cnt:cnt, n:all.length, same:same, kinds:Object.keys(SKILLS).length }; })()`);
-  chk(att.miss === 0 && att.n === 70, 'les 70 personnages ont une compétence attribuée');
-  chk(att.kinds === 10 && Object.values(att.cnt).every(n => n === 7), 'chaque compétence est portée par 7 personnages : ' + JSON.stringify(att.cnt));
-  chk(att.same === 0, 'le chat et le brainrot de même numéro n\'ont pas la même compétence');
+  const att = await J(`(function(){ var all=CAT_SPRITES.concat(BRAINROT_SPRITES), cnt={}, miss=0;
+    all.forEach(function(s){ var id=s.skill; if(!id||!SKILLS[id]) miss++; else cnt[id]=(cnt[id]||0)+1; });
+    return { miss:miss, cnt:cnt, n:all.length, kinds:Object.keys(SKILLS).length }; })()`);
+  chk(att.miss === 0 && att.n === 82, 'les 82 personnages ont une compétence attribuée');
+  chk(att.kinds === 10 && Object.keys(att.cnt).length === 10 && Object.values(att.cnt).every(n => n >= 5), 'chaque compétence est portée par au moins 5 personnages : ' + JSON.stringify(att.cnt));
 
   // --- qui a sa compétence quand ?
   const who = await J(`(function(){ function f(id,l){ return !!skillFor(findAnySprite(id), l); }

@@ -25,108 +25,20 @@
   // sont à la fois sa force d'attaque et son énergie (PV) au combat. Il a
   // aussi un rôle : "classic" (attaque normale), "support" (Soutien : donne
   // +10 points à tous ses alliés en arrivant sur le terrain) ou "archer"
-  // (attaque sans subir de dégâts en retour). Les points viennent de la rareté
-  // (+ 0, 2 ou 4 selon le numéro, pour que deux personnages ne soient pas identiques).
-  // Rareté des personnages à acheter : liste FIXE (elle ne dépend plus de la présence d'une image, sinon tout
-  // deviendrait rare une fois illustré et l'équilibre du jeu changerait). Communs : moins de points, moitié prix.
-  var COMMON_IDS = ['cat20','br08','br09','br10','br11','br12','br13','br14','br15','br16','br17','br18','br19','br20'];
-  function mkSprite(id, name, colorIdx, accessory, starter){
-    var rarity = COMMON_IDS.indexOf(id) !== -1 ? 'commun' : 'rare';
-    return {
-      id:id, name:name, rarity:rarity, colorIdx:colorIdx, accessory:accessory,
-      cost: starter ? 0 : RARITY_META[rarity].cost, starter: !!starter,
-      pts: RARITY_META[rarity].pts + 2 * (parseInt(id.replace(/\D/g,''),10) % 3), role:'classic', challenge:-1
-    };
+  // (attaque sans subir de dégâts en retour). 
+  // Le catalogue (qui est dans le jeu, ordre, rôle, compétence, rareté, points) est dans equipe.js, réglé avec la page de réglages.
+  function mkSprite(d){
+    var starter = d.depart;
+    return { id:d.id, name:d.name, rarity:d.rarity, colorIdx:d.colorIdx, accessory:d.accessory, cost: starter ? 0 : RARITY_META[d.rarity].cost,
+      starter:starter, pts:d.pts, role:d.role, skill:d.skill, challenge:d.challenge };
   }
-  // Personnage "récompense" : impossible à acheter, il se débloque en
-  // relevant un défi (voir CHALLENGES plus bas).
-  function mkReward(id, name, colorIdx, accessory, pts, role, challenge){
-    return {
-      id:id, name:name, rarity:'defi', colorIdx:colorIdx, accessory:accessory,
-      cost:0, starter:false,
-      pts:pts, role:role, challenge:challenge
-    };
-  }
+  function clanSprites(side){ return EQUIPE[side].filter(function(d){ return d.on; }).map(mkSprite); }
+  var CAT_SPRITES = clanSprites('cats'), BRAINROT_SPRITES = clanSprites('brainrot');
 
-
-  var CAT_SPRITES = [
-    mkSprite('cat01','Lavandou',0,'none',true),
-    mkSprite('cat02','Cœurette',1,'bow'),
-    mkSprite('cat03','Pétale',2,'none'),
-    mkSprite('cat04','Étoilou',3,'bell'),
-    mkSprite('cat05','Éclairon',4,'flower'),
-    mkSprite('cat06','Gouttelette',5,'heart'),
-    mkSprite('cat07','Matchou',6,'none'),
-    mkSprite('cat08','Capuche',7,'bow'),
-    mkSprite('cat09','Footin',0,'star'),
-    mkSprite('cat10','Merlinou',1,'glasses'),
-    mkSprite('cat11','Fleurette',2,'crown'),
-    mkSprite('cat12','Flammèche',3,'bell'),
-    mkSprite('cat13','Postou',4,'flower'),
-    mkSprite('cat14','Vroumi',5,'bow'),
-    mkSprite('cat15','Kimono',6,'star'),
-    mkSprite('cat16','Bondi',7,'crown'),
-    mkSprite('cat17','Souplesse',0,'heart'),
-    mkSprite('cat18','Frisette',1,'glasses'),
-    mkSprite('cat19','Carotin',2,'crown'),
-    mkSprite('cat20','Pinceau',3,'star')
-  ];
-
-  var BRAINROT_SPRITES = [
-    mkSprite('br01','Baguetto Montone',0,'spiky',true),
-    mkSprite('br02','Maiale Cuvetto',1,'mustache'),
-    mkSprite('br03','Waffolo Papero',2,'legs'),
-    mkSprite('br04','Spaghettino Orsetto',3,'drill'),
-    mkSprite('br05','Televisiogatto',4,'oneeye'),
-    mkSprite('br06','Elefantino Aspiro',5,'antenna'),
-    mkSprite('br07','Cagnolino Ventilo',6,'propeller'),
-    mkSprite('br08','Ranocchio Telefonino',7,'horns'),
-    mkSprite('br09','Axolotto Fungolino',0,'propeller'),
-    mkSprite('br10','Castoro Spazzolino',1,'legs'),
-    mkSprite('br11','Squalo Canestro',2,'antenna'),
-    mkSprite('br12','Granchio Tastierino',3,'horns'),
-    mkSprite('br13','Tartaruga Portatile',4,'drill'),
-    mkSprite('br14','Pinguino Gelatino',5,'spiky'),
-    mkSprite('br15','Cervo Wifiello',6,'antenna'),
-    mkSprite('br16','Camaleonte Spinoso',7,'propeller'),
-    mkSprite('br17','Gallina Sveglietta',0,'oneeye'),
-    mkSprite('br18','Procione Pizzaiolo',1,'horns'),
-    mkSprite('br19','Topolino Cliccone',2,'mustache'),
-    mkSprite('br20','Colibrì Girasole',3,'propeller')
-  ];
-
-  // Rôles des personnages de base + personnage de départ (le premier de chaque clan).
-  var ROLE_BY_ID = {
-    cat04:'support', cat10:'support', cat14:'support', cat18:'support',
-    cat05:'archer',  cat11:'archer',  cat16:'archer',  cat20:'archer',
-    br04:'support',  br10:'support',  br14:'support',  br18:'support',
-    br05:'archer',   br11:'archer',   br16:'archer',   br20:'archer'
-  };
-  // Un seul personnage offert par clan : les autres s'achètent (équipe de 5 communs ≈ 24 ⭐).
-  var STARTER_IDS = ['cat01','br01'];
-  CAT_SPRITES.concat(BRAINROT_SPRITES).forEach(function(sp){
-    if(ROLE_BY_ID[sp.id]) sp.role = ROLE_BY_ID[sp.id];
-    if(STARTER_IDS.indexOf(sp.id) !== -1){ sp.starter = true; sp.cost = 0; }
-  });
-
-  // 15 personnages par clan à débloquer en relevant des défis (12 défis
-  // chronométrés + 3 séries sans faute). Le n° "challenge" (0..14) est le même
-  // pour le chat et le brainrot : un défi réussi débloque celui du clan actif.
-  var REWARD_ROLES = ['classic','support','classic','archer','classic'];
-  var CAT_REWARD_DEFS = [
-    ['Flocon',9,'halo'],['Moka',8,'headphones'],['Preux',10,'scarf'],['Zéphyr',11,'wizard'],['Fossile',9,'moon'],['Indice',10,'shades'],['Perle',8,'halo'],['Bulle',11,'headphones'],['Aurore',9,'wizard'],['Galet',10,'crown'],['Boulon',8,'shades'],['Fiole',11,'moon'],['Astro',9,'star'],['Mielou',10,'wizard'],['Pimpon',8,'crown']
-  ];
-  var BRAIN_REWARD_DEFS = [
-    ['MiaoStation 5',8,'flame'],['Leone Spaghettoni',9,'bolt'],['Criceto Chiavetta',10,'wings'],['Coccodrillo Bombardino',11,'sprout'],['Volpe Joystickina',8,'bolt'],['Lumaca Stampante',9,'flame'],['Koala Tabletto',11,'wings'],['Bradipo Cassetta',10,'sprout'],['Pappagallo Webcammo',8,'wings'],['Suricato Flashino',9,'sprout'],['Riccio Tostapane',10,'flame'],['Gufo Grammofono',11,'bolt'],['Balena Ondina',8,'horns'],['Scimmia Bassone',9,'antenna'],['Pantera Ghiacciata',10,'propeller']
-  ];
-  var CAT_REWARDS = CAT_REWARD_DEFS.map(function(d,k){
-    return mkReward('cat'+(21+k), d[0], d[1], d[2], 20 + k, REWARD_ROLES[k%5], k);
-  });
-  var BRAIN_REWARDS = BRAIN_REWARD_DEFS.map(function(d,k){
-    return mkReward('br'+(21+k), d[0], d[1], d[2], 20 + k, REWARD_ROLES[k%5], k);
-  });
-  CAT_SPRITES = CAT_SPRITES.concat(CAT_REWARDS);
-  BRAINROT_SPRITES = BRAINROT_SPRITES.concat(BRAIN_REWARDS);
+  // Personnages à débloquer en relevant un défi (jusqu'à 15 par clan : 12 défis chronométrés + 3 séries sans faute).
+  // Indexés par numéro de défi (0..14) ; undefined = personne à gagner (personnage retiré).
+  function rewardsOf(list){ var r = new Array(15); list.forEach(function(s){ if(s.rarity === 'defi') r[s.challenge] = s; }); return r; }
+  var CAT_REWARDS = rewardsOf(CAT_SPRITES), BRAIN_REWARDS = rewardsOf(BRAINROT_SPRITES);
 
   function starPolygonPoints(cx,cy,outerR,innerR,spikes){
     spikes = spikes || 5;
@@ -411,7 +323,7 @@
     }
     if(emb){
       var im0 = new Image();
-      im0.className = 'sp-full-img' + (ea ? ' evo-art-img' : ''); im0.alt = sprite.name;
+      im0.className = 'sp-full-img' + (ea && !ea.rec.t ? ' evo-art-img' : ''); im0.alt = sprite.name;
       im0.onload = function(){ onFound(im0); };
       im0.onerror = function(){ onNotFound(); };
       im0.src = ea ? ea.rec.u : emb.u;
@@ -460,14 +372,10 @@
       JSON.parse(localStorage.getItem('geo_owned_cats')||'[]').forEach(function(id){ ownedCats[id]=true; });
       JSON.parse(localStorage.getItem('geo_owned_brain')||'[]').forEach(function(id){ ownedBrain[id]=true; });
     }catch(e){}
-    // Première partie (rien de sauvegardé) : les 5 personnages de départ de chaque clan.
-    // Après une sauvegarde (y compris une réinitialisation), on respecte ce qui est enregistré.
-    var saved = false;
-    try{ saved = localStorage.getItem('geo_owned_cats')!==null && localStorage.getItem('geo_owned_brain')!==null; }catch(e){}
-    if(!saved){
-      CAT_SPRITES.forEach(function(s){ if(s.starter) ownedCats[s.id]=true; });
-      BRAINROT_SPRITES.forEach(function(s){ if(s.starter) ownedBrain[s.id]=true; });
-    }
+    // Le personnage offert de chaque clan est toujours possédé (il peut changer dans equipe.js).
+    // Un personnage gagné puis retiré du jeu reste enregistré : il revient si on le remet.
+    CAT_SPRITES.forEach(function(s){ if(s.starter) ownedCats[s.id]=true; });
+    BRAINROT_SPRITES.forEach(function(s){ if(s.starter) ownedBrain[s.id]=true; });
   })();
   function saveOwned(){
     try{
@@ -550,15 +458,15 @@
       ' questions d\'affilée, sans aucune erreur ! (La série continue : 20 pour le Facile, 25 pour le Moyen, 30 pour le Difficile.)';
   }
   function isBrainClan(){ return currentThemeKey()==='brainrot'; }
-  function isChallengeDone(k){
-    return isBrainClan() ? !!ownedBrain[BRAIN_REWARDS[k].id] : !!ownedCats[CAT_REWARDS[k].id];
-  }
+  function challengeReward(k){ return (isBrainClan() ? BRAIN_REWARDS : CAT_REWARDS)[k]; }
+  function clanOwned(){ return isBrainClan() ? ownedBrain : ownedCats; }
+  // Sans personnage à gagner, le défi compte comme obtenu (rien n'est promis à l'enfant).
+  function isChallengeDone(k){ var s = challengeReward(k); return !s || !!clanOwned()[s.id]; }
   // Débloque le personnage du défi k dans le clan ACTIF ; renvoie la liste des
   // NOUVEAUX personnages (vide si ce défi était déjà réussi dans ce clan).
   function completeChallenge(k){
-    var fresh = [];
-    if(isBrainClan()){ var b = BRAIN_REWARDS[k]; if(!ownedBrain[b.id]){ ownedBrain[b.id] = true; fresh.push(b); } }
-    else { var c = CAT_REWARDS[k]; if(!ownedCats[c.id]){ ownedCats[c.id] = true; fresh.push(c); } }
+    var fresh = [], s = challengeReward(k), owned = clanOwned();
+    if(s && !owned[s.id]){ owned[s.id] = true; fresh.push(s); }
     if(fresh.length){
       saveOwned();
       renderShop();
@@ -905,6 +813,10 @@
   (function loadMascotLvl(){
     try{ ['cats','brainrot'].forEach(function(k){ var v = localStorage.getItem('geo_mascot_lv_'+k); if(v !== null && v !== '') mascotLvls[k] = parseInt(v,10) || 0; }); }catch(e){}
   })();
+  // Mascotte retirée du jeu : le personnage offert du clan la remplace.
+  [['cats',CAT_SPRITES],['brainrot',BRAINROT_SPRITES]].forEach(function(p){
+    if(mascotIds[p[0]] && !findSprite(p[1], mascotIds[p[0]])){ mascotIds[p[0]] = p[1].filter(function(s){ return s.starter; })[0].id; mascotLvls[p[0]] = null; }
+  });
   function activeMascotId(){ return mascotIds ? mascotIds[currentThemeKey()] : null; }
   function mascotLevel(sprite){
     var max = spriteEvo(sprite), v = mascotLvls[spriteSide(sprite)];

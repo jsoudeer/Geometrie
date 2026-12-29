@@ -1,7 +1,7 @@
 // Site installable (docs/) : page complète, manifeste, icônes, polices locales, mode hors ligne (service worker).
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const DOCS = '/home/claude/geometrie/docs';
+const DOCS = require('path').resolve(__dirname, '../..') + '/docs';
 const TYPES = { '.html':'text/html; charset=utf-8', '.webmanifest':'application/manifest+json', '.js':'text/javascript', '.png':'image/png', '.woff2':'font/woff2' };
 let swExtra = '', swTag = 'v2';   // nouvelle version publiée = autre contenu ET autre nom de mise en mémoire (comme le vrai build)
 (async () => {

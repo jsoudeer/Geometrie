@@ -218,7 +218,7 @@ Trois activités interactives, sans chronomètre. On touche les cases ou les par
 **Accès** : le menu (la mascotte, en haut à gauche) contient « À mon niveau », Facile, Moyen, Difficile et Manuel. La **Boutique** s'ouvre en touchant le **compteur d'étoiles** ⭐ (en haut à droite), la **Bataille** avec l'icône ⚔️ à sa droite ; on ferme en retouchant le bouton ou avec « ↩️ Retour aux exercices ».
 
 ### Boutique
-Chaque clan (Team Kawaii / Brainrot) a **35 personnages** : **un seul offert** (le premier : Lavandou / Baguetto Montone), 34 à obtenir (19 à acheter, 15 par défis). La boutique affiche le clan actif (bouton à gauche des ⭐).
+Chaque clan (Team Kawaii / Brainrot) a ses personnages (**47** Kawaii, **35** Brainrots) : **un seul offert** (Lavandou / Baguetto Montone), les autres à obtenir (à acheter, et 15 par défis). La liste, l'ordre, les rôles et les compétences se règlent dans la page « Réglages de l'équipe ». La boutique affiche le clan actif (bouton à gauche des ⭐).
 
 | Rareté | Qui ? | Points de base | Prix |
 |---|---|---|---|
@@ -231,7 +231,7 @@ La rareté est fixée personnage par personnage (tous sont maintenant illustrés
 Repères : une équipe de 5 personnages (1 offert + 4 achetés) coûte 40 à 80 ⭐ (1 ⭐ par bonne réponse, +3 ⭐ par victoire en bataille).
 
 ### Compétences
-Chaque personnage a **une compétence** (attribuée une fois pour toutes, 7 personnages par compétence). Elle sert en Bataille : c'est une petite question de maths où **la bonne réponse donne de gros dégâts** et **l'erreur des dégâts normaux** (jamais de pénalité).
+Chaque personnage a **une compétence** (la même pour tout le monde, choisie dans les réglages de l'équipe). Elle sert en Bataille : c'est une petite question de maths où **la bonne réponse donne de gros dégâts** et **l'erreur des dégâts normaux** (jamais de pénalité).
 - **Rare et Défi** : compétence dès le départ. **Commun** : il la **gagne au niveau Ultime** (en attendant, la carte indique « 🔒 Compétence au niveau Ultime »).
 - **Monter de niveau l'améliore** : *De base* dégâts ×2 tous les 3 tours ; *Évolué* dégâts ×2,5 ; *Ultime* dégâts ×2,5 et la compétence revient **tous les 2 tours**.
 - Les 10 compétences : 🎁 **Doubler ou fixe** (choisir entre ×2 et un nombre de dégâts fixes), 🧩 **Complément** (à 10, puis 20, puis 100), ✖️ **Table de multiplication** (2 et 10, puis 5, puis 3, 4, 5), 👯 **Doubles**, 🍰 **Moitiés**, 🔝 **Le plus grand** (de trois nombres), 🕐 **Dans quelques heures** (heures pile, puis demi-heures, puis 1 h 30 ou 2 h 30 plus tard), 💶 **Rendre la monnaie** (sur 10, 20, 50 €), 🤝 **Partage équitable** (billes, jetons… entre des amis), 🔢 **Suite de nombres**. Le niveau de la compétence (celui du personnage) règle la taille des nombres.

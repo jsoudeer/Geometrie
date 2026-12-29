@@ -13,6 +13,7 @@ suggestion de suite.
 Ne lire un fichier de `src/js/` qu'au besoin, avec Grep sur le nom de fonction cité dans `HISTORIQUE.md`.
 
 ## Règles du dépôt
+- **Personnages** : tout est dans `src/js/equipe.js`, réglé par l'utilisateur dans la page « Réglages de l'équipe ». « Applique l'équipe » = la marche à suivre de `HISTORIQUE.md` § 92.
 - **Ne jamais modifier `index.html` ni `docs/index.html`, `docs/sw.js`, `docs/manifest.webmanifest` à la main** : modifier `src/` (ou `tools/build.py` pour le site installable), puis `python3 tools/build.py` ; `--check` doit passer. `docs/` = site installable (PWA, GitHub Pages) ; `docs/fonts` et `docs/icons` sont des fichiers fixes.
 - Une activité arithmétique simple = une fiche (`registerTemplateType`, `fiches-calcul.js`, `fiches-nombres.js` ou, pour l'heure, `horloge.js`, voir `src/README.md`). Sinon `registerQuizType` (QCM) ou `registerFamily` (écran propre, voir `atelier.js` ; elles passent par
   le déroulé commun `makeQuestionFlow` : 3 essais, solution montrée, série).
