@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Personnages détourés de wip/ -> assets/ (trois niveaux) : douze Kawaii (cat36…cat47), douze Brainrots (br36…br47),
-puis la série 3, douze de chaque (cat48…cat59, br48…br59).
+puis la série 3, douze de chaque (cat48…cat59, br48…br59), et les évolutions des anciens.
 
     python3 tools/nouveaux.py [cats|brainrot]      sans argument : les deux clans
 
@@ -31,6 +31,13 @@ def travaux(clan):
             sortie = '%s%d%s' % ('cat' if clan == 'cats' else 'br', 48 + i, '_evo%d' % lv if lv else '')
             yield (os.path.join(src, '%s-%s.webp' % (nom, niveau)), os.path.join(ROOT, 'wip', 'brainrots-2026-12-29', 'decors', '%s-%d.png' % (c['decor'], lv)),
                    c['boites'][lv], os.path.join(ROOT, 'assets', clan, sortie))
+    # évolutions ajoutées aux anciens (images de base inchangées) : { id: { decor, boites: { niveau: boîte } } }
+    src = os.path.join(ROOT, 'wip', 'evolutions-2026-12-29')
+    for cid, c in json.load(open(os.path.join(src, 'cadres.json'))).items():
+        if cid.startswith('cat') == (clan == 'cats'):
+            for lv, boite in c['boites'].items():
+                yield (os.path.join(src, '%s-%s.webp' % (cid, lv)), os.path.join(ROOT, 'wip', 'brainrots-2026-12-29', 'decors', '%s-%s.png' % (c['decor'], lv)),
+                       boite, os.path.join(ROOT, 'assets', clan, '%s_evo%s' % (cid, lv)))
 
 
 def fabriquer(t):

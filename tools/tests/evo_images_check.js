@@ -8,7 +8,10 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 780 } }, asy
   const o = await J(`JSON.stringify({ n: ['cat01','cat02','cat03','cat04','cat05','cat06','cat07','cat08','cat09','cat10','cat11','cat12'].filter(function(i){ return CUSTOM_IMG[i] && CUSTOM_IMG[i].e1 && CUSTOM_IMG[i].e1.f && CUSTOM_IMG[i].e1.u; }).length,
     e5: evoArt(findAnySprite('cat05'), 1).exact, e12: evoArt(findAnySprite('cat12'), 2).exact, e0: evoArt(findAnySprite('cat05'), 0) })`);
   chk(o.n === 12, 'les 12 premiers chats ont une image Évolué (visage et en pied) : ' + o.n);
-  chk(o.e5 === true && o.e12 === false && o.e0 === null, 'Évolué = image exacte ; Ultime sans image propre = image Évolué ; de base = aucune');
+  chk(o.e5 === true && o.e12 === true && o.e0 === null, 'Évolué et Ultime = images exactes ; de base = aucune');
+  // la suite vérifie aussi le repli : on retire à Flammèche son image Ultime
+  await ev('delete CUSTOM_IMG.cat12.e2; 0');
+  chk(await ev("evoArt(findAnySprite('cat12'), 2).exact") === false, 'Ultime sans image propre = image Évolué');
   await ev("unlockAllSprites(); evoCats['cat05']=1; evoCats['cat12']=2; delete evoCats['cat03']; saveEvo(); mascotIds.cats='cat05'; mascotLvls.cats=null; saveMascot(); renderMascotDock(); renderTopMascotIcon(); 0");
   await page.click('#stars-btn'); await page.waitForTimeout(500);
   const card = id => page.evaluate(id => { const cs = [...document.querySelectorAll('#shop-grid .sprite-card')]; const c = cs.find(x => x.textContent.includes(id)); const v = c.querySelector('.sp-custom-img'); const wrap = v.parentElement;

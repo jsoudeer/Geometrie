@@ -87,7 +87,8 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | 29/12/2026 | 10 | environ 0,59 $ (calculé d'après les jetons) | § 13 : évolutions des deux Brainrots, deux versions par niveau (quatre pour l'Évolué de Fenicottero) |
 | 29/12/2026 | 32 | environ 1,75 $ (calculé d'après les jetons) | § 13 : dix autres Brainrots, trois niveaux (30 images et 2 reprises) |
 | 29/12/2026 | 85 | environ 4,79 $ (calculé d'après les jetons) | § 14 : série 3, 24 personnages à trois niveaux (72 images et 13 reprises) |
-| **Total** | **217** | **environ 12,01 $** | |
+| 29/12/2026 | 54 | environ 3,07 $ | Évolutions manquantes de 32 anciens (52 images) ; 2 reprises (Merlinou, Ventilo) |
+| **Total** | **271** | **environ 15,08 $** | |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
@@ -190,3 +191,11 @@ Mêmes règles que les séries 2 (Kawaii flamboyants, Brainrots film animé 3D).
 
 Leçons : écrire « There is NO separate … » quand l'animal se pose sur l'objet au lieu d'en être un ; pas de corde ni de fumée qui sort du cadre ; « fill at most 80 percent of the frame » ;
 pour un Ultime trop sage, chiffrer la taille des effets (« twice as wide as the head ») ; vérifier que rien ne barre le visage (corde d'arc).
+
+## 15. Évolutions manquantes des anciens (29/12/2026)
+**Demandé par l'utilisateur : ajouter les évolutions manquantes, sans refaire les images anciennes.** Seuls les anciens qu'il garde sont complétés :
+Ultime de cat01 à cat12 (leur Évolué existait) ; Évolué et Ultime de cat19, 20, 24, 29 et de br01 à br07, 14, 18, 20, 21, 22, 27, 29, 32, 33.
+Images, cadrages et consignes : `wip/evolutions-2026-12-29/` ; `tools/nouveaux.py` n'écrit que les fichiers `_evo1` et `_evo2` manquants, jamais la base.
+Leçons : donner la base (et l'Évolué) en référence et décrire l'animal en toutes lettres ; répéter l'humeur du personnage (Ventilo grognon) sinon il sourit ;
+« cercle magique » fait apparaître des symboles, demander un simple anneau de poussière d'étoiles.
+**Poids** : avec les 118 personnages `index.html` fait 17,5 Mo, au-dessus des 16 Mo d'une page Claude ; avec les 80 gardés il fait 16,2 millions d'octets et passe.
