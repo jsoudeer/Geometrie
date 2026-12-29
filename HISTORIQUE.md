@@ -535,3 +535,6 @@ Suite d'un bilan d'ensemble (mesures : ~7 % des questions avaient un défaut de 
 - **Accessibilité** : 6 défauts axe-core corrigés, 0 restant.
 - Tests : `langue_check`, `seance_check`, `niveau_theme_check`, `voix_check`, `sauvegarde_check` ; `lib.js` démarre les autres tests en Aléatoire + Facile (`withPage({depart:true})` : vrai démarrage). Adaptés : `avance`, `header`, `nav`, `paysage`, `progress`, `revision`, `aventure`, `bataille_ia`, `competences`.
 - Mesuré : en Aléatoire, une activité ratée revient après 9 questions en médiane (contre ~62).
+
+## 91. Essais de génération de personnages par IA (29/12/2026)
+- Aucun changement dans le jeu. Trois images FLUX (Hugging Face) et une Nano Banana (Gemini) dans `wip/essais-2026-12-29/` ; Nano Banana nettement meilleur. Bilan, consignes, poids, API et suite : `IMAGES_IA.md`.

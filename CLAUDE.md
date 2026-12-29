@@ -8,7 +8,7 @@ suggestion de suite.
 ## Où trouver l'information (dans cet ordre)
 1. `src/README.md` : organisation des fichiers, ordre de chargement, comment ajouter une activité.
 2. `HISTORIQUE.md` : ce qui a été fait, section par section (dernière section = dernier état).
-3. `PROJETS.md` : ce qui reste à faire. `AUDIT_VARIETE.md` : faiblesses de variété des activités. `VALEUR_PERSONNAGES.md` : valeur des personnages (A et C faits ; B, D, E à décider).
+3. `PROJETS.md` : ce qui reste à faire. `AUDIT_VARIETE.md` : faiblesses de variété des activités. `VALEUR_PERSONNAGES.md` : valeur des personnages (A et C faits ; B, D, E à décider). `IMAGES_IA.md` : générer des personnages par IA (essais, consignes de style, API, budget), à lire avant toute image.
 4. `cours.md` : explication du jeu destinée à l'enfant/parent (à tenir à jour pour toute règle visible).
 Ne lire un fichier de `src/js/` qu'au besoin, avec Grep sur le nom de fonction cité dans `HISTORIQUE.md`.
 
