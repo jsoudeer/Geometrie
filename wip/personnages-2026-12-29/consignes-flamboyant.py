@@ -1,0 +1,21 @@
+# Consignes exactes des essais « flamboyants » (Abrachat, Châtaigne) ; go = appel API (IMAGES_IA.md § 5), STYLE et END : consignes.py
+from gen import go,S
+from cast import STYLE,END
+from concurrent.futures import ThreadPoolExecutor
+A='/home/user/geometrie/assets/cats/'; G=f'{S}/gen/'
+FL="""Rendering: luminous magical painted kawaii illustration like image 2: long silky fluffy fur painted strand by strand, bright glowing rim light along the whole silhouette, rich saturated colours with strong light and dark contrast, huge jewel-like eyes full of tiny stars with long lashes, soft rosy cheeks, sparkling precious materials. No outline drawing, no flat colours. Still chibi: very big round head, tiny nose, chubby little body, irresistibly cute. Not photorealistic, not a real animal."""
+FE="""One single character, entirely inside the frame with a margin on every side. Transparent background with clean soft semi-transparent edges: the glow stays tight around the body. No black background, no scenery, no floor, no reflection, no ground shadow, no white sticker border, no text or letters."""
+def f(name,base,desc,lv):
+  go(name,f"Image 1 shows level 1 of an original character. Image 2 is ONLY a reference for the rendering technique (fur, light, eyes): do not copy its cat, colours or pose. Draw the character of image 1, same species, same fur colours and markings, same identity, transformed into its {lv}.\n{desc}\n{FL}\n{FE}",[base,A+'cat01_evo1_full.png'])
+def chat():
+  b=G+'chataigne-base.png'
+  with ThreadPoolExecutor(2) as e:
+    e.submit(f,'chataigne-f-evolue',b,"Clearly a kitten (short cat muzzle, cat ears, whiskers), chestnut-brown and cream fur, theme autumn. Pose: playful leap on four paws, seen from the side, head turned to us, mouth open with joy. Amber eyes with a golden star. Scarf of glowing red and orange maple leaves, small golden chestnut-burr hat, very bushy tail turning into bright autumn leaves.","evolved form, level 2")
+    e.submit(f,'chataigne-f-ultime',b,"Clearly a feline (short cat muzzle, cat ears, whiskers), chestnut-brown and cream fur, theme autumn. Pose: majestic, standing proudly on four paws, chest out, head high, seen three-quarter from slightly below. Enormous flowing mane and gigantic plume tail made of blazing red, orange and gold maple leaves lit from within, elegant golden antlers with leaves, amber gems and red berries, golden chestnut-shaped jewel on the chest. A ribbon of glowing leaves swirls close around the body.","ultimate form, level 3, the most spectacular of all")
+def abra():
+  go('abrachat-base',f"The attached image is only a reference for line work and colouring; do NOT copy its character, pose or accessories. Create a brand new original character: a midnight-blue kitten with a white muzzle, white chest and white paws, theme: RPG magician. {STYLE}\nLevel 1, simple and baby-like: standing upright on the hind legs, excited open mouth, a slightly too big purple wizard hat with one yellow star, between the ears, tip folded, holding a small wooden wand with a yellow star at the end. Big violet eyes with a lighter rim and white highlights, small lashes.\n{END}",[G+'chavalier-base.png'])
+  b=G+'abrachat-base.png'
+  with ThreadPoolExecutor(2) as e:
+    e.submit(f,'abrachat-evolue',b,"Theme RPG magician. Pose: upright, twirling mid-jump, one paw raised casting a spell with a crystal-star wand, cape swirling. Violet and gold galaxy eyes. Velvet purple wizard hat with golden embroidery and a glittering star jewel, short starry purple cape with golden clasp.","evolved form, level 2")
+    e.submit(f,'abrachat-ultime',b,"Theme RPG archmage. Pose: floating, seen slightly from below, both front paws open, commanding magic, long fur flowing upwards. Eyes like violet galaxies. Grand wizard hat decorated with golden crescent moon and amethysts, immense flowing cape whose inside is a glowing violet and blue starry galaxy, tall golden staff with a radiant crescent moon and crystal star, open magic spell book with glowing blank pages held by the light at his side, ribbons of violet stardust close around the body.","ultimate form, level 3, the most spectacular of all")
+with ThreadPoolExecutor(2) as e: e.submit(chat); e.submit(abra)

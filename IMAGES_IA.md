@@ -80,6 +80,7 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 |---|---|---|---|
 | 29/12/2026 | 3 | environ 0,17 $ (calculé d'après les jetons) | Postou base, Évolué, Ultime ; aucune reprise |
 | 29/12/2026 | 18 | environ 0,89 $ (calculé d'après les jetons) | § 8 : six nouveaux personnages en trois niveaux ; aucune reprise |
+| 29/12/2026 | 5 | environ 0,31 $ (calculé d'après les jetons) | § 9 : essai du style flamboyant (Abrachat, Châtaigne) ; aucune reprise |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
@@ -110,3 +111,16 @@ Idées proposées par Claude, **pas encore validées** :
 | Chien | Shibushido (shiba samouraï, debout), Corgivre (corgi, glace, quatre pattes), Teckléclair (teckel, foudre, quatre pattes), Toudoux (chien berger en laine, allongé), Avalou (saint-bernard secouriste, quatre pattes) |
 | Lapin | Lapinceau (peintre, debout), Lunapin (lapin astronaute, debout), Tulapin (tulipes, quatre pattes) |
 | Capybara | Capyjama (sommeil, allongé), Capytaine (pirate, debout), Capycine (jardin d'été, fleurs, allongé) |
+
+## 9. Style « flamboyant » (essai du 29/12/2026, inspiré de Lavandou, Cœurette et Pétale)
+Ce qui rend ces trois chats (cat01 à cat03) flamboyants : **le rendu change en évoluant**. Base = dessin simple, contour foncé, aplats.
+Évolué = fourrure longue peinte poil par poil, contour remplacé par un liseré de lumière, yeux-bijoux pleins d'étoiles, matières précieuses,
+une couleur dominante forte, lumière et particules sur fond noir.
+
+Recette testée : base en style doux (§ 8), puis Évolué et Ultime avec **deux images jointes** : la base (identité) et `cat01_evo1_full.png` (rendu
+seulement). Consignes exactes : `wip/personnages-2026-12-29/consignes-flamboyant.py`. Images du même dossier : `abrachat-*.png`, `chataigne-flamboyant-*.png`.
+- La transparence tient, lueur comprise, sur fond clair comme sur fond nuit ; l'effet est plus fort sur fond sombre.
+- Des étincelles et feuilles restent autour du personnage : elles font partie de l'image.
+- Environ 0,065 $ par image Évolué ou Ultime ; 43 à 53 Ko dans le jeu, contre 21 à 40 Ko en style doux.
+- À améliorer : Abrachat Évolué et Ultime se ressemblent trop ; réserver un changement de pose et de silhouette à l'Ultime.
+- **À décider par l'utilisateur** : passer toute l'équipe à cette recette (série 1 : 10 images, environ 0,65 $) ou garder deux styles.
