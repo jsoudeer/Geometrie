@@ -562,3 +562,7 @@ l'Ultime de Flammèche, puis le repli en lui retirant son image.
 **Reclassement appliqué avec l'accord de l'utilisateur**, avec ses 38 retraits (19 par clan) : `wip/equipe-proposition.py` écrit la liste des deux clans pour `tools/equipe.py appliquer`.
 Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaquants, 11 archers, 11 soutiens, chaque défi du boost porté par 4 personnages.
 `kawaii_check.js` contrôle maintenant l'équipe réelle (toutes les images de chaque gardé), sans nombre figé. Un personnage retiré mais déjà gagné reste dans la sauvegarde.
+
+## 96. Nouvelle image d'accueil et symétrie sur petit écran (29/12/2026)
+- Accueil : image Gemini « face à face » (IMAGES_IA § 16) dans `assets/branding/splash.png`. `tools/banniere.py` n'écrase plus ce fichier.
+- `symVisuel` dépassait de 15 px en 360×640 : consigne complémentaire ramenée à une ligne (l'explication donnée après la réponse garde le détail). `fit_check.js` passe.

@@ -88,7 +88,8 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | 29/12/2026 | 32 | environ 1,75 $ (calculé d'après les jetons) | § 13 : dix autres Brainrots, trois niveaux (30 images et 2 reprises) |
 | 29/12/2026 | 85 | environ 4,79 $ (calculé d'après les jetons) | § 14 : série 3, 24 personnages à trois niveaux (72 images et 13 reprises) |
 | 29/12/2026 | 54 | environ 3,07 $ | Évolutions manquantes de 32 anciens (52 images) ; 2 reprises (Merlinou, Ventilo) |
-| **Total** | **271** | **environ 15,08 $** | |
+| 29/12/2026 | 3 | environ 0,23 $ | Trois propositions d'image d'accueil (16:9, 2K) ; `wip/accueil-2026-12-29/` |
+| **Total** | **274** | **environ 15,31 $** | |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
@@ -199,3 +200,8 @@ Images, cadrages et consignes : `wip/evolutions-2026-12-29/` ; `tools/nouveaux.p
 Leçons : donner la base (et l'Évolué) en référence et décrire l'animal en toutes lettres ; répéter l'humeur du personnage (Ventilo grognon) sinon il sourit ;
 « cercle magique » fait apparaître des symboles, demander un simple anneau de poussière d'étoiles.
 **Poids** : avec les 118 personnages `index.html` fait 17,5 Mo, au-dessus des 16 Mo d'une page Claude ; avec les 80 gardés il fait 16,2 millions d'octets et passe.
+
+## 16. Image d'accueil (29/12/2026)
+**Choisi par l'utilisateur, « pour l'instant » : le face à face.** Les trois propositions sont gardées dans `wip/accueil-2026-12-29/` (`face-a-face`, `course`, `portrait`,
+2720×1530), avec l'image précédente (`ancienne.webp`) et les consignes. Pour en changer : réduire l'image choisie en 1280×720 dans `assets/branding/splash.png`, puis `python3 tools/embed.py`.
+Contrainte : l'accueil coupe l'image en deux au milieu (les moitiés s'entrechoquent), donc un clan de chaque côté et aucun visage sur la coupe.
