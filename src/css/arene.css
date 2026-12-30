@@ -34,9 +34,6 @@
   .bcard-art[data-lv="1"] > .sp-full-img{ width:112%; height:112%; }
   .bcard-art[data-lv="2"] > .sp-full-img{ width:122%; height:122%; }
   .bcard:nth-child(2) .sp-full-img{ animation-delay:-1.1s; } .bcard:nth-child(3) .sp-full-img{ animation-delay:-2.2s; }
-  /* anciennes images Évolué peintes sur fond noir : halo rond qui se fond dans le décor */
-  .bcard-art > .sp-full-img.evo-art-img{ width:112%; height:112%; border-radius:50%; object-fit:cover; box-shadow:none; filter:none;
-    -webkit-mask:radial-gradient(closest-side,#000 80%,transparent); mask:radial-gradient(closest-side,#000 80%,transparent); }
   .bcard-art .evo-badge{ bottom:auto; top:0; left:4px; font-size:14px; }
   @keyframes arIdle{ 50%{ transform:scale(1.025,.975); } }
   .bcard-name, .bcard-plate{ position:relative; background:var(--surface); }

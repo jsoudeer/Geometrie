@@ -573,5 +573,5 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
   Entraînement : décor au hasard, lumière selon la difficulté. Aventure : un décor par palier de 10 niveaux, de nuit au combat de palier.
 - Portrait : adversaires en haut, équipe en bas. Écran large ou couché : face à face. Un cercle au sol dit l'état (vert choisi, rouge à viser, or compétence).
 - Le réglage « Affichage des personnages en Bataille : tête / plein pied » est retiré (plus d'effet).
-- Les Évolués de cat01 à cat12, peints sur fond noir, sont montrés dans un halo rond ; les refaire détourés serait mieux (12 images).
+- Les Évolués de cat01 à cat12, peints sur fond noir, ont été refaits détourés le même jour (IMAGES_IA § 17).
 - Test : `arene_check.js` (6 formats d'écran, question, attaque, arrêt du décor).

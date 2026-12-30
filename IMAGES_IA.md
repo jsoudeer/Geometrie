@@ -89,7 +89,8 @@ Consigne qui a donné la bonne image (application Gemini, avec le buste `wip/gro
 | 29/12/2026 | 85 | environ 4,79 $ (calculé d'après les jetons) | § 14 : série 3, 24 personnages à trois niveaux (72 images et 13 reprises) |
 | 29/12/2026 | 54 | environ 3,07 $ | Évolutions manquantes de 32 anciens (52 images) ; 2 reprises (Merlinou, Ventilo) |
 | 29/12/2026 | 3 | environ 0,23 $ | Trois propositions d'image d'accueil (16:9, 2K) ; `wip/accueil-2026-12-29/` |
-| **Total** | **274** | **environ 15,31 $** | |
+| 30/12/2026 | 13 | environ 0,67 $ | Évolués de cat01 à cat12 refaits sans fond noir ; 1 reprise (Éclairon) |
+| **Total** | **287** | **environ 15,98 $** | |
 
 ## 8. Nouvelle équipe Kawaii (direction de l'utilisateur, 29/12/2026)
 **On ne reprend pas forcément les personnages actuels.** Recette :
@@ -205,3 +206,9 @@ Leçons : donner la base (et l'Évolué) en référence et décrire l'animal en 
 **Choisi par l'utilisateur, « pour l'instant » : le face à face.** Les trois propositions sont gardées dans `wip/accueil-2026-12-29/` (`face-a-face`, `course`, `portrait`,
 2720×1530), avec l'image précédente (`ancienne.webp`) et les consignes. Pour en changer : réduire l'image choisie en 1280×720 dans `assets/branding/splash.png`, puis `python3 tools/embed.py`.
 Contrainte : l'accueil coupe l'image en deux au milieu (les moitiés s'entrechoquent), donc un clan de chaque côté et aucun visage sur la coupe.
+
+## 17. Évolués de cat01 à cat12 sans fond noir (30/12/2026)
+**Demandé par l'utilisateur** : l'arène montrait ces douze images (peintes sur fond noir) dans un halo. Même pose et même identité, détourées ; Éclairon redevient un chaton rond (pose neuve).
+Images : `wip/evolutions-2026-12-29/cat01-1.webp` à `cat12-1.webp`, consignes dans `consignes-evolues.py`. `tools/evo.py`, qui refabriquait les anciennes, est supprimé (anciennes images : `wip/grok-image-*`).
+Leçon : pour refaire une image dessinée sur fond noir, demander « bright, solid, colourful shapes that also look good on a light background », sinon les lueurs disparaissent sur fond clair ;
+quand la base est un dessin au trait, donner aussi l'Ultime comme modèle de rendu.

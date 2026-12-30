@@ -4,7 +4,7 @@
 Pour chaque personnage qui a DEUX fichiers dans assets/cats/ ou assets/brainrot/ :
     <id>.png        le visage (carré)
     <id>_full.png   le personnage en pied, détouré
-(+ facultatif : <id>_evo1.png / <id>_evo1_full.png, <id>_evo2… : images des évolutions, voir tools/evo.py)
+(+ facultatif : <id>_evo1.png / <id>_evo1_full.png, <id>_evo2… : images des évolutions, voir tools/nouveaux.py)
 le script les encode en WebP base64 (pour que index.html reste un fichier unique
 et autonome), puis relance tools/build.py pour reconstruire index.html.
 
@@ -57,7 +57,7 @@ def personnage(arg):
         fu = b64(full, quality=78, method=6)
         total += len(fu)
         rec += ',u:"%s"' % fu
-    # images d'évolution (facultatives) : <id>_evo1.png / <id>_evo1_full.png (Évolué), _evo2 (Ultime) ; voir tools/evo.py
+    # images d'évolution (facultatives) : <id>_evo1.png / <id>_evo1_full.png (Évolué), _evo2 (Ultime) ; voir tools/nouveaux.py
     for lv in (1, 2):
         ef = base + '_evo%d.png' % lv
         if not os.path.exists(ef):
