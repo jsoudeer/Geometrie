@@ -22,6 +22,23 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   chk(await ev('stars') === before + 100 && await page.evaluate(() => localStorage.getItem('geo_stars')) === String(before + 100) && await page.evaluate(() => +document.getElementById('starCount').textContent) === before + 100, '+50 deux fois : étoiles ' + before + ' → ' + (before + 100) + ' (compteur et stockage)');
   await page.click('#unlock-all-btn');
   chk(await ev(`Object.keys(ownedCats).length === CAT_SPRITES.length && Object.keys(ownedBrain).length === BRAINROT_SPRITES.length`), 'tout débloquer fonctionne');
+  // choisir le montant (y compris en retirer)
+  await page.fill('#debug-stars', '37'); await page.keyboard.press('Enter');
+  chk(await ev('stars') === 37 && await page.evaluate(() => localStorage.getItem('geo_stars') + document.getElementById('starCount').textContent) === '3737', 'montant choisi : 37 étoiles (compteur et stockage)');
+  await page.fill('#debug-stars', '-5'); await page.keyboard.press('Enter');
+  chk(await ev('stars') === 37, 'un montant négatif est refusé');
+  // perdre un personnage : Évolué, mascotte et dans l'équipe de bataille
+  const id = await ev(`(function(){ var s=CAT_SPRITES.filter(function(x){return !x.starter})[0]; evoCats[s.id]=1; saveEvo(); setMascot(s); btSel.cats[s.role]=[s.id]; return s.id; })()`);
+  const lists = await page.evaluate(() => [...document.querySelectorAll('#debug-lose option')].map(o => o.value));
+  chk(lists.length === await ev('CAT_SPRITES.length+BRAINROT_SPRITES.length-2') && !lists.includes(await ev('CAT_SPRITES.filter(function(s){return s.starter})[0].id')), 'liste : tous les possédés, sauf les deux offerts');
+  await page.selectOption('#debug-lose', id); await page.click('#debug-lose-btn');
+  chk(await ev(`!!ownedCats['${id}']`) && await vis('#debug-lose-yes'), 'une confirmation est demandée');
+  await page.screenshot({ path: SHOTS + 'debug_perdre.png' });
+  await page.click('#debug-lose-no'); chk(await ev(`!!ownedCats['${id}']`), 'annuler ne retire rien');
+  await page.click('#debug-lose-btn'); await page.click('#debug-lose-yes');
+  chk(await ev(`!ownedCats['${id}'] && !evoCats['${id}'] && mascotIds.cats===CAT_SPRITES.filter(function(s){return s.starter})[0].id && JSON.stringify(btSel).indexOf('"${id}"')<0`), 'retiré : possession, évolution, mascotte et équipe');
+  chk(await page.evaluate(i => !['geo_owned_cats', 'geo_evo_cats', 'geo_bt_team_cats', 'geo_mascot_cats'].some(k => (localStorage.getItem(k) || '').includes('"' + i + '"') || localStorage.getItem(k) === i), id), 'retiré aussi du stockage');
+  chk(await ev('stars') === 37 && !(await page.evaluate(i => [...document.querySelectorAll('#debug-lose option')].some(o => o.value === i), id)), 'étoiles inchangées, plus dans la liste');
   await page.click('#debug-off-btn');
   chk(!(await vis('#unlock-all-btn')) && !(await vis('#debug-panel')), 'quitter le mode débogage cache les outils');
   await page.click('#debug-open-btn');
