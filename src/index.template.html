@@ -65,11 +65,6 @@
 
       <hr class="settings-divider">
 
-      <p class="muted">Affichage des personnages en Bataille :</p>
-      <div class="level-row" id="fighter-display-row"></div>
-
-      <hr class="settings-divider">
-
       <!-- Lecture à voix haute (voix.js) -->
       <div id="voix-settings">
         <p class="muted">🔊 Lecture de la question à voix haute :</p>
@@ -344,17 +339,20 @@
             </div>
           </div>
 
-          <!-- ----- Terrain ----- -->
+          <!-- ----- Arène plein écran : décor animé (arene.js), personnages en pied ----- -->
+          <div id="bt-stage" class="bt-stage" role="region" aria-label="Arène" tabindex="-1" hidden>
+          <canvas id="bt-decor" aria-hidden="true"></canvas>
           <div id="bt-arena" hidden>
-            <p class="bt-adv-badge" id="bt-adv-badge" hidden></p>
-            <p class="bt-status" id="bt-status" role="status" aria-live="polite"></p>
-            <div class="bt-side">
-              <p class="bt-side-title" id="bt-enemy-title">Adversaires</p>
+            <div class="bt-top">
+              <div class="btn-row" id="bt-quit-row"><button class="btn ghost" id="bt-quit" type="button">↩️ Abandonner</button></div>
+              <p class="bt-adv-badge" id="bt-adv-badge" hidden></p>
+            </div>
+            <div class="bt-side bt-foes">
+              <p class="bt-side-title"><span id="bt-enemy-title">Adversaires</span> <span class="bt-reserve" id="bt-enemy-reserve"></span></p>
               <div class="bt-field" id="bt-enemy-field"></div>
-              <p class="bt-reserve" id="bt-enemy-reserve"></p>
             </div>
             <div class="bt-mid">
-              <div class="bt-sfx" id="bt-sfx" aria-hidden="true"></div>
+              <p class="bt-status" id="bt-status" role="status" aria-live="polite"></p>
               <div class="bt-skill" id="bt-skill" role="group" aria-label="Compétence du personnage" hidden>
                 <p class="bt-skill-title" id="bt-skill-title"></p>
                 <div class="bt-skill-row" id="bt-skill-row"></div>
@@ -362,14 +360,11 @@
               </div>
             </div>
             <div class="sr-only" id="bt-log" role="log" aria-live="polite"></div>
-            <div class="bt-side">
-              <p class="bt-side-title">Ton équipe</p>
+            <div class="bt-side bt-mine">
               <div class="bt-field" id="bt-player-field"></div>
-              <p class="bt-reserve" id="bt-player-reserve"></p>
+              <p class="bt-side-title">Ton équipe <span class="bt-reserve" id="bt-player-reserve"></span></p>
             </div>
-            <div class="btn-row" id="bt-quit-row" style="justify-content:center;">
-              <button class="btn ghost" id="bt-quit" type="button">↩️ Abandonner</button>
-            </div>
+            <div class="bt-sfx" id="bt-sfx" aria-hidden="true"></div>
           </div>
 
           <!-- ----- Fin du combat ----- -->
@@ -387,6 +382,7 @@
                 <button class="btn ghost" id="bt-new-team" type="button">🔄 Non, je change</button>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>

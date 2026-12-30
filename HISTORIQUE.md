@@ -566,3 +566,12 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
 ## 96. Nouvelle image d'accueil et symétrie sur petit écran (29/12/2026)
 - Accueil : image Gemini « face à face » (IMAGES_IA § 16) dans `assets/branding/splash.png`. `tools/banniere.py` n'écrase plus ce fichier.
 - `symVisuel` dépassait de 15 px en 360×640 : consigne complémentaire ramenée à une ligne (l'explication donnée après la réponse garde le détail). `fit_check.js` passe.
+
+## 97. Arène de bataille plein écran (30/12/2026)
+**Demandé par l'utilisateur, d'après la maquette (IMAGES_IA § 10) : visages pour choisir l'équipe, personnages en pied pour le combat.** Règles et moteur inchangés.
+- `src/js/arene.js` + `src/css/arene.css` : `#bt-stage` couvre tout l'écran (terrain et fin de partie), décor de la maquette dessiné par le code (7 décors, aucune image en plus).
+  Entraînement : décor au hasard, lumière selon la difficulté. Aventure : un décor par palier de 10 niveaux, de nuit au combat de palier.
+- Portrait : adversaires en haut, équipe en bas. Écran large ou couché : face à face. Un cercle au sol dit l'état (vert choisi, rouge à viser, or compétence).
+- Le réglage « Affichage des personnages en Bataille : tête / plein pied » est retiré (plus d'effet).
+- Les Évolués de cat01 à cat12, peints sur fond noir, sont montrés dans un halo rond ; les refaire détourés serait mieux (12 images).
+- Test : `arene_check.js` (6 formats d'écran, question, attaque, arrêt du décor).

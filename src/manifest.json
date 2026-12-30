@@ -9,6 +9,7 @@
     "css/evolution.css",
     "css/admiration.css",
     "css/bataille-fx.css",
+    "css/arene.css",
     "css/guide.css",
     "css/chaleur.css",
     "css/paysage.css"
@@ -35,6 +36,7 @@
     "js/boutique.js",
     "js/competences.js",
     "js/admiration.js",
+    "js/arene.js",
     "js/bataille.js",
     "js/lecons.js",
     "js/progression.js",
