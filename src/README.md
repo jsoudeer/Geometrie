@@ -45,7 +45,7 @@ src/
     atelier.js          activités interactives (on touche) : symétrie, fractions, modèle à copier, trouver l'erreur, axes de symétrie
     patron3d.js         Patron → Solide (3D) + questions sur les solides
     orchestrateur.js    moteur du Quizz, niveaux, chrono, séries, configuration des activités
-    images-data.js      images des personnages en base64 (GÉNÉRÉ par tools/embed.py ; e1 / e2 = images d'évolution, voir tools/evo.py)
+    images-data.js      images des personnages en base64 (GÉNÉRÉ par tools/embed.py ; e1 / e2 = images d'évolution, voir tools/nouveaux.py)
                         (chargé EN PREMIER : définit CUSTOM_IMG et SPLASH_IMG, lus par noyau.js)
     equipe.js           L'ÉQUIPE : une ligne par personnage (gardé ou non, ordre, nom, rôle, compétence, rareté ou défi, points, offert). Écrit par tools/equipe.py
     boutique.js         catalogue construit depuis equipe.js, évolutions (spritePts, tryEvolve, applyEvoLook), défis, boutique, mascotte

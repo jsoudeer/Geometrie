@@ -226,7 +226,7 @@
      il suffit de déposer le fichier au bon endroit avec le bon nom (voir
      assets/MANIFEST.md). Si le fichier n'existe pas (ex : aperçu publié
      seul, sans le reste du dépôt), le dessin procédural reste affiché. */
-  // Image dédiée d'un niveau d'évolution (embarquée : CUSTOM_IMG[id].e1 / .e2, voir tools/evo.py) :
+  // Image dédiée d'un niveau d'évolution (embarquée : CUSTOM_IMG[id].e1 / .e2, voir tools/nouveaux.py) :
   // Ultime sans image propre reprend celle d'Évolué. exact = l'image est bien celle de CE niveau
   // (elle remplace alors le cadre, l'aura et les étincelles : seule l'étoile reste).
   function evoArt(sprite, level){
