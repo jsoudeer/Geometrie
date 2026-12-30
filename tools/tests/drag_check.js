@@ -7,6 +7,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await page.evaluate(() => document.getElementById('deformSvg').scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(300);
   const center = () => page.evaluate(() => { const r = document.querySelector('#deformSvg circle.handle').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+  // machine chargée : attendre que la page ne défile plus et que la poignée soit bien sous le point visé
+  await page.waitForFunction(() => { const r = document.querySelector('#deformSvg circle.handle').getBoundingClientRect(), k = r.x + ',' + r.y, same = window.__k === k; window.__k = k; const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return same && !!e && !!e.closest('#deformSvg'); }, null, { polling: 200 });
   const [x0, y0] = await center();
   // on glisse toujours vers le centre de la figure (jamais contre un bord : la poignée y est retenue)
   const sr = await page.evaluate(() => { const r = document.getElementById('deformSvg').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });

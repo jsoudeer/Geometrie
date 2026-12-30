@@ -884,7 +884,7 @@
     renderShop();
     renderBtSetup();
   }
-  /* ---- Mode débogage (Réglages) : « Tout débloquer » et « +50 étoiles », derrière un code saisi à chaque
+  /* ---- Mode débogage (Réglages) : tout débloquer, +50 étoiles, choisir le montant, perdre un personnage, derrière un code saisi à chaque
      session (variable seulement : ni localStorage, ni rechargement). ---- */
   var DEBUG_CODE = '0303', debugActive = false;
   function debugRender(){
@@ -894,6 +894,47 @@
     document.getElementById('debug-error').hidden = true;
     document.getElementById('debug-code').value = '';
     open.setAttribute('aria-expanded', document.getElementById('debug-panel').hidden ? 'false' : 'true');
+    document.getElementById('debug-done').textContent = '';
+    if(debugActive) debugFill();
+  }
+  // Montant actuel et liste des personnages que l'on peut retirer (jamais celui qui est offert au départ).
+  function debugFill(){
+    document.getElementById('debug-stars').value = stars;
+    var sel = document.getElementById('debug-lose'), n = 0;
+    sel.innerHTML = '';
+    [['Team Kawaii', CAT_SPRITES, ownedCats],['Team Brainrot', BRAINROT_SPRITES, ownedBrain]].forEach(function(t){
+      var g = document.createElement('optgroup'); g.label = t[0];
+      t[1].filter(function(s){ return t[2][s.id] && !s.starter; })
+        .sort(function(a, b){ return a.name.localeCompare(b.name, 'fr'); })
+        .forEach(function(s){
+          var o = document.createElement('option'), lv = spriteEvo(s);
+          o.value = s.id; o.textContent = s.name + (lv ? ' (' + EVO_NAMES[lv] + ')' : '');
+          g.appendChild(o); n++;
+        });
+      if(g.children.length) sel.appendChild(g);
+    });
+    if(!n){ var o = document.createElement('option'); o.value = ''; o.textContent = 'Aucun personnage à retirer'; sel.appendChild(o); }
+    sel.disabled = !n;
+    document.getElementById('debug-lose-btn').disabled = !n;
+    debugLoseAsk(false);
+  }
+  function debugLoseAsk(show){
+    document.getElementById('debug-lose-confirm').hidden = !show;
+    document.getElementById('debug-lose-btn').hidden = show;
+  }
+  // Retire un personnage : possession, évolution, place dans l'équipe de bataille ; la mascotte revient au personnage offert.
+  function loseSprite(sprite){
+    var side = spriteSide(sprite), cats = side === 'cats';
+    if(sprite.starter) return false;
+    delete (cats ? ownedCats : ownedBrain)[sprite.id];
+    delete evoMapFor(sprite)[sprite.id];
+    saveOwned(); saveEvo();
+    BT_ROLE_ORDER.forEach(function(r){ btSel[side][r] = btSel[side][r].filter(function(id){ return id !== sprite.id; }); });
+    try{ localStorage.setItem('geo_bt_team_'+side, JSON.stringify(btSel[side])); }catch(e){}
+    if(mascotIds[side] === sprite.id) setMascot((cats ? CAT_SPRITES : BRAINROT_SPRITES).filter(function(s){ return s.starter; })[0]);
+    renderShop();
+    renderBtSetup();
+    return true;
   }
   document.getElementById('debug-open-btn').addEventListener('click', function(){
     var panel = document.getElementById('debug-panel');
@@ -907,11 +948,38 @@
     document.getElementById('debug-code').value = '';
     document.getElementById('debug-error').hidden = false;
   });
-  document.getElementById('unlock-all-btn').addEventListener('click', unlockAllSprites);
+  document.getElementById('unlock-all-btn').addEventListener('click', function(){ unlockAllSprites(); debugFill(); });
   document.getElementById('debug-plus50-btn').addEventListener('click', function(){
     addStar(50);
     playSound('good');
     renderShop();
+    debugFill();
+  });
+  document.getElementById('debug-stars-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = parseInt(document.getElementById('debug-stars').value, 10);
+    if(!(n >= 0 && n <= 99999)) return;
+    addStar(n - stars);
+    debugFill();
+    document.getElementById('debug-done').textContent = '✔ Le joueur a maintenant ' + nb(n, 'étoile') + '.';
+  });
+  document.getElementById('debug-lose').addEventListener('change', function(){ debugLoseAsk(false); });
+  document.getElementById('debug-lose-btn').addEventListener('click', function(){
+    var s = findAnySprite(document.getElementById('debug-lose').value);
+    if(!s) return;
+    document.getElementById('debug-lose-text').textContent = 'Retirer ' + s.name + (spriteEvo(s) ? ' et ses évolutions' : '') + ' ? Les étoiles dépensées ne sont pas rendues.';
+    debugLoseAsk(true);
+    document.getElementById('debug-lose-no').focus();
+  });
+  document.getElementById('debug-lose-no').addEventListener('click', function(){
+    debugLoseAsk(false); document.getElementById('debug-lose-btn').focus();
+  });
+  document.getElementById('debug-lose-yes').addEventListener('click', function(){
+    var s = findAnySprite(document.getElementById('debug-lose').value);
+    if(!s || !loseSprite(s)) return;
+    debugFill();
+    document.getElementById('debug-done').textContent = '✔ ' + s.name + ' a été retiré.';
+    document.getElementById('debug-lose').focus();
   });
   document.getElementById('debug-off-btn').addEventListener('click', function(){
     debugActive = false;

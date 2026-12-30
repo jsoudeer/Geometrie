@@ -64,7 +64,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   await page.screenshot({ path: SHOTS + 'evo_boom.png' });
   await page.waitForFunction(() => /shown/.test(document.getElementById('evo-overlay').className), null, { timeout: 4000 });
   await page.waitForTimeout(1500);
-  const fin = await page.evaluate(() => ({ head: document.querySelector('.eo-head').textContent, stars: document.querySelectorAll('.eo-stars span').length, stat: document.querySelector('.eo-stat').textContent, rings: getComputedStyle(document.querySelector('.eo-ring.r3')).animationName, burst: document.querySelectorAll('.eo-fx.front .fx-burst, .eo-fx.front .fx-rise').length, art: !!document.querySelector('.eo-art.evo-2') }));
+  const fin = await page.evaluate(() => ({ head: document.querySelector('.eo-head').textContent, stars: document.querySelectorAll('.eo-stars span').length, stat: document.querySelector('.eo-stat').textContent, rings: getComputedStyle(document.querySelector('.eo-ring.r3')).animationName, burst: document.querySelectorAll('.eo-fx.front .fx-burst, .eo-fx.front .fx-rise').length, art: !!document.querySelector('.eo-art .sp-full-img') }));
   chk(/Ultime/.test(fin.head) && fin.stars === 2 && /→|\(\+/.test(fin.stat) && fin.art, 'phase finale : « ' + fin.head + ' », ' + fin.stars + ' étoiles, ' + fin.stat);
   chk(fin.rings !== 'none', 'niveau 2 : troisième onde de choc');
   chk(await ev(`window.__tones`) > 30, 'sons joués : ' + await ev(`window.__tones`) + ' notes (charge + explosion + fanfare + étoiles)');

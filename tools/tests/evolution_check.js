@@ -13,7 +13,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(await ev(`(function(){ var s=CAT_SPRITES[1]; evoCats[s.id]=1; var c=evoCost(s); delete evoCats[s.id]; return c===2*s.cost; })()`), '« Ultime » coûte deux fois ce prix');
   chk(await ev(`evoCost(CAT_SPRITES.filter(function(s){return s.rarity==='defi';})[0])`) === 12, 'personnage de défi : 12 ⭐ pour « Évolué »');
   const tot = await ev(`[CAT_SPRITES,BRAINROT_SPRITES].map(function(l){ return l.filter(function(s){return s.rarity!=='defi' && !s.starter;}).reduce(function(a,s){return a+4*s.cost;},0); }).join()`);
-  chk(tot.split(',').every(function(v){ return v >= 900 && v <= 1600; }), 'budget : acheter + 2 évolutions par clan ≈ 1 000 à 1 500 ⭐ (' + tot + ')');
+  const parPerso = await ev(`[CAT_SPRITES,BRAINROT_SPRITES].map(function(l){ return l.filter(function(s){return s.rarity!=='defi' && !s.starter;}).length; }).join()`);
+  chk(tot.split(',').every((v, i) => +v >= 40 * parPerso.split(',')[i] && +v <= 80 * parPerso.split(',')[i]), 'budget : 40 à 80 ⭐ par personnage, évolutions comprises (' + tot + ')');
   const team = await ev(`CAT_SPRITES.filter(function(s){ return s.rarity!=='defi' && !s.starter; }).slice(0,4).reduce(function(a,s){ return a+s.cost; },0)`);
   chk(team >= 40 && team <= 80, 'une équipe de 5 personnages (1 offert) coûte ' + team + ' ⭐');
   const all = await ev(`CAT_SPRITES.filter(function(s){ return s.rarity!=='defi'; }).reduce(function(a,s){ return a+RARITY_META[s.rarity].cost*3; },0)`);
@@ -49,7 +50,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(await ev(`stars`) === 40 && await ev(`spriteEvo(CAT_SPRITES[0])`) === 2, 'niveau 2 : −40 ⭐ (total 60)');
   chk(await ev(`spritePts(CAT_SPRITES[0])`) === ultime, 'niveau 2 : points = ' + ultime);
   chk(await page.evaluate(() => document.querySelector('#shop-grid .sprite-card.owned .sp-evo-btn').disabled), 'niveau maximum : bouton grisé');
-  chk(await page.evaluate(() => !!document.querySelector('#shop-grid .sprite-card.owned.evo-2 .evo-badge') && document.querySelectorAll('#shop-grid .sprite-card.owned.evo-2 .evo-spark').length === 7), 'cadre doré, 2 étoiles, 7 particules niveau 2');
+  chk(await page.evaluate(() => document.querySelector('#shop-grid .sprite-card.owned .evo-badge').textContent === '★★' && !document.querySelector('#shop-grid .sprite-card.owned .evo-spark')), '2 étoiles sur la carte, l\'image Ultime remplace le cadre');
   chk(await ev(`tryEvolve(CAT_SPRITES[0])`) === false && await ev(`stars`) === 40, 'impossible d\'aller au-delà du niveau 2');
   await page.screenshot({ path: SHOTS + 'evo_shop2.png' });
   // pas assez d'étoiles
@@ -80,12 +81,12 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await page.waitForTimeout(300);
   const cardTxt = await page.evaluate(() => [...document.querySelectorAll('#bt-grid-classic .sprite-card')][0].textContent);
   chk(cardTxt.indexOf('❤️ ' + ultime) !== -1, 'carte de choix : points évolués (' + cardTxt.replace(/\s+/g, ' ') + ')');
-  chk(await page.evaluate(() => !!document.querySelector('#bt-grid-classic .sprite-card.evo-2')), 'carte de choix : cadre niveau 2');
+  chk(await page.evaluate(() => (document.querySelector('#bt-grid-classic .evo-badge') || {}).textContent === '★★'), 'carte de choix : 2 étoiles');
   await page.click('#bt-start'); await page.waitForTimeout(300);
   const units = JSON.parse(await ev(`JSON.stringify({ me: bt.pl.field.map(function(u){return [u.sprite.id,u.pts,u.evo];}), foe: bt.en.field.concat(bt.en.reserve).map(function(u){return u.evo;}) })`));
   chk(units.me[0][0] === 'cat01' && units.me[0][1] === ultime && units.me[0][2] === 2, 'unité du joueur : points évolués ' + JSON.stringify(units.me));
   chk(units.foe.every(e => e === 0), 'adversaires : jamais évolués');
-  chk(await page.evaluate(() => !!document.querySelector('#bt-player-field .bcard-art.evo-2') && !document.querySelector('#bt-enemy-field .evo-1, #bt-enemy-field .evo-2')), 'carte de combat : cadre niveau 2 (joueur seulement)');
+  chk(await page.evaluate(() => (document.querySelector('#bt-player-field .evo-badge') || {}).textContent === '★★' && !document.querySelector('#bt-enemy-field .evo-badge')), 'combat : 2 étoiles (joueur seulement)');
   await page.screenshot({ path: SHOTS + 'evo_battle.png', fullPage: true });
   console.log(bad ? 'ÉCHEC' : 'OK');
 });

@@ -575,3 +575,7 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
 - Le réglage « Affichage des personnages en Bataille : tête / plein pied » est retiré (plus d'effet).
 - Les Évolués de cat01 à cat12, peints sur fond noir, ont été refaits détourés le même jour (IMAGES_IA § 17).
 - Test : `arene_check.js` (6 formats d'écran, question, attaque, arrêt du décor).
+
+## 98. Débogage : choisir le montant d'étoiles, perdre un personnage (30/12/2026)
+- Réglages → mode débogage : `#debug-stars-form` fixe le nombre d'étoiles (0 à 99 999) ; `#debug-lose` liste les personnages possédés (sauf les offerts), `loseSprite` retire possession, évolutions, place dans l'équipe enregistrée et mascotte. Étoiles non rendues. Un personnage de défi retiré redevient à gagner. Test : `debug_check.js`.
+- Tests remis à jour : `evolution_check` et `admiration_check` attendaient encore le cadre et les particules d'évolution, remplacés par les images propres à chaque niveau ; `drag_check` attend une page stable avant de glisser. `cours.md` : coût d'un clan complet, environ 2 200 ⭐.
