@@ -61,6 +61,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await page.screenshot({ path: SHOTS + 'b_over.png', fullPage: true });
   console.log('stars:', await page.evaluate(() => document.getElementById('starCount').textContent));
 
+  // l'arène couvre tout l'écran : on la quitte (Nouvelle partie → je change) avant de changer de clan
+  await page.click('#bt-again'); await page.click('#bt-new-team');
   // theme toggle should reset to setup with the other clan
   await page.click('#theme-toggle');
   await page.waitForTimeout(200);

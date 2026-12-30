@@ -173,7 +173,7 @@ renvoyer l'image avec « Change absolutely nothing else » (antenne de Lunapin e
 **Décidé par l'utilisateur : les nouveaux s'ajoutent aux anciens.** cat36 à cat47, dans l'ordre du § 8 ; le dalmatien s'appelle **Pompitou** dans le jeu
 (cat35 s'appelait déjà Pimpon). `tools/nouveaux.py` fabrique les fichiers de `assets/cats/` : visage posé sur le décor de son thème
 (`wip/personnages-2026-12-29/decors/`, dessinés par la maquette, avec les boîtes de cadrage), personnage en pied détouré.
-Reste à faire : la Bataille en arène avec les personnages en pied (§ 10), pas encore dans le jeu.
+La Bataille en arène avec les personnages en pied (§ 10) est dans le jeu depuis le 30/12/2026 (HISTORIQUE § 97).
 
 ## 13. Brainrots : style et premières évolutions (29/12/2026)
 **Style choisi par l'utilisateur : 1, film animé 3D.**

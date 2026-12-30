@@ -1,0 +1,98 @@
+  /* ============ ARÈNE : combat plein écran, personnages en pied sur un décor animé (arene.js) ============
+     Portrait : adversaires en haut, ton équipe en bas (plus grande, plus près). Écran large : face à face, ton équipe à gauche.
+     --u = taille d'un personnage. Le repère au sol (::before) dit l'état : ombre, choisi (vert), à viser (rouge), compétence (or). */
+  .bt-stage{ position:fixed; inset:0; z-index:90; overflow:hidden; background:var(--surface2); color:var(--text); outline:none; }
+  html:has(#bt-stage:not([hidden])){ overflow:hidden; }
+  #bt-decor{ position:absolute; inset:0; width:100%; height:100%; }
+  #bt-arena{ position:absolute; inset:0; display:flex; flex-direction:column; max-width:760px; margin:auto;
+    padding:max(8px,env(safe-area-inset-top,0px)) 6px max(8px,env(safe-area-inset-bottom,0px)); }
+  .bt-top{ display:flex; align-items:center; gap:8px; min-height:44px; }
+  .bt-top .btn-row{ margin:0; }
+  .bt-top .btn{ min-height:44px; padding:6px 12px; font-size:14px; background:var(--surface); }
+  .bt-adv-badge{ flex:1; margin:0; font-family:var(--font-display); font-weight:800; font-size:13px; line-height:1.25; text-align:center;
+    background:var(--surface); border-radius:12px; padding:5px 8px; }
+  .bt-side-title{ width:fit-content; max-width:100%; margin:4px auto; padding:2px 12px; border-radius:12px; background:var(--surface);
+    font-family:var(--font-display); font-weight:800; font-size:13px; line-height:1.4; text-align:center; }
+  .bt-reserve{ white-space:nowrap; font-weight:700; }
+  .bt-field{ display:flex; justify-content:center; align-items:flex-start; }
+  .bt-foes{ --u:min(32vw,17.5dvh,190px); }
+  .bt-mine{ --u:min(37vw,21dvh,230px); }
+  .bt-mid{ flex:1 1 auto; min-height:52px; }
+  .bt-status{ margin:0; max-width:94%; background:var(--surface); border-radius:14px; padding:6px 14px; font-weight:800; font-size:15px; line-height:1.3; text-align:center; box-shadow:0 3px 0 rgba(0,0,0,.18); }
+
+  .bcard{ position:relative; flex:0 1 33.33%; min-width:0; max-width:240px; display:flex; flex-direction:column; align-items:center;
+    padding:0; border:0; background:none; color:var(--text); font-family:var(--font-body); text-align:center; cursor:pointer; border-radius:18px; }
+  .bcard:disabled{ cursor:default; opacity:1; }
+  .bcard:focus-visible{ outline:4px solid var(--accent); outline-offset:2px; }
+  .bt-foes .bcard:nth-child(2):not(:last-child){ margin-top:-6px; }
+  .bt-mine .bcard:nth-child(2):not(:last-child){ margin-top:16px; z-index:2; }
+  .bcard::before{ content:''; position:absolute; left:50%; top:calc(var(--u)*.87); width:calc(var(--u)*.78); height:calc(var(--u)*.2);
+    transform:translateX(-50%); border-radius:50%; background:rgba(20,10,30,.32); }
+  .bcard-art{ position:relative; width:var(--u); height:var(--u); display:flex; align-items:flex-end; justify-content:center; transform-origin:50% 95%; }
+  /* un personnage évolué est plus imposant (ses effets remplissent déjà son image) */
+  .bcard-art > .sp-full-img, .bcard-art > .fullbody-compose, .bcard-art > svg{ width:100%; height:100%; flex:none; object-fit:contain; object-position:50% 100%; transform-origin:50% 95%; animation:arIdle 3.4s ease-in-out infinite; }
+  .bcard-art[data-lv="1"] > .sp-full-img{ width:112%; height:112%; }
+  .bcard-art[data-lv="2"] > .sp-full-img{ width:122%; height:122%; }
+  .bcard:nth-child(2) .sp-full-img{ animation-delay:-1.1s; } .bcard:nth-child(3) .sp-full-img{ animation-delay:-2.2s; }
+  /* anciennes images Évolué peintes sur fond noir : halo rond qui se fond dans le décor */
+  .bcard-art > .sp-full-img.evo-art-img{ width:112%; height:112%; border-radius:50%; object-fit:cover; box-shadow:none; filter:none;
+    -webkit-mask:radial-gradient(closest-side,#000 80%,transparent); mask:radial-gradient(closest-side,#000 80%,transparent); }
+  .bcard-art .evo-badge{ bottom:auto; top:0; left:4px; font-size:14px; }
+  @keyframes arIdle{ 50%{ transform:scale(1.025,.975); } }
+  .bcard-name, .bcard-plate{ position:relative; background:var(--surface); }
+  .bcard-name{ max-width:98%; margin-top:2px; margin-bottom:-4px; padding:2px 9px 4px; border-radius:11px; font-family:var(--font-display); font-weight:800; font-size:12.5px; line-height:1.15; }
+  .bcard-plate{ display:flex; align-items:center; gap:5px; background:var(--surface); border-radius:12px; padding:0 9px; }
+  .bcard-role{ font-size:13px; font-weight:700; } .bcard-role-l{ display:none; }
+  .bcard-pts{ font-family:var(--font-display); font-weight:900; font-size:17px; line-height:1.35; }
+
+  .bcard.selected::before, .bcard.targetable::before, .bcard.skilled::before, .bcard.targeted::before{ background:color-mix(in srgb,var(--r) 45%,transparent); box-shadow:0 0 0 4px var(--r), 0 0 18px 4px var(--r); }
+  .bcard.skilled::before{ --r:#FFC83D; }
+  .bcard.selected::before{ --r:#2FBF71; }
+  .bcard.targetable::before, .bcard.targeted::before{ --r:#FF4D5E; }
+  .bcard.targetable::before{ animation:arAim 1s ease-in-out infinite; }
+  @keyframes arAim{ 50%{ transform:translateX(-50%) scale(1.14); } }
+  .bcard.selected .bcard-art{ transform:translateY(-8px) scale(1.06); }
+  .bcard-art{ transition:transform .18s; }
+  .bcard.targetable:active .bcard-art{ transform:scale(.94); }
+  .bcard.hit .bcard-art{ animation:shakeX .4s; }
+  .bcard.dying{ animation:bDie .65s ease-in forwards; pointer-events:none; }
+  .bcard.arrive .bcard-art{ animation:arDrop .6s cubic-bezier(.3,1.4,.5,1); }
+  @keyframes arDrop{ 0%{ transform:translateY(-60vh); } 60%{ transform:translateY(0) scale(1.08,.88); } 100%{ transform:none; } }
+  .bcard .dmg-float{ font-size:32px; top:18%; text-shadow:0 0 4px var(--surface), 0 0 4px var(--surface), 0 0 4px var(--surface), 0 0 8px var(--surface); }
+  .bcard .skill-tag{ top:-6px; font-size:12px; }
+  /* bonus gagné : on vise, l'équipe s'efface sauf l'attaquant */
+  #bt-arena.bt-aim #bt-enemy-field .bcard.targetable::before{ --r:#FFC83D; }
+  #bt-arena.bt-aim #bt-player-field .bcard:not(.selected){ opacity:.45; }
+
+  .bt-sfx{ z-index:7; }
+  .bt-skill{ position:absolute; left:50%; bottom:0; width:min(100%,460px); translate:-50% 0; z-index:6; background:var(--surface); box-shadow:0 8px 24px rgba(0,0,0,.3); }
+
+  /* fin du combat */
+  #bt-over{ position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); z-index:8; width:min(92%,440px); max-height:88dvh; overflow-y:auto;
+    background:var(--surface); border-radius:22px; padding:16px 16px 18px; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.4); }
+  #bt-over .bt-result{ margin:0 0 12px; font-size:18px; line-height:1.35; }
+  .bt-stage:is(.won,.lost) .bt-status{ visibility:hidden; }
+  .bt-stage.won .bt-mine .bcard-art{ animation:arJump .7s ease-in-out infinite; }
+  .bt-stage.won .bt-mine .bcard:nth-child(2) .bcard-art{ animation-delay:-.25s; }
+  @keyframes arJump{ 50%{ transform:translateY(-18px); } }
+
+  /* écran large ou téléphone couché : face à face */
+  @media (min-aspect-ratio:1/1){
+    #bt-arena{ max-width:1500px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto minmax(0,1fr) auto; column-gap:4vw; padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px)); }
+    .bt-top, .bt-mid{ grid-column:1 / -1; }
+    .bt-mine{ grid-column:1; grid-row:2; } .bt-foes{ grid-column:2; grid-row:2; }
+    .bt-mine, .bt-foes{ --u:min(15vw,44dvh,260px); display:flex; flex-direction:column; justify-content:flex-end; min-width:0; }
+    .bt-mine .bt-side-title{ order:-1; }
+    .bt-side-title{ margin-bottom:auto; }
+    .bt-mine .bcard:nth-child(2):not(:last-child), .bt-foes .bcard:nth-child(2):not(:last-child){ margin-top:clamp(8px,5dvh,46px); }
+    .bcard{ max-width:300px; }
+    .bt-mid{ grid-row:3; min-height:48px; }
+  }
+  @media (min-aspect-ratio:1/1) and (min-height:640px){
+    .bt-mine, .bt-foes{ justify-content:center; } .bt-side-title{ margin-bottom:6dvh; }
+    .bt-skill{ position:fixed; bottom:auto; top:58px; } #bt-over{ top:21%; }
+    .bcard-role-l{ display:inline; } .bcard-name{ font-size:15px; } .bcard-pts{ font-size:20px; } .bt-status{ font-size:18px; } .bt-side-title{ font-size:15px; } }
+  @media (min-width:700px) and (max-aspect-ratio:1/1){ .bcard-role-l{ display:inline; } .bcard-name{ font-size:16px; } .bcard-pts{ font-size:22px; } .bt-status{ font-size:20px; } .bt-side-title{ font-size:16px; } .bt-foes{ --u:min(30vw,21dvh,260px); } .bt-mine{ --u:min(33vw,25dvh,300px); } #bt-arena{ max-width:1000px; } .bcard{ max-width:310px; } }
+  @media (min-aspect-ratio:1/1) and (max-height:520px){ .bt-top{ position:absolute; left:10px; right:10px; top:6px; justify-content:space-between; pointer-events:none; } .bt-top > *{ pointer-events:auto; }
+    .bt-adv-badge{ flex:0 1 auto; } #bt-arena{ grid-template-rows:0 minmax(0,1fr) auto; } .bt-side-title{ margin-top:46px; } }
+  @media (prefers-reduced-motion:reduce){ .bcard-art, .bcard-art > *, .bcard::before, .bt-stage .bcard .bcard-art{ animation:none !important; transition:none; } }

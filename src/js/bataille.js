@@ -363,9 +363,10 @@
     var intro = (bt.mode === 'adv' ? 'Aventure, niveau ' + bt.advLevel : 'Entraînement ' + BT_DIFFS[btDiff].name) + ' : équipe adverse ❤️ ' + enTotal + ' points, la tienne ❤️ ' + myTotal + '.';
     btLog([intro].concat(notes), true);
     btClearSfx();
+    btOpenStage();
     btStartPlayerTurn();
   }
-  var BT_STATUS_PICK = 'À toi ! Touche une de tes cartes pour attaquer.';
+  var BT_STATUS_PICK = 'À toi ! Touche un de tes personnages pour attaquer.';
   // Début de chaque tour du joueur : une compétence se déclenche sur une des cartes qui en ont une (voir l'en-tête).
   function btStartPlayerTurn(){
     bt.turn++;
@@ -377,11 +378,11 @@
         var unit = pick_(skilled);
         bt.proc = btMakeProc(unit);
         spawned = true;
-        btSfx('🎁 ' + unit.skill.name.toUpperCase() + ' !', 'skill', { sub:'Une de tes cartes a une compétence : choisis-la avec elle.', ms:2200 });
+        btSfx('🎁 ' + unit.skill.name.toUpperCase() + ' !', 'skill', { sub:'Un de tes personnages a une compétence : touche-le !', ms:2200 });
         playSound('good');
       }
     }
-    btSetStatus(spawned ? '🎁 ' + bt.proc.unit.skill.name + ' est prête sur ' + bt.proc.unit.sprite.name + ' ! Touche cette carte pour l\'utiliser (ou attaque avec une autre).' : BT_STATUS_PICK);
+    btSetStatus(spawned ? '🎁 ' + bt.proc.unit.skill.name + ' est prête sur ' + bt.proc.unit.sprite.name + ' ! Touche ce personnage pour l\'utiliser (ou attaque avec un autre).' : BT_STATUS_PICK);
     btRender();
   }
   function btSkillLevel(unit){ return SKILL_LEVELS[Math.min(unit.evo, SKILL_LEVELS.length - 1)]; }
@@ -444,7 +445,7 @@
     if(!bt || bt.phase !== 'pick-skill') return;
     if(i < 0){
       bt.skillChoice = -1; bt.phase = 'pick-target';
-      btSetStatus(bt.selected.sprite.name + ' attaque sans compétence : touche la carte adverse à viser.');
+      btSetStatus(bt.selected.sprite.name + ' attaque sans compétence : touche l\'adversaire à viser.');
       btRender(); return;
     }
     var attacker = bt.selected, proc = btProcFor(attacker), res = btSkillResult(attacker, proc, i);
@@ -453,7 +454,7 @@
       bt.armed = res; bt.phase = 'pick-target';
       btSfx('👍 BRAVO !', 'skill', { sub:res.verdict, ms:2600 });
       playSound('good');
-      btSetStatus('🎯 Bravo ! Choisis la carte adverse qui recevra ' + res.dmg + ' dégâts.');
+      btSetStatus('🎯 Bravo ! Choisis l\'adversaire qui recevra ' + res.dmg + ' dégâts.');
     } else {
       bt.armed = null; bt.selected = null; bt.phase = 'pick-attacker';
       btSfx('😕 RATÉ !', 'miss', { sub:res ? res.verdict : '', ms:3200 });
@@ -526,17 +527,19 @@
     card.className = 'bcard' + (isEnemy ? ' enemy' : '');
     card.setAttribute('data-uid', String(unit.uid));
     var art = document.createElement('div'); art.className = 'bcard-art';
-    renderCreatureVisual(art, unit.sprite, fighterDisplayMode, unit.evo);
+    art.setAttribute('data-lv', unit.evo);
+    renderCreatureVisual(art, unit.sprite, 'full', unit.evo);   // visages pour choisir l'équipe, personnages en pied dans l'arène
     card.appendChild(art);
     var tag = document.createElement('div'); tag.className = 'skill-tag'; tag.setAttribute('aria-hidden','true'); tag.textContent = unit.skill ? unit.skill.icon + ' ' + unit.skill.name : ''; tag.hidden = true;
     card.appendChild(tag); card._skillTag = tag;
     var m = BT_ROLE_META[unit.sprite.role];
     var nameEl = document.createElement('div'); nameEl.className = 'bcard-name'; nameEl.textContent = unit.sprite.name;
     card.appendChild(nameEl);
-    var role = document.createElement('div'); role.className = 'bcard-role'; role.textContent = m.icon + ' ' + m.label;
-    card.appendChild(role);
+    var role = document.createElement('div'); role.className = 'bcard-role'; role.innerHTML = '<span>' + m.icon + '</span> <span class="bcard-role-l">' + m.label + '</span>';
+    var plate = document.createElement('div'); plate.className = 'bcard-plate'; plate.appendChild(role);
+    card.appendChild(plate);
     var pts = document.createElement('div'); pts.className = 'bcard-pts';
-    card.appendChild(pts);
+    plate.appendChild(pts);
     card._pts = pts; card._shown = Math.max(0, unit.pts); card._buffed = unit.buffed;
     btSetPtsText(card, card._shown, unit.buffed);
     if(bt.animateArrivals && !BT_REDUCED) card.classList.add('arrive');
@@ -556,11 +559,11 @@
           btSetStatus('🎁 ' + unit.skill.name + ' sur ' + unit.sprite.name + ' : réponds pour gagner des dégâts en plus ! (ou attaque sans.)');
         } else {
           bt.phase = 'pick-target';
-          btSetStatus(unit.sprite.name + ' est prêt : touche la carte adverse à attaquer (ou retouche ta carte pour changer).');
+          btSetStatus(unit.sprite.name + ' est prêt : touche l\'adversaire à attaquer (ou retouche-le pour changer).');
         }
         btRender();
       } else if(bt.armed && bt.selected === unit){
-        btSetStatus('🎯 Ton bonus est prêt : touche une carte adverse !');      // bonus gagné : on ne peut plus changer d'avis
+        btSetStatus('🎯 Ton bonus est prêt : touche un adversaire !');      // bonus gagné : on ne peut plus changer d'avis
       } else if((bt.phase === 'pick-target' || bt.phase === 'pick-skill') && bt.selected === unit){
         bt.selected = null; bt.skillChoice = null; bt.phase = 'pick-attacker';
         btSetStatus(BT_STATUS_PICK);
@@ -597,7 +600,7 @@
   }
   function btSyncCard(card, unit, isEnemy, canPick, isSel, canTarget){
     var m = BT_ROLE_META[unit.sprite.role], shown = Math.max(0, unit.pts);
-    card.setAttribute('aria-label', (isEnemy ? 'Adversaire : ' : 'Ta carte : ') + unit.sprite.name + ', ' + m.label + ', ' + shown + ' points');
+    card.setAttribute('aria-label', (isEnemy ? 'Adversaire : ' : 'Ton personnage : ') + unit.sprite.name + ', ' + m.label + ', ' + shown + ' points');
     card.classList.toggle('selected', isSel);
     card.classList.toggle('targetable', canTarget);
     var hasSkill = !isEnemy && !!btProcFor(unit);
@@ -628,8 +631,8 @@
     bt.animateArrivals = true;
     var arena = document.getElementById('bt-arena'); if(arena) arena.classList.toggle('bt-aim', !!bt.armed && bt.phase === 'pick-target' && !bt.over);
     btRenderSkillPanel();
-    document.getElementById('bt-player-reserve').textContent = 'Réserve : ' + bt.pl.reserve.length + ' carte' + (bt.pl.reserve.length>1 ? 's' : '');
-    document.getElementById('bt-enemy-reserve').textContent = 'Réserve adverse : ' + bt.en.reserve.length + ' carte' + (bt.en.reserve.length>1 ? 's' : '');
+    document.getElementById('bt-player-reserve').textContent = '· en réserve : ' + bt.pl.reserve.length;
+    document.getElementById('bt-enemy-reserve').textContent = '· en réserve : ' + bt.en.reserve.length;
   }
   function btEl(unit){ return document.querySelector('#bt-arena [data-uid="'+unit.uid+'"]'); }
 
@@ -719,9 +722,10 @@
   function btLunge(fromEl, toEl, duration){
     if(BT_REDUCED || !fromEl.animate) return;
     var a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
-    var dx = (b.left + b.width/2 - (a.left + a.width/2)) * 0.6, dy = (b.top + b.height/2 - (a.top + a.height/2)) * 0.6;
+    var dx = (b.left + b.width/2 - (a.left + a.width/2)) * 0.72, dy = (b.top + b.height/2 - (a.top + a.height/2)) * 0.72;
+    var art = fromEl.querySelector('.bcard-art') || fromEl;
     fromEl.style.zIndex = '5';
-    var anim = fromEl.animate([
+    var anim = art.animate([
       { transform:'translate(0,0) scale(1)' },
       { transform:'translate(' + (-dx*0.08) + 'px,' + (-dy*0.08) + 'px) scale(1.04)', offset:0.18 },
       { transform:'translate(' + dx + 'px,' + dy + 'px) scale(1.14)', offset:0.5 },
@@ -736,7 +740,7 @@
     if(me && foe) return false;
     bt.over = true; bt.phase = 'over';
     var text;
-    if(!me && !foe) text = '🤝 Égalité ! Il ne reste plus aucune carte des deux côtés.';
+    if(!me && !foe) text = '🤝 Égalité ! Il ne reste plus personne des deux côtés.';
     else if(me){ text = '🏆 Victoire ! Tu as battu toute l\'équipe adverse. +3 ⭐'; addStar(3); playSound('good'); celebrate('good', document.getElementById('bt-over-text')); }
     else { text = '💥 Défaite… toute ton équipe a été battue. Réessaie, tu peux changer d\'équipe !'; playSound('bad'); }
     if(bt.mode === 'adv'){
@@ -754,6 +758,7 @@
     document.getElementById('bt-over').hidden = false;
     document.getElementById('bt-arena').hidden = false;
     btSetStatus('Combat terminé.');
+    document.getElementById('bt-stage').classList.add(me && !foe ? 'won' : 'lost');
     btRender();
     return true;
   }
@@ -802,6 +807,7 @@
   function btBackToSetup(){
     bt = null;
     btClearSfx();
+    btCloseStage();
     var bp = document.getElementById('bt-skill'); if(bp) bp.hidden = true;
     document.getElementById('bt-arena').hidden = true;
     document.getElementById('bt-over').hidden = true;

@@ -877,17 +877,6 @@
     visualWrap.appendChild(custom);
     renderCreatureVisual(custom, sprite, 'full', mascotLevel(sprite));
   }
-  /* ---- Réglage global "tête / plein pied" pour l'affichage des
-     cartes en Bataille. ---- */
-  var fighterDisplayMode = 'head';
-  (function loadFighterDisplayMode(){
-    try{ if(localStorage.getItem('geo_fighter_display')==='full') fighterDisplayMode='full'; }catch(e){}
-  })();
-  buildLevelRow(document.getElementById('fighter-display-row'), ['Tête','Plein pied'], fighterDisplayMode==='full' ? 1 : 0, function(idx){
-    fighterDisplayMode = idx===1 ? 'full' : 'head';
-    try{ localStorage.setItem('geo_fighter_display', fighterDisplayMode); }catch(e){}
-    if(typeof btRender === 'function') btRender();
-  });
   function unlockAllSprites(){
     CAT_SPRITES.forEach(function(s){ ownedCats[s.id] = true; });
     BRAINROT_SPRITES.forEach(function(s){ ownedBrain[s.id] = true; });

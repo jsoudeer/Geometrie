@@ -70,10 +70,9 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(await ev(`spriteEvo(CAT_SPRITES[0])`) === 2, 'l\'évolution survit au rechargement');
 
   // --- visuel en plein pied et chez les brainrots
-  await ev(`evoBrain.br01=1; ownedBrain.br01=true; fighterDisplayMode='full'; renderShop();`);
+  await ev(`evoBrain.br01=1; ownedBrain.br01=true; renderShop();`);
   await page.waitForTimeout(300);
   await page.screenshot({ path: SHOTS + 'evo_shop_full.png' });
-  await ev(`fighterDisplayMode='head'`);
 
   // --- en bataille : l'évolution compte pour mon équipe, pas pour l'adversaire
   await ev(`BT_SPEED=0.05; evoCats.cat01=2; ['cat02','cat03','cat04','cat05'].forEach(function(id){ ownedCats[id]=true; }); evoBrain.br01=2; ownedBrain.br01=true; btSel.cats={classic:['cat01'],support:[],archer:[]}; renderBtSetup();`);

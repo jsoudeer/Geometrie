@@ -51,33 +51,7 @@
   .bt-rules{ background:var(--surface2); border:1.5px solid var(--border); border-radius:12px; padding:8px 12px; margin-bottom:12px; font-size:13.5px; }
   .bt-rules summary{ cursor:pointer; font-weight:800; }
   .bt-rules ul{ margin:8px 0 2px; padding-left:18px; line-height:1.5; }
-  .bt-status{ font-weight:800; font-size:14px; margin:0 0 8px; min-height:2.4em; }
-  .bt-side-title{ margin:6px 0 6px; font-family:var(--font-display); font-weight:800; font-size:14px; }
-  .bt-field{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; min-height:132px; }
-  .bt-reserve{ margin:6px 0 0; font-size:12.5px; color:var(--text-soft); }
-  .bt-log{ margin:10px 0; padding:8px 10px; background:var(--surface2); border-radius:12px; font-size:13px; line-height:1.4; min-height:3.6em; }
-  .bt-log p{ margin:0 0 2px; }
   .bt-result{ font-family:var(--font-display); font-weight:900; font-size:19px; text-align:center; margin:10px 0; }
-  .bcard{
-    display:flex; flex-direction:column; align-items:center; gap:2px;
-    padding:6px 4px 8px; border:2px solid var(--border); background:var(--surface2);
-    border-radius:14px; cursor:pointer; color:var(--text); font-family:var(--font-body); text-align:center;
-    transition:transform .15s, border-color .15s;
-    position:relative;
-  }
-  .bcard.enemy{ background:var(--surface3); }
-  .bcard:disabled{ cursor:default; opacity:1; }
-  .bcard-art{ width:60px; height:60px; display:flex; align-items:center; justify-content:center; }
-  .bcard-art svg, .bcard-art .sp-custom-img, .bcard-art .sp-full-img, .bcard-art .fullbody-compose{ width:60px; height:60px; object-fit:contain; }
-  .bcard-name{ font-family:var(--font-display); font-weight:800; font-size:12.5px; line-height:1.1; }
-  .bcard-role{ font-size:11.5px; font-weight:700; color:var(--text-soft); }
-  .bcard-pts{ font-family:var(--font-display); font-weight:900; font-size:18px; }
-  .bcard.selected{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent) inset; transform:translateY(-3px); }
-  .bcard.targetable{ border-color:var(--bad); }
-  .bcard.targetable:active{ transform:scale(.96); }
-  .bcard.hit{ animation:shakeX .4s; }
-  .bcard.dying{ animation:bDie .65s ease-in forwards; pointer-events:none; }
-  .bcard.arrive{ animation:bArrive .55s cubic-bezier(.2,1.3,.4,1); }
   .bcard-pts{ display:inline-block; }
   .bcard-pts.tick{ animation:ptsTick .45s ease-out; }
   @keyframes bDie{ 0%{ transform:scale(1); opacity:1; } 40%{ transform:scale(1.08) rotate(-3deg); opacity:1; filter:none; } 100%{ transform:scale(.55) rotate(-10deg); opacity:0; filter:grayscale(1); } }
@@ -90,7 +64,7 @@
   @keyframes dmgFloat{ 0%{ transform:translate(-50%,10px) scale(.6); opacity:0; } 15%{ transform:translate(-50%,0) scale(1.25); opacity:1; } 100%{ transform:translate(-50%,-38px) scale(1); opacity:0; } }
   @keyframes dmgImpact{ 0%{ transform:translate(-50%,0) scale(.3); opacity:0; } 30%{ transform:translate(-50%,0) scale(1.4); opacity:1; } 100%{ transform:translate(-50%,0) scale(1.1); opacity:0; } }
   .bt-auto-row{ justify-content:center; margin:6px 0 10px; }
-  @media (prefers-reduced-motion: reduce){ .bcard.hit, .bcard.arrive, .bcard-pts.tick, .dmg-float{ animation:none; } .bcard.dying{ animation:none; opacity:0; } .dmg-float.impact{ display:none; } .bcard{ transition:none; } }
+  @media (prefers-reduced-motion: reduce){ .bcard.hit, .bcard.arrive, .bcard-pts.tick, .dmg-float{ animation:none; } .bcard.dying{ animation:none; opacity:0; } .dmg-float.impact{ display:none; } }
 
   .duel-wrap{ display:flex; align-items:center; justify-content:center; gap:10px; margin:10px 0 4px; }
   /* Portrait : les deux combattants l'un au-dessus de l'autre. Paysage :
@@ -240,7 +214,6 @@
   /* Aventure : niveau et palier (préparation et terrain) */
   .bt-adv-level, .bt-adv-badge{ font-family:var(--font-display); font-weight:800; font-size:15px; text-align:center; margin:8px 0;
     padding:6px 12px; border-radius:999px; background:var(--surface2); border:1.5px solid var(--accent); }
-  .bt-adv-badge{ font-size:13.5px; margin:0 0 6px; }
   .bt-again-q{ text-align:center; font-weight:800; margin:6px 0 4px; }
   /* personnage sans image en pied : son visage, en grand, coins arrondis */
   .sp-full-img.sp-face-as-full{ border-radius:22%; aspect-ratio:1; object-fit:cover; box-shadow:0 6px 18px rgba(0,0,0,.25); }
