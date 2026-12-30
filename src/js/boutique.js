@@ -244,7 +244,10 @@
     if(emb){
       var im0 = new Image();
       im0.className = 'sp-custom-img' + (ea ? ' evo-art-img' : ''); im0.alt = sprite.name;
-      im0.onload = function(){ svg.style.display = 'none'; container.insertBefore(im0, svg); };
+      // le dessin de secours ne se montre que si l'image ne vient pas ; le conteneur a pu être redessiné entre-temps
+      svg.style.visibility = 'hidden';
+      im0.onload = function(){ if(svg.parentNode !== container) return; svg.style.display = 'none'; container.insertBefore(im0, svg); };
+      im0.onerror = function(){ svg.style.visibility = ''; };
       im0.src = ea ? ea.rec.f : emb.f;
       return;
     }
@@ -342,6 +345,7 @@
   }
   function renderCreatureVisual(container, sprite, mode, level, imgLevel){
     container.innerHTML = '';
+    var tour = container.__tour = (container.__tour || 0) + 1;   // image arrivée après un nouveau dessin du conteneur : ignorée
     if(imgLevel === undefined) imgLevel = level === undefined ? spriteEvo(sprite) : level;
     if(mode !== 'full'){
       renderSpriteVisual(container, sprite, level, imgLevel);
@@ -350,8 +354,10 @@
     var side = spriteSide(sprite);
     applyEvoLook(container, sprite, level);
     tryLoadFullBodyImage(sprite, side, function(img){
+      if(container.__tour !== tour) return;
       container.insertBefore(img, container.firstChild);
     }, function(){
+      if(container.__tour !== tour) return;
       var wrap = document.createElement('div');
       wrap.className = 'fullbody-compose';
       var svg = document.createElementNS(svgNS,'svg');

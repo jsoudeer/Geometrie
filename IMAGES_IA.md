@@ -200,7 +200,7 @@ Ultime de cat01 à cat12 (leur Évolué existait) ; Évolué et Ultime de cat19,
 Images, cadrages et consignes : `wip/evolutions-2026-12-29/` ; `tools/nouveaux.py` n'écrit que les fichiers `_evo1` et `_evo2` manquants, jamais la base.
 Leçons : donner la base (et l'Évolué) en référence et décrire l'animal en toutes lettres ; répéter l'humeur du personnage (Ventilo grognon) sinon il sourit ;
 « cercle magique » fait apparaître des symboles, demander un simple anneau de poussière d'étoiles.
-**Poids** : avec les 118 personnages `index.html` fait 17,5 Mo, au-dessus des 16 Mo d'une page Claude ; avec les 80 gardés il fait 16,2 millions d'octets et passe.
+**Poids** (avant le § 99 de l'HISTORIQUE : les images sont maintenant hors de la page, cette limite ne joue plus) : avec les 118 personnages `index.html` fait 17,5 Mo, au-dessus des 16 Mo d'une page Claude ; avec les 80 gardés il fait 16,2 millions d'octets et passe.
 
 ## 16. Image d'accueil (29/12/2026)
 **Choisi par l'utilisateur, « pour l'instant » : le face à face.** Les trois propositions sont gardées dans `wip/accueil-2026-12-29/` (`face-a-face`, `course`, `portrait`,
