@@ -3,7 +3,7 @@
 
     python3 tools/build.py            écrit index.html
     python3 tools/build.py --check    vérifie que index.html est à jour (sans l'écrire)
-    python3 tools/build.py --page F   écrit dans F (hors du dépôt) la page complète à publier comme artefact Claude
+    python3 tools/build.py --page D   écrit dans le dossier D (hors du dépôt) l'artefact Claude : index.html et 6 paquets d'images
 
 Les fichiers à assembler, et leur ordre, sont dans src/manifest.json.
 
@@ -14,7 +14,7 @@ docs/manifest.webmanifest et docs/sw.js (mode hors ligne). Les polices (docs/fon
 L'ordre compte : le JS tient dans une seule fonction (les fonctions peuvent
 être appelées avant leur définition, pas les variables `var`).
 """
-import hashlib, json, os, sys
+import base64, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -44,13 +44,26 @@ FONTS = [  # (famille, graisse, fichier)
 PRECACHE_ICONS = ['icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png']
 
 
+def images(html):
+    """Images du jeu citées par la page (docs/img, écrites par tools/embed.py) ; l'image d'accueil en premier."""
+    noms = re.findall(r'IMG_BASE\+"([\w.-]+\.webp)"', html)
+    return sorted(noms, key=lambda n: not n.startswith('accueil'))
+
+
+def images_a_cote(html):
+    """Site : le dossier img/ est à côté de la page (index.html du dépôt, lui, lit docs/img/)."""
+    if html.count('var IMG_BASE="docs/img/";') != 1:
+        raise SystemExit('IMG_BASE introuvable dans images-data.js')
+    return html.replace('var IMG_BASE="docs/img/";', 'var IMG_BASE="img/";')
+
+
 def font_files():
     return ['fonts/%s-latin-%d-normal.woff2' % (fam.lower().replace(' ', '-'), w) for fam, w in FONTS]
 
 
 def site(fragment):
     """Les fichiers du site installable : {chemin relatif à docs/: texte}."""
-    lines = fragment.split('\n')
+    lines = images_a_cote(fragment).split('\n')
     # le site embarque ses polices : on retire la feuille Google Fonts (l'artefact, lui, la garde)
     frag = '\n'.join(l for l in lines if 'fonts.googleapis.com' not in l)
     # onglet et appli : la même image (le chat Lavandou) partout, pas l'emoji du fragment
@@ -95,6 +108,7 @@ def site(fragment):
     reg = ('<script>\nif("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){\n'
 
            '  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(function(reg){\n'
+           '    navigator.serviceWorker.ready.then(function(r){ r.active.postMessage("images"); });\n'
            '    document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") reg.update().catch(function(){}); });\n'
            '  }).catch(function(){}); });\n}\n</script>\n')
     page = head + frag.rstrip('\n') + '\n' + reg
@@ -113,54 +127,91 @@ def site(fragment):
             {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
             {'src': 'icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]},
         ensure_ascii=False, indent=2) + '\n'
+    imgs = ['img/' + n for n in images(page)]
     files = ['./', 'index.html', 'manifest.webmanifest'] + PRECACHE_ICONS + font_files()
     version = hashlib.sha1((page + manifest).encode('utf-8')).hexdigest()[:10]
     sw = ('// Généré par tools/build.py : ne pas modifier à la main.\n'
           'var CACHE = "kvb-%s", FILES = %s;\n'
+          # images : une mémoire à part, gardée d'une version à l'autre. Leur nom contient une empreinte du contenu :
+          # une mise à jour ne télécharge que les images nouvelles. Elles arrivent APRÈS le jeu, sans le retarder
+          # (à chaque ouverture, on reprend celles qui manquent) ; ensuite tout marche hors ligne.
+          'var IMAGES = "images-kvb", IMGS = %s, enCours = null;\n'
+          'function chargerImages(){\n'
+          '  return enCours || (enCours = caches.open(IMAGES).then(function(c){\n'
+          '    return c.keys().then(function(ks){\n'
+          '      var la = {}, veut = {};\n'
+          '      IMGS.forEach(function(p){ veut[new URL(p, self.registration.scope).href] = 1; });\n'
+          '      ks.forEach(function(r){ la[r.url] = 1; });\n'
+          '      var file = Object.keys(veut).filter(function(u){ return !la[u]; });\n'
+          '      function suite(){ var u = file.shift(); return u ? c.add(u).catch(function(){}).then(suite) : null; }\n'
+          '      return Promise.all([suite(), suite(), suite(), suite(), suite(), suite()]).then(function(){\n'
+          '        return Promise.all(ks.filter(function(r){ return !veut[r.url]; }).map(function(r){ return c.delete(r); }));\n'
+          '      });\n'
+          '    });\n'
+          '  }).catch(function(){}).then(function(){ enCours = null; }));\n'
+          '}\n'
           'self.addEventListener("install", function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); })); });\n'
           # activation : on efface les anciennes versions ; s'il y en avait (= mise à jour), on recharge les pages ouvertes
           # (une seule fois, côté service worker : ne dépend pas du moment où la page a commencé à écouter)
           'self.addEventListener("activate", function(e){ e.waitUntil(caches.keys().then(function(ks){\n'
-          '  var old = ks.filter(function(k){ return k !== CACHE; });\n'
+          '  var old = ks.filter(function(k){ return k !== CACHE && k !== IMAGES; });\n'
           '  return Promise.all(old.map(function(k){ return caches.delete(k); })).then(function(){ return self.clients.claim(); }).then(function(){\n'
           '    if(!old.length) return;\n'
           '    return self.clients.matchAll({ type:"window" }).then(function(cs){ cs.forEach(function(c){ c.navigate(c.url).catch(function(){}); }); });\n'
           '  });\n'
           '})); });\n'
-          'self.addEventListener("message", function(e){ if(e.data === "skip") self.skipWaiting(); });\n'
+          'self.addEventListener("message", function(e){ if(e.data === "skip") self.skipWaiting(); if(e.data === "images") e.waitUntil(chargerImages()); });\n'
           'self.addEventListener("fetch", function(e){\n'
           '  if(e.request.method !== "GET") return;\n'
           '  e.respondWith(caches.match(e.request, { ignoreSearch:true }).then(function(r){ return r || fetch(e.request); }));\n'
-          '});\n') % (version, json.dumps(files))
+          '});\n') % (version, json.dumps(files), json.dumps(imgs))
     return {'index.html': page, 'manifest.webmanifest': manifest, 'sw.js': sw}
 
 
+def paquet(nom):
+    """Paquet d'une image dans l'artefact : clan et niveau (images-cat-0.js … images-br-2.js)."""
+    m = re.match(r'(cat|br)\d+-([12]?)', nom)
+    return 'images-%s-%s.js' % (m.group(1), m.group(2) or '0') if m else 'images-cat-0.js'
+
+
 def artefact(html):
-    """Page complète pour l'artefact Claude (index.html n'est qu'un fragment, sans doctype ni viewport)."""
+    """L'artefact Claude : {fichier: texte}. Page complète (index.html n'est qu'un fragment, sans doctype ni viewport) et
+    images regroupées en 6 paquets (en publier des centaines une par une serait trop lourd), chargés avant le jeu."""
+    paquets = {}
+    for nom in images(html):
+        with open(os.path.join(DOCS, 'img', nom), 'rb') as f:
+            paquets.setdefault(paquet(nom), []).append('KVB_IMG["%s"]="data:image/webp;base64,%s";\n' % (nom, base64.b64encode(f.read()).decode()))
+    html = re.sub(r'IMG_BASE\+("[\w.-]+\.webp")', r'KVB_IMG[\1]', html)
+    if html.count('\n<script>\n') != 1:
+        raise SystemExit('Script du jeu introuvable')
+    html = html.replace('\n<script>\n', ''.join('\n<script src="%s"></script>' % p for p in sorted(paquets)) + '\n<script>\n')
     head, body = html.split('\n</style>\n\n<div', 1)
     search = ('Jeu de maths pour le CE1 : nombres, calcul, géométrie, mesures, heure et logique, avec une séance de 10 questions par jour. '
               'Les bonnes réponses donnent des étoiles pour débloquer des personnages kawaii ou brainrot et livrer des batailles de cartes.')
-    return ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
+    page = ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             '<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>\n'
             + head.replace('</title>\n', '</title>\n<meta name="claude:search" content="%s">\n' % search, 1)
             + '\n</style>\n</head>\n<body>\n<div' + body.rstrip('\n') + '\n</body>\n</html>\n')
+    return dict({p: 'window.KVB_IMG = window.KVB_IMG || {};\n' + ''.join(L) for p, L in paquets.items()}, **{'index.html': page})
 
 
 def main():
     html, out = build()
     if '--page' in sys.argv:
         dest = sys.argv[sys.argv.index('--page') + 1]
-        with open(dest, 'w', encoding='utf-8', newline='') as f:
-            f.write(artefact(html))
-        print('Page complète écrite : ' + dest)
+        os.makedirs(dest, exist_ok=True)
+        for nom, texte in sorted(artefact(html).items()):
+            with open(os.path.join(dest, nom), 'w', encoding='utf-8', newline='') as f:
+                f.write(texte)
+            print('%s : %d octets, sha256 %s' % (nom, len(texte.encode('utf-8')), hashlib.sha256(texte.encode('utf-8')).hexdigest()))
         return
     wanted = {out: html}
     for name, text in site(html).items():
         wanted[os.path.join(DOCS, name)] = text
-    missing = [f for f in font_files() + PRECACHE_ICONS if not os.path.exists(os.path.join(DOCS, f))]
+    missing = [f for f in font_files() + PRECACHE_ICONS + ['img/' + n for n in images(html)] if not os.path.exists(os.path.join(DOCS, f))]
     if missing:
-        raise SystemExit('Fichiers fixes manquants dans docs/ : ' + ', '.join(missing))
+        raise SystemExit('Fichiers manquants dans docs/ (images : python3 tools/embed.py) : ' + ', '.join(missing))
     if '--check' in sys.argv:
         bad = [os.path.relpath(p, ROOT) for p, t in wanted.items()
                if not os.path.exists(p) or open(p, encoding='utf-8', newline='').read() != t]

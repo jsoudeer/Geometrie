@@ -3,7 +3,7 @@
 > Pour travailler sur le projet (humain ou Claude) : lire d'abord `CLAUDE.md`, puis `src/README.md` et `HISTORIQUE.md`.
 
 Jeu de maths pour le CE1 : 70 activités (nombres, calcul, géométrie, mesures, heure, logique), deux clans de 35 personnages
-à débloquer. Un seul fichier HTML autonome (`index.html`), sans bibliothèque. Rien n'est envoyé : la progression reste sur
+à débloquer. Une page (`index.html`) et ses images (`docs/img/`), sans bibliothèque. Rien n'est envoyé : la progression reste sur
 l'appareil.
 
 - **Séance du jour** : 10 questions choisies (notions suivies, à revoir, nouveauté), +5 ⭐.

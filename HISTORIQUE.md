@@ -579,3 +579,11 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
 ## 98. Débogage : choisir le montant d'étoiles, perdre un personnage (30/12/2026)
 - Réglages → mode débogage : `#debug-stars-form` fixe le nombre d'étoiles (0 à 99 999) ; `#debug-lose` liste les personnages possédés (sauf les offerts), `loseSprite` retire possession, évolutions, place dans l'équipe enregistrée et mascotte. Étoiles non rendues. Un personnage de défi retiré redevient à gagner. Test : `debug_check.js`.
 - Tests remis à jour : `evolution_check` et `admiration_check` attendaient encore le cadre et les particules d'évolution, remplacés par les images propres à chaque niveau ; `drag_check` attend une page stable avant de glisser. `cours.md` : coût d'un clan complet, environ 2 200 ⭐.
+
+## 99. Images sorties de la page (30/12/2026)
+**Demandé par l'utilisateur après une analyse du poids.** `index.html` passe de 16,5 à 1 Mo (0,28 Mo compressé) ; qualité des images inchangée.
+- `tools/embed.py` écrit 481 fichiers WebP dans `docs/img/` (11,6 Mo), nommés avec une empreinte du contenu, et efface ceux qui ne servent plus ; `images-data.js` ne contient que leurs adresses (`IMG_BASE`).
+  La page du dépôt lit `docs/img/`, le site lit `img/` (`images_a_cote`, build.py). L'artefact regroupe les images en 6 paquets (`images-cat-0.js` … `images-br-2.js`, un par clan et niveau), chargés avant le jeu ; test `artefact_check`. La limite de 16 Mo d'une page Claude n'est plus un souci.
+- **Hors ligne** : `sw.js` garde les images dans une mémoire à part (`images-kvb`), conservée d'une version à l'autre. Elles se téléchargent après l'ouverture du jeu, reprennent à l'ouverture suivante si c'est interrompu, et une mise à jour ne prend que les nouvelles.
+- Affichage : le dessin de secours ne paraît que si l'image manque ; une image arrivée après un nouveau dessin du conteneur est ignorée (`__tour`).
+- Tests : `images_check` (nouveau), `pwa_check` (mise en mémoire, reprise, mises à jour, 481 images hors ligne).

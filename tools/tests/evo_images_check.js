@@ -15,8 +15,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 780 } }, asy
   await ev("unlockAllSprites(); evoCats['cat05']=1; evoCats['cat12']=2; delete evoCats['cat03']; saveEvo(); mascotIds.cats='cat05'; mascotLvls.cats=null; saveMascot(); renderMascotDock(); renderTopMascotIcon(); 0");
   await page.click('#stars-btn'); await page.waitForTimeout(500);
   const card = id => page.evaluate(id => { const cs = [...document.querySelectorAll('#shop-grid .sprite-card')]; const c = cs.find(x => x.textContent.includes(id)); const v = c.querySelector('.sp-custom-img'); const wrap = v.parentElement;
-    return { src: v.src.slice(0, 80), evoImg: v.classList.contains('evo-art-img'), fx: wrap.classList.contains('evo-1') || wrap.classList.contains('evo-2'), sparks: wrap.querySelectorAll('.evo-spark').length, badge: (wrap.querySelector('.evo-badge') || {}).textContent || '' }; }, id);
-  const want = await J(`JSON.stringify({ e5: CUSTOM_IMG.cat05.e1.f.slice(0,80), b3: CUSTOM_IMG.cat03.f.slice(0,80), e12: CUSTOM_IMG.cat12.e1.f.slice(0,80) })`);
+    return { src: v.src.split('/').pop(), evoImg: v.classList.contains('evo-art-img'), fx: wrap.classList.contains('evo-1') || wrap.classList.contains('evo-2'), sparks: wrap.querySelectorAll('.evo-spark').length, badge: (wrap.querySelector('.evo-badge') || {}).textContent || '' }; }, id);
+  const want = await J(`JSON.stringify({ e5: CUSTOM_IMG.cat05.e1.f.split('/').pop(), b3: CUSTOM_IMG.cat03.f.split('/').pop(), e12: CUSTOM_IMG.cat12.e1.f.split('/').pop() })`);
   const c5 = await card('Éclairon'), c3 = await card('Pétale'), c12 = await card('Flammèche');
   chk(c5.src === want.e5 && c5.evoImg && !c5.fx && c5.sparks === 0 && c5.badge === '★', 'boutique : Éclairon Évolué = son image, une étoile, sans cadre ni étincelles');
   chk(c3.src === want.b3 && !c3.evoImg && !c3.fx, 'boutique : Pétale de base = image de base');
@@ -25,8 +25,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 780 } }, asy
   await page.click('#battle-btn'); await page.waitForTimeout(400);
   await ev("evoCats['cat01']=1; saveEvo(); 0");
   await page.click('#stars-btn'); await page.waitForTimeout(200); await page.click('#battle-btn'); await page.waitForTimeout(500);
-  const bt = await page.evaluate(() => { const c = [...document.querySelectorAll('#bt-grid-classic .sprite-card')].find(x => x.textContent.includes('Lavandou')); const i = c.querySelector('img'); return { src: i.src.slice(0,80), n: c.querySelectorAll(':scope > img').length }; });
-  chk(bt.src === await ev('CUSTOM_IMG.cat01.e1.f.slice(0,80)') && bt.n === 1, 'bataille : Lavandou devenu Évolué montre sa nouvelle image (une seule)');
+  const bt = await page.evaluate(() => { const c = [...document.querySelectorAll('#bt-grid-classic .sprite-card')].find(x => x.textContent.includes('Lavandou')); const i = c.querySelector('img'); return { src: i.src.split('/').pop(), n: c.querySelectorAll(':scope > img').length }; });
+  chk(bt.src === await ev(`CUSTOM_IMG.cat01.e1.f.split('/').pop()`) && bt.n === 1, 'bataille : Lavandou devenu Évolué montre sa nouvelle image (une seule)');
   await page.click('#stars-btn'); await page.waitForTimeout(300);
   // Admirer : niveaux atteints, passage de l'un à l'autre
   await ev("showAdmire(findAnySprite('cat12')); 0"); await page.waitForTimeout(600);
@@ -34,11 +34,11 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 780 } }, asy
   let a = await adm();
   chk(a.lv.length === 3 && /Ultime\*$/.test(a.lv[2]), 'Admirer : 3 niveaux atteints, Ultime montré d\'abord : ' + a.lv.join(' | '));
   await page.click('.adm-lv >> nth=0'); await page.waitForTimeout(400); a = await adm();
-  const baseU = await ev('CUSTOM_IMG.cat12.u.slice(0,80)');
-  chk(a.src.slice(0, 80) === baseU && /De base\*$/.test(a.lv[0]), 'Admirer : « De base » montre l\'image de base');
+  const baseU = await ev(`CUSTOM_IMG.cat12.u.split('/').pop()`);
+  chk(a.src.split('/').pop() === baseU && /De base\*$/.test(a.lv[0]), 'Admirer : « De base » montre l\'image de base');
   chk(/Choisir comme mascotte/.test(a.mb), 'Admirer : bouton « Choisir comme mascotte »');
   await page.click('.adm-mascot'); await page.waitForTimeout(300); a = await adm();
-  const m = await J(`JSON.stringify({ id: mascotIds.cats, lv: mascotLvls.cats, store: localStorage.getItem('geo_mascot_lv_cats'), dock: (document.querySelector('#mascot-visual img') || {}).src ? document.querySelector('#mascot-visual img').src.slice(0,80) : '' })`);
+  const m = await J(`JSON.stringify({ id: mascotIds.cats, lv: mascotLvls.cats, store: localStorage.getItem('geo_mascot_lv_cats'), dock: (document.querySelector('#mascot-visual img') || {}).src ? document.querySelector('#mascot-visual img').src.split('/').pop() : '' })`);
   chk(m.id === 'cat12' && m.lv === 0 && m.store === '0' && /Ma mascotte/.test(a.mb), 'mascotte : Flammèche au niveau de base, retenu');
   chk(m.dock === baseU, 'la mascotte (en bas) montre l\'image de base choisie');
   // niveau le plus haut : la mascotte suit les évolutions (rien de figé)

@@ -39,9 +39,8 @@ moins pertinent.
 
 - [ ] **RGESN** (Référentiel général d'écoconception de services numériques) : le pendant du
   RGAA pour la sobriété (poids, énergie, vieux appareils).
-  - Premier levier : `index.html` pèse 1,25 Mo, surtout à cause des images de personnages
-    intégrées en base64 (`src/js/images-data.js`). Pistes : images plus légères (WebP,
-    tailles adaptées), chargement seulement quand on en a besoin (Boutique, Bataille).
+  - Fait (30/12/2026) : images sorties de la page (`docs/img`), 1 Mo au lieu de 16,5 (HISTORIQUE § 99).
+    Reste possible : images de base en qualité 60 (environ −0,9 Mo), en pied à 340 px (environ −1,7 Mo de plus).
   - Polices : les embarquer (voir § 3) évite aussi un appel réseau.
   - Vérifier que l'appli reste fluide sur une vieille tablette (animation du pliage des patrons).
 - [ ] **Opquast** : recueil français d'environ 240 bonnes pratiques de qualité web, très
@@ -147,3 +146,8 @@ Voir `AUDIT_ACTIVITES.md` (§9 modèle et paquets modulaires, §10 feuille de ro
 ## Tracer (cahier CE1 : M11 « Tracer un segment qui relie deux points », M30 « Tracer la règle graduée »)
 Seules notions du sommaire encore absentes (§89) : il faut une activité où l'enfant **trace au doigt** (relier deux points avec une règle virtuelle, placer les graduations d'une règle). Écran propre (`registerFamily`) à concevoir.
 
+## Synchroniser la sauvegarde par GitHub (demandé le 30/12/2026, à décider)
+- Faisable sans serveur : API GitHub, **dépôt privé à part** (jamais celui du jeu, public), un fichier par joueur, clé limitée à ce seul
+  dépôt (lecture et écriture du contenu), saisie une fois par appareil dans un réglage réservé à l'adulte. Base : `saveParse` / `saveApply` (`sauvegarde.js`).
+- Envoi après une séance, lecture au lancement, reprise au retour du réseau. Point délicat : deux appareils joués hors ligne (fusion ou choix).
+- La clé reste sur l'appareil : ne jamais l'inclure dans la sauvegarde. Impossible dans la version Claude (connexions bloquées).

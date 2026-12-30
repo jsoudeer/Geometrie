@@ -131,9 +131,8 @@ leur carte dans la Boutique explique comment les obtenir.
 
 21 personnages ont une vraie illustration (visage `<id>.png` 256 px + plein pied
 détouré `<id>_full.png`) : cat01–12, br01–07, br21, br22 (cat06–12 et br06–07 préparés par `tools/proc3.py`). Les originaux sont dans
-`wip/`. Les images sont aussi embarquées en base64 dans `index.html` (bloc
-`IMG_DATA_START … IMG_DATA_END`) pour que l'aperçu publié (fichier unique) les
-affiche. Les autres personnages gardent leur dessin procédural en attendant.
+`wip/`. Les images du jeu en sont tirées par `tools/embed.py`
+(WebP réduits, dans `docs/img/`). Les autres personnages gardent leur dessin procédural en attendant.
 
 ## Bannière
 
