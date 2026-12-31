@@ -58,7 +58,7 @@
     var fb = fam.querySelector('.feedback.show.tappable');
     if(fb) return [].map.call(fb.children, function(d){ return voixTexte(d.textContent); }).filter(function(t){ return t && !/^Touche ici/.test(t); }).join('. ');
     var parts = [fam.querySelector('.coach-bubble')].concat([].slice.call(fam.querySelectorAll('.coach-row ~ p.muted')).slice(0, 1))
-      .filter(function(e){ return e && !e.hidden; }).map(function(e){ return voixTexte(e.textContent); });
+      .filter(function(e){ return e && !e.hidden; }).map(function(e){ return voixTexte(e.getAttribute('data-voix') || e.textContent); }).filter(Boolean);
     var ch = [].filter.call(fam.querySelectorAll('.choice-btn'), function(b){ return !b.classList.contains('visual') && b.textContent.trim(); }).map(function(b){ return voixTexte(b.textContent); });
     if(ch.length > 1) parts.push('Réponses : ' + ch.slice(0, -1).join(', ') + ', ou ' + ch[ch.length - 1] + '.');
     return parts.join(' ');

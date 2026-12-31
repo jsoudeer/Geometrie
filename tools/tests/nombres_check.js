@@ -9,14 +9,13 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     function okOf(q){ return q.choices.filter(function(c){return c.ok;}); }
     function uniq(q){ return new Set(q.choices.map(function(c){return c.label;})).size === q.choices.length && q.choices.length >= 2 && okOf(q).length === 1; }
     var svg = document.getElementById('m4Svg'), R = { reg:['numeration','ordre','plusMoins','encadrer','lettres','suiteNombres','monnaie'].every(function(i){ return !!TEMPLATE_FICHES[i]; }) };
-    function drawn(q){ q.draw(); return svg.textContent; }
     // --- numération ---
     var N = { bad:0, kinds:[{},{},{}], max:[0,0,0], dist:0 };
     for(var lv=0; lv<3; lv++) for(var i=0;i<500;i++){
       var q = def('numeration').generate(lv), want = null, kind, m, n;
       if((m = /Dans (\d+), quel est le chiffre des (\S+)/.exec(q.question))){ n = +m[1]; kind = m[2]; want = kind==='dizaines' ? Math.floor(n/10)%10 : kind==='unités' ? n%10 : Math.floor(n/100); }
       else if((m = /Combien y a-t-il de dizaines dans (\d+)/.exec(q.question))){ n = +m[1]; kind = 'nbDiz'; want = n/10; }
-      else { var t = drawn(q), parts = t.replace(' = ?','').split(' + ').map(Number); kind = 'compose'; want = parts.reduce(function(a,b){return a+b;},0); n = want; }
+      else { var parts = /Combien font (.+) \?$/.exec(q.question)[1].split(' + ').map(Number); kind = 'compose'; want = parts.reduce(function(a,b){return a+b;},0); n = want; }
       N.kinds[lv][kind] = 1; N.max[lv] = Math.max(N.max[lv], n);
       if(okOf(q).length !== 1 || +okOf(q)[0].label !== want) N.bad++; if(!uniq(q)) N.dist++;
     }
@@ -38,7 +37,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     // --- ± 10 / 100 ---
     var P = { bad:0, steps:[{},{},{}], neg:0, dist:0, lv1:{10:0,100:0}, sign:{} };
     for(lv=0; lv<3; lv++) for(i=0;i<600;i++){
-      q = def('plusMoins').generate(lv); m = /de (\d+) ([+-]) (\d+) \?/.exec(q.question);
+      q = def('plusMoins').generate(lv); m = /font (\d+) ([+-]) (\d+) \?/.exec(q.question);
       var a = +m[1], b = +m[3], res = m[2]==='+' ? a+b : a-b;
       P.steps[lv][b] = 1; P.sign[m[2]] = 1; if(lv===1) P.lv1[b]++;
       if(res<0 || res>1000) P.neg++; if(okOf(q).length !== 1 || +okOf(q)[0].label !== res) P.bad++; if(!uniq(q)) P.dist++;
@@ -64,13 +63,13 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     var L = { bad:0, kinds:[{},{},{}], range:[[1e9,0],[1e9,0],[1e9,0]], dist:0 };
     for(lv=0; lv<3; lv++) for(i=0;i<500;i++){
       q = def('lettres').generate(lv);
-      if(/écrit en chiffres/.test(q.question)){
+      if(/en chiffres \?$/.test(q.question)){
         m = /^(.+) s'écrit (\d+)\.$/.exec(q.explain); n = +m[2]; L.kinds[lv].mots = 1;
         if(m[1] !== nombreEnLettres(n) || +okOf(q)[0].label !== n) L.bad++;
-        var shown = drawn(q).replace(/\s+/g,''); if(shown !== nombreEnLettres(n).replace(/\s+/g,'')) L.bad++;
+        if(/« (.+) »/.exec(q.question)[1] !== nombreEnLettres(n)) L.bad++;
       } else {
         m = /^(\d+) s'écrit « (.+) ».$/.exec(q.explain); n = +m[1]; L.kinds[lv].chiffres = 1;
-        if(okOf(q)[0].label !== nombreEnLettres(n) || m[2] !== nombreEnLettres(n) || drawn(q) !== String(n)) L.bad++;
+        if(okOf(q)[0].label !== nombreEnLettres(n) || m[2] !== nombreEnLettres(n) || q.question.indexOf(' ' + n + ' ') === -1) L.bad++;
       }
       L.range[lv] = [Math.min(L.range[lv][0], n), Math.max(L.range[lv][1], n)]; if(lv===2 && n%100===0) L.bad++; if(!uniq(q)) L.dist++;
     }

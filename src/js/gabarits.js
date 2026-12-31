@@ -2,14 +2,18 @@
      Une activité arithmétique = une FICHE de données (voir fiches-calcul.js) lue par ce moteur :
      quoi tirer (variables), quelles contraintes (where), la bonne réponse, les fausses réponses,
      les textes, le dessin. Le jeu, les tests et (plus tard) l'éditeur lisent la même fiche.
-     Les scènes (equation, blocks, scatter, grid, emoji, numberline, fraction, clock, cells, money, words) sont dans SCENES ci-dessous. Les expressions (« a+b<=99 », « carry(a,b) ») sont évaluées par NOTRE évaluateur ci-dessous :
+     COHÉRENCE DE L'ÉCRAN (coherence_check.js) : chaque information une seule fois. Pas de `scene` si le dessin ne ferait que
+     recopier la question (l'énoncé s'affiche alors en grand) ; `sub` seulement s'il apprend quelque chose (définition,
+     unité, légende), jamais « observe bien », jamais la réponse ; `titre` = question affichée quand la figure porte déjà les nombres
+     (`question`, complète, reste lue à voix haute).
+     Les scènes (blocks, scatter, grid, objets, numberline, fraction, clock, cells, money, posee, frise, voisins, sauts) sont dans SCENES ci-dessous. Les expressions (« a+b<=99 », « carry(a,b) ») sont évaluées par NOTRE évaluateur ci-dessous :
      jamais eval ni code saisi, donc une fiche venue d'un fichier ne peut rien exécuter.
 
      Fiche :
        { id, domain, label, longLabel, defaultLevels, tag?,
          levels:[ {paramètres du niveau 0}, {…1}, {…2} ],      // nombres, textes ou listes : ils entrent dans l'environnement
-         forms:[ { w?, levels?, vars:{x:spec,…}, where?:[expr,…], answer:expr, question, sub, explain,
-                   eq:'texte dessiné' | scene:{type:'blocks', hu:'hu', …},
+         forms:[ { w?, levels?, vars:{x:spec,…}, where?:[expr,…], answer:expr, question, sub?, titre?, explain,
+                   scene?:{type:'blocks', hu:'hu', …} | icon?:expr (petit dessin au-dessus d'un énoncé sans figure),
                    extras?:[expr,…]  |  options?:['<','=','>'] (réponses non numériques : `answer` vaut alors l'une d'elles)
                    |  wrong:expr (réponses de texte : liste des fausses réponses, ex. others(JOURS, bonne, 3) ; `answer` est la bonne)
                    |  figures:{scene, items:expr, label?} (« quelle figure ? » : items = liste de listes de paramètres de la scène, la 1re est la bonne)
@@ -180,11 +184,76 @@
   // ---- SCÈNES : ce qui est dessiné. make(args) tire tout ce qui est aléatoire (une seule fois, à la génération) ;
   // draw(svg, données) dessine, sans rien tirer : redessiner = même image. exprs = paramètres lus comme
   // expressions, texts = paramètres lus comme textes à {trous}.
+  // jusqu'à 4 pièces ou billets, sans qu'ils se touchent
+  function placesMonnaie(n){ return n === 1 ? [[100,100]] : n === 2 ? [[60,100],[140,100]] : n === 3 ? [[60,74],[140,74],[100,128]] : [[60,74],[140,74],[60,128],[140,128]]; }
   function clampInt(v, lo, hi){ v = Math.floor(+v); return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); }
+  // un texte d'une scène ; « ? » (ce qu'on cherche) toujours de la même couleur
+  function etiquette(svg, x, y, size, txt){
+    var t = svgText(x, y, size, txt); if(/^\?/.test(String(txt))) t.setAttribute('fill', '#B3261E'); svg.appendChild(t); return t;
+  }
   var SCENES = {
-    equation: { exprs:[], texts:['text'],
+    // opération posée en colonnes : c d u au-dessus, une case vide par chiffre du résultat
+    posee: { exprs:['a','b','op'], texts:[],
+      make:function(a){ return { a:clampInt(a.a, 0, 9999), b:clampInt(a.b, 0, 9999), op:a.op === '-' ? '−' : '+' }; },
+      draw:function(svg, d){
+        var A = String(d.a), B = String(d.b), n = Math.max(A.length, B.length), w = 34, x1 = 100 + n*w/2, i;
+        function chiffres(txt, y){ for(var j=0;j<txt.length;j++) svg.appendChild(svgText(x1 - w*(txt.length - j) + w/2, y, 34, txt.charAt(j))); }
+        for(i=0;i<n;i++){
+          var t = svgText(x1 - w*i - w/2, 34, 13, ['u','d','c','m'][i]); t.setAttribute('fill', 'var(--text-soft)'); svg.appendChild(t);
+          svg.appendChild(el('rect',{x:x1 - w*(i+1) + 3, y:132, width:w-6, height:36, rx:6, fill:'var(--surface)', stroke:'var(--accent)', 'stroke-width':2, 'stroke-dasharray':'5,4'}));
+        }
+        chiffres(A, 72); chiffres(B, 114);
+        svg.appendChild(svgText(x1 - w*n - 18, 114, 34, d.op));
+        svg.appendChild(el('line',{x1:x1 - w*n - 30, y1:124, x2:x1 + 4, y2:124, stroke:'var(--text)', 'stroke-width':3, 'stroke-linecap':'round'}));
+      } },
+    // n objets rangés en lignes : on peut les entourer du regard pour partager ou faire des paquets
+    objets: { exprs:['n','icon'], texts:[],
+      make:function(a){ return { n:clampInt(a.n, 1, 60), icon:String(a.icon) }; },
+      draw:function(svg, d){
+        var per = d.n <= 8 ? 4 : d.n <= 24 ? 6 : 8, s = 24, rows = Math.ceil(d.n/per), x0 = 100 - per*s/2, y0 = 100 - rows*s/2;
+        for(var i=0;i<d.n;i++) svg.appendChild(svgText(x0 + (i%per)*s + s/2, y0 + Math.floor(i/per)*s + s*0.8, 19, d.icon));
+      } },
+    // le temps qui passe : un début, une fin, la durée sur l'arc ; « ? » = ce qu'on cherche
+    frise: { exprs:[], texts:['de','a','duree'],
       make:function(a){ return a; },
-      draw:function(svg, d){ svg.appendChild(svgText(100,112,d.text.length>11 ? 24 : 34,d.text)); } },
+      draw:function(svg, d){
+        var x1 = 34, x2 = 166, y = 120;
+        svg.appendChild(el('line',{x1:8,y1:y,x2:190,y2:y,stroke:'var(--text)','stroke-width':3,'stroke-linecap':'round'}));
+        svg.appendChild(el('path',{d:'M184,'+(y-6)+' L192,'+y+' L184,'+(y+6),fill:'none',stroke:'var(--text)','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+        svg.appendChild(el('path',{d:'M'+x1+','+(y-8)+' Q100,'+(y-66)+' '+x2+','+(y-8),fill:'none',stroke:'var(--accent)','stroke-width':3.5,'stroke-dasharray':'7,5','stroke-linecap':'round'}));
+        svg.appendChild(el('path',{d:'M'+(x2-11)+','+(y-15)+' L'+x2+','+(y-7)+' L'+(x2+1)+','+(y-20),fill:'none',stroke:'var(--accent)','stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'}));
+        [x1, x2].forEach(function(x){ svg.appendChild(el('line',{x1:x,y1:y-8,x2:x,y2:y+8,stroke:'var(--text)','stroke-width':3.5,'stroke-linecap':'round'})); });
+        etiquette(svg, x1, y+28, 17, d.de); etiquette(svg, x2, y+28, 17, d.a); etiquette(svg, 100, y-46, 17, d.duree);
+      } },
+    // trois cases qui se suivent (jours, mois) : celle qu'on connaît au milieu, « ? » avant ou après
+    voisins: { exprs:['apres'], texts:['nom'],
+      make:function(a){ return { nom:a.nom, apres:!!a.apres }; },
+      draw:function(svg, d){
+        [[d.apres ? '' : '?', 'avant'], [d.nom, ''], [d.apres ? '?' : '', 'après']].forEach(function(c, i){
+          var mid = i === 1, w = mid ? 74 : 50, x = [8, 63, 142][i];
+          svg.appendChild(el('rect',{x:x,y:80,width:w,height:36,rx:8,fill:mid ? 'var(--accent2)' : 'var(--surface)','fill-opacity':mid ? .55 : 1,stroke:c[0] === '?' ? 'var(--accent)' : 'var(--text)','stroke-width':c[0] === '?' ? 2.5 : 1.8,'stroke-dasharray':c[0] ? '' : '4,4','stroke-opacity':c[0] ? 1 : .35}));
+          etiquette(svg, x+w/2, c[0] === '?' ? 106 : 103, c[0] === '?' ? 22 : 13, c[0]);
+          if(c[1] && c[0] === '?'){ var t = svgText(x+w/2, 131, 11, c[1]); t.setAttribute('fill', 'var(--text-soft)'); svg.appendChild(t); }
+          if(i) svg.appendChild(el('path',{d:'M'+(x-5)+',98 L'+(x-1)+',98',stroke:'var(--text)','stroke-width':2}));
+        });
+      } },
+    // « dans 4 jours / il y a 3 jours » : une case par jour, un saut par jour qui passe
+    sauts: { exprs:['n','avance'], texts:['nom'],
+      make:function(a){ return { n:clampInt(a.n, 1, 7), avance:!!a.avance, nom:a.nom }; },
+      draw:function(svg, d){
+        var w = Math.min(30, 184/(d.n+1)), x0 = 100 - w*(d.n+1)/2, y = 96, i;
+        for(i=0;i<=d.n;i++){
+          var debut = d.avance ? i === 0 : i === d.n, but = d.avance ? i === d.n : i === 0, x = x0 + i*w;
+          svg.appendChild(el('rect',{x:x+1.5,y:y,width:w-3,height:28,rx:5,fill:debut ? 'var(--accent2)' : 'var(--surface)',stroke:but ? 'var(--accent)' : 'var(--text)','stroke-width':but ? 2.5 : 1.5}));
+          if(but) etiquette(svg, x+w/2, y+21, 18, '?');
+          if(debut) etiquette(svg, Math.max(34, Math.min(166, x+w/2)), y+46, 14, d.nom);
+          if(i < d.n){
+            var a = d.avance ? x + w/2 : x + w*1.5, b = d.avance ? x + w*1.5 : x + w/2;
+            svg.appendChild(el('path',{d:'M'+a+','+(y-3)+' Q'+(a+b)/2+','+(y-26)+' '+b+','+(y-4),fill:'none',stroke:'var(--accent)','stroke-width':2}));
+            svg.appendChild(el('circle',{cx:b,cy:y-4,r:2.4,fill:'var(--accent)'}));
+          }
+        }
+      } },
     // plaques (100), barres (10), cubes (1) : « quel nombre est représenté ? »
     blocks: { exprs:['hu','te','un'], texts:[],
       make:function(a){ return { hu:clampInt(a.hu, 0, 20), te:clampInt(a.te, 0, 12), un:clampInt(a.un, 0, 30) }; },
@@ -272,30 +341,16 @@
     money: { exprs:['items'], texts:[],
       make:function(a){ return { items:(a.items || []).slice(0, 4).map(function(v){ return clampInt(v, 1, 500); }) }; },
       draw:function(svg, d){
-        var pos = [[55,100],[100,65],[145,100],[100,140]];
+        var pos = placesMonnaie(d.items.length);
         d.items.forEach(function(v, i){
           var cx = pos[i][0], cy = pos[i][1];
           if(v < 5) svg.appendChild(el('circle',{cx:cx,cy:cy,r:26, fill:'var(--accent3)', stroke:'var(--text)','stroke-width':2.5}));
           else svg.appendChild(el('rect',{x:cx-34,y:cy-20,width:68,height:40,rx:4, fill:'var(--accent2)', stroke:'var(--text)','stroke-width':2.5}));
           svg.appendChild(svgText(cx,cy+6,16,v+'€'));
         });
-      } },
-    // un texte en gros, coupé en lignes (après un espace ou un tiret) : un nombre écrit en lettres
-    words: { exprs:[], texts:['text'],
-      make:function(a){ return { text:String(a.text).slice(0, 120) }; },
-      draw:function(svg, d){
-        var words = d.text.split(/(?<=\s|-)/), lines = [''], i;
-        for(i=0;i<words.length;i++){ if((lines[lines.length-1] + words[i]).length > 14 && lines[lines.length-1]) lines.push(''); lines[lines.length-1] += words[i]; }
-        lines.forEach(function(t, k){ svg.appendChild(svgText(100, 100 - (lines.length-1)*14 + k*30, 24, t.trim())); });
-      } },
-    // un gros emoji et une ligne de légende
-    emoji: { exprs:['icon'], texts:['caption'],
-      make:function(a){ return a; },
-      draw:function(svg, d){ svg.appendChild(svgText(100,95,64,d.icon)); svg.appendChild(svgText(100,150,26,d.caption)); } }
+      } }
   };
 
-  // La scène d'une forme : `scene:{type:…}` ou, en raccourci, `eq:'texte'` (une équation écrite).
-  function formScene(form){ return form.scene || { type:'equation', text:form.eq }; }
   var TEMPLATE_FICHES = {};
   var TEMPLATE_FNS = {};   // fonctions nommées utilisables dans les fiches (carry, explainAdd…), déclarées par fiches-calcul.js
 
@@ -314,7 +369,9 @@
       try {
         for(var name in vars){ var need = {}; specIdents(vars[name], need); for(var n in need) if(!known[n] && !own(EXPR_FNS, n) && n.charAt(0) !== '(') bad('forme ' + fi + ' : « ' + n + ' » inconnu dans la variable ' + name); known[name] = 1; (specFields(vars[name]) || []).forEach(function(fk){ known[name + '.' + fk] = 1; }); }
         var all = [].concat(form.where || [], form.answer, form.extras || [], form.w === undefined ? [] : [form.w]).map(compileExpr)
-          .concat(['question','sub','explain'].map(function(k){ if(typeof form[k] !== 'string') bad('forme ' + fi + ' : « ' + k + ' » manquant'); return compileText(form[k]); }));
+          .concat(['question','explain'].map(function(k){ if(typeof form[k] !== 'string') bad('forme ' + fi + ' : « ' + k + ' » manquant'); return compileText(form[k]); }))
+          .concat(['sub','titre'].filter(function(k){ return form[k]; }).map(function(k){ return compileText(form[k]); })).concat(form.icon ? [compileExpr(form.icon)] : []);
+        if(form.eq !== undefined) bad('forme ' + fi + ' : « eq » n\'existe plus (un dessin ne recopie pas la question)');
         if(form.wrong !== undefined) all.push(compileExpr(form.wrong));
         if(form.figures){
           var fg = form.figures, fdef = own(SCENES, fg.scene) ? SCENES[fg.scene] : null;
@@ -322,7 +379,7 @@
           if(typeof fg.items !== 'string') bad('forme ' + fi + ' : « figures.items » manquant');
           all.push(compileExpr(fg.items));
         }
-        var sc = formScene(form), def = own(SCENES, sc.type) ? SCENES[sc.type] : null;
+        var sc = form.scene, def = !sc ? { exprs:[], texts:[] } : own(SCENES, sc.type) ? SCENES[sc.type] : null;
         if(!def) bad('forme ' + fi + ' : scène inconnue « ' + sc.type + ' »');
         def.exprs.forEach(function(k){ if(sc[k] === undefined) bad('forme ' + fi + ' : scène « ' + sc.type + ' » : « ' + k + ' » manquant'); all.push(compileExpr(sc[k])); });
         def.texts.forEach(function(k){ if(typeof sc[k] !== 'string') bad('forme ' + fi + ' : scène « ' + sc.type + ' » : « ' + k + ' » manquant'); all.push(compileText(sc[k])); });
@@ -367,7 +424,7 @@
     } while(tries < 200 && (form.where || []).some(function(c){ return !evalExpr(c, env); }));
     var correct = evalExpr(form.answer, env);
     var extras = (form.extras || []).map(function(x){ return evalExpr(x, env); });
-    var sc = formScene(form), sdef = SCENES[sc.type], sargs = {};
+    var sc = form.scene, sdef = sc ? SCENES[sc.type] : { exprs:[], texts:[], make:function(){ return null; }, draw:function(){} }, sargs = {};
     sdef.exprs.forEach(function(k){ sargs[k] = evalExpr(sc[k], env); });
     sdef.texts.forEach(function(k){ sargs[k] = compileText(sc[k])(env); });
     var sdata = sdef.make(sargs), choices, cols3 = false;
@@ -390,7 +447,10 @@
     return {
       tag: f.tag || 'Calcul',
       question: compileText(form.question)(env),
-      sub: compileText(form.sub)(env),
+      titre: form.titre ? compileText(form.titre)(env) : null,
+      sub: compileText(form.sub || '')(env),
+      visuel: !!sc,                                                   // une figure ? sinon l'énoncé prend la place
+      icon: form.icon ? String(evalExpr(form.icon, env)) : '',
       explain: compileText(form.explain)(env),
       draw: function(){
         var svg = document.getElementById(svgId || 'm4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML = "";

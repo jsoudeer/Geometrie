@@ -123,7 +123,7 @@ Les types sont rangés dans les **mêmes 9 thèmes** que les autres activités (
 
 Les questions « (visuel) » proposent des **réponses dessinées** (petits schémas à toucher) au lieu de mots.
 
-Question à choix multiples, avec illustration. Le tableau montre les niveaux où chaque type apparaît.
+Question à choix multiples. **Chaque information n'est écrite qu'une fois** : un calcul ou un problème s'affiche en grand ; quand il y a un dessin à lire, c'est lui qui prend la place ; la petite ligne sous la question n'apparaît que si elle rappelle une règle utile (« 1 h = 60 min »). Le tableau montre les niveaux où chaque type apparaît.
 
 | Type de question | F | M | D | Ce qui est tiré au hasard |
 |---|:-:|:-:|:-:|---|

@@ -23,6 +23,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     tryF('texte', function(f){ delete f.forms[0].question; });
     tryF('niveaux', function(f){ f.levels.pop(); });
     tryF('scene', function(f){ f.forms[0].scene = { type:'hologramme' }; });
+    tryF('eq', function(f){ f.forms[0].eq = '{a} - {b} = ?'; });
     tryF('sceneArg', function(f){ f.forms[0].scene = { type:'blocks', hu:'a', te:'b' }; });
     tryF('id', function(f){ delete f.id; });
     tryF('texteInconnu', function(f){ f.forms[0].sub = 'Calcule {zz}.'; });
@@ -83,7 +84,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     for(var lv=0; lv<3; lv++) for(var i=0;i<700;i++){
       var q = def('multiplier').generate(lv), t = q.question, k = /points/.test(t) ? 'grille' : /fois/.test(t) ? 'repete' : /partage/.test(t) ? 'partage' : /paquets/.test(t) ? 'groupes' : '?';
       o.kinds[lv][k] = (o.kinds[lv][k]||0) + 1;
-      if(k==='grille'){ var r = +/(\\d+) lignes de (\\d+)/.exec(q.sub)[1], c = +/(\\d+) lignes de (\\d+)/.exec(q.sub)[2]; o.gMax[lv] = Math.max(o.gMax[lv], c); o.gMin[lv] = Math.min(o.gMin[lv], r);
+      if(k==='grille'){ var r = +/(\\d+) lignes de (\\d+)/.exec(q.explain)[1], c = +/(\\d+) lignes de (\\d+)/.exec(q.explain)[2]; o.gMax[lv] = Math.max(o.gMax[lv], c); o.gMin[lv] = Math.min(o.gMin[lv], r);
         if(q.choices.filter(function(x){return x.ok;})[0].label != r*c) o.wrongRes++; var svg = document.getElementById('m4Svg'); q.draw(); if(svg.querySelectorAll('circle').length !== r*c) o.dots++; }
     }
     for(var i=0;i<300;i++){ var n = +def('comptage').generate(0).choices.filter(function(x){return x.ok;})[0].label; o.cn[0]=Math.min(o.cn[0],n); o.cn[1]=Math.max(o.cn[1],n); }

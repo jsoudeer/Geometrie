@@ -890,27 +890,11 @@
     }
     return pts;
   }
-  // Réponses chiffrées d'une question de Quizz (la bonne + 3 voisines), et question
-  // « nombre » complète : partagées par les thèmes Calcul et Nombres.
+  // Réponses chiffrées d'une question de Quizz (la bonne + 3 voisines).
   function numChoices(correct, extra, suffix){
     var pool = [correct-1, correct+1, correct-2, correct+2, correct+3, correct-3].concat(extra || []);
     pool = pool.filter(function(v){ return v>=0 && v!==correct; });
     return numChoiceSet(correct, pool).map(function(v){ return { label:String(v) + (suffix||''), ok:v===correct }; });
-  }
-  function bigNumQuestion(tag, question, sub, explain, txt, correct, extra){
-    return {
-      tag:tag, question:question, sub:sub, explain:explain,
-      draw:function(){ drawEquation(txt); },
-      cols3:false,
-      choices: numChoices(correct, extra)
-    };
-  }
-  // Illustration d'une question de Quizz réduite à un texte (ex. « 3 + 4 = ? »).
-  function drawEquation(txt){
-    var svg = document.getElementById('m4Svg');
-    svg.setAttribute('viewBox','0 0 200 200');
-    svg.innerHTML = "";
-    svg.appendChild(svgText(100,112,txt.length>11 ? 24 : 34,txt));
   }
 
   // ---- Registre des types de Quizz ----
@@ -923,6 +907,7 @@
   //   randomNote    ce qui est tiré au hasard, pour le panneau de configuration
   //   generate(level)  renvoie la question :
   //     { tag, question, sub, explain, draw:function(){…}, cols3:bool, choices:[{label, ok}] }
+  //     facultatif : titre (question affichée), visuel:false (pas de figure), icon (emoji de l'énoncé) ; voir ecran.js
   var QCM_TYPE_DEFS = [];
   // THÈMES (domaines) : UN seul découpage pour tout le jeu. Il sert au mode Manuel (thème puis
   // activité), au panneau « Activités & difficulté », à la Progression (radar de 9 compétences)
@@ -973,7 +958,11 @@
     return DOMAINS[DOMAINS.length-1].id;
   }
   function quizDomainId(def){ return domainOrFallback(def.domain); }
-  function registerQuizType(def){ QCM_TYPE_DEFS.push(def); }
+  function registerQuizType(def){
+    var tirer = def.generate;
+    def.generate = function(){ var q = tirer.apply(def, arguments); q.sub = q.sub || ''; return q; };   // la consigne est facultative
+    QCM_TYPE_DEFS.push(def);
+  }
   /* ===================== REGISTRE DES ACTIVITÉS (familles) =====================
      TOUTES les activités (Mesurer, Déformer, Patron, Quizz, Horloge, ateliers…)
      sont déclarées par leur thème avec registerFamily ; l'orchestrateur ne

@@ -76,7 +76,11 @@
     t.setAttribute('fill', ok ? 'var(--good)' : '#d33');
     t.setAttribute('class', 'sym-verdict');
     t.setAttribute('pointer-events', 'none');
-    svg.appendChild(t);
+    if(svg.id === 'm4Svg'){                  // figure recadrée (ecran.js) : la phrase se pose juste en dessous, et le cadre s'agrandit
+      var b = svg.getBBox();
+      t.setAttribute('x', b.x + b.width/2); t.setAttribute('y', b.y + b.height + 18);
+      svg.appendChild(t); cadrer(svg);
+    } else svg.appendChild(t);
     return t;
   }
 

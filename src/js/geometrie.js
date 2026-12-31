@@ -12,7 +12,6 @@
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m1-question">Combien mesure ce trait ?</div>',
       '</div>',
-      '<p class="muted">Regarde bien la règle, puis choisis la bonne longueur.</p>',
       '<div class="ruler-wrap"><svg id="rulerSvg" viewBox="0 0 320 100" role="img" aria-label="Règle graduée avec un segment à mesurer"></svg></div>',
       '<div class="choices" id="m1-choices"></div>',
       '<div class="feedback" id="m1-feedback"></div>',
@@ -42,7 +41,7 @@
     var originX = 24;
     var baseY = 46;
     var viewW = originX + visibleLen*scalePx + 16;
-    svg.setAttribute('viewBox', '0 0 '+viewW+' 100');
+    svg.setAttribute('viewBox', '0 16 '+viewW+' 72');
     svg.innerHTML = "";
     function toX(v){ return originX + (v-rulerStart)*scalePx; }
 
@@ -51,7 +50,7 @@
       var x = originX + i*scalePx;
       var tick = el('line', {x1:x,y1:baseY,x2:x,y2: (value%5===0)? baseY+16 : baseY+10, stroke:'var(--text-soft)', 'stroke-width': value%5===0?2:1.4});
       svg.appendChild(tick);
-      var lbl = el('text', {x:x, y:baseY+30, 'text-anchor':'middle', 'font-size':9.5, fill:'var(--text-soft)', 'font-family':'var(--font-body)'});
+      var lbl = el('text', {x:x, y:baseY+31, 'text-anchor':'middle', 'font-size':visibleLen > 10 ? 11.5 : 14, 'font-weight':700, fill:'var(--text)', 'font-family':'var(--font-body)'});
       lbl.textContent = value;
       svg.appendChild(lbl);
       if(half && i<visibleLen){
@@ -163,7 +162,7 @@
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="est-question">À ton avis, combien mesure ce trait ?</div>',
       '</div>',
-      '<p class="muted" id="est-sub">La règle mesure 10 cm. Estime la longueur à l\'œil.</p>',
+      '<p class="muted" id="est-sub">La règle mesure 10 cm.</p>',
       '<div class="ruler-wrap"><svg id="estSvg" viewBox="0 0 320 110" role="img" aria-label="Règle de 10 cm sans graduations et un trait à estimer"></svg></div>',
       '<div class="choices" id="est-choices"></div>',
       '<div class="feedback" id="est-feedback"></div>',
@@ -241,8 +240,8 @@
       wrap.appendChild(b);
     });
     document.getElementById('est-sub').textContent = lv.offset
-      ? 'La règle mesure 10 cm. Le trait ne part pas du 0 : estime sa longueur à l\'œil.'
-      : 'La règle mesure 10 cm. Estime la longueur du trait à l\'œil.';
+      ? 'La règle mesure 10 cm. Le trait ne part pas du 0.'
+      : 'La règle mesure 10 cm.';
     estFlow.start();
   }
   // Repères pour expliquer : la moitié de la règle (5 cm), un quart, trois quarts, toute la règle.
@@ -282,7 +281,7 @@
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m2-question">Transforme la forme.</div>',
       '</div>',
-      '<p class="muted" id="m2-instructions">Fais glisser les coins, puis vérifie.</p>',
+      '<p class="muted" id="m2-instructions"></p>',
       '<div class="deform-wrap"><svg id="deformSvg" viewBox="0 0 260 260" role="group" aria-label="Forme à déformer : quatre coins à déplacer (à la souris, au doigt ou avec les flèches du clavier)"></svg></div>',
       '<div class="feedback" id="m2-feedback"></div>',
       '<div class="btn-row">',
@@ -306,11 +305,11 @@
   // décalés en Moyen, les 4 coins très décalés en Difficile — voir
   // perturbForLevel() plus bas.
   var M2_LEVELS = [
-    { name:'Losange',      question:'Transforme la forme en losange.', instr:"Fais glisser les coins : les 4 côtés doivent être à peu près égaux. Puis vérifie.", angles:false, check:checkRhombus, tolGreat:0.15, tolOk:0.30 },
-    { name:'Rectangle',    question:'Transforme la forme en rectangle.', instr:"Fais glisser les coins : les côtés opposés à peu près égaux, et les 4 angles à peu près droits. Puis vérifie.", angles:true, check:checkRectangle, tolGreat:{side:0.14, angle:12}, tolOk:{side:0.26, angle:20} },
-    { name:'Parallélogramme', question:'Transforme la forme en parallélogramme.', instr:"Fais glisser les coins : les côtés opposés à peu près égaux, mais des angles qui ne sont pas droits. Puis vérifie.", angles:true, check:checkParallelogram, tolGreat:{side:0.14, tilt:15}, tolOk:{side:0.26, tilt:8} },
-    { name:'Triangle isocèle', question:'Transforme la forme en triangle isocèle.', instr:"Fais glisser les 3 coins : 2 côtés doivent être à peu près égaux (et le 3e différent). Puis vérifie.", angles:false, check:checkIsosceles, tolGreat:0.05, tolOk:0.10 },
-    { name:'Triangle rectangle', question:'Transforme la forme en triangle rectangle.', instr:"Fais glisser les 3 coins : un des angles doit être droit (comme le coin d'une feuille). Puis vérifie.", angles:true, check:checkRightTriangle, tolGreat:6, tolOk:12 }
+    { name:'Losange',      question:'Transforme la forme en losange.', instr:"Fais glisser les coins : les 4 côtés doivent être à peu près égaux.", angles:false, check:checkRhombus, tolGreat:0.15, tolOk:0.30 },
+    { name:'Rectangle',    question:'Transforme la forme en rectangle.', instr:"Fais glisser les coins : les côtés opposés à peu près égaux, et les 4 angles à peu près droits.", angles:true, check:checkRectangle, tolGreat:{side:0.14, angle:12}, tolOk:{side:0.26, angle:20} },
+    { name:'Parallélogramme', question:'Transforme la forme en parallélogramme.', instr:"Fais glisser les coins : les côtés opposés à peu près égaux, mais des angles qui ne sont pas droits.", angles:true, check:checkParallelogram, tolGreat:{side:0.14, tilt:15}, tolOk:{side:0.26, tilt:8} },
+    { name:'Triangle isocèle', question:'Transforme la forme en triangle isocèle.', instr:"Fais glisser les 3 coins : 2 côtés doivent être à peu près égaux (et le 3e différent).", angles:false, check:checkIsosceles, tolGreat:0.05, tolOk:0.10 },
+    { name:'Triangle rectangle', question:'Transforme la forme en triangle rectangle.', instr:"Fais glisser les 3 coins : un des angles doit être droit (comme le coin d'une feuille).", angles:true, check:checkRightTriangle, tolGreat:6, tolOk:12 }
   ];
 
   function dist(a,b){ return Math.hypot(a[0]-b[0], a[1]-b[1]); }
@@ -806,11 +805,9 @@
     var withWindow = rnd()<0.5;
     var correct = withWindow ? 12 : 8;
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien d\'angles droits vois-tu sur cette maison ?',
-      sub: withWindow
-        ? 'Compte les coins bien carrés du corps de la maison, de la porte et de la fenêtre (pas le toit).'
-        : 'Compte les coins bien carrés du corps de la maison et de la porte (pas le toit).',
+      sub: 'Sur les murs' + (withWindow ? ', la porte et la fenêtre' : ' et la porte') + ', pas sur le toit.',
       explain: withWindow
         ? 'Le corps a 4 angles droits, la porte 4 et la fenêtre 4 : 4 + 4 + 4 = 12.'
         : 'Le corps de la maison a 4 angles droits et la porte en a 4 aussi : 4 + 4 = 8.',
@@ -838,9 +835,8 @@
   function genFenceQuestion(){
     var count = 3 + Math.floor(rnd()*4); // 3 à 6
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien de planches (rectangles) compte cette clôture ?',
-      sub: 'Compte une par une les planches verticales.',
       explain: 'Il y a ' + count + ' planches, donc ' + count + ' rectangles.',
       draw: function(){ drawFenceScene(count); },
       cols3: false,
@@ -866,9 +862,8 @@
   function genCastleQuestion(){
     var towers = rnd()<0.5 ? 2 : 3;
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien de fanions triangulaires vois-tu sur ce château ?',
-      sub: 'Regarde le sommet de chaque tour.',
       explain: 'Chaque tour porte un fanion triangulaire, et il y a ' + towers + ' tours : donc ' + towers + ' fanions.',
       draw: function(){ drawCastleScene(towers); },
       cols3: false,
@@ -899,9 +894,8 @@
     var arms = rnd()<0.5 ? 2 : 4;
     var correct = 2 /*tête+corps*/ + 2 /*jambes*/ + arms;
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien de carrés ou rectangles composent ce robot ?',
-      sub: 'Compte la tête, le corps, les jambes et les bras.',
       explain: 'Tête (1) + corps (1) + jambes (2) + bras (' + arms + ') = ' + correct + '.',
       draw: function(){ drawRobotScene(arms); },
       cols3: false,
@@ -929,9 +923,8 @@
     var wagons = 2+Math.floor(rnd()*3); // 2 à 4
     var correct = wagons;
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien de wagons rectangulaires vois-tu derrière la locomotive ?',
-      sub: 'Ne compte pas la locomotive, seulement les wagons qui la suivent.',
       explain: 'Il y a ' + wagons + ' wagons accrochés à la locomotive.',
       draw: function(){ drawTrainScene(wagons); },
       cols3: false,
@@ -1039,7 +1032,6 @@
     return {
       tag:'Alignement',
       question:'Ces 3 points sont-ils alignés (sur une même droite) ?',
-      sub:'Imagine une règle : peux-tu la poser pour toucher les 3 points en même temps ?',
       explain: alignExplain(pts, aligned),
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1071,7 +1063,6 @@
     return {
       tag:'Alignement',
       question:'Parmi ces 4 points, lesquels sont alignés ?',
-      sub:'Imagine une règle : trois de ces points se touchent avec elle.',
       explain: 'Les points ' + lab(right) + ' sont alignés. ' + alignExplain(tr, true).replace(/^Oui : [^ ]+, [^ ]+, [^ ]+ sont /, 'Ils sont '),
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1105,7 +1096,6 @@
     return {
       tag:'Alignement',
       question:'Quel point (1, 2, 3 ou 4) est aligné avec A et B ?',
-      sub:'Imagine une règle posée sur A et B : quel numéro touche-t-elle ?',
       explain: 'Le point ' + rightNum + ' est aligné avec A et B : ' + alignExplain([A,B,C], true).replace(/^Oui : [^ ]+, [^ ]+, [^ ]+ sont /, 'ils sont ').replace(/^Oui : /, ''),
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1170,8 +1160,8 @@
     else explain = 'Le segment passe par ' + cells + ' cases : celle du milieu (la ' + (mid-s0+1) + 'e) est vide. Il y a ' + positions.length + ' formes, une de chaque côté du milieu : aucune n\'est au milieu.';
     return {
       tag:'Milieu',
-      question: level===0 ? 'Quelle forme se trouve au milieu du segment ?' : 'Quelle forme se trouve au milieu du segment ? (il peut ne pas y en avoir)',
-      sub:'Le milieu est à égale distance des deux extrémités du segment.',
+      question:'Quelle forme se trouve au milieu du segment ?',
+      sub:'Le milieu est à la même distance des deux bouts.',
       explain: explain,
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1209,7 +1199,8 @@
     return {
       tag:'Milieu',
       question:'A est en ' + A + ' et B est en ' + B + '. Quelles sont les coordonnées du milieu du segment [AB] ?',
-      sub:'Le milieu est à égale distance de A et de B. Compte les cases entre les deux.',
+      titre:'Où est le milieu du segment [AB] ?',
+      sub:'Le milieu est à la même distance de A et de B.',
       explain:'Entre A (' + A + ') et B (' + B + '), le milieu est en ' + correct + ' : il est à ' + k + ' case' + (k>1?'s':'') + ' de chaque bout.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1244,7 +1235,6 @@
     return {
       tag:'Coordonnées',
       question:'Quelles sont les coordonnées du point marqué ?',
-      sub:'Lis d\'abord la lettre de la colonne, puis le numéro de la ligne.',
       explain:'Le point est dans la colonne ' + COL_LETTERS[col] + ' et sur la ligne ' + (row+1) + ' : ses coordonnées sont ' + correct + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1275,7 +1265,6 @@
     return {
       tag:'Coordonnées',
       question:'Quelle forme se trouve en ' + targetCoord + ' ?',
-      sub:'Retrouve la bonne colonne, puis la bonne ligne.',
       explain:'En ' + targetCoord + ', on trouve ' + unMot(correctName) + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1323,8 +1312,7 @@
     choiceLabels = shuffle(choiceLabels);
     return {
       tag:'Déplacement',
-      question:'Le personnage part du point "Départ" et suit ces flèches : ' + seqStr + '. Où arrive-t-il ?',
-      sub:'Suis chaque flèche une par une à partir du point de départ.',
+      question:'Pars de « Départ » et suis les flèches : ' + seqStr + '. Où arrives-tu ?',
       explain:'En suivant les flèches depuis le départ, on arrive en ' + correct + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1367,8 +1355,7 @@
     var options = shuffle([correctStr].concat(wrongStrs));
     return {
       tag:'Trajet',
-      question:'Quel trajet permet d\'aller du point de départ au point d\'arrivée ?',
-      sub:'Compare le nombre de cases à droite/gauche puis en haut/bas entre les deux points.',
+      question:'Quel trajet va du départ à l\'arrivée ?',
       explain:'Il faut suivre : ' + correctStr + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1428,7 +1415,6 @@
     return {
       tag:'Chasse aux formes',
       question:'Combien de ' + plural + ' vois-tu dans cette image ?',
-      sub:'Compte bien toutes les formes, elles ne sont pas toutes pareilles !',
       explain:'Il y a ' + nb(count, sing) + ' dans l\'image.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1511,10 +1497,10 @@
 
   // ===================== Mesures : unités de longueur =====================
   var UNITE_SCENES = [
-    ['la longueur d\'un crayon','cm'],['la longueur d\'une gomme','cm'],['la largeur de ton cahier','cm'],['la taille d\'un timbre-poste','cm'],
-    ['la hauteur d\'une maison','m'],['la longueur d\'une cour d\'école','m'],['la longueur d\'un terrain de football','m'],['la hauteur d\'un arbre','m'],
-    ['la distance entre deux villes','km'],['la longueur d\'une route de campagne','km'],['un trajet en train jusqu\'à une autre ville','km'],
-    ['l\'épaisseur d\'une pièce de monnaie','mm'],['l\'épaisseur d\'une feuille de papier','mm'],['la longueur d\'une fourmi','mm']
+    ['la longueur d\'un crayon','cm','✏️'],['la longueur d\'une gomme','cm'],['la largeur de ton cahier','cm','📓'],['la taille d\'un timbre-poste','cm'],
+    ['la hauteur d\'une maison','m','🏠'],['la longueur d\'une cour d\'école','m','🏫'],['la longueur d\'un terrain de football','m','⚽'],['la hauteur d\'un arbre','m','🌳'],
+    ['la distance entre deux villes','km','🏙️'],['la longueur d\'une route de campagne','km','🛣️'],['un trajet en train jusqu\'à une autre ville','km','🚆'],
+    ['l\'épaisseur d\'une pièce de monnaie','mm','🪙'],['l\'épaisseur d\'une feuille de papier','mm','📄'],['la longueur d\'une fourmi','mm','🐜']
   ];
   var UNITE_NOMS = { mm:'le millimètre (mm)', cm:'le centimètre (cm)', m:'le mètre (m)', km:'le kilomètre (km)' };
   // ===================== Périmètre =====================
@@ -1643,7 +1629,6 @@
     return {
       tag: 'Angles',
       question: 'Cet angle est-il droit, aigu ou obtus ?',
-      sub: 'Regarde bien l\'écart entre les deux traits.',
       explain: angleExplain[cat],
       draw: function(){ drawAngle(angleDeg); },
       cols3: true,
@@ -1689,7 +1674,7 @@
     return {
       tag:'Angles',
       question: k===2 ? 'Quel angle est le plus grand : A ou B ?' : 'Quel angle est le plus grand ?',
-      sub: 'Compare l\'écart entre les deux branches. La longueur des branches ne change rien à l\'angle.',
+      sub:'La longueur des traits ne compte pas.',
       explain: equalCase ? 'Les deux angles s\'ouvrent exactement pareil : ils sont égaux. Les branches n\'ont pas la même longueur, mais cela ne change pas l\'angle.'
         : 'L\'angle ' + answer + ' est le plus ouvert : c\'est le plus grand. La longueur des branches ne compte pas, seul compte l\'écart entre elles.',
       draw:function(){
@@ -1733,7 +1718,7 @@
     return {
       tag:'Angles',
       question:'Combien d\'angles droits y a-t-il dans cette figure ?',
-      sub:'Un angle droit ressemble au coin d\'une feuille. Regarde chaque coin de la figure.',
+      sub:'Un angle droit ressemble au coin d\'une feuille.',
       explain: f.why,
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -1759,24 +1744,23 @@
   TEMPLATE_FNS.shapeVertices = function(k){ return SHAPE_META[k].vertices; };
   TEMPLATE_FNS.shapeLabel = function(k){ return SHAPE_META[k].label; };
   TEMPLATE_FNS.shapeNote = function(k){ return SHAPE_META[k].note; };
-  TEMPLATE_FNS.shapeSub = function(k){ return SHAPE_META[k].isCircle ? 'Regarde bien : cette forme est-elle vraiment pointue quelque part ?' : 'Observe bien la forme, puis choisis la bonne réponse.'; };
   TEMPLATE_FNS.shapeNames = function(k){ return shuffle(NAME_POOL.filter(function(n){ return n !== SHAPE_META[k].label; })).slice(0, 3); };
   TEMPLATE_FNS.shapeList = function(keys){ return keys.map(function(k){ return SHAPE_META[k].label; }).join(', '); };
   var SHAPE_LEVELS = GEO_LEVELS.map(function(l){ return { shapes:l.shapes }; });
   var SHAPE_NOTE = 'La forme est tirée au hasard. Facile : {shapeList(shapes0)}. Moyen : {shapeList(shapes1)}. Difficile : {shapeList(shapes2)}. ';
   registerTemplateType({ id:'sides', domain:'formes', label:'Côtés', longLabel:'Compter les côtés', defaultLevels:[0,1,2], tag:'Côtés', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, n:'shapeSides(k)' }, answer:'n', wrong:'others([0,1,2,3,4,5,6,7,8], n, 3)',
-      question:'Combien de côtés a cette forme ?', sub:'{shapeSub(k)}',
+      question:'Combien de côtés a cette forme ?',
       explain:"Un {shapeLabel(k)} a {nb(n, 'côté')} et {nb(shapeVertices(k), 'sommet')}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Son nombre de côtés en découle de façon fixe (seule la forme est tirée).' });
   registerTemplateType({ id:'vertices', domain:'formes', label:'Sommets', longLabel:'Compter les sommets', defaultLevels:[0,1,2], tag:'Sommets', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, n:'shapeVertices(k)' }, answer:'n', wrong:'others([0,1,2,3,4,5,6,7,8], n, 3)',
-      question:'Combien de sommets (angles) a cette forme ?', sub:'{shapeSub(k)}',
+      question:'Combien de sommets (angles) a cette forme ?',
       explain:"Un {shapeLabel(k)} a {nb(shapeSides(k), 'côté')} et {nb(n, 'sommet')}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Même principe que « Côtés » : son nombre de sommets en découle de façon fixe.' });
   registerTemplateType({ id:'name', domain:'formes', label:'Nom', longLabel:'Nom de la forme', defaultLevels:[0,1,2], tag:'Nom de la forme', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, nom:'shapeLabel(k)' }, answer:'nom', wrong:'shapeNames(k)',
-      question:'Quel est le nom de cette forme ?', sub:'Observe bien la forme, puis choisis son nom.',
+      question:'Quel est le nom de cette forme ?',
       explain:"C'est un {nom}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Son nom est fixe une fois la forme choisie.' });
   registerQuizType({ id:'align', domain:'formes', label:'Alignement', longLabel:'Alignement', defaultLevels:[0,1,2],
@@ -1816,7 +1800,7 @@
     // après la réponse : une copie de la figure se plie le long de la droite ; si c'est un axe, elle retombe exactement sur la figure
     reveal:function(svg, d){
       symFoldAnim(svg, function(g){ d.shape(g); g.setAttribute('class', 'sym-fold sym-fold-copy'); }, d.line, function(){
-        symVerdict(svg, 100, 194, d.isAxis, d.isAxis ? 'Pliée, elle retombe sur elle-même' : 'Pliée, elle ne retombe pas sur elle-même', 10);
+        symVerdict(svg, 100, 194, d.isAxis, d.isAxis ? 'Tout se superpose' : 'Ça ne se superpose pas', 15);
       });
     } };
   // moitié gauche d'une figure sur grille 3×5, ligne miroir rouge au milieu
@@ -1835,7 +1819,7 @@
         for(var r=0;r<5;r++) for(var k=0;k<3;k++) if(d.g[r][k]) g.appendChild(el('rect',{x:x0+k*C,y:y0+r*C,width:C,height:C,fill:'var(--accent2)',stroke:'var(--text)','stroke-width':1}));
       }, { x1:100, y1:y0, x2:100, y2:y0 + 5*C }, function(){
         for(var r=0;r<5;r++) for(var k=0;k<3;k++) if(d.g[r][k]) symMark(svg, 100 + (2-k)*C, y0 + r*C, C, C, true);
-        symVerdict(svg, 100, 194, true, 'La moitié pliée donne la bonne réponse');
+        symVerdict(svg, 100, 194, true, 'La moitié pliée', 15);
       });
     } };
   // une proposition de moitié droite (choix de figure)
@@ -1854,21 +1838,21 @@
   registerTemplateType({ id:'symVrai', domain:'symetrie', label:'Symétrie (vrai/faux)', longLabel:'Vrai axe de symétrie ?', defaultLevels:[2], tag:'Symétrie',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ g:'symAxeGen()', fig:'at(g,0)', isAxis:'at(g,1)', ex:'at(g,2)' }, answer:"isAxis ? 'Oui' : 'Non'", wrong:"[isAxis ? 'Non' : 'Oui']",
-      question:'Cette droite est-elle un axe de symétrie {symAxeNom(fig)} ?', sub:'Imagine que tu plies la figure le long de la droite : les deux côtés se superposent-ils exactement ?',
+      question:'Cette droite est-elle un axe de symétrie {symAxeNom(fig)} ?', sub:'Imagine qu\'on plie la figure dessus.',
       explain:'{ex}', scene:{ type:'symAxe', g:'g' } } ],
     note:"Une droite en pointillés sur un rectangle, un carré, un triangle isocèle ou un cercle : est-ce un axe de symétrie ? Une fois sur deux c'est vrai (milieu, diagonale du carré, médiane du triangle, droite par le centre du cercle) ; sinon la droite est décalée ou oblique. Les figures sortent sans remise." });
   registerTemplateType({ id:'symVisuel', domain:'symetrie', label:'Symétrie : compléter (visuel)', longLabel:'Symétrie : choisir le dessin complété', defaultLevels:[1,2], tag:'Symétrie',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ s:'symVisuelGen(level)', figs:'symFigs(s)', left:'at(s,0)' }, answer:'0',
-      question:"Quel dessin complète la figure pour qu'elle soit symétrique par rapport à la ligne rouge ?",
-      sub:'Imagine un miroir posé sur la ligne rouge.',
-      explain:'Avec un miroir sur la ligne, chaque case coloriée à gauche a sa case « jumelle » à droite, à la même hauteur et à la même distance de la ligne : la colonne près de la ligne reste près de la ligne.',
+      question:'Quel dessin complète la figure par symétrie ?',
+      sub:'La ligne rouge est un miroir.',
+      explain:'Chaque case coloriée a sa « jumelle » de l\'autre côté : même hauteur, même distance de la ligne rouge.',
       scene:{ type:'symLeft', g:'left' }, figures:{ scene:'symHalf', items:'figs', label:'Dessin' } } ],
     note:'Une moitié de figure sur une grille et une ligne rouge (miroir) ; on choisit, parmi 4 dessins, la moitié symétrique. Les pièges : la même moitié sans miroir, la moitié retournée en hauteur, et une case fausse. Moyen : 5 cases ; Difficile : 7 cases (Facile, si activé : 4 cases sur 3 lignes).' });
   registerTemplateType({ id:'enigme', domain:'logique', label:'Énigme', longLabel:'Énigme', defaultLevels:[2], tag:'Énigme',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ i:'enigmeIdx()', ans:'enigmeAns(i)' }, answer:'ans', wrong:'enigmeOthers(i)',
-      question:'{enigmeText(i)}', sub:"Lis bien l'énigme et retrouve la bonne réponse.", explain:'La réponse est « {ans} » : {enigmeFact(i)}', eq:'?' } ],
+      question:'{enigmeText(i)}', explain:'La réponse est « {ans} » : {enigmeFact(i)}' } ],
     note:"L'énigme est tirée au hasard dans une banque FIXE de 44 énigmes (tirées sans répétition tant qu'on n'a pas tout vu) (texte non généré : toujours les mêmes formulations)." });
 
   // ---- Suite de formes, mesures, périmètre, intrus : fiches (scènes propres au thème) ----
@@ -1946,6 +1930,7 @@
     } };
   BANKS.UNITE_TXT = UNITE_SCENES.map(function(s){ return s[0]; });
   BANKS.UNITE_U = UNITE_SCENES.map(function(s){ return s[1]; });
+  BANKS.UNITE_ICON = UNITE_SCENES.map(function(s){ return s[2] || ''; });
   BANKS.UNITE_N = UNITE_SCENES.length;
   TEMPLATE_FNS.suiteSeq = function(unit){
     var kinds = unique(unit.split('')), syms = shuffle(SUITE_SYMBOLS.slice()).slice(0, kinds.length), map = {}, seq = [], i;
@@ -1977,7 +1962,7 @@
   registerTemplateType({ id:'suiteFormes', domain:'logique', label:'Suite de formes', longLabel:'Suite logique de formes', defaultLevels:[0,1,2], tag:'Suite logique',
     levels:[ { units:['AB'] }, { units:['AAB','ABB','ABC'] }, { units:['ABC','AABB','ABAC','ABCD'] } ],
     forms:[ { vars:{ unit:{pick:'units'}, seq:'suiteSeq(unit)', ans:'at(seq,6)', motif:'suiteMotif(unit,seq)' }, answer:'ans', wrong:'others(suiteSymbols(), ans, 3)',
-      question:"Quelle forme vient à la place du point d'interrogation ?", sub:'Trouve le motif qui se répète, puis continue la suite.',
+      question:'Quelle forme vient ensuite ?',
       explain:'Le motif qui se répète est : {motif}. La suite continue avec {ans}.', scene:{ type:'suite', items:'masque(seq,6)' } } ],
     note:'Un motif de formes/couleurs se répète (ex. rond, carré, rond, carré…) : on trouve la suivante. Facile : motif à 2 éléments (AB). Moyen : AAB, ABB ou ABC. Difficile : ABC, AABB, ABAC ou ABCD. Les symboles sont tirés au hasard.' });
 
@@ -1985,14 +1970,13 @@
     levels:[ {}, {}, {} ],
     forms:[
       { levels:[0,1], vars:{ i:{int:[0,'UNITE_N-1']}, txt:'at(UNITE_TXT,i)', u:'at(UNITE_U,i)' }, answer:'u', wrong:"others(['mm','cm','m','km'], u, 3)",
-        question:'Avec quelle unité mesure-t-on {txt} ?', sub:'Pense à la taille : petit, moyen ou très grand.', explain:'Pour {txt}, on utilise {uniteNom(u)}.',
-        scene:{ type:'emoji', icon:"'📏'", caption:'' } },
+        question:'Avec quelle unité mesure-t-on {txt} ?', explain:'Pour {txt}, on utilise {uniteNom(u)}.', icon:'at(UNITE_ICON,i)' },
       { levels:[1,2], vars:{ v:'mesLongs()', m:'mesMax(v)' }, answer:'mesFmt(m)', wrong:'mesOthers(v)',
-        question:'Quelle est la plus grande longueur ?', sub:'Attention aux unités : 1 m = 100 cm.', explain:'{mesFmt(m)} est la plus grande : {mesSorted(v)}.', scene:{ type:'ruler' } },
+        question:'Quelle est la plus grande longueur ?', explain:'{mesFmt(m)} est la plus grande : {mesSorted(v)}.', scene:{ type:'ruler' } },
       { levels:[2], w:2, vars:{ n:{int:[1,5]}, r:'n*100' }, answer:'r', wrong:'others([n*10, n*1000, n+100, n*100+10], r, 3)',
-        question:'Convertis : {n} m = ? cm', sub:'1 m = 100 cm et 1 km = 1 000 m.', explain:'{n} m = {r} cm.', eq:'{n} m = ? cm' },
+        question:'Convertis : {n} m = ? cm', sub:'{n>1 ? \'1 m = 100 cm\' : \'\'}', explain:'{n} m = {r} cm.' },
       { levels:[2], vars:{ n:{int:[1,5]}, r:'n*1000' }, answer:'r', wrong:'others([n*100, n*10000, n*100+1000, n+1000], r, 3)',
-        question:'Convertis : {n} km = ? m', sub:'1 m = 100 cm et 1 km = 1 000 m.', explain:'{n} km = {r} m.', eq:'{n} km = ? m' }
+        question:'Convertis : {n} km = ? m', sub:'{n>1 ? \'1 km = 1 000 m\' : \'\'}', explain:'{n} km = {r} m.' }
     ],
     note:"Facile : choisir l'unité (mm, cm, m, km). Moyen : + comparer des longueurs en cm et en m. Difficile : conversions (m → cm, km → m) et comparaisons." });
 
@@ -2000,16 +1984,16 @@
     levels:[ {}, {}, {} ],
     forms:[
       { levels:[0], vars:{ w:{int:[2,5]}, h:{int:[1,4]}, ans:'2*(w+h)' }, where:['w!=h'], answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*h,ans+1,ans-1], ans, 3))',
-        question:'Chaque carreau a un côté de 1 cm. Quel est le périmètre du rectangle (le tour) ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
+        question:'Chaque carreau a un côté de 1 cm. Quel est le périmètre du rectangle ?', sub:"Le périmètre, c'est la longueur du tour.",
         explain:'Le tour : {w} + {h} + {w} + {h} = {ans} cm.', scene:{ type:'perimGrid', w:'w', h:'h' } },
       { levels:[1], w:0.4, vars:{ w:{int:[3,12]}, ans:'4*w' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*w,ans+1,ans-1], ans, 3))',
-        question:'Un carré a des côtés de {w} cm. Quel est son périmètre ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
+        question:'Un carré a des côtés de {w} cm. Quel est son périmètre ?', titre:'Quel est le périmètre de ce carré ?', sub:"Le périmètre, c'est la longueur du tour.",
         explain:'Le carré a 4 côtés égaux : 4 × {w} = {ans} cm.', scene:{ type:'perimRect', w:'w', h:'w', sq:'1' } },
       { levels:[1], w:0.6, vars:{ w:{int:[3,12]}, h:{int:[2,'w-1']}, ans:'2*(w+h)' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*h,ans+1,ans-1], ans, 3))',
-        question:'Un rectangle mesure {w} cm de long et {h} cm de large. Quel est son périmètre ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
+        question:'Un rectangle mesure {w} cm de long et {h} cm de large. Quel est son périmètre ?', titre:'Quel est le périmètre de ce rectangle ?', sub:"Le périmètre, c'est la longueur du tour.",
         explain:'Le tour : {w} + {h} + {w} + {h} = {ans} cm.', scene:{ type:'perimRect', w:'w', h:'h', sq:'0' } },
       { levels:[2], vars:{ n:{pick:[3,5,6]}, side:{int:[2,9]}, ans:'n*side' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,ans+1,ans-1,ans+side], ans, 3))',
-        question:"C'est {perimNom(n)} : tous ses côtés mesurent {side} cm. Quel est son périmètre ?", sub:"Le périmètre, c'est la longueur du tour de la figure.",
+        question:"C'est {perimNom(n)} : tous ses côtés mesurent {side} cm. Quel est son périmètre ?", titre:'Tous les côtés sont égaux. Quel est le périmètre ?', sub:"Le périmètre, c'est la longueur du tour.",
         explain:'{perimNomMaj(n)} a {n} côtés égaux : {n} × {side} = {ans} cm.', scene:{ type:'perimPoly', n:'n', side:'side' } }
     ],
     note:'Facile : rectangle sur quadrillage (on compte les carreaux du tour). Moyen : rectangle ou carré aux côtés donnés. Difficile : triangle équilatéral, pentagone ou hexagone régulier.' });
@@ -2018,10 +2002,10 @@
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ p:'intrusPair(level)', maj:'at(p,0)', mino:'at(p,1)', pos:{int:[0,3]}, L:'at(' + ABCD + ',pos)' }, answer:'L', options:['A','B','C','D'], cols3:false,
-        question:"Trouve l'intrus : quelle forme est différente des trois autres ?", sub:'Compte les côtés et regarde bien chaque forme.',
+        question:'Quelle forme est différente des trois autres ?',
         explain:'{intrusExplain(maj,mino,L)}', scene:{ type:'intrus', maj:'maj', mino:'mino', pos:'pos' } },
       { levels:[2], vars:{ pos:{int:[0,3]}, L:'at(' + ABCD + ',pos)' }, answer:'L', options:['A','B','C','D'], cols3:false,
-        question:"Trouve l'intrus : quelle forme est différente des trois autres ?", sub:'Compte les côtés et regarde bien chaque forme.',
+        question:'Quelle forme est différente des trois autres ?',
         explain:'Les trois autres sont des carrés (4 côtés égaux). La forme {L} est un rectangle : ses côtés ne sont pas tous égaux.', scene:{ type:'intrus', maj:'0-1', mino:'0-1', pos:'pos' } }
     ],
     note:'Quatre formes A, B, C, D : trois se ressemblent, une est différente. Facile : triangle, carré ou cercle ; Moyen : polygones de 3 à 6 côtés ; Difficile : pentagone/hexagone/octogone, ou carrés contre un rectangle.' });

@@ -159,7 +159,7 @@
     note:'Une moitié de figure est donnée ; on touche les cases de l\'autre côté de la ligne rouge pour la compléter en miroir. Facile : 4 cases sur 3×4 ; Moyen : 6 cases sur 3×5 ; Difficile : 9 cases, et la ligne peut être verticale OU horizontale. La figure est tirée au hasard (au moins une case touche la ligne).',
     build:function(wrap){ atSym.ui = makeAtelier('atelier-sym', wrap, atSymCheck); },
     generate:function(level){
-      atSym.ui.reset('Complète la figure comme dans un miroir.', 'Touche les cases à colorier de l\'autre côté de la ligne rouge, puis vérifie.', 'Figure à compléter en symétrie : touche les cases');
+      atSym.ui.reset('Complète la figure comme dans un miroir.', 'Touche les cases à colorier de l\'autre côté de la ligne rouge.', 'Figure à compléter en symétrie : touche les cases');
       atSymGenerate(level);
     },
     signature:function(){ return (atSym.horizontal ? 'H' : 'V') + JSON.stringify(atSym.given); }
@@ -183,7 +183,7 @@
     if(level===2 && rnd()<0.4){ n = 8; k = randInt(1,7); label = k + '/8'; }
     atFrac.n = n; atFrac.k = k; atFrac.kind = pick(['pie','bar']); atFrac.label = label;
     atFrac.on = []; for(var i=0;i<n;i++) atFrac.on.push(false);
-    atFrac.ui.reset('Colorie ' + label + ' de la figure.', 'Touche les parts pour les colorier, puis vérifie.', 'Figure partagée en ' + n + ' parts égales : touche les parts à colorier');
+    atFrac.ui.reset('Colorie ' + label + ' de la figure.', 'Touche les parts pour les colorier.', 'Figure partagée en ' + n + ' parts égales : touche les parts à colorier');
     atFracDraw();
   }
   function atFracDraw(){
@@ -237,7 +237,7 @@
     while(placed<count && guard++<300){ r = randInt(0,n-1); c = randInt(0,n-1); if(!model[r][c]){ model[r][c] = true; placed++; } }
     atCopy.n = n; atCopy.model = model;
     atCopy.mine = model.map(function(row){ return row.map(function(){ return false; }); });
-    atCopy.ui.reset('Reproduis le modèle sur la grille vide.', 'Le modèle est à gauche. Touche les cases de la grille de droite, puis vérifie.', 'Modèle à reproduire et grille vide : touche les cases', '0 0 260 150');
+    atCopy.ui.reset('Reproduis le modèle sur la grille vide.', 'Touche les cases de la grille de droite.', 'Modèle à reproduire et grille vide : touche les cases', '0 0 260 150');
     atCopyDraw(false);
   }
   function atCopyDraw(showErrors){
@@ -304,8 +304,7 @@
     });
     atErr.n = n; atErr.model = model; atErr.copy = copy; atErr.diff = diff; atErr.told = level<2;
     atErr.marks = model.map(function(row){ return row.map(function(){ return false; }); });
-    var how = level===2 ? 'Il y a des erreurs : trouve-les toutes.' : (nDiff===1 ? 'Il y a 1 erreur.' : 'Il y a ' + nDiff + ' erreurs.');
-    atErr.ui.reset('Trouve ' + (nDiff===1 ? 'l\'erreur' : 'les erreurs') + ' dans la copie.', 'Compare la copie (à droite) avec le modèle (à gauche). ' + how + ' Touche chaque case en trop ou manquante dans la copie, puis vérifie.', 'Modèle et copie avec erreurs : touche les cases fausses de la copie', '0 0 260 150');
+    atErr.ui.reset(level===2 ? 'Trouve toutes les erreurs de la copie.' : nDiff===1 ? 'Trouve l\'erreur de la copie.' : 'Trouve les ' + nDiff + ' erreurs de la copie.', 'Touche chaque case en trop ou manquante.', 'Modèle et copie avec erreurs : touche les cases fausses de la copie', '0 0 260 150');
     atErrDraw(null);
   }
   function atErrIsDiff(r, c){ return atErr.diff.some(function(d){ return d[0]===r && d[1]===c; }); }
@@ -397,8 +396,7 @@
     } while(!okShape && ++guard < 400);
     atAxe.n = n; atAxe.fig = fig; atAxe.cands = cands; atAxe.truth = axTruth(fig, n, cands);
     atAxe.sel = {}; cands.forEach(function(a){ atAxe.sel[a] = false; });
-    var how = level===0 ? 'Cette figure a un axe de symétrie : touche-le.' : 'Touche toutes les lignes qui sont des axes de symétrie (il peut y en avoir 0, 1' + (cands.length>2 ? ', 2 ou plus' : ' ou 2') + ').';
-    atAxe.ui.reset(level===0 ? 'Touche l\'axe de symétrie de la figure.' : 'Touche les axes de symétrie de la figure.', how + ' Un axe partage la figure en deux moitiés qui se superposent quand on plie. Puis vérifie.', 'Figure et lignes candidates : touche les axes de symétrie');
+    atAxe.ui.reset(level===0 ? 'Touche l\'axe de symétrie de la figure.' : 'Touche tous les axes de symétrie de la figure.', level===0 ? 'Si on plie dessus, les deux moitiés se superposent.' : 'Il peut y en avoir plusieurs, ou aucun.', 'Figure et lignes candidates : touche les axes de symétrie');
     atAxeDraw(null);
   }
   function atAxeDraw(wrongAxes){

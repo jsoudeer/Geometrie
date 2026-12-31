@@ -25,10 +25,10 @@
     levels:[ { max:10 }, { max:20 }, { max:20 } ],
     forms:[
       { vars:{ a:{int:[0,'max']}, b:{int:[0,'max-a']}, s:'a+b' }, answer:'s',
-        question:'Combien font {a} + {b} ?', sub:'Calcule le résultat de cette addition.', explain:'{a} + {b} = {s}.', eq:'{a} + {b} = ?' },
+        question:'Combien font {a} + {b} ?', explain:'{a} + {b} = {s}.' },
       { w:'level==2 ? 1 : 0', vars:{ a:{int:[0,'max']}, x:{int:[0,'max-a']}, c:'a+x' }, answer:'x',
-        question:'Trouve x : {a} + x = {c}', sub:'Cherche le nombre qui manque pour que l\'égalité soit vraie.',
-        explain:'x = {c} - {a} = {x}, car {a} + {x} = {c}.', eq:'{a} + x = {c}' }
+        question:'Trouve x : {a} + x = {c}',
+        explain:'x = {c} - {a} = {x}, car {a} + {x} = {c}.' }
     ],
     note:'Les nombres de l\'opération sont tirés au hasard. C\'est le NIVEAU qui fixe la plage : a + b jusqu\'à {max0} en Facile, {max1} en Moyen, {max2} en Difficile, où l\'on trouve aussi parfois x dans « a + x = c ».' });
 
@@ -37,8 +37,8 @@
     levels:[ { aLo:2, aHi:10, bLo:1 }, { aLo:8, aHi:20, bLo:1 }, { aLo:21, aHi:60, bLo:6 } ],
     forms:[
       { vars:{ a:{int:['aLo','aHi']}, b:{int:['bLo','a-1']}, d:'a-b' }, answer:'d', extras:['a+b','d+10','d-10'],
-        question:'Combien font {a} - {b} ?', sub:'Calcule le résultat de cette soustraction.',
-        explain:'{a} - {b} = {d}. (Vérification : {d} + {b} = {a}.)', eq:'{a} - {b} = ?' }
+        question:'Combien font {a} - {b} ?',
+        explain:'{a} - {b} = {d}. (Vérification : {d} + {b} = {a}.)' }
     ],
     note:'a - b avec b plus petit que a. Facile : nombres jusqu\'à {aHi0} ; Moyen : jusqu\'à {aHi1} ; Difficile : jusqu\'à {aHi2} (avec retenues).' });
 
@@ -47,23 +47,23 @@
     levels:[ { hi:10 }, { hi:20 }, { hi:50 } ],
     forms:[
       { vars:{ n:{int:[1,'hi']}, r:'2*n' }, answer:'r', extras:['n','r+10','r-10','n*3'],
-        question:'Quel est le double de {n} ?', sub:'Le double, c\'est le nombre plus lui-même.',
-        explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
+        question:'Quel est le double de {n} ?', sub:'{level==0 ? \'Le double, c’est deux fois le nombre.\' : \'\'}',
+        explain:'Le double de {n} : {n} + {n} = {r}.' },
       { vars:{ h:{int:[1,'hi']}, m:'2*h' }, answer:'h', extras:['m','h+10','h-10','m-1'],
-        question:'Quelle est la moitié de {m} ?', sub:'La moitié, c\'est partager en deux parts égales.',
-        explain:'La moitié de {m} : {h} + {h} = {m}, donc la moitié est {h}.', eq:'moitié de {m} = ?' },
+        question:'Quelle est la moitié de {m} ?', sub:'{level==0 ? \'La moitié, c’est une des deux parts égales.\' : \'\'}',
+        explain:'La moitié de {m} : {h} + {h} = {m}, donc la moitié est {h}.' },
       // les centaines (Difficile) : double de 300, moitié de 800 (et de 100, 300… : 50, 150)
       { levels:[2], w:0.5, vars:{ c:{int:[1,4]}, n:'c*100', r:'2*n' }, answer:'r', extras:['n','r+100','r-100','c*2'],
-        question:'Quel est le double de {n} ?', sub:"Double de {nb(c, 'centaine')} = {nb(2*c, 'centaine')}.", explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
+        question:'Quel est le double de {n} ?', explain:'Le double de {n} : {n} + {n} = {r}.' },
       { levels:[2], w:0.5, vars:{ m:{int:[1,9],step:100}, h:'m/2' }, answer:'h', extras:['m','h+100','h+50 == m ? h+10 : h+50','h*10'],
-        question:'Quelle est la moitié de {m} ?', sub:'Pense aux centaines : la moitié de 8 centaines, c\'est 4 centaines.', explain:'La moitié de {m} : {h} + {h} = {m}.', eq:'moitié de {m} = ?' }
+        question:'Quelle est la moitié de {m} ?', explain:'La moitié de {m} : {h} + {h} = {m}.' }
     ],
     note:'Le double ou la moitié d\'un nombre (la moitié porte toujours sur un nombre pair). Facile : jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1} ; Difficile : jusqu\'à {hi2}, et aussi les centaines (double de 300, moitié de 800, moitié de 300 = 150).' });
 
   // -- Compléments (à 10, à 20, à 100) --
   var COMPLEMENT_TEXT = {
-    question:'{a} + ? = {target}', sub:'Cherche le nombre à ajouter pour arriver à {target}.',
-    explain:'{target} - {a} = {x}, car {a} + {x} = {target}.', eq:'{a} + ? = {target}'
+    question:'{a} + ? = {target}',
+    explain:'{target} - {a} = {x}, car {a} + {x} = {target}.'
   };
   function complementForm(levels, aSpec, extras){
     var f = { levels:levels, vars:{ a:aSpec, x:'target-a' }, answer:'x', extras:extras };
@@ -83,17 +83,17 @@
     levels:[ { tables:[2,10] }, { tables:[2,5,10] }, { tables:[2,3,4,5,6,10] } ],
     forms:[
       { w:'level==2 ? 0.6 : 1', vars:{ t:{pick:'tables'}, n:{int:[1,10]}, r:'t*n' }, answer:'r', extras:['r+t','r-t','r+10','r-10'],
-        question:'Combien font {t} × {n} ?', sub:'Utilise la table de {t}.', explain:'{t} × {n} = {r}. {tableHint(t)}', eq:'{t} × {n} = ?' },
+        question:'Combien font {t} × {n} ?', explain:'{t} × {n} = {r}. {tableHint(t)}' },
       { w:'level==2 ? 0.4 : 0', vars:{ t:{pick:'tables'}, n:{int:[1,10]}, r:'t*n' }, answer:'n', extras:['n+t','n-t','n*2'],
-        question:'{t} × ? = {r}', sub:'Cherche par combien il faut multiplier {t}.', explain:'{t} × {n} = {r}. {tableHint(t)}', eq:'{t} × ? = {r}' }
+        question:'{t} × ? = {r}', explain:'{t} × {n} = {r}. {tableHint(t)}' }
     ],
     note:'Facile : tables de {liste(tables0)} ; Moyen : {liste(tables1)} ; Difficile : {liste(tables2)}, avec parfois le facteur manquant (5 × ? = 35).' });
 
   // -- Additions posées (retenue) --
   var ADDITION_TEXT = {
     answer:'a+b', extras:['carry(a,b) ? s-10 : s+10', 'level==2 ? s+100 : s+20'],
-    question:'Calcule {a} + {b}.', sub:'Additionne en colonnes : unités, puis dizaines{hundreds} (n\'oublie pas la retenue).',
-    explain:'{explainAdd(a,b)}', eq:'{a} + {b}'
+    question:'Calcule {a} + {b}.', titre:'Calcule cette addition.', scene:{ type:'posee', a:'a', b:'b', op:"'+'" },
+    explain:'{explainAdd(a,b)}'
   };
   function additionForm(levels, vars, where){
     var f = { levels:levels, vars:vars, where:where };
@@ -102,7 +102,7 @@
     return f;
   }
   registerTemplateType({ id:'addition', domain:'calcul', label:'Additions posées', longLabel:'Additions en colonnes (retenue)', defaultLevels:[0,1,2],
-    levels:[ { max:99, hundreds:'' }, { max:99, hundreds:'' }, { max:999, hundreds:', puis centaines' } ],
+    levels:[ { max:99 }, { max:99 }, { max:999 } ],
     forms:[
       additionForm([0], { a:{int:[11,89]}, b:{any:[ {int:[1,9]}, {int:[1,8], step:10} ]} }, ['a+b<=max', '!carry(a,b)']),
       additionForm([1], { a:{int:[15,89]}, b:{int:[11,60]} }, ['a+b<=max', 'carry(a,b) || tries>=100 || rand()>=0.6']),
@@ -114,11 +114,11 @@
   function soustractionPoseeForm(levels, bSpec, where){
     return { levels:levels, vars:{ a:{int:['aLo','max']}, b:bSpec, r:'a-b' }, where:where, answer:'r',
       extras:['r+10','r-10','r+1','r-1','level==2 ? r+100 : r+20','level>0 ? abs(floor(a/10)%10 - floor(b/10)%10)*10 + abs(a%10 - b%10) : r+2'],
-      question:'Calcule {a} - {b}.', sub:'Soustrais en colonnes : unités, puis dizaines{hundreds} (emprunte 1 si le chiffre du haut est trop petit).',
-      explain:'{explainSub(a,b)}', eq:'{a} - {b}' };
+      question:'Calcule {a} - {b}.', titre:'Calcule cette soustraction.', scene:{ type:'posee', a:'a', b:'b', op:"'-'" },
+      explain:'{explainSub(a,b)}' };
   }
   registerTemplateType({ id:'soustractionPosee', domain:'calcul', label:'Soustractions posées', longLabel:'Soustractions en colonnes (emprunt)', defaultLevels:[0,1,2],
-    levels:[ { aLo:21, max:99, hundreds:'' }, { aLo:31, max:99, hundreds:'' }, { aLo:121, max:999, hundreds:', puis centaines' } ],
+    levels:[ { aLo:21, max:99 }, { aLo:31, max:99 }, { aLo:121, max:999 } ],
     forms:[
       soustractionPoseeForm([0], {any:[ {int:[1,9]}, {int:[1,'floor(a/10)-1'], step:10} ]}, ['a>b', '!borrow(a,b)']),
       soustractionPoseeForm([1], {int:[11,'a-5']}, ['a>b', 'borrow(a,b) || tries>=100 || rand()>=0.6']),
@@ -131,7 +131,7 @@
     vars.tot = 'hu*100 + te*10 + un'; vars.sw = 'te*100 + hu*10 + un';
     return { levels:levels, vars:vars, answer:'tot',
       extras:['tot+10','tot-10','tot+100','tot-100','sw != tot ? sw : tot+1','tot+1','tot-1'],
-      question:'Quel nombre est représenté avec ces blocs ?', sub:'Une plaque = 100, une barre = 10, un petit cube = 1.',
+      question:'Quel nombre est représenté avec ces blocs ?', sub:'Plaque = 100, barre = 10, petit cube = 1.',
       explain:'{blocsExplain(hu,te,un)}', scene:{ type:'blocks', hu:'hu', te:'te', un:'un' } };
   }
   var COMPTAGE_ICONS = ['🍎','⭐','🐟','🚗','🎈','🐞','🍪','🌸'];
@@ -139,7 +139,7 @@
     levels:[ { icons:COMPTAGE_ICONS, huMax:0 }, { icons:COMPTAGE_ICONS, huMax:0 }, { icons:COMPTAGE_ICONS, huMax:2 } ],
     forms:[
       { levels:[0], vars:{ n:{int:[3,12]}, icon:{pick:'icons'} }, answer:'n', extras:['n+1','n-1','n+2','n-2'],
-        question:'Combien y a-t-il d\'objets ?', sub:'Compte-les un par un, sans en oublier ni en compter deux fois.', explain:'Il y a {n} objets.',
+        question:'Combien y en a-t-il ?', explain:'Il y a {n} objets.',
         scene:{ type:'scatter', n:'n', icon:'icon' } },
       blocsForm([1,2], { hu:{int:[0,'huMax']}, te:{int:[1,5]}, un:{int:[0,9]} })
     ],
@@ -153,8 +153,7 @@
   var PART_ICONS = ['🍬','🍪','⭐','🍎','🎈'];
   function repeteForm(levels, cSpec){
     return { levels:levels, vars:{ c:cSpec, r:{int:[3,'repR']}, total:'r*c' }, answer:'total', extras:['total+c','total-c','r+c','total+1','total-1','c*(r+1)'],
-      question:'Combien font {r} fois {c} ?', sub:'Additionne {c} à chaque fois, {r} fois.', explain:'{somme(c,r)} = {total} ({r} × {c}).',
-      eq:'{somme(c,r)}' };
+      question:'Combien font {r} fois {c} ?', explain:'{somme(c,r)} = {total} ({r} × {c}).' };
   }
   registerTemplateType({ id:'multiplier', domain:'calcul', label:'Multiplier, partager', longLabel:'Multiplier et partager (grilles, paquets)', defaultLevels:[0,1,2],
     levels:[
@@ -164,17 +163,24 @@
     ],
     forms:[
       { vars:{ r:{int:[2,'rHi']}, c:{int:['cLo','cHi']}, total:'r*c' }, answer:'total', extras:['total+c','total-c','total+r','c+r','total+1','total-1'],
-        question:'Combien y a-t-il de points en tout ?', sub:'Compte les points d\'une ligne, puis répète : {r} lignes de {c}.',
+        question:'Combien y a-t-il de points en tout ?',
         explain:'{r} lignes de {c} : {somme(c,r)} = {total} ({r} × {c}).', scene:{ type:'grid', rows:'r', cols:'c' } },
       repeteForm([0], {pick:[2,5,10]}),
       repeteForm([1], {int:[2,6]}),
       repeteForm([2], {int:[3,9]}),
-      { vars:{ kids:{pick:'kids'}, each:{int:['eachLo','eachHi']}, total:'kids*each', ic:{pick:'icons'} }, answer:'each', extras:['each+1','each-1','total-kids','kids','each*2','each+2'],
-        question:'On partage {total} {ic} en parts égales entre {kids} enfants. Combien chacun en a-t-il ?', sub:'Cherche le nombre qui, répété {kids} fois, fait {total}.',
-        explain:'Chacun en a {each} car {kids} × {each} = {total}.', scene:{ type:'emoji', icon:'ic', caption:'{total} pour {kids}' } },
-      { w:'level==0 ? 0 : level==1 ? 1 : 2', vars:{ c:{pick:'gC'}, r:{int:['gLo','gHi']}, total:'r*c', ic:{pick:'icons'} }, answer:'r', extras:['r+1','r-1','total-c','c','r*2','r+2'],
-        question:'Avec {total} {ic}, on fait des paquets de {c}. Combien de paquets ?', sub:'Combien de fois {c} dans {total} ?',
-        explain:'{r} paquets car {r} × {c} = {total}.', scene:{ type:'emoji', icon:'ic', caption:'{total} → paquets de {c}' } }
+      { levels:[0,1], vars:{ kids:{pick:'kids'}, each:{int:['eachLo','eachHi']}, total:'kids*each', ic:{pick:'icons'} }, answer:'each', extras:['each+1','each-1','total-kids','kids','each*2','each+2'],
+        question:'On partage {total} {ic} en parts égales entre {kids} enfants. Combien chacun en a-t-il ?',
+        explain:'Chacun en a {each} car {kids} × {each} = {total}.', scene:{ type:'objets', n:'total', icon:'ic' } },
+      { levels:[1], vars:{ c:{pick:'gC'}, r:{int:['gLo','gHi']}, total:'r*c', ic:{pick:'icons'} }, answer:'r', extras:['r+1','r-1','total-c','c','r*2','r+2'],
+        question:'Avec {total} {ic}, on fait des paquets de {c}. Combien de paquets ?',
+        explain:'{r} paquets car {r} × {c} = {total}.', scene:{ type:'objets', n:'total', icon:'ic' } },
+      // Difficile : trop d'objets à dessiner, l'énoncé suffit
+      { levels:[2], vars:{ kids:{pick:'kids'}, each:{int:['eachLo','eachHi']}, total:'kids*each', ic:{pick:'icons'} }, answer:'each', extras:['each+1','each-1','total-kids','kids','each*2','each+2'],
+        question:'On partage {total} {ic} en parts égales entre {kids} enfants. Combien chacun en a-t-il ?',
+        explain:'Chacun en a {each} car {kids} × {each} = {total}.', icon:'ic' },
+      { levels:[2], w:2, vars:{ c:{pick:'gC'}, r:{int:['gLo','gHi']}, total:'r*c', ic:{pick:'icons'} }, answer:'r', extras:['r+1','r-1','total-c','c','r*2','r+2'],
+        question:'Avec {total} {ic}, on fait des paquets de {c}. Combien de paquets ?',
+        explain:'{r} paquets car {r} × {c} = {total}.', icon:'ic' }
     ],
     note:'Compter une grille de points, additionner plusieurs fois le même nombre, partager en parts égales (Moyen/Difficile : aussi faire des paquets). Facile : 2 à {rHi0} lignes, partage entre {liste(kids0)} ; Moyen : jusqu\'à {rHi1} lignes de {cHi1} points ; Difficile : jusqu\'à {cHi2} colonnes, partages entre {liste(kids2)}.' });
 
@@ -182,7 +188,7 @@
   function droiteForm(levels, start, step){
     return { levels:levels, vars:{ start:start, step:step, k:{int:[1,9]}, v:'start + k*step' }, where:['k != 5'], answer:'v',
       extras:['v+step','v-step','v+2*step','v-2*step','start+(10-k)*step','v+10'],
-      question:'Quel nombre indique la flèche ?', sub:'Regarde de combien on avance à chaque graduation : {step}.',
+      question:'Quel nombre indique la flèche ?', sub:'Chaque graduation avance de {step}.',
       explain:'Chaque graduation vaut {step}. La flèche est à la graduation numéro {k} : {k} × {step}{start ? \' + \' + start : \'\'} = {v}.',
       scene:{ type:'numberline', start:'start', step:'step', nb:10, labelEvery:5, k:'k' } };
   }
@@ -200,14 +206,14 @@
     levels:[ { lo:0, hi:20, pExpr:0 }, { lo:5, hi:30, pExpr:0.6 }, { lo:5, hi:99, pExpr:0.75 } ],
     forms:[
       { w:'1 - pExpr', vars:{ a:{int:['lo','hi']}, b:'rand() < 0.2 ? a : lo + floor(rand()*(hi-lo+1))' }, answer:'signe(a,b)', options:['<','=','>'],
-        question:'Quel signe faut-il mettre : {a} … {b} ?', sub:'< veut dire « plus petit que », > « plus grand que », = « égal à ».',
-        explain:'{compareExplain(a,b)}', eq:'{a}  ?  {b}' },
+        question:'Quel signe faut-il mettre : {a} … {b} ?', sub:'< plus petit que\u2003\u2003> plus grand que',
+        explain:'{compareExplain(a,b)}' },
       // deux additions à comparer ; une fois sur trois, elles ont la même somme (8 + 5 et 9 + 4)
       { w:'pExpr', vars:{ a:{int:[1,15]}, b:{int:[1,15]}, same:'rand() < 0.34',
           c:{int:['same ? max(1, a+b-15) : 1', 'same ? min(15, a+b-1) : 15']}, d:'same ? a+b-c : 1 + floor(rand()*15)' },
         where:['!same || (c != a && c != b) || tries >= 10'], answer:'signe(a+b, c+d)', options:['<','=','>'],
-        question:'Quel signe faut-il mettre : {a} + {b} … {c} + {d} ?', sub:'< veut dire « plus petit que », > « plus grand que », = « égal à ».',
-        explain:'{a} + {b} = {a+b} et {c} + {d} = {c+d}. {compareExplain(a+b, c+d)}', eq:'{a} + {b}  ?  {c} + {d}' }
+        question:'Quel signe faut-il mettre : {a} + {b} … {c} + {d} ?', sub:'< plus petit que\u2003\u2003> plus grand que',
+        explain:'{a} + {b} = {a+b} et {c} + {d} = {c+d}. {compareExplain(a+b, c+d)}' }
     ],
     note:'Choisir le bon signe. Facile : deux nombres de {lo0} à {hi0} ; Moyen : de {lo1} à {hi1}, et {round(pExpr1*100)} % du temps deux additions à comparer ; Difficile : de {lo2} à {hi2}, {round(pExpr2*100)} % d\'additions. Parfois les deux côtés sont égaux.' });
 
@@ -249,11 +255,11 @@
     ],
     forms:[
       { w:'level==0 ? 0.5 : 0.4', vars:{ t:{int:[0,'tmax']}, num:'at(tnum,t)', den:'at(tden,t)', nom:'at(tnom,t)', figs:'fractionOptions(num,den,level)', on:'at(at(figs,0),0)', ok:'at(at(figs,0),1)' },
-        answer:'0', question:'Quelle figure a {nom} de sa surface coloriée ?', sub:'Regarde combien de parts sont coloriées sur le nombre total de parts.',
+        answer:'0', question:'Quelle figure a {nom} de sa surface coloriée ?', 
         explain:"La bonne figure est partagée en {on} parts égales avec {ok} coloriée{ok>1 ? 's' : ''} : {ok}/{on} = {num}/{den}.",
-        scene:{ type:'emoji', icon:"'🍕'", caption:'' }, figures:{ scene:'fraction', items:'figs', label:'Figure' } },
+        figures:{ scene:'fraction', items:'figs', label:'Figure' } },
       { w:'level==0 ? 0.5 : 0.6', vars:{ shape:{pick:['pie','bar']}, n:{pick:'dens'}, k:{int:[1,'n-1']} }, answer:"k+'/'+n", wrong:'fractionWrong(k,n)',
-        question:'Quelle fraction de la figure est coloriée ?', sub:'En bas : le nombre total de parts égales. En haut : les parts coloriées.',
+        question:'Quelle fraction de la figure est coloriée ?', sub:'En haut : les parts coloriées. En bas : toutes les parts.',
         explain:'La figure est partagée en {n} parts égales et {k} {k>1 ? \'sont coloriées\' : \'est coloriée\'} : {k}/{n}.', scene:{ type:'fraction', n:'n', k:'k', shape:'shape' } }
     ],
     note:'Un disque ou une bande partagé(e) en parts égales : soit on lit la fraction coloriée, soit on choisit LE DESSIN qui montre la moitié, le quart, les trois quarts ou le tiers. Facile : demis et quarts ; Moyen : + tiers ; Difficile : jusqu\'aux huitièmes, avec des fractions égales (2/4 = 1/2).' });

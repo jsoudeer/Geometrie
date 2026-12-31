@@ -50,7 +50,7 @@
     if(!Array.isArray(f.forms) || f.forms.length < 1 || f.forms.length > 20) err('« forms » : de 1 à 20 formes de question');
     (f.forms || []).forEach(function(form, fi){
       if(!packIsObj(form)){ err('forme ' + fi + ' invalide'); return; }
-      var strs = [form.w, form.answer, form.question, form.sub, form.explain, form.eq, form.wrong].concat(form.where || [], form.extras || [], form.options || []);
+      var strs = [form.w, form.answer, form.question, form.sub, form.titre, form.icon, form.explain, form.wrong].concat(form.where || [], form.extras || [], form.options || []);
       if(strs.some(function(x){ return x !== undefined && (typeof x !== 'string' && typeof x !== 'number' || String(x).length > PACK_LIMITS.expr * 2); })) err('forme ' + fi + ' : texte ou expression trop long');
       if(JSON.stringify(form).length > 6000) err('forme ' + fi + ' : trop longue');
       if(form.vars !== undefined && (!packIsObj(form.vars) || Object.keys(form.vars).length > 14 || Object.keys(form.vars).some(function(k){ return !PARAM_RE.test(k) || PACK_RESERVED[k]; }))) err('forme ' + fi + ' : variables invalides');
@@ -142,12 +142,9 @@
       generate:function(){
         var q = pickFresh(id, qs);
         var bonne = q.bonnes[0], opts = shuffle([bonne].concat(q.fausses));
-        return { tag:act.label, question:q.q, sub:'Choisis la bonne réponse.',
+        return { tag:act.label, question:q.q, sub:'', visuel:false, icon:q.icone || act.icone || '',
           explain:q.explication || ('La bonne réponse est : ' + bonne + '.'),
-          draw:function(){
-            var svg = document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML = "";
-            svg.appendChild(svgText(100,125,72,q.icone || act.icone || '❓'));
-          },
+          draw:function(){},
           cols3:false, choices:opts.map(function(l){ return { label:l, ok:l === bonne }; }) };
       } };
   }

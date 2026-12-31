@@ -11,8 +11,8 @@ withPage({ page: 'index_test.html' }, async (page) => {
   for (const t of TYPES) {
     const r = JSON.parse(await ev(`(function(){ var out=[], def=quizTypeById('${t}'); if(!def) return JSON.stringify({missing:true});
       for(var lv=0; lv<3; lv++){ if(M4_LEVELS[lv].types.indexOf('${t}')===-1 && def.defaultLevels.indexOf(lv)===-1) continue;
-        for(var i=0;i<60;i++){ var q=def.generate(lv); var svg=document.getElementById('m4Svg'); q.draw();
-          out.push({ lv:lv, q:q.question, sub:q.sub, ex:q.explain, ch:q.choices.map(function(c){ return c.label; }), ok:q.choices.filter(function(c){ return c.ok; }).length,
+        for(var i=0;i<60;i++){ var q=def.generate(lv); var svg=document.getElementById('m4Svg'); svg.innerHTML=''; q.draw();
+          out.push({ vis:q.visuel!==false, lv:lv, q:q.question, sub:q.sub, ex:q.explain, ch:q.choices.map(function(c){ return c.label; }), ok:q.choices.filter(function(c){ return c.ok; }).length,
             svg:svg.innerHTML.length, txt:svg.textContent }); } }
       return JSON.stringify({ items:out, domain:def.domain }); })()`));
     if (r.missing) { chk(false, t + ' : type absent'); continue; }
@@ -23,7 +23,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
       chk(it.ok === 1, t + ' : une seule bonne réponse — ' + it.q + ' ' + it.ch.join(','));
       chk(new Set(it.ch).size === it.ch.length, t + ' : réponses en double — ' + it.q + ' ' + it.ch.join(','));
       chk(it.ch.length >= 2, t + ' : au moins 2 réponses');
-      chk(it.svg > 50, t + ' : un dessin');
+      chk(it.vis ? it.svg > 50 : it.svg === 0, t + ' : une figure annoncée est dessinée, un énoncé seul n\'en a pas');
       forms.add(it.q.replace(/\d+/g, '#').slice(0, 30));
     });
     console.log(t, '(' + r.domain + ') :', r.items.length, 'questions,', forms.size, 'tournures');
