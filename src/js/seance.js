@@ -19,11 +19,11 @@
   var memo = {};   // { idActivité: { due:jour, step:0-3 } }
   (function memoLoad(){
     try{
-      var raw = JSON.parse(localStorage.getItem('geo_memo') || '{}') || {};
+      var raw = JSON.parse(stockLire('geo_memo') || '{}') || {};
       Object.keys(raw).forEach(function(k){ var o = raw[k]; if(o && o.due > 0 && o.step >= 0) memo[k] = { due:Math.floor(o.due), step:Math.min(MEMO_DAYS.length - 1, Math.floor(o.step)) }; });
     }catch(e){ memo = {}; }
   })();
-  function memoSave(){ try{ localStorage.setItem('geo_memo', JSON.stringify(memo)); }catch(e){} }
+  function memoSave(){ stockEcrire('geo_memo', JSON.stringify(memo)); }
   function memoIsDue(id){ return !!(memo && memo[id] && memo[id].due <= dayNumber()); }
   function memoDueList(units){
     return units.filter(function(u){ return memoIsDue(u.id); }).sort(function(a, b){ return (memo[a.id].due - memo[b.id].due) || (memo[a.id].step - memo[b.id].step) || (a.id < b.id ? -1 : 1); });
@@ -50,7 +50,7 @@
   var seanceInfo = { day:0, doneDay:0, focus:[] };                // focus : [{ id, n }] (n = séances où la notion a été suivie)
   (function seanceLoad(){
     try{
-      var raw = JSON.parse(localStorage.getItem('geo_seance') || '{}') || {};
+      var raw = JSON.parse(stockLire('geo_seance') || '{}') || {};
       seanceInfo.doneDay = +raw.doneDay || 0;
       if(Array.isArray(raw.focus)) seanceInfo.focus = raw.focus.filter(function(f){ return f && typeof f.id === 'string'; }).map(function(f){ return { id:f.id, n:+f.n || 0 }; }).slice(0, FOCUS_N);
       // une séance commencée aujourd'hui reprend où elle en était
@@ -58,7 +58,7 @@
     }catch(e){}
   })();
   function seanceSave(){
-    try{ localStorage.setItem('geo_seance', JSON.stringify({ day:seanceInfo.day, doneDay:seanceInfo.doneDay, focus:seanceInfo.focus, cur:(seance && !seance.done) ? seance : null })); }catch(e){}
+    stockEcrire('geo_seance', JSON.stringify({ day:seanceInfo.day, doneDay:seanceInfo.doneDay, focus:seanceInfo.focus, cur:(seance && !seance.done) ? seance : null }));
   }
   function seanceDoneToday(){ return seanceInfo.doneDay === dayNumber(); }
   function seanceActive(){ return appMode === 'auto' && practiceMode === 'seance'; }
@@ -189,7 +189,7 @@
   // « Effacer ma progression » / « Effacer l'historique »
   function seanceReset(){
     memo = {}; retryQueue = []; seance = null; seanceInfo = { day:0, doneDay:0, focus:[] };
-    ['geo_memo','geo_seance'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    ['geo_memo','geo_seance'].forEach(function(k){ stockEffacer(k); });
     nivReset();
     if(practiceMode === 'seance' && appMode === 'auto') nextPracticeQuestion();
   }

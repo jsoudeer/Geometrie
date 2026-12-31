@@ -13,20 +13,20 @@
   function addStar(n){
     stars += n;
     document.getElementById('starCount').textContent = stars;
-    try{ localStorage.setItem('geo_stars', String(stars)); }catch(e){}
+    stockEcrire('geo_stars', String(stars));
     // la boutique déjà ouverte suit le nouveau total (compteur, boutons « Acheter »)
     var shop = document.getElementById('tab-shop');
     if(shop && !shop.hidden && typeof renderShop === 'function') renderShop();
   }
   try{
-    var saved = localStorage.getItem('geo_stars');
+    var saved = stockLire('geo_stars');
     if(saved){ stars = parseInt(saved,10)||0; document.getElementById('starCount').textContent = stars; }
   }catch(e){}
 
   /* ===================== RÉGLAGES : intensité des effets (SFX) ===================== */
   var sfxMode = 'normal'; // 'normal' | 'overload'
   try{
-    var savedSfx = localStorage.getItem('geo_sfx_mode');
+    var savedSfx = stockLire('geo_sfx_mode');
     if(savedSfx === 'overload') sfxMode = 'overload';
   }catch(e){}
   var SFX_HINTS = {
@@ -38,7 +38,7 @@
   }
   buildLevelRow(document.getElementById('sfx-mode-row'), ['Normal','Mode Overload 🔊'], sfxMode==='overload' ? 1 : 0, function(idx){
     sfxMode = idx===1 ? 'overload' : 'normal';
-    try{ localStorage.setItem('geo_sfx_mode', sfxMode); }catch(e){}
+    stockEcrire('geo_sfx_mode', sfxMode);
     updateSfxHint();
     if(typeof updateHeat === 'function') updateHeat();
   });
@@ -81,7 +81,7 @@
       if(av.id === 'mascot-face' && activeMascotId()) return;
       av.textContent = cfg.mascot;
     });
-    try{ localStorage.setItem('geo_theme', th); }catch(e){}
+    stockEcrire('geo_theme', th);
     renderTopMascotIcon();
     renderMascotDock();
     renderShop(); // la boutique suit le clan actif (voir syncShopThemeToAppTheme)
@@ -92,7 +92,7 @@
   });
   (function initTheme(){
     var th = 'cats';
-    try{ th = localStorage.getItem('geo_theme') || 'cats'; }catch(e){}
+    th = stockLire('geo_theme') || 'cats';
     if(th !== 'cats' && th !== 'brainrot') th = 'cats';
     document.body.setAttribute('data-app-theme', th);
     var cfg = THEMES[th];

@@ -13,11 +13,11 @@
     { id:'deform',   label:'🔷 Déformer : la forme glisse vers la bonne' }
   ];
   var animPrefs = {};
-  try{ animPrefs = JSON.parse(localStorage.getItem('geo_anims') || '{}') || {}; }catch(e){ animPrefs = {}; }
+  try{ animPrefs = JSON.parse(stockLire('geo_anims') || '{}') || {}; }catch(e){ animPrefs = {}; }
   function animOn(id){ return animPrefs[id] !== false; }
   function setAnimOn(id, on){
     animPrefs[id] = !!on;
-    try{ localStorage.setItem('geo_anims', JSON.stringify(animPrefs)); }catch(e){}
+    stockEcrire('geo_anims', JSON.stringify(animPrefs));
   }
   function motionReduced(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   (function buildAnimSettings(){

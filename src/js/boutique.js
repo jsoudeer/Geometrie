@@ -375,8 +375,8 @@
   var ownedCats = {}, ownedBrain = {};
   (function loadOwned(){
     try{
-      JSON.parse(localStorage.getItem('geo_owned_cats')||'[]').forEach(function(id){ ownedCats[id]=true; });
-      JSON.parse(localStorage.getItem('geo_owned_brain')||'[]').forEach(function(id){ ownedBrain[id]=true; });
+      JSON.parse(stockLire('geo_owned_cats')||'[]').forEach(function(id){ ownedCats[id]=true; });
+      JSON.parse(stockLire('geo_owned_brain')||'[]').forEach(function(id){ ownedBrain[id]=true; });
     }catch(e){}
     // Le personnage offert de chaque clan est toujours possédé (il peut changer dans equipe.js).
     // Un personnage gagné puis retiré du jeu reste enregistré : il revient si on le remet.
@@ -385,8 +385,8 @@
   })();
   function saveOwned(){
     try{
-      localStorage.setItem('geo_owned_cats', JSON.stringify(Object.keys(ownedCats)));
-      localStorage.setItem('geo_owned_brain', JSON.stringify(Object.keys(ownedBrain)));
+      stockEcrire('geo_owned_cats', JSON.stringify(Object.keys(ownedCats)));
+      stockEcrire('geo_owned_brain', JSON.stringify(Object.keys(ownedBrain)));
     }catch(e){}
   }
   /* ---- Évolutions : 2 montées par personnage (0 = de base, 1 = Évolué, 2 = Ultime).
@@ -399,15 +399,15 @@
   (function loadEvo(){
     try{
       [['geo_evo_cats',evoCats],['geo_evo_brain',evoBrain]].forEach(function(pair){
-        var o = JSON.parse(localStorage.getItem(pair[0])||'{}') || {};
+        var o = JSON.parse(stockLire(pair[0])||'{}') || {};
         Object.keys(o).forEach(function(id){ var v = parseInt(o[id],10); if(v>=1 && v<=EVO_MAX) pair[1][id] = v; });
       });
     }catch(e){}
   })();
   function saveEvo(){
     try{
-      localStorage.setItem('geo_evo_cats', JSON.stringify(evoCats));
-      localStorage.setItem('geo_evo_brain', JSON.stringify(evoBrain));
+      stockEcrire('geo_evo_cats', JSON.stringify(evoCats));
+      stockEcrire('geo_evo_brain', JSON.stringify(evoBrain));
     }catch(e){}
   }
   function evoMapFor(sprite){ return CAT_SPRITES.indexOf(sprite) >= 0 ? evoCats : evoBrain; }
@@ -430,7 +430,7 @@
     if(stars < n) return false;
     stars -= n;
     document.getElementById('starCount').textContent = stars;
-    try{ localStorage.setItem('geo_stars', String(stars)); }catch(e){}
+    stockEcrire('geo_stars', String(stars));
     return true;
   }
 
@@ -802,22 +802,12 @@
   // Une mascotte PAR CLAN : en changeant de clan, on retrouve celle de l'autre clan.
   var mascotIds = { cats:null, brainrot:null };
   (function loadMascot(){
-    try{
-      ['cats','brainrot'].forEach(function(k){ var m = localStorage.getItem('geo_mascot_'+k); if(m) mascotIds[k] = m; });
-      // ancienne sauvegarde (une seule mascotte pour tout) : rangée dans son clan
-      var old = localStorage.getItem('geo_mascot_id');
-      if(old){
-        var side = findSprite(BRAINROT_SPRITES, old) ? 'brainrot' : 'cats';
-        if(!mascotIds[side]) mascotIds[side] = old;
-        localStorage.removeItem('geo_mascot_id');
-        localStorage.setItem('geo_mascot_'+side, mascotIds[side]);
-      }
-    }catch(e){}
+    ['cats','brainrot'].forEach(function(k){ var m = stockLire('geo_mascot_'+k); if(m) mascotIds[k] = m; });
   })();
   // Niveau d'évolution montré par la mascotte (choisi dans l'écran Admirer) ; null = le plus haut atteint.
   var mascotLvls = { cats:null, brainrot:null };
   (function loadMascotLvl(){
-    try{ ['cats','brainrot'].forEach(function(k){ var v = localStorage.getItem('geo_mascot_lv_'+k); if(v !== null && v !== '') mascotLvls[k] = parseInt(v,10) || 0; }); }catch(e){}
+    ['cats','brainrot'].forEach(function(k){ var v = stockLire('geo_mascot_lv_'+k); if(v !== null) mascotLvls[k] = parseInt(v,10) || 0; });
   })();
   // Mascotte retirée du jeu : le personnage offert du clan la remplace.
   [['cats',CAT_SPRITES],['brainrot',BRAINROT_SPRITES]].forEach(function(p){
@@ -836,10 +826,10 @@
     renderMascotDock(); renderTopMascotIcon();
   }
   function saveMascot(){
-    try{ ['cats','brainrot'].forEach(function(k){
-      localStorage.setItem('geo_mascot_'+k, mascotIds[k] || '');
-      if(mascotLvls[k] === null) localStorage.removeItem('geo_mascot_lv_'+k); else localStorage.setItem('geo_mascot_lv_'+k, String(mascotLvls[k]));
-    }); }catch(e){}
+    ['cats','brainrot'].forEach(function(k){
+      stockEcrire('geo_mascot_'+k, mascotIds[k] || '');
+      if(mascotLvls[k] === null) stockEffacer('geo_mascot_lv_'+k); else stockEcrire('geo_mascot_lv_'+k, String(mascotLvls[k]));
+    });
   }
   function renderTopMascotIcon(){
     var iconEl = document.getElementById('mascotIcon');
@@ -891,7 +881,7 @@
     renderBtSetup();
   }
   /* ---- Mode débogage (Réglages) : tout débloquer, +50 étoiles, choisir le montant, perdre un personnage, derrière un code saisi à chaque
-     session (variable seulement : ni localStorage, ni rechargement). ---- */
+     session (variable seulement : rien n'est enregistré). ---- */
   var DEBUG_CODE = '0303', debugActive = false;
   function debugRender(){
     var open = document.getElementById('debug-open-btn');
@@ -936,7 +926,7 @@
     delete evoMapFor(sprite)[sprite.id];
     saveOwned(); saveEvo();
     BT_ROLE_ORDER.forEach(function(r){ btSel[side][r] = btSel[side][r].filter(function(id){ return id !== sprite.id; }); });
-    try{ localStorage.setItem('geo_bt_team_'+side, JSON.stringify(btSel[side])); }catch(e){}
+    stockEcrire('geo_bt_team_'+side, JSON.stringify(btSel[side]));
     if(mascotIds[side] === sprite.id) setMascot((cats ? CAT_SPRITES : BRAINROT_SPRITES).filter(function(s){ return s.starter; })[0]);
     renderShop();
     renderBtSetup();
@@ -997,8 +987,8 @@
      débloqués, mascotte, équipes de bataille et série en cours. Les
      réglages (thème, effets, affichage) sont conservés. ---- */
   function resetProgress(){
-    ['geo_stars','geo_owned_cats','geo_owned_brain','geo_evo_cats','geo_evo_brain','geo_mascot_id','geo_mascot_cats','geo_mascot_brainrot','geo_mascot_lv_cats','geo_mascot_lv_brainrot','geo_bt_team_cats','geo_bt_team_brainrot','geo_bought','geo_bt_adv'].forEach(function(k){
-      try{ localStorage.removeItem(k); }catch(e){}
+    ['geo_stars','geo_owned_cats','geo_owned_brain','geo_evo_cats','geo_evo_brain','geo_mascot_cats','geo_mascot_brainrot','geo_mascot_lv_cats','geo_mascot_lv_brainrot','geo_bt_team_cats','geo_bt_team_brainrot','geo_bought','geo_bt_adv'].forEach(function(k){
+      stockEffacer(k);
     });
     stars = 0;
     document.getElementById('starCount').textContent = '0';

@@ -1,45 +1,57 @@
   /* ===================== SAUVEGARDER / RESTAURER LA PROGRESSION =====================
-     Tout ce que le jeu mémorise est sur l'appareil (clés localStorage « geo_… »). Réglages → « 💾 Sauvegarder ou
-     restaurer » en fait une copie (un fichier, ou un code à copier) et la remet en place, sur cet appareil ou un autre.
-     Restaurer REMPLACE tout : on montre d'abord ce que contient la copie, on demande l'accord, et l'état d'avant est
-     gardé de côté (kvb_avant) pour pouvoir annuler. */
-  var SAVE_APP = 'kawaii-vs-brainrot', SAVE_VERSION = 1, SAVE_MAX = 4000000;
-  var saveLocked = false;      // pendant une restauration, plus rien n'est écrit par le jeu avant le rechargement
-  function saveKeys(){ var k = [], i; for(i=0;i<localStorage.length;i++){ var n = localStorage.key(i); if(/^geo_[a-z_]+$/.test(n)) k.push(n); } return k.sort(); }
-  function saveBuild(){
-    progSave();
-    var data = {}; saveKeys().forEach(function(k){ data[k] = localStorage.getItem(k); });
-    return { app:SAVE_APP, v:SAVE_VERSION, date:new Date().toISOString(), data:data };
+     Réglages → « 💾 Sauvegarder ou restaurer » : une copie (fichier, ou code à copier) de tout ce que l'appareil retient
+     (stockage.js), à remettre ici ou ailleurs. Format : SAUVEGARDE.md. Une copie a deux parts :
+       commun     étoiles, personnages, évolutions, mascotte, bataille, réglages : un autre jeu de la série peut les reprendre ;
+       parcours   { 'maths-ce1': … } le travail scolaire, un par matière et par classe. Ceux des autres jeux sont gardés
+                  (kvb_autres) et remis dans les copies suivantes : un même fichier passe d'un jeu à l'autre sans rien perdre.
+     Restaurer REMPLACE : on montre d'abord ce que contient la copie, on demande l'accord, et l'état d'avant est gardé de
+     côté (kvb_avant) pour pouvoir annuler. */
+  var SAVE_APP = 'kawaii-vs-brainrot', SAVE_MAX = 4000000;
+  function saveAutres(){ try{ return JSON.parse(stockLire('kvb_autres') || '{}') || {}; }catch(e){ return {}; } }
+  function saveObjet(data, date){
+    var p = saveAutres(); p[PARCOURS] = stockPart(data, 'parcours');
+    return { app:SAVE_APP, v:STOCK_SCHEMA, version:APP_VERSION, date:date, commun:stockPart(data, 'commun'), parcours:p };
   }
-  // Lit une copie ; renvoie l'objet, ou lève une erreur au message lisible.
+  function saveBuild(){ progSave(); return saveObjet(stockTout(), new Date().toISOString()); }
+  // Lit une copie. Renvoie { date, v, data, autres, complet } (complet : elle contient ce parcours) ou lève une erreur au message lisible.
   function saveParse(text){
     var o;
     if(String(text).length > SAVE_MAX) throw new Error('Cette copie est trop grosse.');
     try{ o = JSON.parse(String(text).trim()); }catch(e){ throw new Error('Ce n\'est pas une sauvegarde du jeu (ou elle est incomplète).'); }
-    if(!o || o.app !== SAVE_APP || !o.data || typeof o.data !== 'object') throw new Error('Ce n\'est pas une sauvegarde du jeu.');
-    if(o.v > SAVE_VERSION) throw new Error('Cette sauvegarde vient d\'une version plus récente du jeu : mets d\'abord le jeu à jour.');
-    var data = {};
-    Object.keys(o.data).forEach(function(k){ if(/^geo_[a-z_]+$/.test(k) && typeof o.data[k] === 'string') data[k] = o.data[k]; });
+    if(!o || o.app !== SAVE_APP || !(o.v >= 1)) throw new Error('Ce n\'est pas une sauvegarde du jeu.');
+    if(o.v > STOCK_SCHEMA) throw new Error('Cette sauvegarde vient d\'une version plus récente du jeu : mets d\'abord le jeu à jour.');
+    function objet(x){ return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+    var data = {}, autres = {}, tous = objet(o.parcours), mien = o.v === 1 ? objet(o.data) : objet(tous[PARCOURS]);
+    [o.v === 1 ? {} : objet(o.commun), mien].forEach(function(part){
+      // la version 1 rangeait tout ensemble, avec une clé qui a disparu depuis : la migration s'en occupe au redémarrage
+      Object.keys(part).forEach(function(k){ if(stockValide(k, part[k]) || (o.v === 1 && k === 'geo_mascot_id' && /^[a-z]+\d+$/.test(part[k]))) data[k] = part[k]; });
+    });
     if(!Object.keys(data).length) throw new Error('Cette sauvegarde est vide.');
-    return { date:o.date, data:data };
+    Object.keys(tous).forEach(function(k){ if(k !== PARCOURS && /^[a-z0-9-]{1,40}$/.test(k)) autres[k] = tous[k]; });
+    return { date:o.date, v:o.v, data:data, autres:autres, complet:o.v === 1 || !!Object.keys(mien).length };
   }
   // « 45 ⭐, 8 personnages, 483 réponses »
-  function saveSummary(data){
+  function saveSummary(data, court){
     function n(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } }
     var st = parseInt(data.geo_stars, 10) || 0, p = Math.max(1, n('geo_owned_cats')) + Math.max(1, n('geo_owned_brain')), r = n('geo_history');
-    return st + ' ⭐, ' + nb(p, 'personnage') + ', ' + nb(r, 'réponse');
+    return st + ' ⭐, ' + nb(p, 'personnage') + (court ? '' : ', ' + nb(r, 'réponse'));
   }
   function saveDate(iso){ var d = new Date(iso); return isNaN(d) ? 'date inconnue' : d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
-  function saveApply(data){
-    try{ localStorage.setItem('kvb_avant', JSON.stringify(saveBuild())); }catch(e){}
-    saveLocked = true;
-    saveKeys().forEach(function(k){ localStorage.removeItem(k); });
-    Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+  function saveApply(o){
+    stockEcrire('kvb_avant', JSON.stringify(saveBuild()));
+    var autres = saveAutres(); Object.keys(o.autres).forEach(function(k){ autres[k] = o.autres[k]; });
+    if(Object.keys(autres).length) stockEcrire('kvb_autres', JSON.stringify(autres));
+    try{ stockRemplacer(o.data, o.v, o.complet ? null : 'commun'); }
+    catch(e){ saveErreur('Pas assez de place sur cet appareil : rien n\'a été changé.'); return; }
     var box = document.getElementById('save-confirm');            // visible seulement si le rechargement est bloqué
     if(box) box.innerHTML = '<p class="lesson-p lesson-tip">✔ Copie restaurée. Si le jeu ne redémarre pas tout seul, ferme-le puis rouvre-le.</p>';
     location.reload();
   }
-  function saveMark(){ try{ localStorage.setItem('kvb_sauvegarde', new Date().toISOString()); }catch(e){} }
+  function saveErreur(txt){
+    var box = document.getElementById('save-confirm'), er = document.createElement('p');
+    er.className = 'save-error'; er.textContent = '✘ ' + txt; box.innerHTML = ''; box.appendChild(er); box.hidden = false;
+  }
+  function saveMark(){ stockEcrire('kvb_sauvegarde', new Date().toISOString()); }
   // Jeu affiché dans le cadre d'un autre site (version Claude) : les téléchargements y sont bloqués SANS erreur. On ne
   // propose alors que le code à copier, pour ne jamais annoncer une copie qui n'existe pas.
   var SAVE_FICHIER = window.self === window.top;
@@ -48,10 +60,11 @@
     openInfoDialog('💾 Sauvegarder ou restaurer', function(body){
       function p(txt, cls){ var e = document.createElement('p'); e.className = cls || 'lesson-p'; e.textContent = txt; body.appendChild(e); return e; }
       function btn(id, txt, cls, fn){ var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn ' + cls; b.textContent = txt; b.style.cssText = 'width:100%;margin-bottom:8px;'; b.addEventListener('click', fn); body.appendChild(b); return b; }
-      var last = null, before = null;
-      try{ last = localStorage.getItem('kvb_sauvegarde'); before = localStorage.getItem('kvb_avant'); }catch(e){}
+      progSave();
+      var last = stockLire('kvb_sauvegarde'), before = stockLire('kvb_avant'), tout = stockTout();
+      if(stockPanne) p('⚠️ Cet appareil n\'enregistre plus la progression (mémoire pleine ou navigation privée). Fais une copie maintenant.', 'save-error');
       p('La progression est gardée seulement sur cet appareil. Fais une copie de temps en temps, surtout avant de changer de téléphone ou de tablette.');
-      p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(saveBuild().data) + '.', 'muted');
+      p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(tout) + '.', 'muted');
       if(SAVE_FICHIER) btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
         var o = saveBuild(), url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
         a.href = url; a.download = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
@@ -74,13 +87,14 @@
       btn('save-read', 'Lire ce code', 'ghost', function(){ ask(area.value); });
       var box = document.createElement('div'); box.id = 'save-confirm'; box.hidden = true; box.setAttribute('role', 'alert'); body.appendChild(box);
       function ask(text){
+        var o; try{ o = saveParse(text); }catch(e){ saveErreur(e.message); return; }
         box.innerHTML = ''; box.hidden = false;
-        var o; try{ o = saveParse(text); }catch(e){ var er = document.createElement('p'); er.className = 'save-error'; er.textContent = '✘ ' + e.message; box.appendChild(er); return; }
         var q = document.createElement('p'); q.className = 'lesson-p lesson-tip';
-        q.textContent = 'Copie du ' + saveDate(o.date) + ' : ' + saveSummary(o.data) + '. Elle remplace tout ce qui est sur cet appareil (' + saveSummary(saveBuild().data) + '). Continuer ?';
+        q.textContent = o.complet ? 'Copie du ' + saveDate(o.date) + ' : ' + saveSummary(o.data) + '. Elle remplace tout ce qui est sur cet appareil (' + saveSummary(stockTout()) + '). Continuer ?'
+          : 'Copie du ' + saveDate(o.date) + ', faite dans un autre jeu de la série. Tu retrouves ici tes étoiles et tes personnages (' + saveSummary(o.data, true) + ') ; ta progression en maths ne change pas. Continuer ?';
         box.appendChild(q);
         var row = document.createElement('div'); row.className = 'btn-row';
-        [['save-yes', 'Oui, restaurer', 'primary', function(){ saveApply(o.data); }], ['save-no', 'Non', 'ghost', function(){ box.hidden = true; area.value = ''; file.value = ''; }]].forEach(function(d){
+        [['save-yes', 'Oui, restaurer', 'primary', function(){ saveApply(o); }], ['save-no', 'Non', 'ghost', function(){ box.hidden = true; area.value = ''; file.value = ''; }]].forEach(function(d){
           var b = document.createElement('button'); b.type = 'button'; b.id = d[0]; b.textContent = d[1]; b.className = 'btn ' + d[2]; b.addEventListener('click', d[3]); row.appendChild(b); });
         box.appendChild(row);
         if(row.scrollIntoView) row.scrollIntoView({ block:'nearest' });
@@ -89,6 +103,9 @@
         var f = file.files && file.files[0]; if(!f) return;
         if(f.size > SAVE_MAX){ ask('x'); return; }
         var r = new FileReader(); r.onload = function(){ ask(String(r.result)); }; r.readAsText(f);
+      });
+      stockCopies().filter(function(c){ return c.v === STOCK_SCHEMA; }).forEach(function(c, i){
+        btn('save-auto-' + i, '🕘 Revenir à la copie automatique du ' + saveDate(c.date), 'ghost', function(){ ask(JSON.stringify(saveObjet(c.data, c.date))); });
       });
       if(before) btn('save-undo', '↩️ Revenir à l\'état d\'avant la dernière restauration', 'ghost', function(){ ask(before); });
     });

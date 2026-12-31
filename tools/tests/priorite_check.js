@@ -8,13 +8,13 @@ withPage({ page: 'index_test.html' }, async (page) => {
   await ev(`setAppMode('auto'); setGlobalLevel(1); resetFreeStreak(); 0`);
   // historique : toutes les activités du niveau Moyen maîtrisées (12 bonnes réponses), sauf « Périmètre » (ratée)
   const setHist = (failId) => ev(`(function(){ progEvents = []; var t = Date.now() - 1e7;
-    progReviewUnits().forEach(function(u){ for(var k=0;k<12;k++) progEvents.push([t++, 0, u.key, u.type||'', 1, (u.id === '${failId}' && k % 3) ? 0 : 1]); });
+    progReviewUnits().forEach(function(u){ for(var k=0;k<12;k++) progEvents.push([t++, DOMAINS[0].id, u.key, u.type||'', 1, (u.id === '${failId}' && k % 3) ? 0 : 1]); });
     return 0; })()`);
   await setHist('qcm|perimetre');
   const w = await J(`JSON.stringify((function(){ var U = progReviewUnits(); function W(id){ return progReviewWeight(U.filter(function(u){ return u.id===id; })[0]); }
     var sav = progEvents; var r = { maitrise: W('qcm|calc'), rate: W('qcm|perimetre') };
     progEvents = sav.filter(function(e){ return e[3] !== 'calc'; }); r.nouveau = W('qcm|calc');
-    progEvents = progEvents.concat([[Date.now(),0,'qcm','calc',1,1],[Date.now(),0,'qcm','calc',1,1]]); r.peu = W('qcm|calc');
+    progEvents = progEvents.concat([[Date.now(),DOMAINS[0].id,'qcm','calc',1,1],[Date.now(),DOMAINS[0].id,'qcm','calc',1,1]]); r.peu = W('qcm|calc');
     progEvents = sav; return r; })())`);
   chk(w.nouveau.why === 'nouveau' && w.nouveau.w === 3, 'jamais faite à ce niveau : poids 3 (« nouveau »)');
   chk(w.peu.why === 'peu fait' && w.peu.w > 1 && w.peu.w < 3, 'moins de 5 réponses, toutes justes : « peu fait » (' + w.peu.w + ')');
@@ -23,7 +23,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   // mode Aléatoire : part des questions sur l'activité ratée
   async function share(n, mode) {
     await ev(`practiceMode='${mode}'; resetFreeStreak(); 0`);
-    return J(`JSON.stringify((function(){ var hit = 0, tag = 0; for(var i=0;i<${n};i++){ freeStreak = 0; progEvents.push([Date.now(),0,'clock-lire','',globalLevel,1]); nextPracticeQuestion();
+    return J(`JSON.stringify((function(){ var hit = 0, tag = 0; for(var i=0;i<${n};i++){ freeStreak = 0; progEvents.push([Date.now(),DOMAINS[0].id,'clock-lire','',globalLevel,1]); nextPracticeQuestion();
       if(currentFamily==='qcm' && m4Current && m4Current.typeId==='perimetre'){ hit++; if(/🔁 à revoir/.test(document.getElementById('practice-family-tag').textContent)) tag++; } }
       return { hit: hit / ${n}, tag: tag }; })())`);
   }

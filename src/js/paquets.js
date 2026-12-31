@@ -6,7 +6,7 @@
      (structure, bornes, 200 tirages d'essai par niveau : une seule bonne réponse, propositions distinctes…) ;
      s'il est refusé, le message dit pourquoi, en français.
 
-     Fournisseur (PackSource) : { list(), save(entrée), remove(id) }. Aujourd'hui « appareil » = localStorage. Il n'y a PAS
+     Fournisseur (PackSource) : { list(), save(entrée), remove(id) }. Aujourd'hui « appareil » = stockage.js. Il n'y a PAS
      d'écran pour importer ou créer un paquet pour l'instant (retiré des Réglages, voir HISTORIQUE §66) : le moteur reste
      (installer, activer, retirer par code ; testé par pack_check.js) pour y revenir sans tout réécrire.
 
@@ -19,13 +19,17 @@
 
   // ---- fournisseur « appareil » ----
   var packSourceAppareil = {
-    read:function(){ try { return JSON.parse(localStorage.getItem(PACK_STORAGE_KEY) || '{}') || {}; } catch(e){ return {}; } },
+    read:function(){
+      var o; try { o = JSON.parse(stockLire(PACK_STORAGE_KEY) || '{}') || {}; } catch(e){ return {}; }
+      Object.keys(o).forEach(function(id){ if(!o[id] || typeof o[id] !== 'object' || !o[id].pack) delete o[id]; });      // entrée abîmée
+      return o;
+    },
     list:function(){ var o = this.read(); return Object.keys(o).map(function(k){ return o[k]; }); },
     save:function(entry){
       var o = this.read(); o[entry.pack.id] = { pack:entry.pack, actif:entry.actif };
-      try { localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(o)); return true; } catch(e){ return false; }
+      return stockEcrire(PACK_STORAGE_KEY, JSON.stringify(o));
     },
-    remove:function(id){ var o = this.read(); delete o[id]; try { localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(o)); } catch(e){} }
+    remove:function(id){ var o = this.read(); delete o[id]; stockEcrire(PACK_STORAGE_KEY, JSON.stringify(o)); }
   };
 
   // ---- validation ----

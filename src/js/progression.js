@@ -1,6 +1,6 @@
   /* ===================== HISTORIQUE DE PROGRESSION =====================
      Chaque réponse (bonne ou mauvaise) est enregistrée sur l'appareil
-     (localStorage 'geo_history') : date, compétence, activité, niveau, résultat.
+     (clé geo_history, stockage.js) : date, thème (son identifiant),  activité, niveau, résultat.
      Ils servent à :
        1) montrer les résultats de l'enfant dans les Réglages (📈 Progression) :
           un radar de synthèse, un détail par compétence, l'activité des derniers jours ;
@@ -13,18 +13,17 @@
   var PROG_MIN_RECENT = 5;       // en dessous, pas assez de données pour juger
   var PROG_WEAK_BELOW = 0.9;     // une compétence sous 90 % est « à travailler »
 
-  // événement : [horodatage ms, indice de compétence, famille, type de quiz, niveau 0-2, réussi 0/1]
+  // événement : [horodatage ms, identifiant du thème, famille, type de quiz, niveau 0-2, réussi 0/1]
   var progEvents = [];
   (function progLoad(){
     try{
-      var raw = JSON.parse(localStorage.getItem('geo_history') || '[]');
+      var raw = JSON.parse(stockLire('geo_history') || '[]');
       if(Array.isArray(raw)) progEvents = raw.filter(function(e){ return Array.isArray(e) && e.length >= 6; });
     }catch(e){ progEvents = []; }
   })();
   var progSaveTimer = null;
   function progSave(){
-    if(saveLocked) return;      // une restauration est en cours (sauvegarde.js)
-    try{ localStorage.setItem('geo_history', JSON.stringify(progEvents)); }catch(e){}
+    stockEcrire('geo_history', JSON.stringify(progEvents));
   }
   function progSaveSoon(){
     clearTimeout(progSaveTimer);
@@ -32,17 +31,13 @@
   }
   window.addEventListener('pagehide', progSave);
 
-  function progSkillIndex(family, domain){
-    var d = domainOrFallback(family==='qcm' ? domain : (familyDef(family) || {}).domain);
-    for(var i=0;i<DOMAINS.length;i++){ if(DOMAINS[i].id===d) return i; }
-    return DOMAINS.length - 1;
-  }
+  function progDomain(family, domain){ return domainOrFallback(family==='qcm' ? domain : (familyDef(family) || {}).domain); }
   // Appelé à chaque réponse (voir onPracticeAnswered).
   function progRecord(correct){
     if(!progEvents) return;
     var fam = currentFamily, isQcm = (fam==='qcm' && m4Current);
     progEvents.push([
-      Date.now(), progSkillIndex(fam, isQcm ? m4Current.domain : null), fam,
+      Date.now(), progDomain(fam, isQcm ? m4Current.domain : null), fam,
       isQcm ? (m4Current.typeId || '') : '', globalLevel, correct ? 1 : 0
     ]);
     if(progEvents.length > PROG_MAX_EVENTS) progEvents.splice(0, progEvents.length - PROG_MAX_EVENTS);
@@ -55,11 +50,11 @@
     var ok = 0; list.forEach(function(e){ ok += e[5]; });
     return ok / list.length;
   }
-  function progSkillEvents(i){ return progEvents.filter(function(e){ return e[1]===i; }); }
+  function progSkillEvents(id){ return progEvents.filter(function(e){ return e[1]===id; }); }
   // Par compétence : niveau récent, niveau global, tendance.
   function progSkillStats(){
     return DOMAINS.map(function(sk, i){
-      var all = progSkillEvents(i), recent = all.slice(-PROG_RECENT);
+      var all = progSkillEvents(sk.id), recent = all.slice(-PROG_RECENT);
       var prev = all.slice(-2*20, -20), last20 = all.slice(-20);
       var trend = 0;
       if(prev.length >= 10 && last20.length >= 10){
@@ -297,7 +292,7 @@
         ' · par niveau : ' + ['Facile','Moyen','Difficile'].map(function(nm,lv){ return nm + ' ' + (st.byLevel[lv].n ? progPct(st.byLevel[lv].rate) + ' (' + st.byLevel[lv].n + ')' : '—'); }).join(' · ')));
       // détail par activité
       var acts = {};
-      progSkillEvents(st.index).forEach(function(e){
+      progSkillEvents(st.skill.id).forEach(function(e){
         var k = e[2]==='qcm' ? 'qcm|' + e[3] : e[2];
         (acts[k] = acts[k] || { label:progActivityLabel(e), list:[] }).list.push(e);
       });

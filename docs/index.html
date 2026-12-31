@@ -2109,6 +2109,117 @@ window.KVB_READY = new Promise(function(go){
 "br58":{f:IMG_BASE+"br58-f-4962d3a3.webp",u:IMG_BASE+"br58-u-f918a1ca.webp",e1:{f:IMG_BASE+"br58-1f-1b820d88.webp",u:IMG_BASE+"br58-1u-921c1f5b.webp",t:1},e2:{f:IMG_BASE+"br58-2f-96febbd4.webp",u:IMG_BASE+"br58-2u-84f89f57.webp",t:1}},
 "br59":{f:IMG_BASE+"br59-f-3f9e53b6.webp",u:IMG_BASE+"br59-u-e852cb8b.webp",e1:{f:IMG_BASE+"br59-1f-3a506e64.webp",u:IMG_BASE+"br59-1u-712031f7.webp",t:1},e2:{f:IMG_BASE+"br59-2f-1f8b9dde.webp",u:IMG_BASE+"br59-2u-b30a4bd6.webp",t:1}}};
   var SPLASH_IMG=IMG_BASE+"accueil-5811707f.webp";
+  /* ===================== STOCKAGE : LA SEULE PORTE VERS LA MÉMOIRE DE L'APPAREIL =====================
+     Tout ce que le jeu retient passe par ce fichier (aucun autre n'appelle localStorage). Chaque clé est déclarée dans
+     STOCK_CLES : à quoi elle sert (part) et la forme attendue. Au démarrage, AVANT le reste du jeu :
+       1) une clé abîmée est reprise dans la copie automatique, sinon effacée : le jeu démarre toujours ;
+       2) les données d'une ancienne version sont mises à jour (STOCK_MIGRATIONS), une étape à la fois ;
+       3) une copie automatique est faite, une par jour (les deux dernières sont gardées : kvb_auto, kvb_auto_avant).
+     Changer la forme d'une donnée = STOCK_SCHEMA + 1 et une migration de plus. Format des fichiers : SAUVEGARDE.md. */
+  var APP_VERSION = '0.9.0';     // src/manifest.json
+  var PARCOURS = 'maths-ce1';          // matière + classe : la part de la sauvegarde propre à ce jeu
+  var STOCK_SCHEMA = 2;
+  // part : 'commun' = récompenses, personnages, réglages (repris par un autre jeu de la série) ; 'parcours' = le travail scolaire.
+  // forme : n = nombre entier, o = objet, l = liste, id = identifiant (ou vide), sinon les valeurs permises.
+  var STOCK_CLES = {
+    geo_stars:['commun','n'], geo_theme:['commun','cats|brainrot'], geo_bought:['commun','1'],
+    geo_owned_cats:['commun','l'], geo_owned_brain:['commun','l'], geo_evo_cats:['commun','o'], geo_evo_brain:['commun','o'],
+    geo_mascot_cats:['commun','id'], geo_mascot_brainrot:['commun','id'], geo_mascot_lv_cats:['commun','n'], geo_mascot_lv_brainrot:['commun','n'],
+    geo_bt_team_cats:['commun','o'], geo_bt_team_brainrot:['commun','o'], geo_bt_adv:['commun','o'], geo_bt_diff:['commun','n'], geo_bt_mode:['commun','train|adv'],
+    geo_sfx_mode:['commun','id'], geo_voix:['commun','auto|touch'], geo_guides:['commun','o'],
+    geo_history:['parcours','l'], geo_dom_levels:['parcours','o'], geo_memo:['parcours','o'], geo_seance:['parcours','o'], geo_anims:['parcours','o'],
+    geo_qcm_level_overrides:['parcours','o'], geo_net_level_overrides:['parcours','o'], geo_packs:['parcours','o']
+  };
+  var saveLocked = false;      // pendant une restauration, plus rien n'est écrit avant le rechargement
+  var stockPanne = false;      // l'appareil refuse d'enregistrer (mémoire pleine, navigation privée)
+  var stockEcoute = null;      // appelé après chaque écriture (application : copie dans la mémoire du téléphone)
+  function stockLire(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function stockEcrire(k, v){
+    if(saveLocked) return false;
+    try{ localStorage.setItem(k, v); stockPanne = false; }
+    catch(e){
+      if(!stockPanne){ stockPanne = true; showSmallToast('⚠️ Cet appareil n\'enregistre plus la progression (mémoire pleine ou navigation privée).'); }
+      return false;
+    }
+    if(stockEcoute) stockEcoute();
+    return true;
+  }
+  function stockEffacer(k){ if(saveLocked) return; try{ localStorage.removeItem(k); }catch(e){} if(stockEcoute) stockEcoute(); }
+  function stockValide(k, v){
+    var f = STOCK_CLES[k] && STOCK_CLES[k][1], o;
+    if(!f || typeof v !== 'string') return false;
+    if(f === 'n') return /^\d{1,9}$/.test(v);
+    if(f === 'id') return /^[\w-]{0,40}$/.test(v);
+    if(f === 'o' || f === 'l'){
+      try{ o = JSON.parse(v); }catch(e){ return false; }
+      return !!o && typeof o === 'object' && Array.isArray(o) === (f === 'l');
+    }
+    return f.split('|').indexOf(v) !== -1;
+  }
+  // Tout ce qui est enregistré : { clé: texte }.
+  function stockTout(){
+    var d = {};
+    Object.keys(STOCK_CLES).forEach(function(k){ var v = stockLire(k); if(v !== null) d[k] = v; });
+    return d;
+  }
+  // La part 'commun' ou 'parcours' de ces données.
+  function stockPart(data, part){
+    var d = {};
+    Object.keys(data).forEach(function(k){ if(STOCK_CLES[k] && STOCK_CLES[k][0] === part) d[k] = data[k]; });
+    return d;
+  }
+  /* Remplace des données d'un seul coup (restauration). part : ne remplace que cette part. En cas d'échec au milieu
+     (mémoire pleine), tout est remis comme avant et l'erreur est renvoyée. Ensuite plus rien ne s'écrit : recharger. */
+  function stockRemplacer(data, schema, part){
+    var avant = stockTout(), vieuxSchema = stockLire('geo_schema');
+    function vider(p){ Object.keys(STOCK_CLES).forEach(function(k){ if(!p || STOCK_CLES[k][0] === p) localStorage.removeItem(k); }); }
+    try{
+      vider(part);
+      Object.keys(data).forEach(function(k){ if(!part || STOCK_CLES[k][0] === part) localStorage.setItem(k, data[k]); });
+      localStorage.setItem('geo_schema', String(part ? STOCK_SCHEMA : schema));
+    }catch(e){
+      vider(); Object.keys(avant).forEach(function(k){ localStorage.setItem(k, avant[k]); });
+      if(vieuxSchema) localStorage.setItem('geo_schema', vieuxSchema);
+      throw e;
+    }
+    saveLocked = true;
+  }
+  // Étape n : fait passer les données du schéma n au schéma n + 1.
+  var STOCK_MIGRATIONS = {
+    1: function(){
+      // l'historique désignait le thème par son rang : il porte maintenant son nom, qui ne bouge pas si on ajoute un thème
+      var noms = ['formes','symetrie','repere','solides','temps','mesures','nombres','calcul','logique'];
+      var h = JSON.parse(stockLire('geo_history') || '[]').filter(function(e){ return Array.isArray(e) && e.length >= 6; });
+      h.forEach(function(e){ if(typeof e[1] === 'number') e[1] = noms[e[1]] || 'logique'; });
+      if(h.length) localStorage.setItem('geo_history', JSON.stringify(h));
+      // la mascotte unique d'avant devient celle de son clan
+      var m = stockLire('geo_mascot_id'), c = m && (/^cat/.test(m) ? 'geo_mascot_cats' : 'geo_mascot_brainrot');
+      if(m && !stockLire(c)) localStorage.setItem(c, m);
+      ['geo_mascot_id','geo_fighter_display'].forEach(function(k){ localStorage.removeItem(k); });      // réglages disparus
+    }
+  };
+  function stockCopies(){
+    return ['kvb_auto','kvb_auto_avant'].map(function(k){ try{ var c = JSON.parse(stockLire(k)); return c && c.data ? c : null; }catch(e){ return null; } }).filter(Boolean);
+  }
+  (function stockDemarre(){
+    try{
+      var copies = stockCopies();
+      Object.keys(STOCK_CLES).forEach(function(k){
+        var v = stockLire(k);
+        if(v === null || stockValide(k, v)) return;
+        var c = copies.filter(function(c){ return c.v === STOCK_SCHEMA && stockValide(k, c.data[k]); })[0];
+        if(c) localStorage.setItem(k, c.data[k]); else localStorage.removeItem(k);
+      });
+      for(var s = parseInt(stockLire('geo_schema'), 10) || 1; s < STOCK_SCHEMA; s++){ STOCK_MIGRATIONS[s](); localStorage.setItem('geo_schema', String(s + 1)); }
+      var jour = new Date().toDateString(), data = stockTout();
+      if(data.geo_history && !(copies[0] && new Date(copies[0].date).toDateString() === jour)){
+        var vieille = stockLire('kvb_auto'), texte = JSON.stringify({ v:STOCK_SCHEMA, date:new Date().toISOString(), data:data });
+        localStorage.removeItem('kvb_auto_avant');
+        localStorage.setItem('kvb_auto', texte);
+        if(vieille) localStorage.setItem('kvb_auto_avant', vieille);
+      }
+    }catch(e){}      // mémoire pleine ou interdite : le jeu marche quand même
+  })();
 
   // Langue de la page (RGAA 8.3) : la page est publiée sans balise <html> à elle,
   // on déclare donc le français sur la racine du document.
@@ -2124,20 +2235,20 @@ window.KVB_READY = new Promise(function(go){
   function addStar(n){
     stars += n;
     document.getElementById('starCount').textContent = stars;
-    try{ localStorage.setItem('geo_stars', String(stars)); }catch(e){}
+    stockEcrire('geo_stars', String(stars));
     // la boutique déjà ouverte suit le nouveau total (compteur, boutons « Acheter »)
     var shop = document.getElementById('tab-shop');
     if(shop && !shop.hidden && typeof renderShop === 'function') renderShop();
   }
   try{
-    var saved = localStorage.getItem('geo_stars');
+    var saved = stockLire('geo_stars');
     if(saved){ stars = parseInt(saved,10)||0; document.getElementById('starCount').textContent = stars; }
   }catch(e){}
 
   /* ===================== RÉGLAGES : intensité des effets (SFX) ===================== */
   var sfxMode = 'normal'; // 'normal' | 'overload'
   try{
-    var savedSfx = localStorage.getItem('geo_sfx_mode');
+    var savedSfx = stockLire('geo_sfx_mode');
     if(savedSfx === 'overload') sfxMode = 'overload';
   }catch(e){}
   var SFX_HINTS = {
@@ -2149,7 +2260,7 @@ window.KVB_READY = new Promise(function(go){
   }
   buildLevelRow(document.getElementById('sfx-mode-row'), ['Normal','Mode Overload 🔊'], sfxMode==='overload' ? 1 : 0, function(idx){
     sfxMode = idx===1 ? 'overload' : 'normal';
-    try{ localStorage.setItem('geo_sfx_mode', sfxMode); }catch(e){}
+    stockEcrire('geo_sfx_mode', sfxMode);
     updateSfxHint();
     if(typeof updateHeat === 'function') updateHeat();
   });
@@ -2192,7 +2303,7 @@ window.KVB_READY = new Promise(function(go){
       if(av.id === 'mascot-face' && activeMascotId()) return;
       av.textContent = cfg.mascot;
     });
-    try{ localStorage.setItem('geo_theme', th); }catch(e){}
+    stockEcrire('geo_theme', th);
     renderTopMascotIcon();
     renderMascotDock();
     renderShop(); // la boutique suit le clan actif (voir syncShopThemeToAppTheme)
@@ -2203,7 +2314,7 @@ window.KVB_READY = new Promise(function(go){
   });
   (function initTheme(){
     var th = 'cats';
-    try{ th = localStorage.getItem('geo_theme') || 'cats'; }catch(e){}
+    th = stockLire('geo_theme') || 'cats';
     if(th !== 'cats' && th !== 'brainrot') th = 'cats';
     document.body.setAttribute('data-app-theme', th);
     var cfg = THEMES[th];
@@ -3171,11 +3282,11 @@ window.KVB_READY = new Promise(function(go){
     { id:'deform',   label:'🔷 Déformer : la forme glisse vers la bonne' }
   ];
   var animPrefs = {};
-  try{ animPrefs = JSON.parse(localStorage.getItem('geo_anims') || '{}') || {}; }catch(e){ animPrefs = {}; }
+  try{ animPrefs = JSON.parse(stockLire('geo_anims') || '{}') || {}; }catch(e){ animPrefs = {}; }
   function animOn(id){ return animPrefs[id] !== false; }
   function setAnimOn(id, on){
     animPrefs[id] = !!on;
-    try{ localStorage.setItem('geo_anims', JSON.stringify(animPrefs)); }catch(e){}
+    stockEcrire('geo_anims', JSON.stringify(animPrefs));
   }
   function motionReduced(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   (function buildAnimSettings(){
@@ -3316,7 +3427,7 @@ window.KVB_READY = new Promise(function(go){
      voixTexte(s) transforme l'écriture mathématique en mots : « 7 × 8 = ? » → « 7 fois 8 égale combien ». */
   var VOIX_OK = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
   var voixAuto = false;
-  try{ voixAuto = localStorage.getItem('geo_voix') === 'auto'; }catch(e){}
+  voixAuto = stockLire('geo_voix') === 'auto';
   var VOIX_UNITES = { mm:'millimètre', cm:'centimètre', dm:'décimètre', m:'mètre', km:'kilomètre', g:'gramme', kg:'kilogramme', L:'litre', cL:'centilitre', mL:'millilitre', h:'heure', min:'minute', c:'centime' };
   var VOIX_FRACTIONS = { '1/2':'un demi', '1/3':'un tiers', '2/3':'deux tiers', '1/4':'un quart', '2/4':'deux quarts', '3/4':'trois quarts' };
   var VOIX_SIGNES = { '<':'plus petit que', '>':'plus grand que', '=':'égal à' };
@@ -3405,7 +3516,7 @@ window.KVB_READY = new Promise(function(go){
     var box = document.getElementById('voix-settings'); if(!box) return;
     box.hidden = !VOIX_OK;
     buildLevelRow(document.getElementById('voix-row'), ['Quand je touche 🔊','Automatique'], voixAuto ? 1 : 0, function(i){
-      voixAuto = i === 1; try{ localStorage.setItem('geo_voix', voixAuto ? 'auto' : 'touch'); }catch(e){}
+      voixAuto = i === 1; stockEcrire('geo_voix', voixAuto ? 'auto' : 'touch');
       if(!voixAuto) voixStop();
     });
   })();
@@ -9007,7 +9118,7 @@ function phrase(tpl, vars){
      (structure, bornes, 200 tirages d'essai par niveau : une seule bonne réponse, propositions distinctes…) ;
      s'il est refusé, le message dit pourquoi, en français.
 
-     Fournisseur (PackSource) : { list(), save(entrée), remove(id) }. Aujourd'hui « appareil » = localStorage. Il n'y a PAS
+     Fournisseur (PackSource) : { list(), save(entrée), remove(id) }. Aujourd'hui « appareil » = stockage.js. Il n'y a PAS
      d'écran pour importer ou créer un paquet pour l'instant (retiré des Réglages, voir HISTORIQUE §66) : le moteur reste
      (installer, activer, retirer par code ; testé par pack_check.js) pour y revenir sans tout réécrire.
 
@@ -9020,13 +9131,17 @@ function phrase(tpl, vars){
 
   // ---- fournisseur « appareil » ----
   var packSourceAppareil = {
-    read:function(){ try { return JSON.parse(localStorage.getItem(PACK_STORAGE_KEY) || '{}') || {}; } catch(e){ return {}; } },
+    read:function(){
+      var o; try { o = JSON.parse(stockLire(PACK_STORAGE_KEY) || '{}') || {}; } catch(e){ return {}; }
+      Object.keys(o).forEach(function(id){ if(!o[id] || typeof o[id] !== 'object' || !o[id].pack) delete o[id]; });      // entrée abîmée
+      return o;
+    },
     list:function(){ var o = this.read(); return Object.keys(o).map(function(k){ return o[k]; }); },
     save:function(entry){
       var o = this.read(); o[entry.pack.id] = { pack:entry.pack, actif:entry.actif };
-      try { localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(o)); return true; } catch(e){ return false; }
+      return stockEcrire(PACK_STORAGE_KEY, JSON.stringify(o));
     },
-    remove:function(id){ var o = this.read(); delete o[id]; try { localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(o)); } catch(e){} }
+    remove:function(id){ var o = this.read(); delete o[id]; stockEcrire(PACK_STORAGE_KEY, JSON.stringify(o)); }
   };
 
   // ---- validation ----
@@ -9291,12 +9406,12 @@ function phrase(tpl, vars){
   var levelMode = 'auto';       // 'auto' : un niveau par thème | 'fixed' : le même partout (menu Facile / Moyen / Difficile)
   var domLevels = null;         // { idThème: { lv:0-2, last:[1,0,…] } }
   var pendingLevelToast = null; // annoncé avec la question suivante (pas par-dessus la correction)
-  function nivSave(){ try{ localStorage.setItem('geo_dom_levels', JSON.stringify(domLevels)); }catch(e){} }
+  function nivSave(){ stockEcrire('geo_dom_levels', JSON.stringify(domLevels)); }
   // Premier passage : on part de ce que l'historique montre déjà (10 dernières réponses du thème à chaque niveau).
-  function nivFromHistory(i){
+  function nivFromHistory(id){
     var best = 0;
     [0,1,2].forEach(function(lv){
-      var l = (progEvents || []).filter(function(e){ return e[1]===i && e[4]===lv; }).slice(-10);
+      var l = (progEvents || []).filter(function(e){ return e[1]===id && e[4]===lv; }).slice(-10);
       if(l.length < 5) return;
       var r = l.reduce(function(s, e){ return s + e[5]; }, 0) / l.length;
       if(r >= 0.8) best = Math.max(best, Math.min(2, lv + 1)); else if(r >= 0.6) best = Math.max(best, lv);
@@ -9305,14 +9420,14 @@ function phrase(tpl, vars){
   }
   function nivLoad(){
     var raw = {};
-    try{ raw = JSON.parse(localStorage.getItem('geo_dom_levels') || '{}') || {}; }catch(e){}
+    try{ raw = JSON.parse(stockLire('geo_dom_levels') || '{}') || {}; }catch(e){}
     domLevels = {};
-    DOMAINS.forEach(function(d, i){
+    DOMAINS.forEach(function(d){
       var o = raw[d.id], ok = o && o.lv >= 0 && o.lv <= 2;
-      domLevels[d.id] = { lv: ok ? Math.floor(o.lv) : nivFromHistory(i), last: ok && Array.isArray(o.last) ? o.last.slice(-NIV_WINDOW) : [] };
+      domLevels[d.id] = { lv: ok ? Math.floor(o.lv) : nivFromHistory(d.id), last: ok && Array.isArray(o.last) ? o.last.slice(-NIV_WINDOW) : [] };
     });
   }
-  function nivReset(){ try{ localStorage.removeItem('geo_dom_levels'); }catch(e){} nivLoad(); }
+  function nivReset(){ stockEffacer('geo_dom_levels'); nivLoad(); }
   function domLevel(id){ if(!domLevels) nivLoad(); return domLevels[id] ? domLevels[id].lv : 0; }
   // Thème d'une activité { key, type }.
   function unitDomain(u){
@@ -9338,7 +9453,7 @@ function phrase(tpl, vars){
   // Appelé à chaque réponse (onPracticeAnswered) : fait monter ou descendre le niveau du thème de la question.
   function nivRecord(correct){
     if(levelMode !== 'auto' || appMode !== 'auto' || practiceMode === 'countdown') return;
-    var id = DOMAINS[progSkillIndex(currentFamily, currentFamily==='qcm' && m4Current ? m4Current.domain : null)].id;
+    var id = progDomain(currentFamily, currentFamily==='qcm' && m4Current ? m4Current.domain : null);
     if(!domLevels) nivLoad();
     var o = domLevels[id];
     if(!o || o.lv !== globalLevel) return;
@@ -9527,7 +9642,7 @@ function phrase(tpl, vars){
   FAMILIES.forEach(function(f){
     if(!f.config) return;
     f.config.overrides = {};
-    try{ f.config.overrides = JSON.parse(localStorage.getItem(f.config.storageKey) || '{}'); }catch(e){}
+    try{ f.config.overrides = JSON.parse(stockLire(f.config.storageKey) || '{}'); }catch(e){}
     f.config.rebuild(f.config.overrides);
   });
   // Après l'ajout ou le retrait d'activités à l'exécution (paquets) : on reconstruit les tirages et la liste de réglages.
@@ -9556,7 +9671,7 @@ function phrase(tpl, vars){
       current.sort();
     }
     cfg.overrides[def.id] = current;
-    try{ localStorage.setItem(cfg.storageKey, JSON.stringify(cfg.overrides)); }catch(e){}
+    stockEcrire(cfg.storageKey, JSON.stringify(cfg.overrides));
     cfg.rebuild(cfg.overrides);
     renderActivityConfig(currentAconfFamily);
   }
@@ -10704,8 +10819,8 @@ function phrase(tpl, vars){
   var ownedCats = {}, ownedBrain = {};
   (function loadOwned(){
     try{
-      JSON.parse(localStorage.getItem('geo_owned_cats')||'[]').forEach(function(id){ ownedCats[id]=true; });
-      JSON.parse(localStorage.getItem('geo_owned_brain')||'[]').forEach(function(id){ ownedBrain[id]=true; });
+      JSON.parse(stockLire('geo_owned_cats')||'[]').forEach(function(id){ ownedCats[id]=true; });
+      JSON.parse(stockLire('geo_owned_brain')||'[]').forEach(function(id){ ownedBrain[id]=true; });
     }catch(e){}
     // Le personnage offert de chaque clan est toujours possédé (il peut changer dans equipe.js).
     // Un personnage gagné puis retiré du jeu reste enregistré : il revient si on le remet.
@@ -10714,8 +10829,8 @@ function phrase(tpl, vars){
   })();
   function saveOwned(){
     try{
-      localStorage.setItem('geo_owned_cats', JSON.stringify(Object.keys(ownedCats)));
-      localStorage.setItem('geo_owned_brain', JSON.stringify(Object.keys(ownedBrain)));
+      stockEcrire('geo_owned_cats', JSON.stringify(Object.keys(ownedCats)));
+      stockEcrire('geo_owned_brain', JSON.stringify(Object.keys(ownedBrain)));
     }catch(e){}
   }
   /* ---- Évolutions : 2 montées par personnage (0 = de base, 1 = Évolué, 2 = Ultime).
@@ -10728,15 +10843,15 @@ function phrase(tpl, vars){
   (function loadEvo(){
     try{
       [['geo_evo_cats',evoCats],['geo_evo_brain',evoBrain]].forEach(function(pair){
-        var o = JSON.parse(localStorage.getItem(pair[0])||'{}') || {};
+        var o = JSON.parse(stockLire(pair[0])||'{}') || {};
         Object.keys(o).forEach(function(id){ var v = parseInt(o[id],10); if(v>=1 && v<=EVO_MAX) pair[1][id] = v; });
       });
     }catch(e){}
   })();
   function saveEvo(){
     try{
-      localStorage.setItem('geo_evo_cats', JSON.stringify(evoCats));
-      localStorage.setItem('geo_evo_brain', JSON.stringify(evoBrain));
+      stockEcrire('geo_evo_cats', JSON.stringify(evoCats));
+      stockEcrire('geo_evo_brain', JSON.stringify(evoBrain));
     }catch(e){}
   }
   function evoMapFor(sprite){ return CAT_SPRITES.indexOf(sprite) >= 0 ? evoCats : evoBrain; }
@@ -10759,7 +10874,7 @@ function phrase(tpl, vars){
     if(stars < n) return false;
     stars -= n;
     document.getElementById('starCount').textContent = stars;
-    try{ localStorage.setItem('geo_stars', String(stars)); }catch(e){}
+    stockEcrire('geo_stars', String(stars));
     return true;
   }
 
@@ -11131,22 +11246,12 @@ function phrase(tpl, vars){
   // Une mascotte PAR CLAN : en changeant de clan, on retrouve celle de l'autre clan.
   var mascotIds = { cats:null, brainrot:null };
   (function loadMascot(){
-    try{
-      ['cats','brainrot'].forEach(function(k){ var m = localStorage.getItem('geo_mascot_'+k); if(m) mascotIds[k] = m; });
-      // ancienne sauvegarde (une seule mascotte pour tout) : rangée dans son clan
-      var old = localStorage.getItem('geo_mascot_id');
-      if(old){
-        var side = findSprite(BRAINROT_SPRITES, old) ? 'brainrot' : 'cats';
-        if(!mascotIds[side]) mascotIds[side] = old;
-        localStorage.removeItem('geo_mascot_id');
-        localStorage.setItem('geo_mascot_'+side, mascotIds[side]);
-      }
-    }catch(e){}
+    ['cats','brainrot'].forEach(function(k){ var m = stockLire('geo_mascot_'+k); if(m) mascotIds[k] = m; });
   })();
   // Niveau d'évolution montré par la mascotte (choisi dans l'écran Admirer) ; null = le plus haut atteint.
   var mascotLvls = { cats:null, brainrot:null };
   (function loadMascotLvl(){
-    try{ ['cats','brainrot'].forEach(function(k){ var v = localStorage.getItem('geo_mascot_lv_'+k); if(v !== null && v !== '') mascotLvls[k] = parseInt(v,10) || 0; }); }catch(e){}
+    ['cats','brainrot'].forEach(function(k){ var v = stockLire('geo_mascot_lv_'+k); if(v !== null) mascotLvls[k] = parseInt(v,10) || 0; });
   })();
   // Mascotte retirée du jeu : le personnage offert du clan la remplace.
   [['cats',CAT_SPRITES],['brainrot',BRAINROT_SPRITES]].forEach(function(p){
@@ -11165,10 +11270,10 @@ function phrase(tpl, vars){
     renderMascotDock(); renderTopMascotIcon();
   }
   function saveMascot(){
-    try{ ['cats','brainrot'].forEach(function(k){
-      localStorage.setItem('geo_mascot_'+k, mascotIds[k] || '');
-      if(mascotLvls[k] === null) localStorage.removeItem('geo_mascot_lv_'+k); else localStorage.setItem('geo_mascot_lv_'+k, String(mascotLvls[k]));
-    }); }catch(e){}
+    ['cats','brainrot'].forEach(function(k){
+      stockEcrire('geo_mascot_'+k, mascotIds[k] || '');
+      if(mascotLvls[k] === null) stockEffacer('geo_mascot_lv_'+k); else stockEcrire('geo_mascot_lv_'+k, String(mascotLvls[k]));
+    });
   }
   function renderTopMascotIcon(){
     var iconEl = document.getElementById('mascotIcon');
@@ -11220,7 +11325,7 @@ function phrase(tpl, vars){
     renderBtSetup();
   }
   /* ---- Mode débogage (Réglages) : tout débloquer, +50 étoiles, choisir le montant, perdre un personnage, derrière un code saisi à chaque
-     session (variable seulement : ni localStorage, ni rechargement). ---- */
+     session (variable seulement : rien n'est enregistré). ---- */
   var DEBUG_CODE = '0303', debugActive = false;
   function debugRender(){
     var open = document.getElementById('debug-open-btn');
@@ -11265,7 +11370,7 @@ function phrase(tpl, vars){
     delete evoMapFor(sprite)[sprite.id];
     saveOwned(); saveEvo();
     BT_ROLE_ORDER.forEach(function(r){ btSel[side][r] = btSel[side][r].filter(function(id){ return id !== sprite.id; }); });
-    try{ localStorage.setItem('geo_bt_team_'+side, JSON.stringify(btSel[side])); }catch(e){}
+    stockEcrire('geo_bt_team_'+side, JSON.stringify(btSel[side]));
     if(mascotIds[side] === sprite.id) setMascot((cats ? CAT_SPRITES : BRAINROT_SPRITES).filter(function(s){ return s.starter; })[0]);
     renderShop();
     renderBtSetup();
@@ -11326,8 +11431,8 @@ function phrase(tpl, vars){
      débloqués, mascotte, équipes de bataille et série en cours. Les
      réglages (thème, effets, affichage) sont conservés. ---- */
   function resetProgress(){
-    ['geo_stars','geo_owned_cats','geo_owned_brain','geo_evo_cats','geo_evo_brain','geo_mascot_id','geo_mascot_cats','geo_mascot_brainrot','geo_mascot_lv_cats','geo_mascot_lv_brainrot','geo_bt_team_cats','geo_bt_team_brainrot','geo_bought','geo_bt_adv'].forEach(function(k){
-      try{ localStorage.removeItem(k); }catch(e){}
+    ['geo_stars','geo_owned_cats','geo_owned_brain','geo_evo_cats','geo_evo_brain','geo_mascot_cats','geo_mascot_brainrot','geo_mascot_lv_cats','geo_mascot_lv_brainrot','geo_bt_team_cats','geo_bt_team_brainrot','geo_bought','geo_bt_adv'].forEach(function(k){
+      stockEffacer(k);
     });
     stars = 0;
     document.getElementById('starCount').textContent = '0';
@@ -11949,14 +12054,14 @@ function phrase(tpl, vars){
   (function loadBtSel(){
     ['cats','brainrot'].forEach(function(side){
       try{
-        var raw = JSON.parse(localStorage.getItem('geo_bt_team_'+side) || 'null');
+        var raw = JSON.parse(stockLire('geo_bt_team_'+side) || 'null');
         if(raw) BT_ROLE_ORDER.forEach(function(r){ if(Array.isArray(raw[r])) btSel[side][r] = raw[r].slice(0, 3); });   // recoupé aux places réelles dans renderBtSetup
       }catch(e){}
     });
   })();
   function saveBtSel(){
     try{
-      ['cats','brainrot'].forEach(function(side){ localStorage.setItem('geo_bt_team_'+side, JSON.stringify(btSel[side])); });
+      ['cats','brainrot'].forEach(function(side){ stockEcrire('geo_bt_team_'+side, JSON.stringify(btSel[side])); });
     }catch(e){}
   }
   // Les cartes de choix sont créées UNE fois par personnage puis simplement
@@ -12155,7 +12260,7 @@ function phrase(tpl, vars){
     { label:'Difficile (+20 %)', factor:1.2, name:'Difficile' }
   ];
   var btDiff = 1;
-  try{ var savedDiff = parseInt(localStorage.getItem('geo_bt_diff'),10); if(savedDiff>=0 && savedDiff<BT_DIFFS.length) btDiff = savedDiff; }catch(e){}
+  try{ var savedDiff = parseInt(stockLire('geo_bt_diff'),10); if(savedDiff>=0 && savedDiff<BT_DIFFS.length) btDiff = savedDiff; }catch(e){}
   /* ---- Deux modes : Entraînement (difficulté réglable, ci-dessus) et Aventure : les adversaires valent
      ❤️ 60 points au niveau 1, puis 6 de plus à chaque victoire (une défaite ne fait pas reculer).
      Un niveau par clan ; tous les 10 niveaux, un nouveau palier (nom propre à chaque clan). ---- */
@@ -12166,11 +12271,11 @@ function phrase(tpl, vars){
   };
   var btMode = 'train', btAdv = { cats:1, brainrot:1 };
   try{
-    if(localStorage.getItem('geo_bt_mode') === 'adv') btMode = 'adv';
-    var savedAdv = JSON.parse(localStorage.getItem('geo_bt_adv') || '{}') || {};
+    if(stockLire('geo_bt_mode') === 'adv') btMode = 'adv';
+    var savedAdv = JSON.parse(stockLire('geo_bt_adv') || '{}') || {};
     ['cats','brainrot'].forEach(function(k){ var v = parseInt(savedAdv[k], 10); if(v >= 1) btAdv[k] = v; });
   }catch(e){}
-  function btSaveAdv(){ try{ localStorage.setItem('geo_bt_adv', JSON.stringify(btAdv)); }catch(e){} }
+  function btSaveAdv(){ stockEcrire('geo_bt_adv', JSON.stringify(btAdv)); }
   function btAdvTarget(level){ return BT_ADV_BASE + BT_ADV_STEP * (level - 1); }
   function btTierIndex(level){ return Math.floor((level - 1) / 10); }
   function btTierName(side, level){
@@ -12703,7 +12808,7 @@ function phrase(tpl, vars){
   function onThemeChangedForBattle(){ btBackToSetup(); }
   buildLevelRow(document.getElementById('bt-diff-row'), BT_DIFFS.map(function(d){ return d.label; }), btDiff, function(idx){
     btDiff = idx;
-    try{ localStorage.setItem('geo_bt_diff', String(idx)); }catch(e){}
+    stockEcrire('geo_bt_diff', String(idx));
     renderBtSetup();
   });
   document.getElementById('bt-auto-best').addEventListener('click', function(){ btAutoTeam('best'); });
@@ -12724,7 +12829,7 @@ function phrase(tpl, vars){
   document.getElementById('bt-stop').addEventListener('click', function(){ btBackToSetup(); showTab(lastPracticeTab); });
   buildLevelRow(document.getElementById('bt-mode-row'), ['🎯 Entraînement','🗺️ Aventure'], btMode === 'adv' ? 1 : 0, function(idx){
     btMode = idx === 1 ? 'adv' : 'train';
-    try{ localStorage.setItem('geo_bt_mode', btMode); }catch(e){}
+    stockEcrire('geo_bt_mode', btMode);
     renderBtSetup();
   });
 
@@ -13243,7 +13348,7 @@ function phrase(tpl, vars){
   } }, ['qcm|completerForme']);
   /* ===================== HISTORIQUE DE PROGRESSION =====================
      Chaque réponse (bonne ou mauvaise) est enregistrée sur l'appareil
-     (localStorage 'geo_history') : date, compétence, activité, niveau, résultat.
+     (clé geo_history, stockage.js) : date, thème (son identifiant),  activité, niveau, résultat.
      Ils servent à :
        1) montrer les résultats de l'enfant dans les Réglages (📈 Progression) :
           un radar de synthèse, un détail par compétence, l'activité des derniers jours ;
@@ -13256,18 +13361,17 @@ function phrase(tpl, vars){
   var PROG_MIN_RECENT = 5;       // en dessous, pas assez de données pour juger
   var PROG_WEAK_BELOW = 0.9;     // une compétence sous 90 % est « à travailler »
 
-  // événement : [horodatage ms, indice de compétence, famille, type de quiz, niveau 0-2, réussi 0/1]
+  // événement : [horodatage ms, identifiant du thème, famille, type de quiz, niveau 0-2, réussi 0/1]
   var progEvents = [];
   (function progLoad(){
     try{
-      var raw = JSON.parse(localStorage.getItem('geo_history') || '[]');
+      var raw = JSON.parse(stockLire('geo_history') || '[]');
       if(Array.isArray(raw)) progEvents = raw.filter(function(e){ return Array.isArray(e) && e.length >= 6; });
     }catch(e){ progEvents = []; }
   })();
   var progSaveTimer = null;
   function progSave(){
-    if(saveLocked) return;      // une restauration est en cours (sauvegarde.js)
-    try{ localStorage.setItem('geo_history', JSON.stringify(progEvents)); }catch(e){}
+    stockEcrire('geo_history', JSON.stringify(progEvents));
   }
   function progSaveSoon(){
     clearTimeout(progSaveTimer);
@@ -13275,17 +13379,13 @@ function phrase(tpl, vars){
   }
   window.addEventListener('pagehide', progSave);
 
-  function progSkillIndex(family, domain){
-    var d = domainOrFallback(family==='qcm' ? domain : (familyDef(family) || {}).domain);
-    for(var i=0;i<DOMAINS.length;i++){ if(DOMAINS[i].id===d) return i; }
-    return DOMAINS.length - 1;
-  }
+  function progDomain(family, domain){ return domainOrFallback(family==='qcm' ? domain : (familyDef(family) || {}).domain); }
   // Appelé à chaque réponse (voir onPracticeAnswered).
   function progRecord(correct){
     if(!progEvents) return;
     var fam = currentFamily, isQcm = (fam==='qcm' && m4Current);
     progEvents.push([
-      Date.now(), progSkillIndex(fam, isQcm ? m4Current.domain : null), fam,
+      Date.now(), progDomain(fam, isQcm ? m4Current.domain : null), fam,
       isQcm ? (m4Current.typeId || '') : '', globalLevel, correct ? 1 : 0
     ]);
     if(progEvents.length > PROG_MAX_EVENTS) progEvents.splice(0, progEvents.length - PROG_MAX_EVENTS);
@@ -13298,11 +13398,11 @@ function phrase(tpl, vars){
     var ok = 0; list.forEach(function(e){ ok += e[5]; });
     return ok / list.length;
   }
-  function progSkillEvents(i){ return progEvents.filter(function(e){ return e[1]===i; }); }
+  function progSkillEvents(id){ return progEvents.filter(function(e){ return e[1]===id; }); }
   // Par compétence : niveau récent, niveau global, tendance.
   function progSkillStats(){
     return DOMAINS.map(function(sk, i){
-      var all = progSkillEvents(i), recent = all.slice(-PROG_RECENT);
+      var all = progSkillEvents(sk.id), recent = all.slice(-PROG_RECENT);
       var prev = all.slice(-2*20, -20), last20 = all.slice(-20);
       var trend = 0;
       if(prev.length >= 10 && last20.length >= 10){
@@ -13540,7 +13640,7 @@ function phrase(tpl, vars){
         ' · par niveau : ' + ['Facile','Moyen','Difficile'].map(function(nm,lv){ return nm + ' ' + (st.byLevel[lv].n ? progPct(st.byLevel[lv].rate) + ' (' + st.byLevel[lv].n + ')' : '—'); }).join(' · ')));
       // détail par activité
       var acts = {};
-      progSkillEvents(st.index).forEach(function(e){
+      progSkillEvents(st.skill.id).forEach(function(e){
         var k = e[2]==='qcm' ? 'qcm|' + e[3] : e[2];
         (acts[k] = acts[k] || { label:progActivityLabel(e), list:[] }).list.push(e);
       });
@@ -13621,18 +13721,18 @@ function phrase(tpl, vars){
        bataille : la première fois qu'on ouvre la Bataille ;
        serie    : à la première série de 10 bonnes réponses d'affilée.
      Chaque guide se rejoue depuis ⚙️ Réglages → 📖 Guides. L'état « déjà vu » est
-     dans localStorage (geo_guides) ; geo_bought mémorise le premier achat. */
+     sur l'appareil (geo_guides) ; geo_bought mémorise le premier achat. */
   var GUIDE_SHOP_STARS = RARITY_META.commun.cost;   // seuil d'étoiles du guide Boutique (= le prix du moins cher)
   var GUIDE_SERIE_START = 10;      // série sans faute qui lance le guide Série
     var guideSeen = {};
-  try{ guideSeen = JSON.parse(localStorage.getItem('geo_guides') || '{}') || {}; }catch(e){}
-  function guideSave(){ try{ localStorage.setItem('geo_guides', JSON.stringify(guideSeen)); }catch(e){} }
-  function guideBought(){ try{ return localStorage.getItem('geo_bought') === '1'; }catch(e){ return false; } }
-  function guideMarkBought(){ try{ localStorage.setItem('geo_bought', '1'); }catch(e){} }
+  try{ guideSeen = JSON.parse(stockLire('geo_guides') || '{}') || {}; }catch(e){}
+  function guideSave(){ stockEcrire('geo_guides', JSON.stringify(guideSeen)); }
+  function guideBought(){ return stockLire('geo_bought') === '1'; }
+  function guideMarkBought(){ stockEcrire('geo_bought', '1'); }
   // « Effacer ma progression » : nouvelle partie, les guides contextuels pourront revenir (pas l'accueil).
   function guideResetContextual(){
     delete guideSeen.boutique; delete guideSeen.bataille; delete guideSeen.serie; guideSave();
-    try{ localStorage.removeItem('geo_bought'); }catch(e){}
+    stockEffacer('geo_bought');
   }
 
   function guideVisible(e){
@@ -13931,47 +14031,59 @@ function phrase(tpl, vars){
   }
   updateHeat();
   /* ===================== SAUVEGARDER / RESTAURER LA PROGRESSION =====================
-     Tout ce que le jeu mémorise est sur l'appareil (clés localStorage « geo_… »). Réglages → « 💾 Sauvegarder ou
-     restaurer » en fait une copie (un fichier, ou un code à copier) et la remet en place, sur cet appareil ou un autre.
-     Restaurer REMPLACE tout : on montre d'abord ce que contient la copie, on demande l'accord, et l'état d'avant est
-     gardé de côté (kvb_avant) pour pouvoir annuler. */
-  var SAVE_APP = 'kawaii-vs-brainrot', SAVE_VERSION = 1, SAVE_MAX = 4000000;
-  var saveLocked = false;      // pendant une restauration, plus rien n'est écrit par le jeu avant le rechargement
-  function saveKeys(){ var k = [], i; for(i=0;i<localStorage.length;i++){ var n = localStorage.key(i); if(/^geo_[a-z_]+$/.test(n)) k.push(n); } return k.sort(); }
-  function saveBuild(){
-    progSave();
-    var data = {}; saveKeys().forEach(function(k){ data[k] = localStorage.getItem(k); });
-    return { app:SAVE_APP, v:SAVE_VERSION, date:new Date().toISOString(), data:data };
+     Réglages → « 💾 Sauvegarder ou restaurer » : une copie (fichier, ou code à copier) de tout ce que l'appareil retient
+     (stockage.js), à remettre ici ou ailleurs. Format : SAUVEGARDE.md. Une copie a deux parts :
+       commun     étoiles, personnages, évolutions, mascotte, bataille, réglages : un autre jeu de la série peut les reprendre ;
+       parcours   { 'maths-ce1': … } le travail scolaire, un par matière et par classe. Ceux des autres jeux sont gardés
+                  (kvb_autres) et remis dans les copies suivantes : un même fichier passe d'un jeu à l'autre sans rien perdre.
+     Restaurer REMPLACE : on montre d'abord ce que contient la copie, on demande l'accord, et l'état d'avant est gardé de
+     côté (kvb_avant) pour pouvoir annuler. */
+  var SAVE_APP = 'kawaii-vs-brainrot', SAVE_MAX = 4000000;
+  function saveAutres(){ try{ return JSON.parse(stockLire('kvb_autres') || '{}') || {}; }catch(e){ return {}; } }
+  function saveObjet(data, date){
+    var p = saveAutres(); p[PARCOURS] = stockPart(data, 'parcours');
+    return { app:SAVE_APP, v:STOCK_SCHEMA, version:APP_VERSION, date:date, commun:stockPart(data, 'commun'), parcours:p };
   }
-  // Lit une copie ; renvoie l'objet, ou lève une erreur au message lisible.
+  function saveBuild(){ progSave(); return saveObjet(stockTout(), new Date().toISOString()); }
+  // Lit une copie. Renvoie { date, v, data, autres, complet } (complet : elle contient ce parcours) ou lève une erreur au message lisible.
   function saveParse(text){
     var o;
     if(String(text).length > SAVE_MAX) throw new Error('Cette copie est trop grosse.');
     try{ o = JSON.parse(String(text).trim()); }catch(e){ throw new Error('Ce n\'est pas une sauvegarde du jeu (ou elle est incomplète).'); }
-    if(!o || o.app !== SAVE_APP || !o.data || typeof o.data !== 'object') throw new Error('Ce n\'est pas une sauvegarde du jeu.');
-    if(o.v > SAVE_VERSION) throw new Error('Cette sauvegarde vient d\'une version plus récente du jeu : mets d\'abord le jeu à jour.');
-    var data = {};
-    Object.keys(o.data).forEach(function(k){ if(/^geo_[a-z_]+$/.test(k) && typeof o.data[k] === 'string') data[k] = o.data[k]; });
+    if(!o || o.app !== SAVE_APP || !(o.v >= 1)) throw new Error('Ce n\'est pas une sauvegarde du jeu.');
+    if(o.v > STOCK_SCHEMA) throw new Error('Cette sauvegarde vient d\'une version plus récente du jeu : mets d\'abord le jeu à jour.');
+    function objet(x){ return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+    var data = {}, autres = {}, tous = objet(o.parcours), mien = o.v === 1 ? objet(o.data) : objet(tous[PARCOURS]);
+    [o.v === 1 ? {} : objet(o.commun), mien].forEach(function(part){
+      // la version 1 rangeait tout ensemble, avec une clé qui a disparu depuis : la migration s'en occupe au redémarrage
+      Object.keys(part).forEach(function(k){ if(stockValide(k, part[k]) || (o.v === 1 && k === 'geo_mascot_id' && /^[a-z]+\d+$/.test(part[k]))) data[k] = part[k]; });
+    });
     if(!Object.keys(data).length) throw new Error('Cette sauvegarde est vide.');
-    return { date:o.date, data:data };
+    Object.keys(tous).forEach(function(k){ if(k !== PARCOURS && /^[a-z0-9-]{1,40}$/.test(k)) autres[k] = tous[k]; });
+    return { date:o.date, v:o.v, data:data, autres:autres, complet:o.v === 1 || !!Object.keys(mien).length };
   }
   // « 45 ⭐, 8 personnages, 483 réponses »
-  function saveSummary(data){
+  function saveSummary(data, court){
     function n(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } }
     var st = parseInt(data.geo_stars, 10) || 0, p = Math.max(1, n('geo_owned_cats')) + Math.max(1, n('geo_owned_brain')), r = n('geo_history');
-    return st + ' ⭐, ' + nb(p, 'personnage') + ', ' + nb(r, 'réponse');
+    return st + ' ⭐, ' + nb(p, 'personnage') + (court ? '' : ', ' + nb(r, 'réponse'));
   }
   function saveDate(iso){ var d = new Date(iso); return isNaN(d) ? 'date inconnue' : d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
-  function saveApply(data){
-    try{ localStorage.setItem('kvb_avant', JSON.stringify(saveBuild())); }catch(e){}
-    saveLocked = true;
-    saveKeys().forEach(function(k){ localStorage.removeItem(k); });
-    Object.keys(data).forEach(function(k){ localStorage.setItem(k, data[k]); });
+  function saveApply(o){
+    stockEcrire('kvb_avant', JSON.stringify(saveBuild()));
+    var autres = saveAutres(); Object.keys(o.autres).forEach(function(k){ autres[k] = o.autres[k]; });
+    if(Object.keys(autres).length) stockEcrire('kvb_autres', JSON.stringify(autres));
+    try{ stockRemplacer(o.data, o.v, o.complet ? null : 'commun'); }
+    catch(e){ saveErreur('Pas assez de place sur cet appareil : rien n\'a été changé.'); return; }
     var box = document.getElementById('save-confirm');            // visible seulement si le rechargement est bloqué
     if(box) box.innerHTML = '<p class="lesson-p lesson-tip">✔ Copie restaurée. Si le jeu ne redémarre pas tout seul, ferme-le puis rouvre-le.</p>';
     location.reload();
   }
-  function saveMark(){ try{ localStorage.setItem('kvb_sauvegarde', new Date().toISOString()); }catch(e){} }
+  function saveErreur(txt){
+    var box = document.getElementById('save-confirm'), er = document.createElement('p');
+    er.className = 'save-error'; er.textContent = '✘ ' + txt; box.innerHTML = ''; box.appendChild(er); box.hidden = false;
+  }
+  function saveMark(){ stockEcrire('kvb_sauvegarde', new Date().toISOString()); }
   // Jeu affiché dans le cadre d'un autre site (version Claude) : les téléchargements y sont bloqués SANS erreur. On ne
   // propose alors que le code à copier, pour ne jamais annoncer une copie qui n'existe pas.
   var SAVE_FICHIER = window.self === window.top;
@@ -13980,10 +14092,11 @@ function phrase(tpl, vars){
     openInfoDialog('💾 Sauvegarder ou restaurer', function(body){
       function p(txt, cls){ var e = document.createElement('p'); e.className = cls || 'lesson-p'; e.textContent = txt; body.appendChild(e); return e; }
       function btn(id, txt, cls, fn){ var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn ' + cls; b.textContent = txt; b.style.cssText = 'width:100%;margin-bottom:8px;'; b.addEventListener('click', fn); body.appendChild(b); return b; }
-      var last = null, before = null;
-      try{ last = localStorage.getItem('kvb_sauvegarde'); before = localStorage.getItem('kvb_avant'); }catch(e){}
+      progSave();
+      var last = stockLire('kvb_sauvegarde'), before = stockLire('kvb_avant'), tout = stockTout();
+      if(stockPanne) p('⚠️ Cet appareil n\'enregistre plus la progression (mémoire pleine ou navigation privée). Fais une copie maintenant.', 'save-error');
       p('La progression est gardée seulement sur cet appareil. Fais une copie de temps en temps, surtout avant de changer de téléphone ou de tablette.');
-      p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(saveBuild().data) + '.', 'muted');
+      p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(tout) + '.', 'muted');
       if(SAVE_FICHIER) btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
         var o = saveBuild(), url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
         a.href = url; a.download = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
@@ -14006,13 +14119,14 @@ function phrase(tpl, vars){
       btn('save-read', 'Lire ce code', 'ghost', function(){ ask(area.value); });
       var box = document.createElement('div'); box.id = 'save-confirm'; box.hidden = true; box.setAttribute('role', 'alert'); body.appendChild(box);
       function ask(text){
+        var o; try{ o = saveParse(text); }catch(e){ saveErreur(e.message); return; }
         box.innerHTML = ''; box.hidden = false;
-        var o; try{ o = saveParse(text); }catch(e){ var er = document.createElement('p'); er.className = 'save-error'; er.textContent = '✘ ' + e.message; box.appendChild(er); return; }
         var q = document.createElement('p'); q.className = 'lesson-p lesson-tip';
-        q.textContent = 'Copie du ' + saveDate(o.date) + ' : ' + saveSummary(o.data) + '. Elle remplace tout ce qui est sur cet appareil (' + saveSummary(saveBuild().data) + '). Continuer ?';
+        q.textContent = o.complet ? 'Copie du ' + saveDate(o.date) + ' : ' + saveSummary(o.data) + '. Elle remplace tout ce qui est sur cet appareil (' + saveSummary(stockTout()) + '). Continuer ?'
+          : 'Copie du ' + saveDate(o.date) + ', faite dans un autre jeu de la série. Tu retrouves ici tes étoiles et tes personnages (' + saveSummary(o.data, true) + ') ; ta progression en maths ne change pas. Continuer ?';
         box.appendChild(q);
         var row = document.createElement('div'); row.className = 'btn-row';
-        [['save-yes', 'Oui, restaurer', 'primary', function(){ saveApply(o.data); }], ['save-no', 'Non', 'ghost', function(){ box.hidden = true; area.value = ''; file.value = ''; }]].forEach(function(d){
+        [['save-yes', 'Oui, restaurer', 'primary', function(){ saveApply(o); }], ['save-no', 'Non', 'ghost', function(){ box.hidden = true; area.value = ''; file.value = ''; }]].forEach(function(d){
           var b = document.createElement('button'); b.type = 'button'; b.id = d[0]; b.textContent = d[1]; b.className = 'btn ' + d[2]; b.addEventListener('click', d[3]); row.appendChild(b); });
         box.appendChild(row);
         if(row.scrollIntoView) row.scrollIntoView({ block:'nearest' });
@@ -14021,6 +14135,9 @@ function phrase(tpl, vars){
         var f = file.files && file.files[0]; if(!f) return;
         if(f.size > SAVE_MAX){ ask('x'); return; }
         var r = new FileReader(); r.onload = function(){ ask(String(r.result)); }; r.readAsText(f);
+      });
+      stockCopies().filter(function(c){ return c.v === STOCK_SCHEMA; }).forEach(function(c, i){
+        btn('save-auto-' + i, '🕘 Revenir à la copie automatique du ' + saveDate(c.date), 'ghost', function(){ ask(JSON.stringify(saveObjet(c.data, c.date))); });
       });
       if(before) btn('save-undo', '↩️ Revenir à l\'état d\'avant la dernière restauration', 'ghost', function(){ ask(before); });
     });
@@ -14049,11 +14166,11 @@ function phrase(tpl, vars){
   var memo = {};   // { idActivité: { due:jour, step:0-3 } }
   (function memoLoad(){
     try{
-      var raw = JSON.parse(localStorage.getItem('geo_memo') || '{}') || {};
+      var raw = JSON.parse(stockLire('geo_memo') || '{}') || {};
       Object.keys(raw).forEach(function(k){ var o = raw[k]; if(o && o.due > 0 && o.step >= 0) memo[k] = { due:Math.floor(o.due), step:Math.min(MEMO_DAYS.length - 1, Math.floor(o.step)) }; });
     }catch(e){ memo = {}; }
   })();
-  function memoSave(){ try{ localStorage.setItem('geo_memo', JSON.stringify(memo)); }catch(e){} }
+  function memoSave(){ stockEcrire('geo_memo', JSON.stringify(memo)); }
   function memoIsDue(id){ return !!(memo && memo[id] && memo[id].due <= dayNumber()); }
   function memoDueList(units){
     return units.filter(function(u){ return memoIsDue(u.id); }).sort(function(a, b){ return (memo[a.id].due - memo[b.id].due) || (memo[a.id].step - memo[b.id].step) || (a.id < b.id ? -1 : 1); });
@@ -14080,7 +14197,7 @@ function phrase(tpl, vars){
   var seanceInfo = { day:0, doneDay:0, focus:[] };                // focus : [{ id, n }] (n = séances où la notion a été suivie)
   (function seanceLoad(){
     try{
-      var raw = JSON.parse(localStorage.getItem('geo_seance') || '{}') || {};
+      var raw = JSON.parse(stockLire('geo_seance') || '{}') || {};
       seanceInfo.doneDay = +raw.doneDay || 0;
       if(Array.isArray(raw.focus)) seanceInfo.focus = raw.focus.filter(function(f){ return f && typeof f.id === 'string'; }).map(function(f){ return { id:f.id, n:+f.n || 0 }; }).slice(0, FOCUS_N);
       // une séance commencée aujourd'hui reprend où elle en était
@@ -14088,7 +14205,7 @@ function phrase(tpl, vars){
     }catch(e){}
   })();
   function seanceSave(){
-    try{ localStorage.setItem('geo_seance', JSON.stringify({ day:seanceInfo.day, doneDay:seanceInfo.doneDay, focus:seanceInfo.focus, cur:(seance && !seance.done) ? seance : null })); }catch(e){}
+    stockEcrire('geo_seance', JSON.stringify({ day:seanceInfo.day, doneDay:seanceInfo.doneDay, focus:seanceInfo.focus, cur:(seance && !seance.done) ? seance : null }));
   }
   function seanceDoneToday(){ return seanceInfo.doneDay === dayNumber(); }
   function seanceActive(){ return appMode === 'auto' && practiceMode === 'seance'; }
@@ -14219,7 +14336,7 @@ function phrase(tpl, vars){
   // « Effacer ma progression » / « Effacer l'historique »
   function seanceReset(){
     memo = {}; retryQueue = []; seance = null; seanceInfo = { day:0, doneDay:0, focus:[] };
-    ['geo_memo','geo_seance'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    ['geo_memo','geo_seance'].forEach(function(k){ stockEffacer(k); });
     nivReset();
     if(practiceMode === 'seance' && appMode === 'auto') nextPracticeQuestion();
   }

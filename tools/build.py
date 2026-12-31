@@ -33,6 +33,9 @@ def build():
             raise SystemExit('Le gabarit doit contenir exactement une ligne %r' % marker.strip())
     css = ''.join(read(p) for p in m['css'])
     js = ''.join(read(p) for p in m['js'])
+    if js.count('@@VERSION@@') != 1:
+        raise SystemExit('stockage.js doit contenir exactement une fois @@VERSION@@')
+    js = js.replace('@@VERSION@@', m['version'])
     return tpl.replace('@@CSS@@\n', css).replace('@@JS@@\n', js), os.path.normpath(os.path.join(SRC, m['output']))
 
 

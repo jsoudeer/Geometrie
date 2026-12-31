@@ -6,7 +6,7 @@
      voixTexte(s) transforme l'écriture mathématique en mots : « 7 × 8 = ? » → « 7 fois 8 égale combien ». */
   var VOIX_OK = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
   var voixAuto = false;
-  try{ voixAuto = localStorage.getItem('geo_voix') === 'auto'; }catch(e){}
+  voixAuto = stockLire('geo_voix') === 'auto';
   var VOIX_UNITES = { mm:'millimètre', cm:'centimètre', dm:'décimètre', m:'mètre', km:'kilomètre', g:'gramme', kg:'kilogramme', L:'litre', cL:'centilitre', mL:'millilitre', h:'heure', min:'minute', c:'centime' };
   var VOIX_FRACTIONS = { '1/2':'un demi', '1/3':'un tiers', '2/3':'deux tiers', '1/4':'un quart', '2/4':'deux quarts', '3/4':'trois quarts' };
   var VOIX_SIGNES = { '<':'plus petit que', '>':'plus grand que', '=':'égal à' };
@@ -95,7 +95,7 @@
     var box = document.getElementById('voix-settings'); if(!box) return;
     box.hidden = !VOIX_OK;
     buildLevelRow(document.getElementById('voix-row'), ['Quand je touche 🔊','Automatique'], voixAuto ? 1 : 0, function(i){
-      voixAuto = i === 1; try{ localStorage.setItem('geo_voix', voixAuto ? 'auto' : 'touch'); }catch(e){}
+      voixAuto = i === 1; stockEcrire('geo_voix', voixAuto ? 'auto' : 'touch');
       if(!voixAuto) voixStop();
     });
   })();

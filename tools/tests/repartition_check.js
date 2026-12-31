@@ -21,10 +21,10 @@ withPage({ page: 'index_test.html' }, async (page) => {
   }
   // priorité : espacée, rare, pas après une faute
   const n = JSON.parse(await ev(`(function(){ practiceMode='free'; appMode='auto'; globalLevel=1; countdownRunning=false; resetSeenQuestions();
-    progEvents=[]; for(var i=0;i<40;i++) progEvents.push([Date.now(),0,'qcm','pf_x',1,i%3?1:0]);   // beaucoup de ratés et rien d'autre : tout est « à travailler »
+    progEvents=[]; for(var i=0;i<40;i++) progEvents.push([Date.now(),DOMAINS[0].id,'qcm','pf_x',1,i%3?1:0]);   // beaucoup de ratés et rien d'autre : tout est « à travailler »
     var hits=0, gapMin=99, since=99, afterMiss=0, N=2000;
     for(var k=0;k<N;k++){
-      progEvents.push([Date.now(),0,'qcm','pf_x',1, (k%2)?1:0]);
+      progEvents.push([Date.now(),DOMAINS[0].id,'qcm','pf_x',1, (k%2)?1:0]);
       var lastOk = progEvents[progEvents.length-1][5];
       var p=progNudgePick(); since++;
       if(p){ hits++; if(since<gapMin) gapMin=since; since=0; if(!lastOk) afterMiss++; } }
