@@ -3947,7 +3947,7 @@ function phrase(tpl, vars){
     // une horloge à aiguilles : h (0 à 23, l'horloge ne montre que h mod 12) et m minutes
     clock: { exprs:['h','m'], texts:[],
       make:function(a){ return { h:clampInt(a.h, 0, 23), m:clampInt(a.m, 0, 59) }; },
-      draw:function(svg, d){ drawClockFace(svg, angleToXY(((d.h%12) + d.m/60) * 30 - 90, 42), angleToXY((d.m/60)*360 - 90, 62)); } },
+      draw:function(svg, d){ drawClockFace(svg, angleToXY(((d.h%12) + d.m/60) * 30 - 90, CLOCK_H), angleToXY((d.m/60)*360 - 90, CLOCK_M), globalLevel < 2); } },
     // une rangée de cases contenant les valeurs de la liste (suite de nombres, « ? » pour le trou)
     cells: { exprs:['items'], texts:[],
       make:function(a){ return { items:(a.items || []).slice(0, 8).map(String) }; },
@@ -6123,7 +6123,7 @@ function phrase(tpl, vars){
   // ---- Mode "Lire l'heure" (même moteur que le QCM, ciblé sur m5Svg) ----
   registerFamily({
     key:'clock-lire', tag:'Lire l\'heure', domain:'temps', order:50, timed:true,
-    note:'Une seule épreuve. L\'heure affichée est tirée au hasard à chaque question. Le niveau fixe uniquement la précision autorisée : heure pile ou demie en Facile, + quarts d\'heure en Moyen. En Difficile : toutes les 5 minutes et les heures de 0 h à 23 h (l\'énoncé précise le moment de la journée).',
+    note:'Une seule épreuve. L\'heure affichée est tirée au hasard à chaque question. Le niveau fixe uniquement la précision autorisée : heure pile ou demie en Facile, + quarts d\'heure en Moyen. En Difficile : cadran sans chiffres, toutes les 5 minutes et les heures de 0 h à 23 h (l\'énoncé précise le moment de la journée).',
     markup:[
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m5-question">Quelle heure indique cette horloge ?</div>',
@@ -6166,7 +6166,7 @@ function phrase(tpl, vars){
   // ---- Mode "Régler l'heure" (glisser les aiguilles au doigt) ----
   registerFamily({
     key:'clock-regler', tag:'Régler l\'heure', domain:'temps', order:60,
-    note:'Une seule épreuve. L\'heure cible à reproduire est tirée au hasard à chaque question. Le niveau fixe la précision : heure pile ou demie en Facile, + quarts d\'heure en Moyen, toutes les 5 minutes et heure de 0 h à 23 h en Difficile (l\'énoncé donne alors le moment de la journée ; il faut placer la petite aiguille comme sur le cadran, par exemple 15 h se lit 3 h). La petite aiguille se place comme sur une vraie horloge : on choisit l\'heure (12 positions) et elle se décale toute seule d\'un peu plus en avant quand la grande aiguille avance (à 8 h 10, elle est un peu après le 8 ; à 8 h 30, à mi-chemin du 9). Elle est acceptée dès qu\'elle est sur la bonne heure.',
+    note:'Une seule épreuve. L\'heure cible à reproduire est tirée au hasard à chaque question. Le niveau fixe la précision : heure pile ou demie en Facile, + quarts d\'heure en Moyen, toutes les 5 minutes et heure de 0 h à 23 h en Difficile (l\'énoncé donne alors le moment de la journée ; il faut placer la petite aiguille comme sur le cadran, par exemple 15 h se lit 3 h). La petite aiguille se place comme sur une vraie horloge : on choisit l\'heure (12 positions) et elle se décale toute seule d\'un peu plus en avant quand la grande aiguille avance (à 8 h 10, elle est un peu après le 8 ; à 8 h 30, à mi-chemin du 9). Elle est acceptée dès qu\'elle est sur la bonne heure. Les chiffres de 1 à 12 sont écrits en Facile et en Moyen, pas en Difficile.',
     markup:[
       '<div class="coach-row">',
       '  <div class="coach-bubble">Place les aiguilles sur <span id="m5-target">3 h</span></div>',
@@ -6192,6 +6192,7 @@ function phrase(tpl, vars){
   var m5Target = { hour:3, minute:0, level:0 };
   var m5rHourTick = 0, m5rMinTick = 0, m5rDragWhich = null;   // m5rHourTick : 0..11 (l'heure choisie, 12 = 0)
   var M5R_MIN_STEP = [180, 90, 30];    // degrés par cran, grande aiguille
+  var CLOCK_H = 40, CLOCK_M = 57;      // longueur des aiguilles, sur un cadran de rayon 86 : elles s'arrêtent avant les chiffres
   function m5rMinutes(){ return Math.round(m5rMinTick * M5R_MIN_STEP[m5Target.level] / 6) % 60; }
   // Angle affiché de la petite aiguille : l'heure choisie + l'avance due aux minutes.
   function m5rHourAngle(){ return m5rHourTick * 30 + m5rMinutes() * 0.5; }
@@ -6202,15 +6203,15 @@ function phrase(tpl, vars){
     if(m===0) return 'Indice : à ' + a + ' h pile, la petite aiguille est exactement sur le ' + a + '.';
     return 'Indice : à ' + a + ' h ' + (m<10 ? '0' + m : m) + ', la petite aiguille a dépassé le ' + a + ' sans atteindre le ' + b + ' (elle avance avec la grande).';
   }
-  function m5rHourTip(){ return angleToXY(m5rHourAngle() - 90, 42); }
-  function m5rMinTip(){ return angleToXY(m5rMinTick*M5R_MIN_STEP[m5Target.level] - 90, 62); }
+  function m5rHourTip(){ return angleToXY(m5rHourAngle() - 90, CLOCK_H); }
+  function m5rMinTip(){ return angleToXY(m5rMinTick*M5R_MIN_STEP[m5Target.level] - 90, CLOCK_M); }
 
   function drawSettableClock(){
     var svg = document.getElementById('m5ClockSvg');
-    svg.setAttribute('viewBox','18 18 164 164');
+    svg.setAttribute('viewBox','10 10 180 180');
     svg.innerHTML = "";
     var ht = m5rHourTip(), mt = m5rMinTip();
-    drawClockFace(svg, ht, mt);
+    drawClockFace(svg, ht, mt, m5Target.level < 2);
     // Poignées invisibles, plus grosses que le trait, pour un glisser confortable au doigt.
     // Au clavier (RGAA 7.3), chaque aiguille est un curseur : Tab pour la choisir,
     // flèches pour la faire tourner d'un cran ; sa position est annoncée en mots.
@@ -6328,11 +6329,16 @@ function phrase(tpl, vars){
 
   // ===================== Lire l'heure =====================
   function angleToXY(deg,len,cx,cy){ var rad=deg*Math.PI/180; return [(cx||100)+len*Math.cos(rad), (cy||100)+len*Math.sin(rad)]; }
-  function drawClockFace(svg, hourTip, minTip){
-    svg.appendChild(el('circle',{cx:100,cy:100,r:70, fill:'var(--surface)', stroke:'var(--accent)','stroke-width':4}));
-    for(var i=0;i<12;i++){
-      var a=(i*30-90)*Math.PI/180;
-      svg.appendChild(el('line',{x1:100+60*Math.cos(a),y1:100+60*Math.sin(a),x2:100+68*Math.cos(a),y2:100+68*Math.sin(a), stroke:'var(--text)','stroke-width':2}));
+  // chiffres : les heures de 1 à 12 sont écrites (Facile et Moyen) ; en Difficile, seulement les traits, plus longs à 12, 3, 6 et 9.
+  function drawClockFace(svg, hourTip, minTip, chiffres){
+    svg.appendChild(el('circle',{cx:100,cy:100,r:86, fill:'var(--surface)', stroke:'var(--accent)','stroke-width':4}));
+    for(var i=1;i<=12;i++){
+      var a=(i*30-90)*Math.PI/180, r1 = !chiffres && i%3===0 ? 69 : 76;
+      svg.appendChild(el('line',{x1:100+r1*Math.cos(a),y1:100+r1*Math.sin(a),x2:100+83*Math.cos(a),y2:100+83*Math.sin(a), stroke:'var(--text)','stroke-width':i%3===0 ? 3.4 : 2}));
+      if(chiffres){
+        var t = svgText(100+66*Math.cos(a), 100+66*Math.sin(a)+5.4, 15.5, String(i));
+        t.setAttribute('font-weight', 800); t.setAttribute('class', 'clock-num'); svg.appendChild(t);
+      }
     }
     svg.appendChild(el('line',{x1:100,y1:100,x2:hourTip[0],y2:hourTip[1], stroke:'var(--text)','stroke-width':5,'stroke-linecap':'round'}));
     svg.appendChild(el('line',{x1:100,y1:100,x2:minTip[0],y2:minTip[1], stroke:'var(--accent)','stroke-width':3,'stroke-linecap':'round'}));
@@ -6461,7 +6467,7 @@ function phrase(tpl, vars){
         sub:'{hour>=12 ? \'Après midi, on continue : 13 h, 14 h, 15 h…\' : hour<6 ? \'La journée commence à 0 h (minuit).\' : \'\'}',
         explain:'{heure24Explain(hour,m)}', scene:{ type:'clock', h:'hour', m:'m' } }
     ],
-    note:'L\'heure affichée est tirée au hasard. C\'est le NIVEAU qui fixe la précision autorisée : à l\'heure pile/demie en Facile, + quarts d\'heure en Moyen, en Difficile toutes les 5 min ET les heures de 0 h à 23 h (l\'énoncé donne le moment de la journée : nuit, matin, après-midi, soir ; le piège : oublier d\'ajouter 12 h l\'après-midi).' });
+    note:'L\'heure affichée est tirée au hasard. C\'est le NIVEAU qui fixe la précision autorisée : à l\'heure pile/demie en Facile, + quarts d\'heure en Moyen, en Difficile toutes les 5 min, sans chiffres sur le cadran, ET les heures de 0 h à 23 h (l\'énoncé donne le moment de la journée : nuit, matin, après-midi, soir ; le piège : oublier d\'ajouter 12 h l\'après-midi).' });
 
   // -- Choisir la bonne horloge parmi 4 dessins --
   registerTemplateType({ id:'horlogeChoix', domain:'temps', label:'Choisir l\'horloge (visuel)', longLabel:'Choisir la bonne horloge (dessins)', defaultLevels:[0,1,2], tag:'Lire l\'heure',
@@ -6471,7 +6477,7 @@ function phrase(tpl, vars){
         question:'Quelle horloge indique {lab} ?', sub:'Petite aiguille : heures. Grande : minutes.',
         explain:'{clockExplain(h,m,lab)}', figures:{ scene:'clock', items:'opts', label:'Horloge' } }
     ],
-    note:'L\'heure est écrite en chiffres ; on choisit parmi 4 horloges dessinées. Les mauvaises réponses sont des pièges : aiguilles échangées, heure d\'à côté, minutes d\'à côté. Facile : heures pile et demies ; Moyen : + quarts ; Difficile : toutes les 5 minutes.' });
+    note:'L\'heure est écrite en chiffres ; on choisit parmi 4 horloges dessinées. Les mauvaises réponses sont des pièges : aiguilles échangées, heure d\'à côté, minutes d\'à côté. Facile : heures pile et demies ; Moyen : + quarts ; Difficile : toutes les 5 minutes, sans chiffres sur le cadran.' });
 
   // -- Calendrier : jours de la semaine et mois (banques JOURS et MOIS) --
   // les fausses réponses : jamais le jour (ou le mois) cité dans la question

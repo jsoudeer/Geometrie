@@ -325,7 +325,7 @@
     // une horloge à aiguilles : h (0 à 23, l'horloge ne montre que h mod 12) et m minutes
     clock: { exprs:['h','m'], texts:[],
       make:function(a){ return { h:clampInt(a.h, 0, 23), m:clampInt(a.m, 0, 59) }; },
-      draw:function(svg, d){ drawClockFace(svg, angleToXY(((d.h%12) + d.m/60) * 30 - 90, 42), angleToXY((d.m/60)*360 - 90, 62)); } },
+      draw:function(svg, d){ drawClockFace(svg, angleToXY(((d.h%12) + d.m/60) * 30 - 90, CLOCK_H), angleToXY((d.m/60)*360 - 90, CLOCK_M), globalLevel < 2); } },
     // une rangée de cases contenant les valeurs de la liste (suite de nombres, « ? » pour le trou)
     cells: { exprs:['items'], texts:[],
       make:function(a){ return { items:(a.items || []).slice(0, 8).map(String) }; },

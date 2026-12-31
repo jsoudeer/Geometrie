@@ -181,7 +181,7 @@ Question à choix multiples. **Chaque information n'est écrite qu'une fois** : 
 **Les 12 solides :** cube, pavé droit, pyramide à base carrée, tétraèdre, octaèdre, prismes triangulaire / pentagonal / hexagonal / octogonal, cylindre, cône, boule. (Le comptage des faces, arêtes et sommets ne concerne que les 9 polyèdres.)
 
 ### 🕒 Lire l'heure
-Une horloge, 4 heures proposées.
+Une horloge, 4 heures proposées. **Les chiffres de 1 à 12 sont écrits sur le cadran en Facile et en Moyen**, pour toutes les horloges du jeu ; en Difficile, il ne reste que les traits.
 
 | Niveau | Précision |
 |---|---|
