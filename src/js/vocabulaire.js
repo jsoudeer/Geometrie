@@ -100,6 +100,11 @@ function unMot(mot){ return (FORMES_F.indexOf(mot) !== -1 ? 'une ' : 'un ') + mo
 function leMot(mot){ return /^[aeiouyàâéèêëîïôöûùœ]/i.test(mot) ? 'l\'' + mot : (FORMES_F.indexOf(mot) !== -1 ? 'la ' : 'le ') + mot; }
 // À partir de 1 000, un espace entre les milliers et les centaines (à l'affichage seulement).
 function milliers(txt){ return String(txt).replace(/(^|[^\d.,])(\d{1,3})(\d{3})(?!\d)/g, '$1$2\u00a0$3'); }
+// L'espace avant ! ? : ; » ou une unité, et après «, ne se coupe pas en fin de ligne (« 2 € 50 c » reste entier).
+function insecables(txt){
+  return String(txt).replace(/ (?=[!?:;»])/g, '\u00a0').replace(/« /g, '«\u00a0')
+    .replace(/(\d) (?=(?:€|c|h|min|cm|m|kg|g|L|cL)(?![\wà-ÿ]))/g, '$1\u00a0').replace(/([€h]) (?=\d+(?:\u00a0c|[^\d+×=-]|$))/g, '$1\u00a0');
+}
 
 // Remplace {clé} par vars[clé]. Une clé inconnue est une erreur de gabarit :
 // elle est levée tout de suite (les tests parcourent tous les gabarits).

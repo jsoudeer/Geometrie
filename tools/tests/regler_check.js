@@ -40,7 +40,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await page.click('#m5r-check');
   const fb = await page.evaluate(() => document.getElementById('m5r-feedback').textContent);
   console.log(fb);
-  assert(/petite aiguille/.test(fb) && /8 h 10/.test(fb) && /dépassé le 8/.test(fb), 'indice : ' + fb);
+  assert(/petite aiguille/.test(fb) && /8\sh\s10/.test(fb) && /dépassé le 8/.test(fb), 'indice : ' + fb);
   // 6) glisser au doigt : le doigt à la position AFFICHÉE d'un 8 h 10 choisit bien le 8 (et pas le 7 ni le 9)
   await ev(`m5rFlow.start(); m5rHourTick=0; m5rMinTick=2; drawSettableClock();`);
   const box = await page.evaluate(() => { const r = document.getElementById('m5ClockSvg').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });

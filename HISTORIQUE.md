@@ -597,3 +597,11 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
 - Symétrie : les quatre réponses de « compléter » tiennent sur une rangée et sont deux fois plus grandes ; verdict du pliage raccourci, placé sous la figure.
 - Tests : `coherence_check` (nouveau) ; `gabarits`, `nombres`, `cahier`, `langue` et `pack` adaptés.
 - **Relevé dans la partie du joueur, non traité** : horloges sans chiffres, difficiles à lire pour un débutant.
+
+## 101. La mascotte a sa place (31/12/2026)
+**Demandé par l'utilisateur** : en bas de l'écran, la mascotte était cachée par les réponses.
+- Elle n'est plus posée par-dessus l'écran (`position:fixed`) mais **dans le pied de la question** : boutons ou retour à gauche, mascotte entière à droite (`placeMascot`, noyau.js ; `.q-pied`, interface.css). Sa taille suit la place (`--masc`) : jusqu'à 124 px pour un énoncé court, 100 px avec une figure, 84 px sous un long énoncé, 72 px sur un écran bas.
+- Le retour (bonne ou mauvaise réponse) devient **sa bulle**. Textes raccourcis : « La réponse est en vert. », « Essai 1 sur 3 : corrige puis vérifie. » ; espaces insécables (`insecables`, vocabulaire.js).
+- « Vérifier » prend sa propre ligne, sur toute la largeur. Chrono (réglage, résultats), Manuel et fin de séance : mascotte à la fin de la carte, en plus grand.
+- Deux réponses seulement (g / kg) : elles occupent toute la largeur. Téléphone couché : inchangé (pas de mascotte en bas).
+- Tests : `mascotte_check` (nouveau : 70 activités, 5 écrans, question et retour) ; `uniform`, `regler`, `deform_reveal` et `voix` adaptés.

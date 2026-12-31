@@ -81,17 +81,17 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     const pos = await page.evaluate(k => {
       const w = document.getElementById('fam-' + k), bottom = w.querySelector('.q-bottom'), row = w.querySelector('.btn-row'), ch = w.querySelector('.choices, .qcm-choices');
       return { last: w.lastElementChild === bottom, inBottom: bottom.contains(row) && (!ch || bottom.contains(ch)),
-        rowBottom: Math.round(row.getBoundingClientRect().bottom), gap: ch ? Math.round(row.getBoundingClientRect().top - ch.getBoundingClientRect().bottom) : null };
+        rowBottom: Math.round(row.getBoundingClientRect().bottom), gap: ch ? Math.round(w.querySelector('.q-pied').getBoundingClientRect().top - ch.getBoundingClientRect().bottom) : null };
     }, key);
     btnBottoms[key] = pos.rowBottom;
     chk(pos.last && pos.inBottom, 'zone de réponse en bas (réponses + boutons)');
-    if (pos.gap !== null) chk(pos.gap >= 0 && pos.gap <= 40, 'réponses juste au-dessus des boutons (écart ' + pos.gap + ' px)');
+    if (pos.gap !== null) chk(pos.gap >= 0 && pos.gap <= 14, 'réponses juste au-dessus du pied (boutons, mascotte) (écart ' + pos.gap + ' px)');
     const order = await page.evaluate(k => {
       const btns = [...document.querySelectorAll('#fam-' + k + ' .btn-row .btn')];
       const next = btns.find(b => /-(next|new)$/.test(b.id)), check = btns.find(b => /-check$/.test(b.id));
-      return { first: btns[0] === next, rightOf: !check || check.getBoundingClientRect().left > next.getBoundingClientRect().right - 1, labels: btns.map(b => b.textContent.trim()).join(' | ') };
+      return { first: btns[0] === next, dessous: !check || (check.getBoundingClientRect().top >= next.getBoundingClientRect().bottom && check.getBoundingClientRect().width > next.getBoundingClientRect().width), labels: btns.map(b => b.textContent.trim()).join(' | ') };
     }, key);
-    chk(order.first && order.rightOf, 'Nouvelle activité à gauche, Vérifier à sa droite (' + order.labels + ')');
+    chk(order.first && order.dessous, 'Nouvelle activité en premier, Vérifier dessous, plus large (' + order.labels + ')');
     // (le « ? » de la leçon est un petit bouton rond secondaire, volontairement plus pâle : pas compté)
     const colors = await page.evaluate(k => [...document.querySelectorAll('#fam-' + k + ' .btn-row .btn:not(.lesson-btn)')].map(b => getComputedStyle(b).backgroundColor), key);
     chk(colors.length > 0 && colors.every(c => c === colors[0]), 'boutons de la même couleur (' + [...new Set(colors)].join(' / ') + ')');

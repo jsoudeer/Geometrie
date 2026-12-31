@@ -176,25 +176,26 @@
   }
   @media (prefers-reduced-motion: reduce){ .qenter{ animation:none; } }
 
-  /* ============ MASCOTTE (buste en bas de l'écran) ============ */
-  /* Le plein pied passe SOUS les choix et les textes : le dock est en
-     z-index:1, et tout ce qui se trouve dans une carte (.card > *) est en
-     z-index:2 (voir plus bas). Il reste visible sur le fond de la carte,
-     mais un bouton ou une réponse passe toujours par-dessus, et il est
-     légèrement transparent pour ne jamais gêner la lecture. */
-  .mascot-dock{
-    position:fixed; right:2vw; bottom:0;
-    width:130px; max-width:30vw; z-index:1; pointer-events:none; opacity:.88;
-  }
-  .card > *{ position:relative; z-index:2; }
-  .mascot-dock svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 6px 10px rgba(0,0,0,.15)); }
+  /* ============ MASCOTTE (en bas à droite de la question) ============ */
+  /* Elle a sa place à elle dans le pied de la question (.q-pied) : boutons ou retour à gauche, mascotte à droite.
+     Rien ne la recouvre et elle ne recouvre rien. --masc : sa taille, selon la place (énoncé seul : plus grande) ;
+     --masc-max : ce que laissent « Nouvelle activité (5 s) » et « ? » sur une ligne. */
+  .q-pied{ --masc-max:max(56px, calc(100vw - 278px)); --masc:min(100px, var(--masc-max)); display:flex; align-items:flex-end; gap:8px; }
+  .q-pied-txt{ flex:1 1 0; min-width:0; }
+  .mascot-dock{ position:relative; flex:none; width:var(--masc); height:var(--masc); margin:6px -8px -9px 0; pointer-events:none; }
+  /* écrans de choix et de résultats : à la fin de la carte, plus grande */
+  #tab-practice > .card > .mascot-dock{ --masc:min(150px, 38vw); align-self:flex-end; margin:auto -4px -4px 0; }
+  .card > *{ position:relative; }
+  #mascot-visual{ height:100%; }
+  #mascotBigSvg{ width:100%; height:100%; }
+  .mascot-dock svg{ display:block; filter:drop-shadow(0 6px 10px rgba(0,0,0,.15)); }
   .mascot-dock .mascot-face{
     position:absolute; top:16%; left:50%; transform:translateX(-50%);
     width:auto; height:auto; background:none; border:none;
-    font-size:min(15vw, 52px);
+    font-size:calc(var(--masc)*.33);
   }
   .mascot-dock .mascot-face svg, .mascot-dock .mascot-face img{
-    width:min(15vw,52px); height:min(15vw,52px); display:block;
+    width:calc(var(--masc)*.33); height:calc(var(--masc)*.33); display:block;
     border-radius:50%; object-fit:cover;
   }
   /* Mascotte perso (personnage débloqué choisi via le bouton "Mascotte") :
@@ -202,6 +203,7 @@
      à défaut, le buste inventé + le portrait du personnage à la place du
      visage générique. */
   .mascot-custom-visual{ width:100%; }
+  .mascot-custom-visual .fullbody-compose{ width:83%; margin:0 auto; }
   .mascot-custom-visual .sp-full-img{ width:100%; display:block; filter:drop-shadow(0 6px 10px rgba(0,0,0,.15)); object-fit:contain; }
   .mascot-dock.talk svg, .mascot-dock.talk .mascot-custom-visual{ animation:mascotBob .5s ease-in-out; }
   .mascot-dock.good svg, .mascot-dock.good .mascot-custom-visual{ animation:mascotJump .55s ease-out; }

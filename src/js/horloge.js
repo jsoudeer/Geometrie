@@ -48,7 +48,7 @@
       btn.classList.add('wrong');
       var okLabel = m5Current.choices.filter(function(c){return c.ok;})[0].label;
       buttons.forEach(function(b){ if(b.textContent.toLowerCase()===okLabel.toLowerCase()) b.classList.add('correct'); });
-      m5Flow.answer(false, { solution:'La bonne réponse est en vert.', explain:m5Current.explain });
+      m5Flow.answer(false, { solution:'La réponse est en vert.', explain:m5Current.explain });
     }
   }
   document.getElementById('m5-next').addEventListener('click', function(){ m5Flow.skip(); });

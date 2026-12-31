@@ -117,7 +117,7 @@
     } else {
       btn.classList.add('wrong');
       buttons.forEach(function(b){ if(b._ok) b.classList.add('correct'); });
-      m4Flow.answer(false, { solution:'La bonne réponse est en vert.', explain:m4Current.explain });
+      m4Flow.answer(false, { solution:'La réponse est en vert.', explain:m4Current.explain });
     }
     if(m4Current.reveal) m4Current.reveal();   // animation d'explication (ex. pliage de symétrie), si la scène en a une
   }
@@ -344,6 +344,7 @@
       var wrap = document.getElementById('fam-' + f.key);
       if(wrap) wrap.hidden = (f.key!==key);
     });
+    placeMascot();
     document.getElementById('practice-family-tag').textContent = FAMILY_TAGS[key];
     updateStreakPill();
     setCoachReaction('neutral');

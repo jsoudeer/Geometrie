@@ -12,6 +12,7 @@ withPage({ page: 'index_test.html', init: stub }, async (page) => {
     '3 h 15': '3 heures 15', '1 h 30': '1 heure 30', '15 min': '15 minutes', '2 € 50 c': '2 euros 50 centimes', '14€': '14 euros', '3/4': 'trois quarts', '5/8': '5 sur 8', '<': 'plus petit que', 'kg': 'kilogramme', 'g': 'gramme',
     '🐱 chat': 'chat', '➡️ ⬆️': 'à droite, en haut,', '42 > 38': '42 plus grand que 38', 'demi-heure': 'demi-heure', 'Le « ? » est là': 'Le point d\'interrogation est là' };
   for (const k in T) { const v = await ev(`voixTexte(${JSON.stringify(k)})`); chk(v === T[k], '« ' + k + ' » → « ' + v + ' »' + (v === T[k] ? '' : ' (attendu : ' + T[k] + ')')); }
+  chk(await ev(`voixTexte(insecables('2 € 50 c et 7 h 45 !')) === voixTexte('2 € 50 c et 7 h 45 !')`), 'les espaces insécables ne changent rien à la lecture');
   // un bouton par écran
   const fams = JSON.parse(await ev('JSON.stringify(FAMILIES.map(function(f){ return f.key; }))'));
   chk(await page.evaluate(f => f.every(k => document.querySelectorAll('#fam-' + k + ' .coach-row .read-btn').length === 1), fams), fams.length + ' écrans : un bouton 🔊 chacun');
