@@ -238,6 +238,13 @@
     width:44px; height:44px; font-size:16px; cursor:pointer;
   }
   .settings-hint{ font-size:12px; margin-top:8px; }
+  .settings-part{ font-size:16px; margin:0 0 10px; }
+  .settings-more{ border:1.5px solid var(--border); border-radius:14px; background:var(--surface2); margin-top:8px; padding:0 14px; font-size:13.5px; line-height:1.45; }
+  .settings-more > summary{ font-weight:800; padding:12px 0; cursor:pointer; text-align:center; list-style:none; min-height:20px; }
+  .settings-more > summary::-webkit-details-marker{ display:none; }
+  .settings-more > summary::after{ content:' ▾'; }
+  .settings-more[open] > summary::after{ content:' ▴'; }
+  .settings-more[open]{ padding-bottom:10px; }
   .settings-divider{ border:none; border-top:1px solid var(--border); margin:14px 0; }
   .settings-checkbox-row{
     display:flex; align-items:center; gap:8px; font-weight:800; font-size:13.5px;
@@ -1137,6 +1144,7 @@
   .info-art.evo-1, .info-art.evo-2{ padding:8px; }
   .sprite-card .sp-evo-btn{ min-height:32px; border:2px solid var(--control-border, var(--border)); border-radius:10px; background:var(--surface2); color:var(--text);
     font-family:var(--font-body); font-weight:800; font-size:11.5px; line-height:1.15; padding:4px 6px; cursor:pointer; }
+  .sprite-card .sp-evo-btn > span{ display:inline-block; }
   .sprite-card .sp-evo-btn:not([disabled]){ background:var(--accent2); border-color:var(--accent2); color:var(--on-accent); }
   .sprite-card .sp-evo-btn[disabled]{ opacity:.55; cursor:default; }
   .sprite-card .sp-evo-btn.max{ opacity:1; background:transparent; border-style:dashed; color:var(--text-soft); }
@@ -1284,6 +1292,7 @@
   .sprite-card.owned{ position:relative; }
   .sprite-card .sp-admire{ position:absolute; top:4px; right:4px; width:30px; height:30px; border-radius:50%; border:2px solid var(--control-border, var(--border)); background:var(--surface); color:var(--text); font-size:14px; line-height:1; cursor:pointer; z-index:4; padding:0; }
   .shop-mascot.admirable{ cursor:pointer; }
+  .shop-mascot .sm-role, .shop-mascot .sm-hint{ display:block; }
   .shop-mascot .sm-hint{ font-size:11.5px; color:var(--text-soft); }
 
   @media (prefers-reduced-motion: reduce){
@@ -1575,7 +1584,7 @@
       <svg id="splashSvg" class="splash-art" viewBox="0 0 320 180" role="img" aria-label="Un chat kawaii et un personnage brainrot face à face"></svg>
       <h1 class="splash-title">Kawaii <span class="splash-vs-inline">VS</span> Brainrot</h1>
       <p class="splash-tagline">Le grand jeu de maths du CE1</p>
-      <p class="splash-sub">Nombres, calcul, formes, mesures, heure… Réponds juste, gagne des ⭐ et envoie tes personnages au combat !</p>
+      <p class="splash-sub">Nombres, calcul, formes, mesures, heure… Réponds juste, gagne des ⭐ et envoie tes personnages au combat !</p>
       <ul class="splash-topics" id="splash-topics" aria-label="Au programme"></ul>
       <button class="btn primary splash-start-btn" id="splash-start-btn" type="button">Commencer à jouer ▶</button>
     </div>
@@ -1616,7 +1625,7 @@
         <h2 id="settings-title">Réglages</h2>
         <button class="settings-close" id="settings-close" type="button" aria-label="Fermer">✕</button>
       </div>
-      <p class="muted">Effets sur les bonnes/mauvaises réponses :</p>
+      <p class="muted">Effets sur les bonnes/mauvaises réponses :</p>
       <div class="level-row" id="sfx-mode-row"></div>
       <p class="muted settings-hint" id="sfx-mode-hint"></p>
 
@@ -1624,30 +1633,26 @@
 
       <!-- Lecture à voix haute (voix.js) -->
       <div id="voix-settings">
-        <p class="muted">🔊 Lecture de la question à voix haute :</p>
+        <p class="muted">🔊 Lecture de la question à voix haute :</p>
         <div class="level-row" id="voix-row"></div>
         <hr class="settings-divider">
       </div>
 
-      <!-- Animations d'explication : oui / non pour chacune (pedagogie.js, EXPLAIN_ANIMS) -->
-      <p class="muted">Animations d'explication :</p>
-      <div id="anim-settings"></div>
+      <button class="btn ghost" id="open-guides-btn" type="button" style="width:100%;">📖 Guides</button>
 
       <hr class="settings-divider">
 
-      <button class="btn ghost" id="open-guides-btn" type="button" style="width:100%;margin-bottom:8px;">📖 Guides</button>
+      <h3 class="settings-part">👨‍👩‍👧 Pour les parents</h3>
       <button class="btn ghost" id="open-progress-btn" type="button" style="width:100%;margin-bottom:8px;">📈 Progression de l'enfant</button>
       <button class="btn ghost" id="open-save-btn" type="button" style="width:100%;margin-bottom:8px;">💾 Sauvegarder ou restaurer</button>
-      <button class="btn ghost" id="open-activity-config-btn" type="button" style="width:100%;">🎚️ Configurer les activités et leur difficulté</button>
-
-      <hr class="settings-divider">
+      <button class="btn ghost" id="open-activity-config-btn" type="button" style="width:100%;margin-bottom:8px;">🎚️ Configurer les activités et leur difficulté</button>
 
       <!-- Effacer la progression : étoiles, personnages débloqués, mascotte.
            Les réglages (thème, effets, affichage...) sont conservés. Deux
            étapes pour éviter un effacement par erreur. -->
       <button class="btn ghost" id="reset-progress-btn" type="button" style="width:100%;">🗑️ Effacer ma progression</button>
       <div id="reset-confirm" hidden>
-        <p class="muted settings-hint" role="alert">Tout effacer ? Tes étoiles repassent à zéro et tu perds tous tes personnages débloqués, sauf le premier de chaque clan, qui redevient ta mascotte. Cette action est définitive.</p>
+        <p class="muted settings-hint" role="alert">Tout effacer ? Tes étoiles repassent à zéro et tu perds tous tes personnages débloqués, sauf le premier de chaque clan, qui redevient ta mascotte. Cette action est définitive.</p>
         <div class="btn-row">
           <button class="btn primary" id="reset-yes" type="button">Oui, tout effacer</button>
           <button class="btn ghost" id="reset-no" type="button">Non, je garde</button>
@@ -1655,12 +1660,25 @@
       </div>
       <p class="muted settings-hint" id="reset-done" role="status" hidden>Progression effacée.</p>
 
+      <!-- Animations d'explication : oui / non pour chacune (pedagogie.js, EXPLAIN_ANIMS) -->
+      <details class="settings-more" id="anim-more">
+        <summary>🎞️ Animations d'explication</summary>
+        <div id="anim-settings"></div>
+      </details>
+
+      <details class="settings-more" id="about-more">
+        <summary>ℹ️ À propos et confidentialité</summary>
+        <p><strong>Kawaii vs Brainrot</strong>, version <span id="about-version"></span>. Jeu de maths pour le CE1, sans publicité ni achat.</p>
+        <p><strong>Ce que le jeu retient</strong> : les étoiles, les personnages, les réponses données et les réglages. Tout reste sur cet appareil. Le jeu ne demande ni nom, ni âge, ni adresse, et n'envoie rien.</p>
+        <p><strong>Effacer</strong> : « Effacer ma progression » (étoiles et personnages) et « Effacer l'historique » (dans Progression) suffisent. Désinstaller le jeu efface tout.</p>
+      </details>
+      <!-- @debug : absent de l'application (tools/build.py, --app) -->
       <hr class="settings-divider">
       <!-- Outils de test : cachés derrière un code, à ressaisir à chaque session (rien n'est mémorisé). -->
       <button class="btn ghost" id="debug-open-btn" type="button" style="width:100%;" aria-expanded="false" aria-controls="debug-panel">🔧 Mode débogage</button>
       <div id="debug-panel" hidden>
         <form id="debug-form" autocomplete="off">
-          <label class="muted" for="debug-code">Code de débogage :</label>
+          <label class="muted" for="debug-code">Code de débogage :</label>
           <div class="btn-row">
             <input id="debug-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" style="flex:1;min-width:0;">
             <button class="btn primary" type="submit">Valider</button>
@@ -1672,13 +1690,13 @@
           <button class="btn ghost" id="unlock-all-btn" type="button" style="width:100%;margin-bottom:8px;">🔓 Tout débloquer</button>
           <button class="btn ghost" id="debug-plus50-btn" type="button" style="width:100%;margin-bottom:8px;">⭐ +50 étoiles</button>
           <form id="debug-stars-form" autocomplete="off" style="margin-bottom:12px;">
-            <label class="muted" for="debug-stars">Nombre d'étoiles du joueur :</label>
+            <label class="muted" for="debug-stars">Nombre d'étoiles du joueur :</label>
             <div class="btn-row">
               <input id="debug-stars" type="number" inputmode="numeric" min="0" max="99999" step="1" required style="flex:1;min-width:0;font-size:16px;">
               <button class="btn ghost" type="submit">Choisir ce montant</button>
             </div>
           </form>
-          <label class="muted" for="debug-lose">Retirer un personnage débloqué :</label>
+          <label class="muted" for="debug-lose">Retirer un personnage débloqué :</label>
           <select id="debug-lose" style="width:100%;min-height:44px;font-size:16px;"></select>
           <button class="btn ghost" id="debug-lose-btn" type="button" style="width:100%;margin:8px 0;">💔 Perdre ce personnage</button>
           <div id="debug-lose-confirm" hidden>
@@ -1692,6 +1710,7 @@
           <button class="btn ghost" id="debug-off-btn" type="button" style="width:100%;">🔒 Quitter le mode débogage</button>
         </div>
       </div>
+      <!-- @fin-debug -->
     </div>
   </div>
 
@@ -1718,7 +1737,7 @@
         <h2 id="guides-title">📖 Guides</h2>
         <button class="settings-close" id="guides-close" type="button" aria-label="Fermer">✕</button>
       </div>
-      <p class="muted settings-hint">Relance l'explication que tu veux. Les guides se lancent aussi tout seuls : au premier lancement, à 50 étoiles quand on n'a rien acheté, à la première entrée dans la Bataille, et à la première série de 10 bonnes réponses d'affilée.</p>
+      <p class="muted settings-hint">Relance l'explication que tu veux. Les guides se lancent aussi tout seuls : au premier lancement, à 50 étoiles quand on n'a rien acheté, à la première entrée dans la Bataille, et à la première série de 10 bonnes réponses d'affilée.</p>
       <button class="btn ghost" type="button" data-guide="accueil" style="width:100%;margin-bottom:8px;">👋 Découvrir le jeu</button>
       <button class="btn ghost" type="button" data-guide="boutique" style="width:100%;margin-bottom:8px;">⭐ Acheter un personnage</button>
       <button class="btn ghost" type="button" data-guide="bataille" style="width:100%;margin-bottom:8px;">⚔️ Combattre</button>
@@ -1738,7 +1757,7 @@
       <hr class="settings-divider">
       <button class="btn ghost" id="progress-clear" type="button" style="width:100%;">🗑️ Effacer l'historique</button>
       <div id="progress-confirm" hidden>
-        <p class="muted settings-hint" role="alert">Effacer tous les résultats enregistrés ? Les étoiles et les personnages ne changent pas. Cette action est définitive.</p>
+        <p class="muted settings-hint" role="alert">Effacer tous les résultats enregistrés ? Les étoiles et les personnages ne changent pas. Cette action est définitive.</p>
         <div class="btn-row">
           <button class="btn primary" id="progress-clear-yes" type="button">Oui, effacer</button>
           <button class="btn ghost" id="progress-clear-no" type="button">Non, je garde</button>
@@ -1753,7 +1772,7 @@
         <h2 id="aconf-title">Activités &amp; difficulté</h2>
         <button class="settings-close" id="activity-config-close" type="button" aria-label="Fermer">✕</button>
       </div>
-      <p class="muted">Pour Quizz et Patron→Solide, coche les niveaux où chaque épreuve doit apparaître (décoche pour la retirer d'un niveau, coche pour l'y ajouter). Les autres activités n'ont pas de sous-types : une note explique comment leur difficulté fonctionne.</p>
+      <p class="muted">Pour Quizz et Patron→Solide, coche les niveaux où chaque épreuve doit apparaître (décoche pour la retirer d'un niveau, coche pour l'y ajouter). Les autres activités n'ont pas de sous-types : une note explique comment leur difficulté fonctionne.</p>
       <div class="level-row" id="activity-config-family-row"></div>
       <div id="activity-config-list"></div>
     </div>
@@ -1780,27 +1799,27 @@
         <div id="manual-picker" hidden>
           <button class="btn ghost" id="manual-show-activities-btn" type="button" hidden>👁 Afficher les activités</button>
           <div id="manual-activity-picker">
-            <p class="muted">Choisis un thème :</p>
+            <p class="muted">Choisis un thème :</p>
             <div class="level-row" id="manual-domain-row"></div>
             <div id="manual-unit-wrap" hidden>
-              <p class="muted">Activité :</p>
+              <p class="muted">Activité :</p>
               <div class="level-row" id="manual-unit-row"></div>
             </div>
           </div>
           <div id="manual-level-wrap" hidden>
-            <p class="muted">Niveau :</p>
+            <p class="muted">Niveau :</p>
             <div class="level-row" id="manual-level-row"></div>
           </div>
         </div>
 
         <!-- Mode "compte à rebours" : réglages avant de démarrer -->
         <div id="countdown-setup" hidden>
-          <p class="muted">Choisis la durée du défi : réponds à un maximum de questions avant la fin du temps !</p>
+          <p class="muted">Choisis la durée du défi : réponds à un maximum de questions avant la fin du temps !</p>
           <div class="level-row" id="countdown-time-row"></div>
-          <p class="muted">Niveau :</p>
+          <p class="muted">Niveau :</p>
           <div class="level-row" id="countdown-level-row"></div>
           <div class="btn-row">
-            <button class="btn primary" id="countdown-start-btn" type="button">Démarrer ! ⏱️</button>
+            <button class="btn primary" id="countdown-start-btn" type="button">Démarrer ! ⏱️</button>
           </div>
         </div>
 
@@ -1823,7 +1842,7 @@
 
         <!-- Séance du jour (seance.js) : bilan après les 10 questions -->
         <div id="seance-results" class="seance-results" hidden>
-          <h3 id="seance-title" tabindex="-1">🎉 Séance terminée !</h3>
+          <h3 id="seance-title" tabindex="-1">🎉 Séance terminée !</h3>
           <p class="seance-dots" id="seance-dots" role="img" aria-label=""></p>
           <p id="seance-score"></p>
           <p class="muted" id="seance-next" hidden></p>
@@ -1861,7 +1880,7 @@
         <div class="panel-head"><h2>Boutique 🛒</h2><button class="btn ghost small" type="button" data-back>↩️ Retour aux exercices</button></div>
         <p class="muted">Débloque des personnages avec tes étoiles ⭐ (10 ⭐ un commun, 20 ⭐ un rare) ou en relevant des défis. Le clan affiché est le clan actif (bouton 👹 / 🐱 en haut).</p>
         <div id="arena-shop-wrap">
-          <div class="arena-star-note"><span aria-hidden="true">⭐</span><span id="shop-star-note">Tu as <strong id="shop-star-count">0</strong> étoile(s) à dépenser.</span></div>
+          <div class="arena-star-note"><span id="shop-star-note">Tu as <strong id="shop-star-count">0</strong> ⭐ à dépenser.</span></div>
           <p class="qtype-tag"><span id="shop-clan-tag">Team Kawaii 🐱</span> · <span id="shop-collection-count"></span></p>
           <div class="shop-mascot" id="shop-mascot-panel"></div>
           <div class="sprite-grid" id="shop-grid"></div>
@@ -1886,34 +1905,34 @@
           <!-- ----- Choix de l'équipe ----- -->
           <div id="bt-setup">
             <details class="bt-rules">
-              <summary>📖 Comment ça marche ?</summary>
+              <summary>📖 Comment ça marche ?</summary>
               <ul>
-                <li>Chaque personnage a des <strong>points ❤️</strong> : c'est sa force d'attaque <em>et</em> son énergie.</li>
+                <li>Chaque personnage a des <strong>points ❤️</strong> : c'est sa force d'attaque <em>et</em> son énergie.</li>
                 <li>Quand tu attaques, la carte visée perd autant de points que ton attaquant en a, et ton attaquant perd autant de points que la carte adverse en avait. Une carte à 0 est battue.</li>
                 <li>💖 Le <strong>Soutien</strong> donne +10 points à tous ses alliés quand il arrive sur le terrain, puis <strong>+4 points à chaque allié à la fin de chaque tour</strong> de son camp.</li>
-                <li>🏹 L'<strong>Archer</strong> attaque de loin : il n'est jamais blessé en retour.</li>
-                <li>🎁 <strong>Compétences</strong> : un personnage <em>rare</em> ou de <em>défi</em> a une compétence dès le départ ; un personnage <em>commun</em> gagne la sienne quand il est au niveau <em>Ultime</em>. Tous les 3 tours, une de tes cartes « chargées » brille : touche-la et réponds à une petite question de maths (compléments, tables, doubles, moitiés, monnaie, heure…). <strong>Bonne réponse = dégâts ×2</strong> ; une erreur = dégâts normaux, sans pénalité. La compétence « Doubler ou fixe » demande de choisir entre « ✖️2 » et un nombre de dégâts fixes : calcule pour prendre le plus grand !</li>
-                <li>⬆ <strong>Évolutions</strong> (Boutique) : chaque personnage peut évoluer 2 fois (Évolué, puis Ultime). « Évolué » coûte le prix d'achat et multiplie ses points par 1,4 ; « Ultime » coûte deux fois ce prix et double ses points de départ. Une évolution améliore aussi sa compétence : dégâts ×2,5 dès « Évolué », puis une compétence tous les 2 tours en « Ultime ».</li>
-                <li>Ton équipe : 5 cartes (3 classiques, 1 soutien, 1 archer), puis 6 cartes quand tu as 10 personnages du clan, et 7 cartes à 20. Soutien et archer ne sont pas obligatoires : à toi de choisir ! L'équipe adverse a la même composition que la tienne. 3 cartes sont posées au hasard sur le terrain ; quand une carte est battue, une autre la remplace.</li>
+                <li>🏹 L'<strong>Archer</strong> attaque de loin : il n'est jamais blessé en retour.</li>
+                <li>🎁 <strong>Compétences</strong> : un personnage <em>rare</em> ou de <em>défi</em> a une compétence dès le départ ; un personnage <em>commun</em> gagne la sienne quand il est au niveau <em>Ultime</em>. Tous les 3 tours, une de tes cartes « chargées » brille : touche-la et réponds à une petite question de maths (compléments, tables, doubles, moitiés, monnaie, heure…). <strong>Bonne réponse = dégâts ×2</strong> ; une erreur = dégâts normaux, sans pénalité. La compétence « Doubler ou fixe » demande de choisir entre « ✖️2 » et un nombre de dégâts fixes : calcule pour prendre le plus grand !</li>
+                <li>⬆ <strong>Évolutions</strong> (Boutique) : chaque personnage peut évoluer 2 fois (Évolué, puis Ultime). « Évolué » coûte le prix d'achat et multiplie ses points par 1,4 ; « Ultime » coûte deux fois ce prix et double ses points de départ. Une évolution améliore aussi sa compétence : dégâts ×2,5 dès « Évolué », puis une compétence tous les 2 tours en « Ultime ».</li>
+                <li>Ton équipe : 5 cartes (3 classiques, 1 soutien, 1 archer), puis 6 cartes quand tu as 10 personnages du clan, et 7 cartes à 20. Soutien et archer ne sont pas obligatoires : à toi de choisir ! L'équipe adverse a la même composition que la tienne. 3 cartes sont posées au hasard sur le terrain ; quand une carte est battue, une autre la remplace.</li>
               </ul>
             </details>
             <div class="level-row" id="bt-mode-row" role="group" aria-label="Mode de combat"></div>
             <p class="bt-adv-level" id="bt-adv-level" hidden></p>
-            <p class="muted" id="bt-intro">Forme ton équipe : jusqu'à 3 classiques, 1 soutien et 1 archer.</p>
+            <p class="muted" id="bt-intro">Forme ton équipe : jusqu'à 3 classiques, 1 soutien et 1 archer.</p>
             <div class="btn-row bt-auto-row">
               <button class="btn ghost" id="bt-auto-best" type="button">⚡ Équipe complète (les plus forts)</button>
               <button class="btn ghost" id="bt-auto-random" type="button">🎲 Au hasard</button>
               <button class="btn ghost" id="bt-auto-clear" type="button">Vider</button>
             </div>
-            <p class="qtype-tag" id="bt-tag-classic">⚔️ Classiques : <span id="bt-count-classic">0/3</span></p>
+            <p class="qtype-tag" id="bt-tag-classic">⚔️ Classiques : <span id="bt-count-classic">0/3</span></p>
             <div class="sprite-grid" id="bt-grid-classic"></div>
-            <p class="qtype-tag" id="bt-tag-support" style="margin-top:14px;">💖 Soutien : <span id="bt-count-support">0/1</span></p>
+            <p class="qtype-tag" id="bt-tag-support" style="margin-top:14px;">💖 Soutien : <span id="bt-count-support">0/1</span></p>
             <div class="sprite-grid" id="bt-grid-support"></div>
-            <p class="qtype-tag" id="bt-tag-archer" style="margin-top:14px;">🏹 Archer : <span id="bt-count-archer">0/1</span></p>
+            <p class="qtype-tag" id="bt-tag-archer" style="margin-top:14px;">🏹 Archer : <span id="bt-count-archer">0/1</span></p>
             <div class="sprite-grid" id="bt-grid-archer"></div>
             <p class="muted" id="bt-missing" hidden></p>
             <div id="bt-train-box" style="margin-top:14px;">
-              <p class="muted">Difficulté de l'entraînement :</p>
+              <p class="muted">Difficulté de l'entraînement :</p>
               <div class="level-row" id="bt-diff-row"></div>
             </div>
             <p class="muted" id="bt-diff-note"></p>
@@ -1959,7 +1978,7 @@
               <button class="btn ghost" id="bt-stop" type="button">↩️ Arrêter</button>
             </div>
             <div id="bt-again-ask" role="group" aria-labelledby="bt-again-q" hidden>
-              <p class="bt-again-q" id="bt-again-q">Tu gardes la même équipe ?</p>
+              <p class="bt-again-q" id="bt-again-q">Tu gardes la même équipe ?</p>
               <div class="btn-row" style="justify-content:center;">
                 <button class="btn primary" id="bt-same-team" type="button">✅ Oui, même équipe</button>
                 <button class="btn ghost" id="bt-new-team" type="button">🔄 Non, je change</button>
@@ -2553,64 +2572,35 @@
       splashSvgEl.addEventListener('click', playSplashClash);
     }
     if(card) card.classList.remove('sp-wait');
-    if(kind==='video'){ if(card) card.classList.add('sp-shake'); return; }   // la vidéo joue d'elle-même : seulement l'apparition des textes
     playSplashClash();
   }
 
-  /* ---- Splash perso en remplacement du dessin procédural -----------------
-     Même principe que pour les personnages (tryLoadCustomImage) : si un
-     fichier assets/branding/splash.<ext> existe (ou l'image embarquée SPLASH_IMG, qui est celle du jeu publié), il remplace automatiquement
-     le dessin généré, sans rien à changer dans le code. Contrairement aux
-     personnages, une VIDÉO ou un GIF animé sont aussi acceptés ici (ordre de
-     priorité : vidéo mp4/webm d'abord, puis gif/webp/png/jpg/svg) — un écran
-     de démarrage se prête bien à une petite animation en boucle. Si aucun
-     fichier n'est trouvé (ex : aperçu publié seul, sans le reste du dépôt),
-     ou au bout de 2,5 s, c'est le dessin procédural (drawSplashArt) qui joue. */
-  function trySplashCustomMedia(){
-    var svg = document.getElementById('splashSvg');
-    if(!svg) return;
-    var container = svg.parentNode;
-    var VIDEO_EXTS = ['mp4','webm'];
-    var IMAGE_EXTS = ['gif','webp','png','jpg','jpeg','svg'];
-    // i = -1 : image embarquée (SPLASH_IMG, générée par tools/embed.py) ; sinon fichier assets/branding/splash.<ext>
-    function tryImage(i){
-      if(i >= IMAGE_EXTS.length){ splashSettle('svg'); return; } // rien trouvé : dessin procédural
-      var img = new Image();
-      img.onerror = function(){ tryImage(i+1); };
-      img.onload = function(){
-        if(splashSettled) return;
-        // Une image fixe est scindée en deux moitiés (fond CSS) qui s'entrechoquent comme le dessin SVG.
-        var box = document.createElement('div');
-        box.className = 'splash-art splash-custom-media sp-split sp-go';
-        box.setAttribute('role','img'); box.setAttribute('aria-label','Écran de démarrage');
-        ['sp-hl','sp-hr'].forEach(function(c){
-          var h = document.createElement('div'); h.className = 'sp-h ' + c;
-          h.style.backgroundImage = 'url("' + img.src + '")'; box.appendChild(h);
-        });
-        var fx = document.createElementNS(svgNS,'svg');
-        fx.setAttribute('viewBox','0 0 320 180'); fx.setAttribute('class','sp-fx'); fx.setAttribute('aria-hidden','true');
-        var g = el('g',{'class':'sp-impact', transform:'translate(160,92)'});
-        fx.appendChild(g); box.appendChild(fx); splashImpact(box, g);
-        box.addEventListener('click', playSplashClash);
-        svg.style.display = 'none'; container.insertBefore(box, svg); splashArt = box;
-        splashSettle('image');
-      };
-      img.src = i < 0 ? SPLASH_IMG : 'assets/branding/splash.' + IMAGE_EXTS[i];
-    }
-    function tryVideo(i){
-      if(i >= VIDEO_EXTS.length){ tryImage(typeof SPLASH_IMG === 'string' ? -1 : 0); return; }
-      var v = document.createElement('video');
-      v.className = 'splash-art splash-custom-media';
-      v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true;
-      v.setAttribute('aria-label','Écran de démarrage');
-      v.addEventListener('loadeddata', function(){ if(splashSettled) return; svg.style.display = 'none'; container.insertBefore(v, svg); splashSettle('video'); });
-      v.addEventListener('error', function(){ tryVideo(i+1); });
-      v.src = 'assets/branding/splash.' + VIDEO_EXTS[i];
-    }
-    tryVideo(0);
+  /* ---- Image d'accueil (SPLASH_IMG, écrite par tools/embed.py) ----
+     Scindée en deux moitiés (fond CSS) qui s'entrechoquent. Si elle ne vient pas en 2,5 s, le dessin (drawSplashArt) joue. */
+  function loadSplashImage(){
+    var svg = document.getElementById('splashSvg'), container = svg.parentNode, img = new Image();
+    img.onerror = function(){ splashSettle('svg'); };
+    img.onload = function(){
+      if(splashSettled) return;
+      var box = document.createElement('div');
+      box.className = 'splash-art splash-custom-media sp-split sp-go';
+      box.setAttribute('role','img'); box.setAttribute('aria-label','Écran de démarrage');
+      ['sp-hl','sp-hr'].forEach(function(c){
+        var h = document.createElement('div'); h.className = 'sp-h ' + c;
+        h.style.backgroundImage = 'url("' + img.src + '")'; box.appendChild(h);
+      });
+      var fx = document.createElementNS(svgNS,'svg');
+      fx.setAttribute('viewBox','0 0 320 180'); fx.setAttribute('class','sp-fx'); fx.setAttribute('aria-hidden','true');
+      var g = el('g',{'class':'sp-impact', transform:'translate(160,92)'});
+      fx.appendChild(g); box.appendChild(fx); splashImpact(box, g);
+      box.addEventListener('click', playSplashClash);
+      svg.style.display = 'none'; container.insertBefore(box, svg); splashArt = box;
+      splashSettle('image');
+    };
+    img.src = SPLASH_IMG;
   }
-  trySplashCustomMedia();
-  setTimeout(function(){ splashSettle('svg'); }, 2500);   // filet de sécurité : recherche trop longue
+  loadSplashImage();
+  setTimeout(function(){ splashSettle('svg'); }, 2500);   // filet de sécurité : image trop longue à venir
 
   document.getElementById('splash-start-btn').addEventListener('click', function(){
     var overlay = document.getElementById('splash-overlay');
@@ -10617,12 +10607,9 @@ function phrase(tpl, vars){
   }
   function spriteSide(sprite){ return CAT_SPRITES.indexOf(sprite) >= 0 ? 'cats' : 'brainrot'; }
 
-  /* ---- Image perso en remplacement du dessin procédural -----------------
-     Si un fichier assets/cats/<id>.png (ou .svg / .jpg) existe, il remplace
-     automatiquement le dessin généré, sans rien à changer dans le code :
-     il suffit de déposer le fichier au bon endroit avec le bon nom (voir
-     assets/MANIFEST.md). Si le fichier n'existe pas (ex : aperçu publié
-     seul, sans le reste du dépôt), le dessin procédural reste affiché. */
+  /* ---- Image d'un personnage ----
+     CUSTOM_IMG (images-data.js, écrit par tools/embed.py) donne l'adresse de ses images ; le dessin fait par le code n'est
+     qu'un secours, montré si l'image ne vient pas (réseau lent à la première ouverture). */
   // Image dédiée d'un niveau d'évolution (embarquée : CUSTOM_IMG[id].e1 / .e2, voir tools/nouveaux.py) :
   // Ultime sans image propre reprend celle d'Évolué. exact = l'image est bien celle de CE niveau
   // (elle remplace alors le cadre, l'aura et les étincelles : seule l'étoile reste).
@@ -10633,34 +10620,16 @@ function phrase(tpl, vars){
     if(emb.e1) return { rec:emb.e1, exact:level === 1 };
     return null;
   }
-  function tryLoadCustomImage(container, svg, sprite, imgLevel){
-    var exts = ['png','svg','jpg'];
-    var side = spriteSide(sprite);
-    var i = 0;
+  function loadSpriteImage(container, svg, sprite, imgLevel){
     var emb = CUSTOM_IMG[sprite.id], ea = evoArt(sprite, imgLevel);
-    if(emb){
-      var im0 = new Image();
-      im0.className = 'sp-custom-img' + (ea ? ' evo-art-img' : ''); im0.alt = sprite.name;
-      // le dessin de secours ne se montre que si l'image ne vient pas ; le conteneur a pu être redessiné entre-temps
-      svg.style.visibility = 'hidden';
-      im0.onload = function(){ if(svg.parentNode !== container) return; svg.style.display = 'none'; container.insertBefore(im0, svg); };
-      im0.onerror = function(){ svg.style.visibility = ''; };
-      im0.src = ea ? ea.rec.f : emb.f;
-      return;
-    }
-    function attempt(){
-      if(i >= exts.length) return;
-      var img = new Image();
-      img.className = 'sp-custom-img';
-      img.alt = sprite.name;
-      img.onload = function(){
-        svg.style.display = 'none';
-        container.insertBefore(img, svg);
-      };
-      img.onerror = function(){ i++; attempt(); };
-      img.src = 'assets/' + side + '/' + sprite.id + '.' + exts[i];
-    }
-    attempt();
+    if(!emb) return;
+    var im0 = new Image();
+    im0.className = 'sp-custom-img' + (ea ? ' evo-art-img' : ''); im0.alt = sprite.name;
+    // le dessin de secours ne se montre que si l'image ne vient pas ; le conteneur a pu être redessiné entre-temps
+    svg.style.visibility = 'hidden';
+    im0.onload = function(){ if(svg.parentNode !== container) return; svg.style.display = 'none'; container.insertBefore(im0, svg); };
+    im0.onerror = function(){ svg.style.visibility = ''; };
+    im0.src = ea ? ea.rec.f : emb.f;
   }
   // Cadre, aura et étoiles d'évolution posés sur le conteneur (CSS : .evo-1 / .evo-2, par clan).
   function applyEvoLook(container, sprite, level){
@@ -10697,22 +10666,18 @@ function phrase(tpl, vars){
     container.appendChild(svg);
     drawSpriteInto(svg, sprite);
     if(imgLevel === undefined) imgLevel = level === undefined ? spriteEvo(sprite) : level;
-    tryLoadCustomImage(container, svg, sprite, imgLevel);
+    loadSpriteImage(container, svg, sprite, imgLevel);
     applyEvoLook(container, sprite, level);
     return svg;
   }
 
-  /* ---- Rendu "tête" (portrait, comme aujourd'hui) ou "plein pied" -------
-     mode==='full' essaie d'abord un asset perso assets/<side>/<id>_full.ext
-     (photo/dessin en pied du personnage) ; s'il n'existe pas, compose le
-     portrait du personnage (tête) au-dessus du buste générique inventé
-     (voir paintMascotBody). mode==='head' (par défaut) garde le rendu
-     portrait habituel, inchangé. */
-  function tryLoadFullBodyImage(sprite, side, onFound, onNotFound, imgLevel){
-    var exts = ['png','svg','jpg'];
-    var i = 0;
+  /* ---- Rendu « tête » (portrait) ou « plein pied » ----
+     mode==='full' : l'image en pied du personnage ; à défaut, son grand visage ; à défaut (image absente), son portrait
+     au-dessus du buste dessiné (paintMascotBody). mode==='head' : le portrait. */
+  function loadFullImage(sprite, onFound, onNotFound, imgLevel){
     var emb = CUSTOM_IMG[sprite.id], ea = evoArt(sprite, imgLevel);
-    if(emb && !emb.u && !ea){
+    if(!emb){ onNotFound(); return; }
+    if(!emb.u && !ea){
       // visage seul (pas encore d'image en pied) : on montre le grand visage, coins arrondis (le corps générique est un chat)
       var imf = new Image();
       imf.className = 'sp-full-img sp-face-as-full'; imf.alt = sprite.name;
@@ -10721,24 +10686,11 @@ function phrase(tpl, vars){
       imf.src = emb.f;
       return;
     }
-    if(emb){
-      var im0 = new Image();
-      im0.className = 'sp-full-img' + (ea && !ea.rec.t ? ' evo-art-img' : ''); im0.alt = sprite.name;
-      im0.onload = function(){ onFound(im0); };
-      im0.onerror = function(){ onNotFound(); };
-      im0.src = ea ? ea.rec.u : emb.u;
-      return;
-    }
-    function attempt(){
-      if(i >= exts.length){ onNotFound(); return; }
-      var img = new Image();
-      img.className = 'sp-full-img';
-      img.alt = sprite.name;
-      img.onload = function(){ onFound(img); };
-      img.onerror = function(){ i++; attempt(); };
-      img.src = 'assets/' + side + '/' + sprite.id + '_full.' + exts[i];
-    }
-    attempt();
+    var im0 = new Image();
+    im0.className = 'sp-full-img' + (ea && !ea.rec.t ? ' evo-art-img' : ''); im0.alt = sprite.name;
+    im0.onload = function(){ onFound(im0); };
+    im0.onerror = function(){ onNotFound(); };
+    im0.src = ea ? ea.rec.u : emb.u;
   }
   function renderCreatureVisual(container, sprite, mode, level, imgLevel){
     container.innerHTML = '';
@@ -10750,7 +10702,7 @@ function phrase(tpl, vars){
     }
     var side = spriteSide(sprite);
     applyEvoLook(container, sprite, level);
-    tryLoadFullBodyImage(sprite, side, function(img){
+    loadFullImage(sprite, function(img){
       if(container.__tour !== tour) return;
       container.insertBefore(img, container.firstChild);
     }, function(){
@@ -11105,7 +11057,7 @@ function phrase(tpl, vars){
         evoBtn.setAttribute('aria-label', evoBtn.textContent + ' : ' + sprite.name + ' est au niveau maximum');
       } else {
         var cost = evoCost(sprite), now = spritePts(sprite, lvl), next = spritePts(sprite, lvl + 1);
-        evoBtn.textContent = '⬆ ' + EVO_NAMES[lvl+1] + ' · ' + cost + ' ⭐ (❤️ ' + now + ' → ' + next + ')';
+        evoBtn.innerHTML = '<span>⬆ ' + EVO_NAMES[lvl+1] + ' · ' + cost + '\u00a0⭐</span> <span>❤️\u00a0' + now + ' → ' + next + '</span>';
         evoBtn.setAttribute('aria-label', evoBtn.textContent + ' : faire évoluer ' + sprite.name + ', ses points passent de ' + now + ' à ' + next);
         if(stars < cost) evoBtn.disabled = true;
         evoBtn.addEventListener('click', function(e){
@@ -11162,7 +11114,7 @@ function phrase(tpl, vars){
     var art = document.createElement('div'); art.className = 'sm-art';
     renderCreatureVisual(art, sprite, 'full', mascotLevel(sprite));
     var txt = document.createElement('div'); txt.className = 'sm-txt';
-    txt.innerHTML = '<span>Mascotte du clan</span><strong></strong><span></span><span class="sm-hint">🔍 Touche pour l\'admirer</span>';
+    txt.innerHTML = '<span>Mascotte du clan</span><strong></strong><span class="sm-role"></span><span class="sm-hint">🔍 Touche pour l\'admirer</span>';
     txt.querySelector('strong').textContent = sprite.name;
     txt.children[2].textContent = roleLine(sprite);
     panel.appendChild(art); panel.appendChild(txt);
@@ -11270,6 +11222,7 @@ function phrase(tpl, vars){
     visualWrap.appendChild(custom);
     renderCreatureVisual(custom, sprite, 'full', mascotLevel(sprite));
   }
+  /* @debug : absent de l'application (tools/build.py, --app) */
   function unlockAllSprites(){
     CAT_SPRITES.forEach(function(s){ ownedCats[s.id] = true; });
     BRAINROT_SPRITES.forEach(function(s){ ownedBrain[s.id] = true; });
@@ -11379,6 +11332,7 @@ function phrase(tpl, vars){
     document.getElementById('debug-panel').hidden = true;
     debugRender();
   });
+  /* @fin-debug */
 
   /* ---- Effacer la progression (réglages) : étoiles, personnages
      débloqués, mascotte, équipes de bataille et série en cours. Les
@@ -14017,8 +13971,9 @@ function phrase(tpl, vars){
   }
   // « 45 ⭐, 8 personnages, 483 réponses »
   function saveSummary(data, court){
-    function n(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } }
-    var st = parseInt(data.geo_stars, 10) || 0, p = Math.max(1, n('geo_owned_cats')) + Math.max(1, n('geo_owned_brain')), r = n('geo_history');
+    function liste(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+    function n(k, tous){ var a = liste(k); return Math.max(1, tous.filter(function(s){ return a.indexOf(s.id) !== -1; }).length); }      // ceux du jeu d'aujourd'hui (et celui offert)
+    var st = parseInt(data.geo_stars, 10) || 0, p = n('geo_owned_cats', CAT_SPRITES) + n('geo_owned_brain', BRAINROT_SPRITES), r = liste('geo_history').length;
     return st + ' ⭐, ' + nb(p, 'personnage') + (court ? '' : ', ' + nb(r, 'réponse'));
   }
   function saveDate(iso){ var d = new Date(iso); return isNaN(d) ? 'date inconnue' : d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
@@ -14050,9 +14005,11 @@ function phrase(tpl, vars){
       if(stockPanne) p('⚠️ Cet appareil n\'enregistre plus la progression (mémoire pleine ou navigation privée). Fais une copie maintenant.', 'save-error');
       p('La progression est gardée seulement sur cet appareil. Fais une copie de temps en temps, surtout avant de changer de téléphone ou de tablette.');
       p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(tout) + '.', 'muted');
-      if(SAVE_FICHIER) btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
-        var o = saveBuild(), url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
-        a.href = url; a.download = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
+      if(SAVE_FICHIER) btn('save-file', NATIF ? '📤 Enregistrer ou envoyer la copie' : '📥 Enregistrer un fichier', 'primary', function(){
+        var o = saveBuild(), nom = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
+        if(NATIF){ natifPartager(nom, JSON.stringify(o)).then(function(){ saveMark(); msg.textContent = '✔ Copie envoyée.'; }, function(){ msg.textContent = 'Copie annulée.'; }); return; }
+        var url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
+        a.href = url; a.download = nom;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
         saveMark(); msg.textContent = '✔ Fichier prêt, dans les téléchargements. S\'il n\'y est pas, utilise « Copier le code ».';
       });
@@ -14096,8 +14053,41 @@ function phrase(tpl, vars){
     });
   }
   document.getElementById('open-save-btn').addEventListener('click', saveDialog);
+  document.getElementById('about-version').textContent = APP_VERSION;
   // Appli installée : on demande au navigateur de ne pas effacer ces données tout seul (sans question à l'utilisateur).
   try{ if(navigator.storage && navigator.storage.persist && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) navigator.storage.persist(); }catch(e){}
+  /* ===================== APPLICATION INSTALLÉE DEPUIS UN MAGASIN (Android, iPhone) =====================
+     Le même jeu, dans une application Capacitor (dossier app/, page écrite par `tools/build.py --app`). Sur le site, ce
+     fichier ne fait rien. Dans l'application :
+       1) la progression est recopiée dans la mémoire du téléphone (le système peut vider celle de la page) et remise si besoin ;
+       2) « Enregistrer un fichier » ouvre la feuille de partage (une page ne peut pas télécharger dans une application) ;
+       3) le bouton Retour d'Android ferme ce qui est ouvert, puis revient aux exercices, puis quitte. */
+  var NATIF = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins : null;
+  // Copie dans un fichier, proposée au partage (Fichiers, Drive, message…). Renvoie une promesse.
+  function natifPartager(nom, texte){
+    return NATIF.Filesystem.writeFile({ path:nom, data:texte, directory:'CACHE', encoding:'utf8' })
+      .then(function(r){ return NATIF.Share.share({ title:nom, files:[r.uri] }); });
+  }
+  if(NATIF) (function(){
+    var attente = null;
+    function copier(){ clearTimeout(attente); attente = null; NATIF.Preferences.set({ key:'kvb', value:JSON.stringify(saveObjet(stockTout(), new Date().toISOString())) }); }
+    stockEcoute = function(){ if(!attente) attente = setTimeout(copier, 2000); };
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden'){ progSave(); copier(); } });
+    if(!stockLire('geo_stars') && !stockLire('geo_history')) NATIF.Preferences.get({ key:'kvb' }).then(function(r){
+      var o; try{ o = saveParse(r.value); }catch(e){ return; }      // première installation : pas de copie
+      try{ stockRemplacer(o.data, o.v, null); }catch(e){ return; }
+      location.reload();
+    });
+    NATIF.App.addListener('backButton', function(){
+      var ouvert = [].some.call(document.querySelectorAll('[id$="-overlay"]'), function(o){ return !o.hidden && o.id !== 'splash-overlay' && o.getClientRects().length; });
+      if(ouvert || isMenuOpen()){ document.dispatchEvent(new KeyboardEvent('keydown', { key:'Escape', bubbles:true })); return; }
+      if(document.getElementById('tab-practice').hidden){
+        if(document.getElementById('bt-stage').hidden) document.querySelector('.tabpanel:not([hidden]) [data-back]').click();      // pendant un combat : on ne le perd pas
+        return;
+      }
+      NATIF.App.minimizeApp();
+    });
+  })();
   /* ===================== MÉMOIRE DES ERREURS + SÉANCE DU JOUR =====================
      1) MÉMOIRE (clé geo_memo) : une activité ratée est à revoir LE LENDEMAIN. Réussie ce jour-là, elle est à revoir
         3 jours, puis 7, puis 15 jours plus tard ; réussie à chaque fois, elle est acquise et sort de la liste. Ratée à

@@ -72,18 +72,14 @@
         <hr class="settings-divider">
       </div>
 
-      <!-- Animations d'explication : oui / non pour chacune (pedagogie.js, EXPLAIN_ANIMS) -->
-      <p class="muted">Animations d'explication :</p>
-      <div id="anim-settings"></div>
+      <button class="btn ghost" id="open-guides-btn" type="button" style="width:100%;">📖 Guides</button>
 
       <hr class="settings-divider">
 
-      <button class="btn ghost" id="open-guides-btn" type="button" style="width:100%;margin-bottom:8px;">📖 Guides</button>
+      <h3 class="settings-part">👨‍👩‍👧 Pour les parents</h3>
       <button class="btn ghost" id="open-progress-btn" type="button" style="width:100%;margin-bottom:8px;">📈 Progression de l'enfant</button>
       <button class="btn ghost" id="open-save-btn" type="button" style="width:100%;margin-bottom:8px;">💾 Sauvegarder ou restaurer</button>
-      <button class="btn ghost" id="open-activity-config-btn" type="button" style="width:100%;">🎚️ Configurer les activités et leur difficulté</button>
-
-      <hr class="settings-divider">
+      <button class="btn ghost" id="open-activity-config-btn" type="button" style="width:100%;margin-bottom:8px;">🎚️ Configurer les activités et leur difficulté</button>
 
       <!-- Effacer la progression : étoiles, personnages débloqués, mascotte.
            Les réglages (thème, effets, affichage...) sont conservés. Deux
@@ -98,6 +94,19 @@
       </div>
       <p class="muted settings-hint" id="reset-done" role="status" hidden>Progression effacée.</p>
 
+      <!-- Animations d'explication : oui / non pour chacune (pedagogie.js, EXPLAIN_ANIMS) -->
+      <details class="settings-more" id="anim-more">
+        <summary>🎞️ Animations d'explication</summary>
+        <div id="anim-settings"></div>
+      </details>
+
+      <details class="settings-more" id="about-more">
+        <summary>ℹ️ À propos et confidentialité</summary>
+        <p><strong>Kawaii vs Brainrot</strong>, version <span id="about-version"></span>. Jeu de maths pour le CE1, sans publicité ni achat.</p>
+        <p><strong>Ce que le jeu retient</strong> : les étoiles, les personnages, les réponses données et les réglages. Tout reste sur cet appareil. Le jeu ne demande ni nom, ni âge, ni adresse, et n'envoie rien.</p>
+        <p><strong>Effacer</strong> : « Effacer ma progression » (étoiles et personnages) et « Effacer l'historique » (dans Progression) suffisent. Désinstaller le jeu efface tout.</p>
+      </details>
+      <!-- @debug : absent de l'application (tools/build.py, --app) -->
       <hr class="settings-divider">
       <!-- Outils de test : cachés derrière un code, à ressaisir à chaque session (rien n'est mémorisé). -->
       <button class="btn ghost" id="debug-open-btn" type="button" style="width:100%;" aria-expanded="false" aria-controls="debug-panel">🔧 Mode débogage</button>
@@ -135,6 +144,7 @@
           <button class="btn ghost" id="debug-off-btn" type="button" style="width:100%;">🔒 Quitter le mode débogage</button>
         </div>
       </div>
+      <!-- @fin-debug -->
     </div>
   </div>
 
@@ -304,7 +314,7 @@
         <div class="panel-head"><h2>Boutique 🛒</h2><button class="btn ghost small" type="button" data-back>↩️ Retour aux exercices</button></div>
         <p class="muted">Débloque des personnages avec tes étoiles ⭐ (10 ⭐ un commun, 20 ⭐ un rare) ou en relevant des défis. Le clan affiché est le clan actif (bouton 👹 / 🐱 en haut).</p>
         <div id="arena-shop-wrap">
-          <div class="arena-star-note"><span aria-hidden="true">⭐</span><span id="shop-star-note">Tu as <strong id="shop-star-count">0</strong> étoile(s) à dépenser.</span></div>
+          <div class="arena-star-note"><span id="shop-star-note">Tu as <strong id="shop-star-count">0</strong> ⭐ à dépenser.</span></div>
           <p class="qtype-tag"><span id="shop-clan-tag">Team Kawaii 🐱</span> · <span id="shop-collection-count"></span></p>
           <div class="shop-mascot" id="shop-mascot-panel"></div>
           <div class="sprite-grid" id="shop-grid"></div>

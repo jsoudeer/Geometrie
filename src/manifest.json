@@ -47,6 +47,7 @@
     "js/guide.js",
     "js/chaleur.js",
     "js/sauvegarde.js",
+    "js/appli.js",
     "js/seance.js"
   ]
 }

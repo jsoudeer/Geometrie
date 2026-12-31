@@ -1,0 +1,23 @@
+{
+  "name": "kawaii-vs-brainrot-app",
+  "private": true,
+  "version": "0.9.0",
+  "description": "Enveloppe Android et iPhone du jeu (voir README.md)",
+  "scripts": {
+    "page": "python3 ../tools/build.py --app",
+    "android": "npm run page && cap add android && cap sync android",
+    "ios": "npm run page && cap add ios && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/preferences": "9.0.3",
+    "@capacitor/share": "9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

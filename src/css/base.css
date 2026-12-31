@@ -233,6 +233,13 @@
     width:44px; height:44px; font-size:16px; cursor:pointer;
   }
   .settings-hint{ font-size:12px; margin-top:8px; }
+  .settings-part{ font-size:16px; margin:0 0 10px; }
+  .settings-more{ border:1.5px solid var(--border); border-radius:14px; background:var(--surface2); margin-top:8px; padding:0 14px; font-size:13.5px; line-height:1.45; }
+  .settings-more > summary{ font-weight:800; padding:12px 0; cursor:pointer; text-align:center; list-style:none; min-height:20px; }
+  .settings-more > summary::-webkit-details-marker{ display:none; }
+  .settings-more > summary::after{ content:' ▾'; }
+  .settings-more[open] > summary::after{ content:' ▴'; }
+  .settings-more[open]{ padding-bottom:10px; }
   .settings-divider{ border:none; border-top:1px solid var(--border); margin:14px 0; }
   .settings-checkbox-row{
     display:flex; align-items:center; gap:8px; font-weight:800; font-size:13.5px;

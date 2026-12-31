@@ -4,6 +4,7 @@
     python3 tools/build.py            écrit index.html
     python3 tools/build.py --check    vérifie que index.html est à jour (sans l'écrire)
     python3 tools/build.py --page D   écrit dans le dossier D (hors du dépôt) l'artefact Claude : index.html et 6 paquets d'images
+    python3 tools/build.py --app      écrit app/www/ : la page de l'application Android / iPhone (voir app/README.md)
 
 Les fichiers à assembler, et leur ordre, sont dans src/manifest.json.
 
@@ -14,7 +15,7 @@ docs/manifest.webmanifest et docs/sw.js (mode hors ligne). Les polices (docs/fon
 L'ordre compte : le JS tient dans une seule fonction (les fonctions peuvent
 être appelées avant leur définition, pas les variables `var`).
 """
-import base64, hashlib, json, os, re, sys
+import base64, hashlib, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
@@ -27,7 +28,7 @@ def read(rel):
 
 def build():
     m = json.loads(read('manifest.json'))
-    tpl = read(m['template'])
+    tpl = insecables(read(m['template']))
     for marker in ('@@CSS@@\n', '@@JS@@\n'):
         if tpl.count(marker) != 1:
             raise SystemExit('Le gabarit doit contenir exactement une ligne %r' % marker.strip())
@@ -37,6 +38,16 @@ def build():
         raise SystemExit('stockage.js doit contenir exactement une fois @@VERSION@@')
     js = js.replace('@@VERSION@@', m['version'])
     return tpl.replace('@@CSS@@\n', css).replace('@@JS@@\n', js), os.path.normpath(os.path.join(SRC, m['output']))
+
+
+def insecables(tpl):
+    """Textes du gabarit : l'espace avant ! ? : ; » et après « ne se coupe pas en fin de ligne (comme insecables, vocabulaire.js)."""
+    def texte(t):
+        return re.sub(r' (?=[!?:;»])', '\u00a0', t).replace('« ', '«\u00a0')
+    haut, bas = tpl.split('</style>', 1)
+    page, script = bas.split('<script>', 1)
+    morceaux = re.split(r'(<!--.*?-->|<[^>]+>)', page, flags=re.S)
+    return haut + '</style>' + ''.join(m if m.startswith('<') else texte(m) for m in morceaux) + '<script>' + script
 
 
 DOCS = os.path.join(ROOT, 'docs')
@@ -171,6 +182,38 @@ def site(fragment):
     return {'index.html': page, 'manifest.webmanifest': manifest, 'sw.js': sw}
 
 
+def sans_debug(html):
+    """Retire les outils de test (entre @debug et @fin-debug) : un magasin refuse les fonctions cachées."""
+    html, n = re.subn(r'[ \t]*(?:<!--|/\*) @debug\b.*?@fin-debug (?:-->|\*/)\n', '', html, flags=re.S)
+    if n != 2 or 'debug-open-btn' in html or 'DEBUG_CODE' in html:
+        raise SystemExit('Outils de test mal repérés (@debug … @fin-debug)')
+    return html
+
+
+def application(fragment):
+    """app/www/ : la page du site, sans service worker ni manifeste, sans outils de test, et sans aucune connexion possible."""
+    page = sans_debug(site(fragment)['index.html'])
+    page, n = re.subn(r'<script>\n(?:window\.KVB_READY|if\("serviceWorker").*?</script>\n', '', page, flags=re.S)
+    page, k = re.subn(r'<link rel="manifest"[^>]*>\n|<link rel="apple-touch-icon"[^>]*>\n', '', page)
+    if n != 2 or k != 2 or 'serviceWorker' in page:
+        raise SystemExit('Page de l\'application : service worker ou manifeste non retiré')
+    csp = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; '
+           'img-src \'self\' data: blob:; connect-src \'self\'; form-action \'none\'; frame-src \'none\'">\n')
+    return page.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + csp, 1)
+
+
+def ecrire_application(fragment):
+    www = os.path.join(ROOT, 'app', 'www')
+    shutil.rmtree(www, ignore_errors=True)
+    for f in ['img/' + n for n in images(fragment)] + font_files() + PRECACHE_ICONS[:1]:
+        os.makedirs(os.path.dirname(os.path.join(www, f)), exist_ok=True)
+        shutil.copyfile(os.path.join(DOCS, f), os.path.join(www, f))
+    with open(os.path.join(www, 'index.html'), 'w', encoding='utf-8', newline='') as f:
+        f.write(application(fragment))
+    poids = sum(os.path.getsize(os.path.join(d, n)) for d, _, ns in os.walk(www) for n in ns)
+    print('app/www écrit : %.1f Mo, version %s.' % (poids / 1e6, json.loads(read('manifest.json'))['version']))
+
+
 def paquet(nom):
     """Paquet d'une image dans l'artefact : clan et niveau (images-cat-0.js … images-br-2.js)."""
     m = re.match(r'(cat|br)\d+-([12]?)', nom)
@@ -208,6 +251,9 @@ def main():
             with open(os.path.join(dest, nom), 'w', encoding='utf-8', newline='') as f:
                 f.write(texte)
             print('%s : %d octets, sha256 %s' % (nom, len(texte.encode('utf-8')), hashlib.sha256(texte.encode('utf-8')).hexdigest()))
+        return
+    if '--app' in sys.argv:
+        ecrire_application(html)
         return
     wanted = {out: html}
     for name, text in site(html).items():

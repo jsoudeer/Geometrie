@@ -1,2 +1,6 @@
 tools/tests/node_modules/
 tools/__pycache__/equipe*.pyc
+app/node_modules/
+app/www/
+app/android/
+app/ios/

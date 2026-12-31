@@ -32,8 +32,9 @@
   }
   // « 45 ⭐, 8 personnages, 483 réponses »
   function saveSummary(data, court){
-    function n(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } }
-    var st = parseInt(data.geo_stars, 10) || 0, p = Math.max(1, n('geo_owned_cats')) + Math.max(1, n('geo_owned_brain')), r = n('geo_history');
+    function liste(k){ try{ var a = JSON.parse(data[k] || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+    function n(k, tous){ var a = liste(k); return Math.max(1, tous.filter(function(s){ return a.indexOf(s.id) !== -1; }).length); }      // ceux du jeu d'aujourd'hui (et celui offert)
+    var st = parseInt(data.geo_stars, 10) || 0, p = n('geo_owned_cats', CAT_SPRITES) + n('geo_owned_brain', BRAINROT_SPRITES), r = liste('geo_history').length;
     return st + ' ⭐, ' + nb(p, 'personnage') + (court ? '' : ', ' + nb(r, 'réponse'));
   }
   function saveDate(iso){ var d = new Date(iso); return isNaN(d) ? 'date inconnue' : d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
@@ -65,9 +66,11 @@
       if(stockPanne) p('⚠️ Cet appareil n\'enregistre plus la progression (mémoire pleine ou navigation privée). Fais une copie maintenant.', 'save-error');
       p('La progression est gardée seulement sur cet appareil. Fais une copie de temps en temps, surtout avant de changer de téléphone ou de tablette.');
       p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(tout) + '.', 'muted');
-      if(SAVE_FICHIER) btn('save-file', '📥 Enregistrer un fichier', 'primary', function(){
-        var o = saveBuild(), url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
-        a.href = url; a.download = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
+      if(SAVE_FICHIER) btn('save-file', NATIF ? '📤 Enregistrer ou envoyer la copie' : '📥 Enregistrer un fichier', 'primary', function(){
+        var o = saveBuild(), nom = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
+        if(NATIF){ natifPartager(nom, JSON.stringify(o)).then(function(){ saveMark(); msg.textContent = '✔ Copie envoyée.'; }, function(){ msg.textContent = 'Copie annulée.'; }); return; }
+        var url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
+        a.href = url; a.download = nom;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
         saveMark(); msg.textContent = '✔ Fichier prêt, dans les téléchargements. S\'il n\'y est pas, utilise « Copier le code ».';
       });
@@ -111,5 +114,6 @@
     });
   }
   document.getElementById('open-save-btn').addEventListener('click', saveDialog);
+  document.getElementById('about-version').textContent = APP_VERSION;
   // Appli installée : on demande au navigateur de ne pas effacer ces données tout seul (sans question à l'utilisateur).
   try{ if(navigator.storage && navigator.storage.persist && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) navigator.storage.persist(); }catch(e){}

@@ -28,7 +28,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await ev(`stars=100; addStar(0); renderShop()`);
   const base = await ev(`CAT_SPRITES[0].pts`), evolue = await ev(`spritePts(CAT_SPRITES[0],1)`), ultime = await ev(`spritePts(CAT_SPRITES[0],2)`);
   chk(evolue === Math.round(base * 1.4) && ultime === base * 2, 'points : ×1,4 (Évolué) puis ×2 (Ultime) : ' + [base, evolue, ultime].join(' → '));
-  const btnTxt = () => page.evaluate(() => document.querySelector('#shop-grid .sprite-card.owned .sp-evo-btn').textContent);
+  const btnTxt = () => page.evaluate(() => document.querySelector('#shop-grid .sprite-card.owned .sp-evo-btn').textContent.replace(/\u00a0/g, ' '));
   let t = await btnTxt();
   chk(/Évolué/.test(t) && /20 ⭐/.test(t) && t.indexOf('❤️ ' + base + ' → ' + evolue) !== -1, 'bouton niveau 1 : « ' + t + ' »');
   await page.screenshot({ path: SHOTS + 'evo_shop0.png' });
