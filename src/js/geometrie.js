@@ -136,7 +136,7 @@
     } else {
       btn.classList.add('wrong');
       buttons.forEach(function(b){ if(b.textContent === (fmtNum(currentLen)+' cm')) b.classList.add('correct'); });
-      m1Flow.answer(false, { solution:'Le trait mesure ' + fmtNum(currentLen) + ' cm : la bonne réponse est en vert.', explain:measureExplain() });
+      m1Flow.answer(false, { solution:'Le trait mesure ' + fmtNum(currentLen) + ' cm.', explain:measureExplain() });
     }
   }
 
@@ -268,7 +268,7 @@
     } else {
       btn.classList.add('wrong');
       buttons.forEach(function(b){ if(b.textContent === fmtNum(estLen) + ' cm') b.classList.add('correct'); });
-      estFlow.answer(false, { solution:'Le trait mesure ' + fmtNum(estLen) + ' cm : la bonne réponse est en vert.', explain:estimateExplain() });
+      estFlow.answer(false, { solution:'Le trait mesure ' + fmtNum(estLen) + ' cm.', explain:estimateExplain() });
     }
   }
   document.getElementById('est-next').addEventListener('click', function(){ estFlow.skip(); });

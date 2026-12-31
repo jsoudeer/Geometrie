@@ -287,6 +287,14 @@
             <span class="qtype-tag streak-pill" id="streak-pill" hidden></span>
           </div>
         </div>
+        <!-- Mascotte : personnage qui réagit aux réponses (setCoachReaction, celebrate).
+             placeMascot (noyau.js) la range dans le pied de l'activité affichée. -->
+        <div class="mascot-dock" id="mascot-dock" aria-hidden="true">
+          <div id="mascot-visual">
+            <svg id="mascotBigSvg" viewBox="0 0 200 240"></svg>
+            <span class="coach-avatar mascot-face" id="mascot-face">🐱</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -407,16 +415,6 @@
     </section>
 
   </main>
-
-  <!-- Mascotte : personnage (chat ou brainrot selon le thème) visible jusqu'au
-       tronc en bas de l'écran, qui "pose" les questions et réagit aux
-       réponses (voir setCoachReaction / celebrate). -->
-  <div class="mascot-dock" id="mascot-dock" aria-hidden="true">
-    <div id="mascot-visual">
-      <svg id="mascotBigSvg" viewBox="0 0 200 240"></svg>
-      <span class="coach-avatar mascot-face" id="mascot-face">🐱</span>
-    </div>
-  </div>
 </div>
 
 <script>

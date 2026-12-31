@@ -45,7 +45,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await page.click('#m2-check');
   await page.waitForTimeout(100);
   const fb = await page.evaluate(() => document.getElementById('m2-feedback').textContent);
-  chk(/✔ Bravo, c'est un rectangle/.test(fb) && /Côtés : [\d,]+ cm et [\d,]+ cm\. Les 4 angles mesurent 90°/.test(fb), 'verdict d\'abord (bon) + longueurs et angles annoncés : « ' + fb.slice(0, 160) + ' »');
+  chk(/✔ Bravo, c'est un rectangle/.test(fb) && /Côtés\s: [\d,]+\scm et [\d,]+\scm\. Les 4 angles mesurent 90°/.test(fb), 'verdict d\'abord (bon) + longueurs et angles annoncés : « ' + fb.slice(0, 160) + ' »');
   const mid = await ev('JSON.stringify(pts)');
   await page.waitForTimeout(1200);
   const end = await page.evaluate(() => ({ ang: [...document.querySelectorAll('#deformSvg .angle-label')].map(t => t.textContent), ok: document.querySelectorAll('#deformSvg .angle-label.ok').length, sq: document.querySelectorAll('#deformSvg polyline.angle-mark.ok').length, sides: document.querySelectorAll('#deformSvg .side-label.ok').length, ticks: document.querySelectorAll('#deformSvg .eq-tick').length, handles: document.querySelectorAll('#deformSvg circle.handle.done').length, aria: document.getElementById('deformSvg').getAttribute('aria-label') }));

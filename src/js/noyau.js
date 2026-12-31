@@ -148,6 +148,14 @@
     void dock.offsetWidth;
     dock.classList.add('talk');
   }
+  // La mascotte est posée dans le pied de l'activité affichée (.q-pied, voir registerFamily) ; sur les écrans de choix
+  // et de résultats (chrono, manuel, séance), à la fin de la carte.
+  function placeMascot(){
+    var dock = document.getElementById('mascot-dock'), ex = document.getElementById('practice-exercise');
+    var place = !ex.hidden && ex.querySelector('[id^="fam-"]:not([hidden]) .q-pied') || document.querySelector('#tab-practice > .card');
+    if(dock.parentNode !== place) place.appendChild(dock);
+  }
+  new MutationObserver(placeMascot).observe(document.getElementById('practice-exercise'), { attributes:true, attributeFilter:['hidden'] });
   function reactMascot(kind){
     var dock = document.getElementById('mascot-dock');
     if(!dock) return;
@@ -229,17 +237,14 @@
     if(tab === 'auto' || tab in DIFFICULTY_TABS){
       lastPracticeTab = tab;
       document.getElementById('tab-practice').hidden = false;
-      document.getElementById('mascot-dock').hidden = false;
       setAppMode('auto');
       if(tab === 'auto') setAutoLevel(); else setGlobalLevel(DIFFICULTY_TABS[tab]);
     } else if(tab === 'manuel'){
       lastPracticeTab = tab;
       document.getElementById('tab-practice').hidden = false;
-      document.getElementById('mascot-dock').hidden = false;
       setAppMode('manual');
     } else {
       document.getElementById('tab-'+tab).hidden = false;
-      document.getElementById('mascot-dock').hidden = true;
       if(tab === 'battle') renderBtSetup();
       // la boutique est redessinée à chaque ouverture : les étoiles gagnées
       // depuis la dernière visite débloquent les boutons « Acheter »
@@ -810,7 +815,8 @@
     // msg = { success, detail, hint, solution, explain } (tout est facultatif
     // sauf success, et solution pour un échec).
     // Renvoie 'solved', 'retry' (encore des essais) ou 'failed' (question fermée).
-    function line(cls, txt){ return txt ? '<div' + (cls ? ' class="' + cls + '"' : '') + '>' + txt + '</div>' : ''; }
+    // (espaces insécables : ni « ! » ni « cm » seuls en début de ligne)
+    function line(cls, txt){ return txt ? '<div' + (cls ? ' class="' + cls + '"' : '') + '>' + insecables(txt) + '</div>' : ''; }
     flow.answer = function(ok, msg){
       if(flow.closed) return 'closed';
       flow.tries++;
@@ -823,10 +829,8 @@
         close(false, line('fb-title', '✘ Ce n\'est pas ça.') + line('', msg.solution) + explain);
         return 'failed';
       }
-      var left = flow.maxTries - flow.tries;
       show(false, line('fb-title', '✘ Pas encore.') + line('', msg.hint) +
-        line('explain-line', '🔁 Essai ' + flow.tries + ' sur ' + flow.maxTries + ' : corrige puis vérifie encore (' +
-          left + ' essai' + (left>1 ? 's' : '') + ' restant' + (left>1 ? 's' : '') + ').'), false);
+        line('explain-line', '🔁 Essai ' + flow.tries + ' sur ' + flow.maxTries + ' : corrige puis vérifie.'), false);
       return 'retry';
     };
     // Bouton « Nouvelle activité ».
@@ -1004,6 +1008,11 @@
     [].slice.call(wrap.children).filter(function(c){
       return c.matches('.choices, .qcm-choices, .feedback, .btn-row');
     }).forEach(function(c){ bottom.appendChild(c); });
+    // Pied : retour et boutons à gauche, mascotte à droite dans une place à elle (placeMascot) : rien ne la recouvre.
+    var pied = document.createElement('div'), txt = document.createElement('div');
+    pied.className = 'q-pied'; txt.className = 'q-pied-txt';
+    [].slice.call(bottom.children).filter(function(c){ return c.matches('.feedback, .btn-row'); }).forEach(function(c){ txt.appendChild(c); });
+    pied.appendChild(txt); bottom.appendChild(pied);
     // Le haut (question, consigne, illustration) est regroupé dans .q-top : en portrait il est « transparent »
     // (display:contents), en paysage sur téléphone c'est la colonne de gauche, les réponses (.q-bottom) sont à droite.
     var top = document.createElement('div');
@@ -1011,8 +1020,8 @@
     while(wrap.firstChild) top.appendChild(wrap.firstChild);
     wrap.appendChild(top);
     wrap.appendChild(bottom);
-    // Dans la rangée de boutons : « Nouvelle activité » toujours à gauche,
-    // « Vérifier » à sa droite. On change l'ordre dans la page elle-même (pas
+    // Dans la rangée de boutons : « Nouvelle activité » toujours en premier,
+    // « Vérifier » après (sur sa propre ligne en portrait). On change l'ordre dans la page elle-même (pas
     // seulement à l'affichage) pour que le clavier suive le même ordre (RGAA 12.8).
     var row = bottom.querySelector('.btn-row');
     if(row){

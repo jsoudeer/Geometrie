@@ -14,7 +14,7 @@
     s = String(s).trim();
     if(VOIX_SIGNES[s]) return VOIX_SIGNES[s];
     if(Object.prototype.hasOwnProperty.call(VOIX_UNITES, s)) return VOIX_UNITES[s];
-    s = s.replace(/(\d)[\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1')                                   // 1 000 → 1000
+    s = s.replace(/(\d)[\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1').replace(/\u00a0/g, ' ')            // 1 000 → 1000 ; espaces insécables du retour
       .replace(/➡️?/g, ' à droite, ').replace(/⬅️?/g, ' à gauche, ').replace(/⬆️?/g, ' en haut, ').replace(/⬇️?/g, ' en bas, ')
       .replace(/→/g, ' vers ')
       .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}●○]/gu, ' ')

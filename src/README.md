@@ -108,6 +108,7 @@ activités ». Les paramètres propres à un niveau vivent dans le thème (`GEO_
 
 - **Figure** : seulement si elle aide à répondre. Elle ne recopie pas la question, ne montre pas la réponse, et n'est jamais un décor (📅 affiche toujours « 17 juillet »).
 - **Consigne** (`sub`) : une définition, une unité, une légende ou un geste, en 62 caractères au plus. Jamais « observe bien », ni la question redite, ni la réponse. Sinon, rien.
+- **Mascotte** : `registerFamily` range le retour et les boutons à gauche du pied (`.q-pied-txt`), et `placeMascot` pose la mascotte à droite, dans sa propre place (`.q-pied`, taille `--masc` dans `interface.css` et `ecran.css`). Rien ne la recouvre ; le retour est sa bulle. Test : `mascotte_check.js`.
 - `coherence_check.js` vérifie ces règles sur chaque type et chaque niveau, et la mise en page sur trois formats d'écran.
 
 ## Ajouter un nouveau thème (arithmétique, géographie…)
@@ -192,8 +193,8 @@ des cases (question, consigne, dessin tactile, retour, Vérifier / Nouvelle acti
 choisir (`.choices` / `.qcm-choices`), le retour (`.feedback`) et les boutons (`.btn-row`) :
 c'est la `.q-bottom`. Tout le reste (question, consigne, illustration) reste en haut. Une
 nouvelle activité n'a rien à faire de plus : il suffit que ces éléments soient au premier
-niveau de son écran. Dans la rangée, « Nouvelle activité » (id en `-next` ou `-new`) est placée à gauche et
-« Vérifier » à sa droite. `uniform_check.js` vérifie que les boutons sont au même endroit partout.
+niveau de son écran. Dans la rangée, « Nouvelle activité » (id en `-next` ou `-new`) est placée en premier et
+« Vérifier » dessous, sur toute la largeur (à côté en paysage). La mascotte est à droite (`.q-pied`). `uniform_check.js` vérifie que les boutons sont au même endroit partout.
 
 ## Retirer un thème
 

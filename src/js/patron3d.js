@@ -597,7 +597,7 @@
     } else {
       btn.classList.add('wrong');
       buttons.forEach(function(b){ if(b.textContent === M3_ANSWER_LABELS[currentNet.answer]) b.classList.add('correct'); });
-      m3Flow.answer(false, { solution:'La bonne réponse est « ' + M3_ANSWER_LABELS[currentNet.answer] + ' », en vert.', explain:netExplain(currentNet) });
+      m3Flow.answer(false, { solution:'La réponse est « ' + M3_ANSWER_LABELS[currentNet.answer] + ' ».', explain:netExplain(currentNet) });
     }
     document.getElementById('m3-sub').textContent = 'Regarde le patron se plier, face après face…';
     playFold();

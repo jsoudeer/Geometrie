@@ -96,8 +96,8 @@
   .q-bottom{ margin-top:auto; padding-top:10px; display:flex; flex-direction:column; }
   .q-bottom > .choices, .q-bottom > .qcm-choices{ margin-top:0; }
   /* le retour d'une question fermée prend la place des boutons, au même endroit */
-  .q-bottom > .feedback{ margin-top:10px; }
-  .q-bottom > .btn-row{ margin-top:12px; }
+  .q-pied .feedback{ margin-top:10px; }
+  .q-pied .btn-row{ margin-top:12px; }
 
   /* ----- Tout l'écran de question tient dans la hauteur du téléphone -----
      L'illustration est la seule partie élastique : elle prend la place qui reste
@@ -129,8 +129,8 @@
     .coach-bubble{ padding:7px 11px; font-size:15px; }
     #practice-exercise .muted{ margin-bottom:6px; font-size:13px; line-height:1.4; }
     .q-bottom{ padding-top:6px; }
-    .q-bottom > .btn-row{ margin-top:8px; }
-    .q-bottom > .feedback{ margin-top:6px; padding:8px 12px; }
+    .q-pied .btn-row{ margin-top:8px; }
+    .q-pied .feedback{ margin-top:6px; padding:8px 12px; }
     #practice-exercise .choice-btn, #practice-exercise .qcm-choices .choice-btn{ padding-top:9px; padding-bottom:9px; }
     .qcm-choices, .choices{ margin-top:8px; gap:6px; }
     #practice-exercise .choice-btn.visual{ padding:2px; }

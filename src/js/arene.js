@@ -77,6 +77,6 @@
   }
   // Ce qui est caché derrière l'arène ne doit pas recevoir le clavier ni le lecteur d'écran.
   function btStageInert(on){
-    ['.topbar', '#mascot-dock', '#tab-battle .panel-head'].forEach(function(s){ var e = document.querySelector(s); if(e) e.inert = on; });
+    ['.topbar', '#tab-battle .panel-head'].forEach(function(s){ var e = document.querySelector(s); if(e) e.inert = on; });
   }
   window.addEventListener('resize', function(){ if(!document.getElementById('bt-stage').hidden) btPaintDecor(); });
