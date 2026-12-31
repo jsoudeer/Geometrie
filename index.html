@@ -793,6 +793,75 @@
   /* ---- Sauvegarde (sauvegarde.js) ---- */
   .save-code{ width:100%; box-sizing:border-box; font:12px/1.3 monospace; border:2px solid var(--border); border-radius:10px; padding:6px; margin:4px 0 8px; background:var(--surface); color:var(--text); }
   .save-error{ color:var(--bad); font-weight:800; }
+  /* ============ LA PLACE VA À CE QUI COMPTE (ecran.js) ============
+     Quizz et « Lire l'heure » : la mise en page suit le contenu de la question.
+       .vue-figure  question compacte, la figure prend toute la hauteur libre
+       .vue-texte   pas de figure : l'énoncé en grand, au milieu
+       .vue-choix   les réponses sont les dessins : ce sont eux qui prennent la place */
+  #practice-exercise p.muted:empty{ display:none; }
+  .q-lie, .q-calc, .q-fleches{ white-space:nowrap; }
+  .q-fleches{ font-size:1.3em; letter-spacing:.08em; }
+
+  /* figures : plus de plafond de hauteur, le dessin est recadré sur son contenu */
+  #practice-exercise .shape-wrap{ max-height:none; margin:4px 0; }
+  #practice-exercise .shape-wrap > svg{ overflow:visible; }
+  #practice-exercise .ruler-wrap{ flex:1 1 0; min-height:92px; align-items:center; margin:0; }
+  #practice-exercise .ruler-wrap svg{ max-width:none; }
+  #practice-exercise .stage, #practice-exercise .deform-wrap{ max-height:none; }
+
+  /* énoncé seul */
+  .vue-texte .shape-wrap, .vue-choix .shape-wrap{ display:none; }
+  .vue-texte .coach-row{ flex:1 1 auto; align-items:stretch; min-height:0; }
+  .vue-texte .coach-bubble{ display:flex; align-items:center; justify-content:center; text-align:center; padding:14px 16px; line-height:1.32; font-size:26px; overflow-wrap:anywhere; }
+  .vue-texte .q-bloc{ display:block; text-wrap:balance; }
+  .vue-texte .coach-row.has-read .coach-bubble{ padding:46px 16px 18px; }
+  .vue-texte .coach-row .read-btn{ top:9px; right:9px; transform:none; }
+  .vue-texte .coach-bubble[data-long="0"]{ font-size:31px; }
+  .vue-texte .coach-bubble[data-long="1"]{ font-size:28px; }
+  .vue-texte .coach-bubble[data-long="2"]{ font-size:24px; }
+  .vue-texte .coach-bubble[data-long="3"]{ font-size:21.5px; }
+  .vue-texte .q-calc{ display:block; font-size:1.75em; line-height:1.25; margin:4px 0; }
+  .vue-texte .q-calc.q-long{ font-size:1.25em; }
+  .vue-texte .q-bloc[data-icon]::before{ content:attr(data-icon); display:block; font-size:2.6em; line-height:1.25; }
+  .vue-texte p.muted, .vue-choix p.muted{ text-align:center; }
+
+  /* réponses : plus grandes quand il y a de la place */
+  #practice-exercise .qcm-choices .choice-btn{ font-size:18px; }
+  #practice-exercise .vue-texte .qcm-choices .choice-btn{ font-size:20px; padding-top:15px; padding-bottom:15px; }
+
+  #practice-exercise .qcm-choices.longs .choice-btn, #practice-exercise .vue-texte .qcm-choices.longs .choice-btn{ font-size:16px; padding-left:6px; padding-right:6px; }
+
+  /* réponses dessinées : elles se partagent la hauteur libre */
+  #practice-exercise .choix-dessins .q-bottom > .qcm-choices{ flex:1 1 0; min-height:0; grid-auto-rows:minmax(0,1fr); }
+  #practice-exercise .choix-dessins .choice-btn.visual{ min-height:0; padding:6px; display:flex; align-items:center; justify-content:center; }
+  #practice-exercise .choix-dessins .choice-btn.visual svg{ width:100%; height:100%; max-width:none; max-height:none; }
+  @media not all and (orientation:landscape) and (max-height:520px){
+    .choix-dessins .q-bottom{ flex:1 1 0; min-height:min-content; margin-top:0; }
+    #practice-exercise .choix-dessins .q-bottom > .qcm-choices{ min-height:128px; }
+    #practice-exercise .qcm-choices.rangee{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+    #practice-exercise .choix-dessins .rangee .choice-btn.visual{ padding:4px 3px; }
+    #practice-exercise .choix-dessins .q-bottom > .qcm-choices.rangee{ min-height:88px; }       /* jamais écrasées par l'explication */
+    .choix-dessins.vue-figure .q-bottom{ flex:1 1 0; }
+    .choix-dessins .coach-bubble{ font-size:17px; }
+  }
+  @media (max-height:780px){
+    #practice-exercise .vue-texte .qcm-choices .choice-btn{ padding-top:12px; padding-bottom:12px; }
+  }
+  @media (max-height:680px){
+    .vue-texte .coach-bubble, .vue-texte .coach-bubble[data-long="0"], .vue-texte .coach-bubble[data-long="1"]{ font-size:22px; }
+    .vue-texte .coach-bubble[data-long="2"]{ font-size:19px; }
+    .vue-texte .coach-bubble[data-long="3"]{ font-size:17px; }
+    [id^="fam-"]:has(.feedback.show) p.muted{ display:none; }       /* après la réponse, la consigne laisse sa place à l'explication */
+    #practice-exercise .qcm-choices .choice-btn, #practice-exercise .vue-texte .qcm-choices .choice-btn{ font-size:17px; padding-top:9px; padding-bottom:9px; }
+  }
+  /* téléphone couché : même principe dans la colonne de gauche, en plus petit */
+  @media (orientation:landscape) and (max-height:520px){
+    .vue-texte .coach-bubble, .vue-texte .coach-bubble[data-long]{ font-size:19px; }
+    .vue-texte .coach-bubble[data-long="3"]{ font-size:16px; }
+    #practice-exercise .vue-choix .q-bottom{ flex:1 1 60%; }       /* les dessins à choisir occupent la plus grande colonne */
+    #practice-exercise .vue-choix .q-top{ flex:1 1 32%; }
+    #practice-exercise .qcm-choices .choice-btn, #practice-exercise .vue-texte .qcm-choices .choice-btn{ font-size:16px; padding-top:8px; padding-bottom:8px; }
+  }
   /* ============ MODULE 6 : BOUTIQUE + BATAILLE ============ */
   .arena-star-note{
     display:flex; align-items:center; gap:8px; background:var(--surface2);
@@ -2869,27 +2938,11 @@
     }
     return pts;
   }
-  // Réponses chiffrées d'une question de Quizz (la bonne + 3 voisines), et question
-  // « nombre » complète : partagées par les thèmes Calcul et Nombres.
+  // Réponses chiffrées d'une question de Quizz (la bonne + 3 voisines).
   function numChoices(correct, extra, suffix){
     var pool = [correct-1, correct+1, correct-2, correct+2, correct+3, correct-3].concat(extra || []);
     pool = pool.filter(function(v){ return v>=0 && v!==correct; });
     return numChoiceSet(correct, pool).map(function(v){ return { label:String(v) + (suffix||''), ok:v===correct }; });
-  }
-  function bigNumQuestion(tag, question, sub, explain, txt, correct, extra){
-    return {
-      tag:tag, question:question, sub:sub, explain:explain,
-      draw:function(){ drawEquation(txt); },
-      cols3:false,
-      choices: numChoices(correct, extra)
-    };
-  }
-  // Illustration d'une question de Quizz réduite à un texte (ex. « 3 + 4 = ? »).
-  function drawEquation(txt){
-    var svg = document.getElementById('m4Svg');
-    svg.setAttribute('viewBox','0 0 200 200');
-    svg.innerHTML = "";
-    svg.appendChild(svgText(100,112,txt.length>11 ? 24 : 34,txt));
   }
 
   // ---- Registre des types de Quizz ----
@@ -2902,6 +2955,7 @@
   //   randomNote    ce qui est tiré au hasard, pour le panneau de configuration
   //   generate(level)  renvoie la question :
   //     { tag, question, sub, explain, draw:function(){…}, cols3:bool, choices:[{label, ok}] }
+  //     facultatif : titre (question affichée), visuel:false (pas de figure), icon (emoji de l'énoncé) ; voir ecran.js
   var QCM_TYPE_DEFS = [];
   // THÈMES (domaines) : UN seul découpage pour tout le jeu. Il sert au mode Manuel (thème puis
   // activité), au panneau « Activités & difficulté », à la Progression (radar de 9 compétences)
@@ -2952,7 +3006,11 @@
     return DOMAINS[DOMAINS.length-1].id;
   }
   function quizDomainId(def){ return domainOrFallback(def.domain); }
-  function registerQuizType(def){ QCM_TYPE_DEFS.push(def); }
+  function registerQuizType(def){
+    var tirer = def.generate;
+    def.generate = function(){ var q = tirer.apply(def, arguments); q.sub = q.sub || ''; return q; };   // la consigne est facultative
+    QCM_TYPE_DEFS.push(def);
+  }
   /* ===================== REGISTRE DES ACTIVITÉS (familles) =====================
      TOUTES les activités (Mesurer, Déformer, Patron, Quizz, Horloge, ateliers…)
      sont déclarées par leur thème avec registerFamily ; l'orchestrateur ne
@@ -3104,7 +3162,11 @@
     t.setAttribute('fill', ok ? 'var(--good)' : '#d33');
     t.setAttribute('class', 'sym-verdict');
     t.setAttribute('pointer-events', 'none');
-    svg.appendChild(t);
+    if(svg.id === 'm4Svg'){                  // figure recadrée (ecran.js) : la phrase se pose juste en dessous, et le cadre s'agrandit
+      var b = svg.getBBox();
+      t.setAttribute('x', b.x + b.width/2); t.setAttribute('y', b.y + b.height + 18);
+      svg.appendChild(t); cadrer(svg);
+    } else svg.appendChild(t);
     return t;
   }
 
@@ -3234,7 +3296,7 @@
     var fb = fam.querySelector('.feedback.show.tappable');
     if(fb) return [].map.call(fb.children, function(d){ return voixTexte(d.textContent); }).filter(function(t){ return t && !/^Touche ici/.test(t); }).join('. ');
     var parts = [fam.querySelector('.coach-bubble')].concat([].slice.call(fam.querySelectorAll('.coach-row ~ p.muted')).slice(0, 1))
-      .filter(function(e){ return e && !e.hidden; }).map(function(e){ return voixTexte(e.textContent); });
+      .filter(function(e){ return e && !e.hidden; }).map(function(e){ return voixTexte(e.getAttribute('data-voix') || e.textContent); }).filter(Boolean);
     var ch = [].filter.call(fam.querySelectorAll('.choice-btn'), function(b){ return !b.classList.contains('visual') && b.textContent.trim(); }).map(function(b){ return voixTexte(b.textContent); });
     if(ch.length > 1) parts.push('Réponses : ' + ch.slice(0, -1).join(', ') + ', ou ' + ch[ch.length - 1] + '.');
     return parts.join(' ');
@@ -3386,18 +3448,117 @@ function phrase(tpl, vars){
     return vars[k];
   });
 }
+  /* ===================== ÉCRAN D'UNE QUESTION À CHOIX : la place va à ce qui compte =====================
+     Quizz et « Lire l'heure » passent par afficherQuestion(). Chaque information n'est montrée qu'une fois, et la mise en
+     page dépend de ce que la question contient :
+       vue-texte    pas de figure : l'énoncé (calcul, problème, énigme) s'affiche en grand, au milieu
+       vue-figure   une figure à lire : la question reste compacte, la figure prend toute la place libre
+       vue-choix    les réponses sont des dessins et il n'y a pas d'autre figure : ce sont eux qui prennent la place
+     Les textes ne changent pas (mêmes caractères) : seules la taille et les coupures de ligne sont réglées ici. */
+  var UNITE_RE = /^(?:mm|cm|dm|m|km|g|kg|cL|L|mL|h|min|c|€|ans|fois)[.,?!]?$/;
+  function echappe(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  // Un calcul dans la phrase (« 8 + 2 ? », « 7 + ? = 10 », « 3 kg … 500 g », « ⬆ ⬅ ») : mis en valeur, jamais coupé.
+  var CALC_RE = (function(){
+    var nb = '\\d[\\d\\u00a0]*', un = '(?:\\s(?:mm|cm|km|kg|cL|m|g|L|€|c)(?![\\wÀ-ÿ]))?', terme = '(?:(?:' + nb + un + '(?:\\s\\d+' + un + ')?)|\\?' + un + '|x(?![\\wÀ-ÿ]))';
+    return new RegExp(terme + '(?:\\s*[+\\-×=<>…]\\s*' + terme + ')+(?:\\s\\?|\\.)?|[⬆⬇⬅➡](?:[\\s\\uFE0F]*[⬆⬇⬅➡])*\\.?', 'g');
+  })();
+  // Pas de coupure au milieu de « 7 h 45 », « 9 cm », « mesure-t-on », ni avant « ? » ou « : ».
+  function sansCoupure(txt){
+    var mots = txt.split(' '), blocs = [];
+    mots.forEach(function(m, i){
+      var b = blocs[blocs.length - 1], prec = mots[i - 1] || '';
+      var colle = b && (/^[:;?!»]/.test(m) || /«$/.test(prec) || (UNITE_RE.test(m) && /\d$/.test(prec)) || (/^\d\d[.,?!]?$/.test(m) && prec === 'h') || /^[ÀàAaYy]$/.test(prec));   // « À quelle », « y a-t-il »
+      if(colle && (b.join(' ') + ' ' + m).length <= 24) b.push(m); else blocs.push([m]);
+    });
+    return blocs.map(function(b){
+      var t = b.join(' ');
+      return t.length <= 24 && (b.length > 1 || /[^\s-]-[^\s-]/.test(t)) ? '<span class="q-lie">' + echappe(t) + '</span>' : echappe(t);
+    }).join(' ');
+  }
+  function questionHtml(txt){
+    var out = '', at = 0, m;
+    CALC_RE.lastIndex = 0;
+    while((m = CALC_RE.exec(txt))){
+      out += sansCoupure(txt.slice(at, m.index)) + '<span class="' + (/[⬆⬇⬅➡]/.test(m[0]) ? 'q-fleches' : 'q-calc' + (m[0].length > 12 ? ' q-long' : '')) + '">' + echappe(m[0]) + '</span>';
+      at = m.index + m[0].length;
+    }
+    return out + sansCoupure(txt.slice(at));
+  }
+  // Recadre un dessin sur son contenu : la figure remplit la place, au lieu de flotter au milieu d'un carré vide.
+  // (jamais plus d'un certain zoom : un petit dessin ne devient pas énorme)
+  function cadrer(svg, minimum){
+    var b; try{ b = svg.getBBox(); }catch(e){ return; }
+    if(!b || b.width < 1 || b.height < 1) return;
+    var M = 7, min = minimum || 120, w = Math.max(b.width + 2*M, min), h = Math.max(b.height + 2*M, Math.min(min, 60));
+    svg.setAttribute('viewBox', [b.x + b.width/2 - w/2, b.y + b.height/2 - h/2, w, h].map(function(v){ return Math.round(v*10)/10; }).join(' '));
+  }
+  // Réponses dessinées : un même cadre pour toutes (la plus grande des figures), donc une même échelle : sa taille ne trahit rien.
+  function cadrerEnsemble(svgs){
+    var bs = svgs.map(function(s){ try{ return s.getBBox(); }catch(e){ return null; } }).filter(function(b){ return b && b.width >= 1 && b.height >= 1; });
+    if(bs.length !== svgs.length) return 1;
+    var w = Math.max.apply(null, bs.map(function(b){ return b.width; })) + 8, h = Math.max.apply(null, bs.map(function(b){ return b.height; })) + 8;
+    svgs.forEach(function(s, i){
+      var b = bs[i];
+      s.setAttribute('viewBox', [b.x + b.width/2 - w/2, b.y + b.height/2 - h/2, w, h].map(function(v){ return Math.round(v*10)/10; }).join(' '));
+    });
+    return h / w;
+  }
+  // ids : { question, sub, svg, choices } ; onChoix(choix, bouton)
+  function afficherQuestion(q, ids, onChoix){
+    var bulle = document.getElementById(ids.question), sub = document.getElementById(ids.sub), svg = document.getElementById(ids.svg), wrap = document.getElementById(ids.choices);
+    var fam = bulle.closest('[id^="fam-"]'), visuels = q.choices.some(function(c){ return !!c.draw; });
+    var vue = q.visuel !== false ? 'figure' : visuels ? 'choix' : 'texte', texte = milliers(q.titre || q.question);
+    fam.classList.remove('vue-texte', 'vue-figure', 'vue-choix'); fam.classList.add('vue-' + vue);
+    fam.classList.toggle('choix-dessins', visuels);
+    // (un seul bloc dans la bulle : il est centré ; l'icône de l'énoncé est décorative, posée en CSS)
+    bulle.innerHTML = '<span class="q-bloc"' + (vue === 'texte' && q.icon ? ' data-icon="' + echappe(q.icon) + '"' : '') + '>' + questionHtml(texte) + '</span>';
+    bulle.setAttribute('data-long', texte.length > 125 ? '3' : texte.length > 75 ? '2' : texte.length > 38 ? '1' : '0');
+    // question abrégée à l'écran (la figure montre les nombres) : la version complète est lue à voix haute
+    if(q.titre) bulle.setAttribute('data-voix', milliers(q.question)); else bulle.removeAttribute('data-voix');
+    svg.setAttribute('aria-label', q.titre ? milliers(q.question) : ids.aria || 'Illustration de la question');
+    sub.textContent = milliers(q.sub || '');
+    q.draw();
+    if(vue === 'figure') cadrer(svg);
+    wrap.className = 'qcm-choices' + (q.cols3 ? ' cols3' : '');
+    wrap.innerHTML = '';
+    q.choices.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'choice-btn'; b.type = 'button'; b._ok = !!c.ok;
+      if(c.draw){
+        // Réponse VISUELLE : le bouton contient un petit dessin ; c.label ne sert qu'à l'accessibilité.
+        b.className += ' visual';
+        b.setAttribute('aria-label', c.label);
+        var csvg = document.createElementNS(svgNS, 'svg');
+        csvg.setAttribute('viewBox', c.viewBox || '0 0 200 200');
+        b.appendChild(csvg);
+        c.draw(csvg);
+      } else {
+        // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
+        b.textContent = milliers(/^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
+      }
+      b.addEventListener('click', function(){ onChoix(c, b); });
+      wrap.appendChild(b);
+    });
+    wrap.classList.toggle('longs', q.choices.some(function(c){ return !c.draw && c.label.length > 12; }));
+    // dessins étroits et hauts (demi-grilles de symétrie) : les quatre sur une rangée, ils sont deux fois plus grands
+    if(visuels) wrap.classList.toggle('rangee', cadrerEnsemble([].slice.call(wrap.querySelectorAll('svg'))) > 1.4);
+  }
   /* ===================== GABARITS D'ACTIVITÉS (moteur de fiches) =====================
      Une activité arithmétique = une FICHE de données (voir fiches-calcul.js) lue par ce moteur :
      quoi tirer (variables), quelles contraintes (where), la bonne réponse, les fausses réponses,
      les textes, le dessin. Le jeu, les tests et (plus tard) l'éditeur lisent la même fiche.
-     Les scènes (equation, blocks, scatter, grid, emoji, numberline, fraction, clock, cells, money, words) sont dans SCENES ci-dessous. Les expressions (« a+b<=99 », « carry(a,b) ») sont évaluées par NOTRE évaluateur ci-dessous :
+     COHÉRENCE DE L'ÉCRAN (coherence_check.js) : chaque information une seule fois. Pas de `scene` si le dessin ne ferait que
+     recopier la question (l'énoncé s'affiche alors en grand) ; `sub` seulement s'il apprend quelque chose (définition,
+     unité, légende), jamais « observe bien », jamais la réponse ; `titre` = question affichée quand la figure porte déjà les nombres
+     (`question`, complète, reste lue à voix haute).
+     Les scènes (blocks, scatter, grid, objets, numberline, fraction, clock, cells, money, posee, frise, voisins, sauts) sont dans SCENES ci-dessous. Les expressions (« a+b<=99 », « carry(a,b) ») sont évaluées par NOTRE évaluateur ci-dessous :
      jamais eval ni code saisi, donc une fiche venue d'un fichier ne peut rien exécuter.
 
      Fiche :
        { id, domain, label, longLabel, defaultLevels, tag?,
          levels:[ {paramètres du niveau 0}, {…1}, {…2} ],      // nombres, textes ou listes : ils entrent dans l'environnement
-         forms:[ { w?, levels?, vars:{x:spec,…}, where?:[expr,…], answer:expr, question, sub, explain,
-                   eq:'texte dessiné' | scene:{type:'blocks', hu:'hu', …},
+         forms:[ { w?, levels?, vars:{x:spec,…}, where?:[expr,…], answer:expr, question, sub?, titre?, explain,
+                   scene?:{type:'blocks', hu:'hu', …} | icon?:expr (petit dessin au-dessus d'un énoncé sans figure),
                    extras?:[expr,…]  |  options?:['<','=','>'] (réponses non numériques : `answer` vaut alors l'une d'elles)
                    |  wrong:expr (réponses de texte : liste des fausses réponses, ex. others(JOURS, bonne, 3) ; `answer` est la bonne)
                    |  figures:{scene, items:expr, label?} (« quelle figure ? » : items = liste de listes de paramètres de la scène, la 1re est la bonne)
@@ -3568,11 +3729,76 @@ function phrase(tpl, vars){
   // ---- SCÈNES : ce qui est dessiné. make(args) tire tout ce qui est aléatoire (une seule fois, à la génération) ;
   // draw(svg, données) dessine, sans rien tirer : redessiner = même image. exprs = paramètres lus comme
   // expressions, texts = paramètres lus comme textes à {trous}.
+  // jusqu'à 4 pièces ou billets, sans qu'ils se touchent
+  function placesMonnaie(n){ return n === 1 ? [[100,100]] : n === 2 ? [[60,100],[140,100]] : n === 3 ? [[60,74],[140,74],[100,128]] : [[60,74],[140,74],[60,128],[140,128]]; }
   function clampInt(v, lo, hi){ v = Math.floor(+v); return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); }
+  // un texte d'une scène ; « ? » (ce qu'on cherche) toujours de la même couleur
+  function etiquette(svg, x, y, size, txt){
+    var t = svgText(x, y, size, txt); if(/^\?/.test(String(txt))) t.setAttribute('fill', '#B3261E'); svg.appendChild(t); return t;
+  }
   var SCENES = {
-    equation: { exprs:[], texts:['text'],
+    // opération posée en colonnes : c d u au-dessus, une case vide par chiffre du résultat
+    posee: { exprs:['a','b','op'], texts:[],
+      make:function(a){ return { a:clampInt(a.a, 0, 9999), b:clampInt(a.b, 0, 9999), op:a.op === '-' ? '−' : '+' }; },
+      draw:function(svg, d){
+        var A = String(d.a), B = String(d.b), n = Math.max(A.length, B.length), w = 34, x1 = 100 + n*w/2, i;
+        function chiffres(txt, y){ for(var j=0;j<txt.length;j++) svg.appendChild(svgText(x1 - w*(txt.length - j) + w/2, y, 34, txt.charAt(j))); }
+        for(i=0;i<n;i++){
+          var t = svgText(x1 - w*i - w/2, 34, 13, ['u','d','c','m'][i]); t.setAttribute('fill', 'var(--text-soft)'); svg.appendChild(t);
+          svg.appendChild(el('rect',{x:x1 - w*(i+1) + 3, y:132, width:w-6, height:36, rx:6, fill:'var(--surface)', stroke:'var(--accent)', 'stroke-width':2, 'stroke-dasharray':'5,4'}));
+        }
+        chiffres(A, 72); chiffres(B, 114);
+        svg.appendChild(svgText(x1 - w*n - 18, 114, 34, d.op));
+        svg.appendChild(el('line',{x1:x1 - w*n - 30, y1:124, x2:x1 + 4, y2:124, stroke:'var(--text)', 'stroke-width':3, 'stroke-linecap':'round'}));
+      } },
+    // n objets rangés en lignes : on peut les entourer du regard pour partager ou faire des paquets
+    objets: { exprs:['n','icon'], texts:[],
+      make:function(a){ return { n:clampInt(a.n, 1, 60), icon:String(a.icon) }; },
+      draw:function(svg, d){
+        var per = d.n <= 8 ? 4 : d.n <= 24 ? 6 : 8, s = 24, rows = Math.ceil(d.n/per), x0 = 100 - per*s/2, y0 = 100 - rows*s/2;
+        for(var i=0;i<d.n;i++) svg.appendChild(svgText(x0 + (i%per)*s + s/2, y0 + Math.floor(i/per)*s + s*0.8, 19, d.icon));
+      } },
+    // le temps qui passe : un début, une fin, la durée sur l'arc ; « ? » = ce qu'on cherche
+    frise: { exprs:[], texts:['de','a','duree'],
       make:function(a){ return a; },
-      draw:function(svg, d){ svg.appendChild(svgText(100,112,d.text.length>11 ? 24 : 34,d.text)); } },
+      draw:function(svg, d){
+        var x1 = 34, x2 = 166, y = 120;
+        svg.appendChild(el('line',{x1:8,y1:y,x2:190,y2:y,stroke:'var(--text)','stroke-width':3,'stroke-linecap':'round'}));
+        svg.appendChild(el('path',{d:'M184,'+(y-6)+' L192,'+y+' L184,'+(y+6),fill:'none',stroke:'var(--text)','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+        svg.appendChild(el('path',{d:'M'+x1+','+(y-8)+' Q100,'+(y-66)+' '+x2+','+(y-8),fill:'none',stroke:'var(--accent)','stroke-width':3.5,'stroke-dasharray':'7,5','stroke-linecap':'round'}));
+        svg.appendChild(el('path',{d:'M'+(x2-11)+','+(y-15)+' L'+x2+','+(y-7)+' L'+(x2+1)+','+(y-20),fill:'none',stroke:'var(--accent)','stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'}));
+        [x1, x2].forEach(function(x){ svg.appendChild(el('line',{x1:x,y1:y-8,x2:x,y2:y+8,stroke:'var(--text)','stroke-width':3.5,'stroke-linecap':'round'})); });
+        etiquette(svg, x1, y+28, 17, d.de); etiquette(svg, x2, y+28, 17, d.a); etiquette(svg, 100, y-46, 17, d.duree);
+      } },
+    // trois cases qui se suivent (jours, mois) : celle qu'on connaît au milieu, « ? » avant ou après
+    voisins: { exprs:['apres'], texts:['nom'],
+      make:function(a){ return { nom:a.nom, apres:!!a.apres }; },
+      draw:function(svg, d){
+        [[d.apres ? '' : '?', 'avant'], [d.nom, ''], [d.apres ? '?' : '', 'après']].forEach(function(c, i){
+          var mid = i === 1, w = mid ? 74 : 50, x = [8, 63, 142][i];
+          svg.appendChild(el('rect',{x:x,y:80,width:w,height:36,rx:8,fill:mid ? 'var(--accent2)' : 'var(--surface)','fill-opacity':mid ? .55 : 1,stroke:c[0] === '?' ? 'var(--accent)' : 'var(--text)','stroke-width':c[0] === '?' ? 2.5 : 1.8,'stroke-dasharray':c[0] ? '' : '4,4','stroke-opacity':c[0] ? 1 : .35}));
+          etiquette(svg, x+w/2, c[0] === '?' ? 106 : 103, c[0] === '?' ? 22 : 13, c[0]);
+          if(c[1] && c[0] === '?'){ var t = svgText(x+w/2, 131, 11, c[1]); t.setAttribute('fill', 'var(--text-soft)'); svg.appendChild(t); }
+          if(i) svg.appendChild(el('path',{d:'M'+(x-5)+',98 L'+(x-1)+',98',stroke:'var(--text)','stroke-width':2}));
+        });
+      } },
+    // « dans 4 jours / il y a 3 jours » : une case par jour, un saut par jour qui passe
+    sauts: { exprs:['n','avance'], texts:['nom'],
+      make:function(a){ return { n:clampInt(a.n, 1, 7), avance:!!a.avance, nom:a.nom }; },
+      draw:function(svg, d){
+        var w = Math.min(30, 184/(d.n+1)), x0 = 100 - w*(d.n+1)/2, y = 96, i;
+        for(i=0;i<=d.n;i++){
+          var debut = d.avance ? i === 0 : i === d.n, but = d.avance ? i === d.n : i === 0, x = x0 + i*w;
+          svg.appendChild(el('rect',{x:x+1.5,y:y,width:w-3,height:28,rx:5,fill:debut ? 'var(--accent2)' : 'var(--surface)',stroke:but ? 'var(--accent)' : 'var(--text)','stroke-width':but ? 2.5 : 1.5}));
+          if(but) etiquette(svg, x+w/2, y+21, 18, '?');
+          if(debut) etiquette(svg, Math.max(34, Math.min(166, x+w/2)), y+46, 14, d.nom);
+          if(i < d.n){
+            var a = d.avance ? x + w/2 : x + w*1.5, b = d.avance ? x + w*1.5 : x + w/2;
+            svg.appendChild(el('path',{d:'M'+a+','+(y-3)+' Q'+(a+b)/2+','+(y-26)+' '+b+','+(y-4),fill:'none',stroke:'var(--accent)','stroke-width':2}));
+            svg.appendChild(el('circle',{cx:b,cy:y-4,r:2.4,fill:'var(--accent)'}));
+          }
+        }
+      } },
     // plaques (100), barres (10), cubes (1) : « quel nombre est représenté ? »
     blocks: { exprs:['hu','te','un'], texts:[],
       make:function(a){ return { hu:clampInt(a.hu, 0, 20), te:clampInt(a.te, 0, 12), un:clampInt(a.un, 0, 30) }; },
@@ -3660,30 +3886,16 @@ function phrase(tpl, vars){
     money: { exprs:['items'], texts:[],
       make:function(a){ return { items:(a.items || []).slice(0, 4).map(function(v){ return clampInt(v, 1, 500); }) }; },
       draw:function(svg, d){
-        var pos = [[55,100],[100,65],[145,100],[100,140]];
+        var pos = placesMonnaie(d.items.length);
         d.items.forEach(function(v, i){
           var cx = pos[i][0], cy = pos[i][1];
           if(v < 5) svg.appendChild(el('circle',{cx:cx,cy:cy,r:26, fill:'var(--accent3)', stroke:'var(--text)','stroke-width':2.5}));
           else svg.appendChild(el('rect',{x:cx-34,y:cy-20,width:68,height:40,rx:4, fill:'var(--accent2)', stroke:'var(--text)','stroke-width':2.5}));
           svg.appendChild(svgText(cx,cy+6,16,v+'€'));
         });
-      } },
-    // un texte en gros, coupé en lignes (après un espace ou un tiret) : un nombre écrit en lettres
-    words: { exprs:[], texts:['text'],
-      make:function(a){ return { text:String(a.text).slice(0, 120) }; },
-      draw:function(svg, d){
-        var words = d.text.split(/(?<=\s|-)/), lines = [''], i;
-        for(i=0;i<words.length;i++){ if((lines[lines.length-1] + words[i]).length > 14 && lines[lines.length-1]) lines.push(''); lines[lines.length-1] += words[i]; }
-        lines.forEach(function(t, k){ svg.appendChild(svgText(100, 100 - (lines.length-1)*14 + k*30, 24, t.trim())); });
-      } },
-    // un gros emoji et une ligne de légende
-    emoji: { exprs:['icon'], texts:['caption'],
-      make:function(a){ return a; },
-      draw:function(svg, d){ svg.appendChild(svgText(100,95,64,d.icon)); svg.appendChild(svgText(100,150,26,d.caption)); } }
+      } }
   };
 
-  // La scène d'une forme : `scene:{type:…}` ou, en raccourci, `eq:'texte'` (une équation écrite).
-  function formScene(form){ return form.scene || { type:'equation', text:form.eq }; }
   var TEMPLATE_FICHES = {};
   var TEMPLATE_FNS = {};   // fonctions nommées utilisables dans les fiches (carry, explainAdd…), déclarées par fiches-calcul.js
 
@@ -3702,7 +3914,9 @@ function phrase(tpl, vars){
       try {
         for(var name in vars){ var need = {}; specIdents(vars[name], need); for(var n in need) if(!known[n] && !own(EXPR_FNS, n) && n.charAt(0) !== '(') bad('forme ' + fi + ' : « ' + n + ' » inconnu dans la variable ' + name); known[name] = 1; (specFields(vars[name]) || []).forEach(function(fk){ known[name + '.' + fk] = 1; }); }
         var all = [].concat(form.where || [], form.answer, form.extras || [], form.w === undefined ? [] : [form.w]).map(compileExpr)
-          .concat(['question','sub','explain'].map(function(k){ if(typeof form[k] !== 'string') bad('forme ' + fi + ' : « ' + k + ' » manquant'); return compileText(form[k]); }));
+          .concat(['question','explain'].map(function(k){ if(typeof form[k] !== 'string') bad('forme ' + fi + ' : « ' + k + ' » manquant'); return compileText(form[k]); }))
+          .concat(['sub','titre'].filter(function(k){ return form[k]; }).map(function(k){ return compileText(form[k]); })).concat(form.icon ? [compileExpr(form.icon)] : []);
+        if(form.eq !== undefined) bad('forme ' + fi + ' : « eq » n\'existe plus (un dessin ne recopie pas la question)');
         if(form.wrong !== undefined) all.push(compileExpr(form.wrong));
         if(form.figures){
           var fg = form.figures, fdef = own(SCENES, fg.scene) ? SCENES[fg.scene] : null;
@@ -3710,7 +3924,7 @@ function phrase(tpl, vars){
           if(typeof fg.items !== 'string') bad('forme ' + fi + ' : « figures.items » manquant');
           all.push(compileExpr(fg.items));
         }
-        var sc = formScene(form), def = own(SCENES, sc.type) ? SCENES[sc.type] : null;
+        var sc = form.scene, def = !sc ? { exprs:[], texts:[] } : own(SCENES, sc.type) ? SCENES[sc.type] : null;
         if(!def) bad('forme ' + fi + ' : scène inconnue « ' + sc.type + ' »');
         def.exprs.forEach(function(k){ if(sc[k] === undefined) bad('forme ' + fi + ' : scène « ' + sc.type + ' » : « ' + k + ' » manquant'); all.push(compileExpr(sc[k])); });
         def.texts.forEach(function(k){ if(typeof sc[k] !== 'string') bad('forme ' + fi + ' : scène « ' + sc.type + ' » : « ' + k + ' » manquant'); all.push(compileText(sc[k])); });
@@ -3755,7 +3969,7 @@ function phrase(tpl, vars){
     } while(tries < 200 && (form.where || []).some(function(c){ return !evalExpr(c, env); }));
     var correct = evalExpr(form.answer, env);
     var extras = (form.extras || []).map(function(x){ return evalExpr(x, env); });
-    var sc = formScene(form), sdef = SCENES[sc.type], sargs = {};
+    var sc = form.scene, sdef = sc ? SCENES[sc.type] : { exprs:[], texts:[], make:function(){ return null; }, draw:function(){} }, sargs = {};
     sdef.exprs.forEach(function(k){ sargs[k] = evalExpr(sc[k], env); });
     sdef.texts.forEach(function(k){ sargs[k] = compileText(sc[k])(env); });
     var sdata = sdef.make(sargs), choices, cols3 = false;
@@ -3778,7 +3992,10 @@ function phrase(tpl, vars){
     return {
       tag: f.tag || 'Calcul',
       question: compileText(form.question)(env),
-      sub: compileText(form.sub)(env),
+      titre: form.titre ? compileText(form.titre)(env) : null,
+      sub: compileText(form.sub || '')(env),
+      visuel: !!sc,                                                   // une figure ? sinon l'énoncé prend la place
+      icon: form.icon ? String(evalExpr(form.icon, env)) : '',
       explain: compileText(form.explain)(env),
       draw: function(){
         var svg = document.getElementById(svgId || 'm4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML = "";
@@ -3816,7 +4033,6 @@ function phrase(tpl, vars){
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m1-question">Combien mesure ce trait ?</div>',
       '</div>',
-      '<p class="muted">Regarde bien la règle, puis choisis la bonne longueur.</p>',
       '<div class="ruler-wrap"><svg id="rulerSvg" viewBox="0 0 320 100" role="img" aria-label="Règle graduée avec un segment à mesurer"></svg></div>',
       '<div class="choices" id="m1-choices"></div>',
       '<div class="feedback" id="m1-feedback"></div>',
@@ -3846,7 +4062,7 @@ function phrase(tpl, vars){
     var originX = 24;
     var baseY = 46;
     var viewW = originX + visibleLen*scalePx + 16;
-    svg.setAttribute('viewBox', '0 0 '+viewW+' 100');
+    svg.setAttribute('viewBox', '0 16 '+viewW+' 72');
     svg.innerHTML = "";
     function toX(v){ return originX + (v-rulerStart)*scalePx; }
 
@@ -3855,7 +4071,7 @@ function phrase(tpl, vars){
       var x = originX + i*scalePx;
       var tick = el('line', {x1:x,y1:baseY,x2:x,y2: (value%5===0)? baseY+16 : baseY+10, stroke:'var(--text-soft)', 'stroke-width': value%5===0?2:1.4});
       svg.appendChild(tick);
-      var lbl = el('text', {x:x, y:baseY+30, 'text-anchor':'middle', 'font-size':9.5, fill:'var(--text-soft)', 'font-family':'var(--font-body)'});
+      var lbl = el('text', {x:x, y:baseY+31, 'text-anchor':'middle', 'font-size':visibleLen > 10 ? 11.5 : 14, 'font-weight':700, fill:'var(--text)', 'font-family':'var(--font-body)'});
       lbl.textContent = value;
       svg.appendChild(lbl);
       if(half && i<visibleLen){
@@ -3967,7 +4183,7 @@ function phrase(tpl, vars){
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="est-question">À ton avis, combien mesure ce trait ?</div>',
       '</div>',
-      '<p class="muted" id="est-sub">La règle mesure 10 cm. Estime la longueur à l\'œil.</p>',
+      '<p class="muted" id="est-sub">La règle mesure 10 cm.</p>',
       '<div class="ruler-wrap"><svg id="estSvg" viewBox="0 0 320 110" role="img" aria-label="Règle de 10 cm sans graduations et un trait à estimer"></svg></div>',
       '<div class="choices" id="est-choices"></div>',
       '<div class="feedback" id="est-feedback"></div>',
@@ -4045,8 +4261,8 @@ function phrase(tpl, vars){
       wrap.appendChild(b);
     });
     document.getElementById('est-sub').textContent = lv.offset
-      ? 'La règle mesure 10 cm. Le trait ne part pas du 0 : estime sa longueur à l\'œil.'
-      : 'La règle mesure 10 cm. Estime la longueur du trait à l\'œil.';
+      ? 'La règle mesure 10 cm. Le trait ne part pas du 0.'
+      : 'La règle mesure 10 cm.';
     estFlow.start();
   }
   // Repères pour expliquer : la moitié de la règle (5 cm), un quart, trois quarts, toute la règle.
@@ -4086,7 +4302,7 @@ function phrase(tpl, vars){
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m2-question">Transforme la forme.</div>',
       '</div>',
-      '<p class="muted" id="m2-instructions">Fais glisser les coins, puis vérifie.</p>',
+      '<p class="muted" id="m2-instructions"></p>',
       '<div class="deform-wrap"><svg id="deformSvg" viewBox="0 0 260 260" role="group" aria-label="Forme à déformer : quatre coins à déplacer (à la souris, au doigt ou avec les flèches du clavier)"></svg></div>',
       '<div class="feedback" id="m2-feedback"></div>',
       '<div class="btn-row">',
@@ -4110,11 +4326,11 @@ function phrase(tpl, vars){
   // décalés en Moyen, les 4 coins très décalés en Difficile — voir
   // perturbForLevel() plus bas.
   var M2_LEVELS = [
-    { name:'Losange',      question:'Transforme la forme en losange.', instr:"Fais glisser les coins : les 4 côtés doivent être à peu près égaux. Puis vérifie.", angles:false, check:checkRhombus, tolGreat:0.15, tolOk:0.30 },
-    { name:'Rectangle',    question:'Transforme la forme en rectangle.', instr:"Fais glisser les coins : les côtés opposés à peu près égaux, et les 4 angles à peu près droits. Puis vérifie.", angles:true, check:checkRectangle, tolGreat:{side:0.14, angle:12}, tolOk:{side:0.26, angle:20} },
-    { name:'Parallélogramme', question:'Transforme la forme en parallélogramme.', instr:"Fais glisser les coins : les côtés opposés à peu près égaux, mais des angles qui ne sont pas droits. Puis vérifie.", angles:true, check:checkParallelogram, tolGreat:{side:0.14, tilt:15}, tolOk:{side:0.26, tilt:8} },
-    { name:'Triangle isocèle', question:'Transforme la forme en triangle isocèle.', instr:"Fais glisser les 3 coins : 2 côtés doivent être à peu près égaux (et le 3e différent). Puis vérifie.", angles:false, check:checkIsosceles, tolGreat:0.05, tolOk:0.10 },
-    { name:'Triangle rectangle', question:'Transforme la forme en triangle rectangle.', instr:"Fais glisser les 3 coins : un des angles doit être droit (comme le coin d'une feuille). Puis vérifie.", angles:true, check:checkRightTriangle, tolGreat:6, tolOk:12 }
+    { name:'Losange',      question:'Transforme la forme en losange.', instr:"Fais glisser les coins : les 4 côtés doivent être à peu près égaux.", angles:false, check:checkRhombus, tolGreat:0.15, tolOk:0.30 },
+    { name:'Rectangle',    question:'Transforme la forme en rectangle.', instr:"Fais glisser les coins : les côtés opposés à peu près égaux, et les 4 angles à peu près droits.", angles:true, check:checkRectangle, tolGreat:{side:0.14, angle:12}, tolOk:{side:0.26, angle:20} },
+    { name:'Parallélogramme', question:'Transforme la forme en parallélogramme.', instr:"Fais glisser les coins : les côtés opposés à peu près égaux, mais des angles qui ne sont pas droits.", angles:true, check:checkParallelogram, tolGreat:{side:0.14, tilt:15}, tolOk:{side:0.26, tilt:8} },
+    { name:'Triangle isocèle', question:'Transforme la forme en triangle isocèle.', instr:"Fais glisser les 3 coins : 2 côtés doivent être à peu près égaux (et le 3e différent).", angles:false, check:checkIsosceles, tolGreat:0.05, tolOk:0.10 },
+    { name:'Triangle rectangle', question:'Transforme la forme en triangle rectangle.', instr:"Fais glisser les 3 coins : un des angles doit être droit (comme le coin d'une feuille).", angles:true, check:checkRightTriangle, tolGreat:6, tolOk:12 }
   ];
 
   function dist(a,b){ return Math.hypot(a[0]-b[0], a[1]-b[1]); }
@@ -4610,11 +4826,9 @@ function phrase(tpl, vars){
     var withWindow = rnd()<0.5;
     var correct = withWindow ? 12 : 8;
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien d\'angles droits vois-tu sur cette maison ?',
-      sub: withWindow
-        ? 'Compte les coins bien carrés du corps de la maison, de la porte et de la fenêtre (pas le toit).'
-        : 'Compte les coins bien carrés du corps de la maison et de la porte (pas le toit).',
+      sub: 'Sur les murs' + (withWindow ? ', la porte et la fenêtre' : ' et la porte') + ', pas sur le toit.',
       explain: withWindow
         ? 'Le corps a 4 angles droits, la porte 4 et la fenêtre 4 : 4 + 4 + 4 = 12.'
         : 'Le corps de la maison a 4 angles droits et la porte en a 4 aussi : 4 + 4 = 8.',
@@ -4642,9 +4856,8 @@ function phrase(tpl, vars){
   function genFenceQuestion(){
     var count = 3 + Math.floor(rnd()*4); // 3 à 6
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien de planches (rectangles) compte cette clôture ?',
-      sub: 'Compte une par une les planches verticales.',
       explain: 'Il y a ' + count + ' planches, donc ' + count + ' rectangles.',
       draw: function(){ drawFenceScene(count); },
       cols3: false,
@@ -4670,9 +4883,8 @@ function phrase(tpl, vars){
   function genCastleQuestion(){
     var towers = rnd()<0.5 ? 2 : 3;
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien de fanions triangulaires vois-tu sur ce château ?',
-      sub: 'Regarde le sommet de chaque tour.',
       explain: 'Chaque tour porte un fanion triangulaire, et il y a ' + towers + ' tours : donc ' + towers + ' fanions.',
       draw: function(){ drawCastleScene(towers); },
       cols3: false,
@@ -4703,9 +4915,8 @@ function phrase(tpl, vars){
     var arms = rnd()<0.5 ? 2 : 4;
     var correct = 2 /*tête+corps*/ + 2 /*jambes*/ + arms;
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien de carrés ou rectangles composent ce robot ?',
-      sub: 'Compte la tête, le corps, les jambes et les bras.',
       explain: 'Tête (1) + corps (1) + jambes (2) + bras (' + arms + ') = ' + correct + '.',
       draw: function(){ drawRobotScene(arms); },
       cols3: false,
@@ -4733,9 +4944,8 @@ function phrase(tpl, vars){
     var wagons = 2+Math.floor(rnd()*3); // 2 à 4
     var correct = wagons;
     return {
-      tag: 'Photo / illustration',
+      tag: 'Dessin à observer',
       question: 'Combien de wagons rectangulaires vois-tu derrière la locomotive ?',
-      sub: 'Ne compte pas la locomotive, seulement les wagons qui la suivent.',
       explain: 'Il y a ' + wagons + ' wagons accrochés à la locomotive.',
       draw: function(){ drawTrainScene(wagons); },
       cols3: false,
@@ -4843,7 +5053,6 @@ function phrase(tpl, vars){
     return {
       tag:'Alignement',
       question:'Ces 3 points sont-ils alignés (sur une même droite) ?',
-      sub:'Imagine une règle : peux-tu la poser pour toucher les 3 points en même temps ?',
       explain: alignExplain(pts, aligned),
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -4875,7 +5084,6 @@ function phrase(tpl, vars){
     return {
       tag:'Alignement',
       question:'Parmi ces 4 points, lesquels sont alignés ?',
-      sub:'Imagine une règle : trois de ces points se touchent avec elle.',
       explain: 'Les points ' + lab(right) + ' sont alignés. ' + alignExplain(tr, true).replace(/^Oui : [^ ]+, [^ ]+, [^ ]+ sont /, 'Ils sont '),
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -4909,7 +5117,6 @@ function phrase(tpl, vars){
     return {
       tag:'Alignement',
       question:'Quel point (1, 2, 3 ou 4) est aligné avec A et B ?',
-      sub:'Imagine une règle posée sur A et B : quel numéro touche-t-elle ?',
       explain: 'Le point ' + rightNum + ' est aligné avec A et B : ' + alignExplain([A,B,C], true).replace(/^Oui : [^ ]+, [^ ]+, [^ ]+ sont /, 'ils sont ').replace(/^Oui : /, ''),
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -4974,8 +5181,8 @@ function phrase(tpl, vars){
     else explain = 'Le segment passe par ' + cells + ' cases : celle du milieu (la ' + (mid-s0+1) + 'e) est vide. Il y a ' + positions.length + ' formes, une de chaque côté du milieu : aucune n\'est au milieu.';
     return {
       tag:'Milieu',
-      question: level===0 ? 'Quelle forme se trouve au milieu du segment ?' : 'Quelle forme se trouve au milieu du segment ? (il peut ne pas y en avoir)',
-      sub:'Le milieu est à égale distance des deux extrémités du segment.',
+      question:'Quelle forme se trouve au milieu du segment ?',
+      sub:'Le milieu est à la même distance des deux bouts.',
       explain: explain,
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -5013,7 +5220,8 @@ function phrase(tpl, vars){
     return {
       tag:'Milieu',
       question:'A est en ' + A + ' et B est en ' + B + '. Quelles sont les coordonnées du milieu du segment [AB] ?',
-      sub:'Le milieu est à égale distance de A et de B. Compte les cases entre les deux.',
+      titre:'Où est le milieu du segment [AB] ?',
+      sub:'Le milieu est à la même distance de A et de B.',
       explain:'Entre A (' + A + ') et B (' + B + '), le milieu est en ' + correct + ' : il est à ' + k + ' case' + (k>1?'s':'') + ' de chaque bout.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -5048,7 +5256,6 @@ function phrase(tpl, vars){
     return {
       tag:'Coordonnées',
       question:'Quelles sont les coordonnées du point marqué ?',
-      sub:'Lis d\'abord la lettre de la colonne, puis le numéro de la ligne.',
       explain:'Le point est dans la colonne ' + COL_LETTERS[col] + ' et sur la ligne ' + (row+1) + ' : ses coordonnées sont ' + correct + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -5079,7 +5286,6 @@ function phrase(tpl, vars){
     return {
       tag:'Coordonnées',
       question:'Quelle forme se trouve en ' + targetCoord + ' ?',
-      sub:'Retrouve la bonne colonne, puis la bonne ligne.',
       explain:'En ' + targetCoord + ', on trouve ' + unMot(correctName) + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -5127,8 +5333,7 @@ function phrase(tpl, vars){
     choiceLabels = shuffle(choiceLabels);
     return {
       tag:'Déplacement',
-      question:'Le personnage part du point "Départ" et suit ces flèches : ' + seqStr + '. Où arrive-t-il ?',
-      sub:'Suis chaque flèche une par une à partir du point de départ.',
+      question:'Pars de « Départ » et suis les flèches : ' + seqStr + '. Où arrives-tu ?',
       explain:'En suivant les flèches depuis le départ, on arrive en ' + correct + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -5171,8 +5376,7 @@ function phrase(tpl, vars){
     var options = shuffle([correctStr].concat(wrongStrs));
     return {
       tag:'Trajet',
-      question:'Quel trajet permet d\'aller du point de départ au point d\'arrivée ?',
-      sub:'Compare le nombre de cases à droite/gauche puis en haut/bas entre les deux points.',
+      question:'Quel trajet va du départ à l\'arrivée ?',
       explain:'Il faut suivre : ' + correctStr + '.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -5232,7 +5436,6 @@ function phrase(tpl, vars){
     return {
       tag:'Chasse aux formes',
       question:'Combien de ' + plural + ' vois-tu dans cette image ?',
-      sub:'Compte bien toutes les formes, elles ne sont pas toutes pareilles !',
       explain:'Il y a ' + nb(count, sing) + ' dans l\'image.',
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -5315,10 +5518,10 @@ function phrase(tpl, vars){
 
   // ===================== Mesures : unités de longueur =====================
   var UNITE_SCENES = [
-    ['la longueur d\'un crayon','cm'],['la longueur d\'une gomme','cm'],['la largeur de ton cahier','cm'],['la taille d\'un timbre-poste','cm'],
-    ['la hauteur d\'une maison','m'],['la longueur d\'une cour d\'école','m'],['la longueur d\'un terrain de football','m'],['la hauteur d\'un arbre','m'],
-    ['la distance entre deux villes','km'],['la longueur d\'une route de campagne','km'],['un trajet en train jusqu\'à une autre ville','km'],
-    ['l\'épaisseur d\'une pièce de monnaie','mm'],['l\'épaisseur d\'une feuille de papier','mm'],['la longueur d\'une fourmi','mm']
+    ['la longueur d\'un crayon','cm','✏️'],['la longueur d\'une gomme','cm'],['la largeur de ton cahier','cm','📓'],['la taille d\'un timbre-poste','cm'],
+    ['la hauteur d\'une maison','m','🏠'],['la longueur d\'une cour d\'école','m','🏫'],['la longueur d\'un terrain de football','m','⚽'],['la hauteur d\'un arbre','m','🌳'],
+    ['la distance entre deux villes','km','🏙️'],['la longueur d\'une route de campagne','km','🛣️'],['un trajet en train jusqu\'à une autre ville','km','🚆'],
+    ['l\'épaisseur d\'une pièce de monnaie','mm','🪙'],['l\'épaisseur d\'une feuille de papier','mm','📄'],['la longueur d\'une fourmi','mm','🐜']
   ];
   var UNITE_NOMS = { mm:'le millimètre (mm)', cm:'le centimètre (cm)', m:'le mètre (m)', km:'le kilomètre (km)' };
   // ===================== Périmètre =====================
@@ -5447,7 +5650,6 @@ function phrase(tpl, vars){
     return {
       tag: 'Angles',
       question: 'Cet angle est-il droit, aigu ou obtus ?',
-      sub: 'Regarde bien l\'écart entre les deux traits.',
       explain: angleExplain[cat],
       draw: function(){ drawAngle(angleDeg); },
       cols3: true,
@@ -5493,7 +5695,7 @@ function phrase(tpl, vars){
     return {
       tag:'Angles',
       question: k===2 ? 'Quel angle est le plus grand : A ou B ?' : 'Quel angle est le plus grand ?',
-      sub: 'Compare l\'écart entre les deux branches. La longueur des branches ne change rien à l\'angle.',
+      sub:'La longueur des traits ne compte pas.',
       explain: equalCase ? 'Les deux angles s\'ouvrent exactement pareil : ils sont égaux. Les branches n\'ont pas la même longueur, mais cela ne change pas l\'angle.'
         : 'L\'angle ' + answer + ' est le plus ouvert : c\'est le plus grand. La longueur des branches ne compte pas, seul compte l\'écart entre elles.',
       draw:function(){
@@ -5537,7 +5739,7 @@ function phrase(tpl, vars){
     return {
       tag:'Angles',
       question:'Combien d\'angles droits y a-t-il dans cette figure ?',
-      sub:'Un angle droit ressemble au coin d\'une feuille. Regarde chaque coin de la figure.',
+      sub:'Un angle droit ressemble au coin d\'une feuille.',
       explain: f.why,
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
@@ -5563,24 +5765,23 @@ function phrase(tpl, vars){
   TEMPLATE_FNS.shapeVertices = function(k){ return SHAPE_META[k].vertices; };
   TEMPLATE_FNS.shapeLabel = function(k){ return SHAPE_META[k].label; };
   TEMPLATE_FNS.shapeNote = function(k){ return SHAPE_META[k].note; };
-  TEMPLATE_FNS.shapeSub = function(k){ return SHAPE_META[k].isCircle ? 'Regarde bien : cette forme est-elle vraiment pointue quelque part ?' : 'Observe bien la forme, puis choisis la bonne réponse.'; };
   TEMPLATE_FNS.shapeNames = function(k){ return shuffle(NAME_POOL.filter(function(n){ return n !== SHAPE_META[k].label; })).slice(0, 3); };
   TEMPLATE_FNS.shapeList = function(keys){ return keys.map(function(k){ return SHAPE_META[k].label; }).join(', '); };
   var SHAPE_LEVELS = GEO_LEVELS.map(function(l){ return { shapes:l.shapes }; });
   var SHAPE_NOTE = 'La forme est tirée au hasard. Facile : {shapeList(shapes0)}. Moyen : {shapeList(shapes1)}. Difficile : {shapeList(shapes2)}. ';
   registerTemplateType({ id:'sides', domain:'formes', label:'Côtés', longLabel:'Compter les côtés', defaultLevels:[0,1,2], tag:'Côtés', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, n:'shapeSides(k)' }, answer:'n', wrong:'others([0,1,2,3,4,5,6,7,8], n, 3)',
-      question:'Combien de côtés a cette forme ?', sub:'{shapeSub(k)}',
+      question:'Combien de côtés a cette forme ?',
       explain:"Un {shapeLabel(k)} a {nb(n, 'côté')} et {nb(shapeVertices(k), 'sommet')}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Son nombre de côtés en découle de façon fixe (seule la forme est tirée).' });
   registerTemplateType({ id:'vertices', domain:'formes', label:'Sommets', longLabel:'Compter les sommets', defaultLevels:[0,1,2], tag:'Sommets', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, n:'shapeVertices(k)' }, answer:'n', wrong:'others([0,1,2,3,4,5,6,7,8], n, 3)',
-      question:'Combien de sommets (angles) a cette forme ?', sub:'{shapeSub(k)}',
+      question:'Combien de sommets (angles) a cette forme ?',
       explain:"Un {shapeLabel(k)} a {nb(shapeSides(k), 'côté')} et {nb(n, 'sommet')}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Même principe que « Côtés » : son nombre de sommets en découle de façon fixe.' });
   registerTemplateType({ id:'name', domain:'formes', label:'Nom', longLabel:'Nom de la forme', defaultLevels:[0,1,2], tag:'Nom de la forme', levels:SHAPE_LEVELS,
     forms:[ { vars:{ k:{pick:'shapes'}, nom:'shapeLabel(k)' }, answer:'nom', wrong:'shapeNames(k)',
-      question:'Quel est le nom de cette forme ?', sub:'Observe bien la forme, puis choisis son nom.',
+      question:'Quel est le nom de cette forme ?',
       explain:"C'est un {nom}. {shapeNote(k)}", scene:{ type:'shape', kind:'k' } } ],
     note: SHAPE_NOTE + 'Son nom est fixe une fois la forme choisie.' });
   registerQuizType({ id:'align', domain:'formes', label:'Alignement', longLabel:'Alignement', defaultLevels:[0,1,2],
@@ -5620,7 +5821,7 @@ function phrase(tpl, vars){
     // après la réponse : une copie de la figure se plie le long de la droite ; si c'est un axe, elle retombe exactement sur la figure
     reveal:function(svg, d){
       symFoldAnim(svg, function(g){ d.shape(g); g.setAttribute('class', 'sym-fold sym-fold-copy'); }, d.line, function(){
-        symVerdict(svg, 100, 194, d.isAxis, d.isAxis ? 'Pliée, elle retombe sur elle-même' : 'Pliée, elle ne retombe pas sur elle-même', 10);
+        symVerdict(svg, 100, 194, d.isAxis, d.isAxis ? 'Tout se superpose' : 'Ça ne se superpose pas', 15);
       });
     } };
   // moitié gauche d'une figure sur grille 3×5, ligne miroir rouge au milieu
@@ -5639,7 +5840,7 @@ function phrase(tpl, vars){
         for(var r=0;r<5;r++) for(var k=0;k<3;k++) if(d.g[r][k]) g.appendChild(el('rect',{x:x0+k*C,y:y0+r*C,width:C,height:C,fill:'var(--accent2)',stroke:'var(--text)','stroke-width':1}));
       }, { x1:100, y1:y0, x2:100, y2:y0 + 5*C }, function(){
         for(var r=0;r<5;r++) for(var k=0;k<3;k++) if(d.g[r][k]) symMark(svg, 100 + (2-k)*C, y0 + r*C, C, C, true);
-        symVerdict(svg, 100, 194, true, 'La moitié pliée donne la bonne réponse');
+        symVerdict(svg, 100, 194, true, 'La moitié pliée', 15);
       });
     } };
   // une proposition de moitié droite (choix de figure)
@@ -5658,21 +5859,21 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'symVrai', domain:'symetrie', label:'Symétrie (vrai/faux)', longLabel:'Vrai axe de symétrie ?', defaultLevels:[2], tag:'Symétrie',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ g:'symAxeGen()', fig:'at(g,0)', isAxis:'at(g,1)', ex:'at(g,2)' }, answer:"isAxis ? 'Oui' : 'Non'", wrong:"[isAxis ? 'Non' : 'Oui']",
-      question:'Cette droite est-elle un axe de symétrie {symAxeNom(fig)} ?', sub:'Imagine que tu plies la figure le long de la droite : les deux côtés se superposent-ils exactement ?',
+      question:'Cette droite est-elle un axe de symétrie {symAxeNom(fig)} ?', sub:'Imagine qu\'on plie la figure dessus.',
       explain:'{ex}', scene:{ type:'symAxe', g:'g' } } ],
     note:"Une droite en pointillés sur un rectangle, un carré, un triangle isocèle ou un cercle : est-ce un axe de symétrie ? Une fois sur deux c'est vrai (milieu, diagonale du carré, médiane du triangle, droite par le centre du cercle) ; sinon la droite est décalée ou oblique. Les figures sortent sans remise." });
   registerTemplateType({ id:'symVisuel', domain:'symetrie', label:'Symétrie : compléter (visuel)', longLabel:'Symétrie : choisir le dessin complété', defaultLevels:[1,2], tag:'Symétrie',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ s:'symVisuelGen(level)', figs:'symFigs(s)', left:'at(s,0)' }, answer:'0',
-      question:"Quel dessin complète la figure pour qu'elle soit symétrique par rapport à la ligne rouge ?",
-      sub:'Imagine un miroir posé sur la ligne rouge.',
-      explain:'Avec un miroir sur la ligne, chaque case coloriée à gauche a sa case « jumelle » à droite, à la même hauteur et à la même distance de la ligne : la colonne près de la ligne reste près de la ligne.',
+      question:'Quel dessin complète la figure par symétrie ?',
+      sub:'La ligne rouge est un miroir.',
+      explain:'Chaque case coloriée a sa « jumelle » de l\'autre côté : même hauteur, même distance de la ligne rouge.',
       scene:{ type:'symLeft', g:'left' }, figures:{ scene:'symHalf', items:'figs', label:'Dessin' } } ],
     note:'Une moitié de figure sur une grille et une ligne rouge (miroir) ; on choisit, parmi 4 dessins, la moitié symétrique. Les pièges : la même moitié sans miroir, la moitié retournée en hauteur, et une case fausse. Moyen : 5 cases ; Difficile : 7 cases (Facile, si activé : 4 cases sur 3 lignes).' });
   registerTemplateType({ id:'enigme', domain:'logique', label:'Énigme', longLabel:'Énigme', defaultLevels:[2], tag:'Énigme',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ i:'enigmeIdx()', ans:'enigmeAns(i)' }, answer:'ans', wrong:'enigmeOthers(i)',
-      question:'{enigmeText(i)}', sub:"Lis bien l'énigme et retrouve la bonne réponse.", explain:'La réponse est « {ans} » : {enigmeFact(i)}', eq:'?' } ],
+      question:'{enigmeText(i)}', explain:'La réponse est « {ans} » : {enigmeFact(i)}' } ],
     note:"L'énigme est tirée au hasard dans une banque FIXE de 44 énigmes (tirées sans répétition tant qu'on n'a pas tout vu) (texte non généré : toujours les mêmes formulations)." });
 
   // ---- Suite de formes, mesures, périmètre, intrus : fiches (scènes propres au thème) ----
@@ -5750,6 +5951,7 @@ function phrase(tpl, vars){
     } };
   BANKS.UNITE_TXT = UNITE_SCENES.map(function(s){ return s[0]; });
   BANKS.UNITE_U = UNITE_SCENES.map(function(s){ return s[1]; });
+  BANKS.UNITE_ICON = UNITE_SCENES.map(function(s){ return s[2] || ''; });
   BANKS.UNITE_N = UNITE_SCENES.length;
   TEMPLATE_FNS.suiteSeq = function(unit){
     var kinds = unique(unit.split('')), syms = shuffle(SUITE_SYMBOLS.slice()).slice(0, kinds.length), map = {}, seq = [], i;
@@ -5781,7 +5983,7 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'suiteFormes', domain:'logique', label:'Suite de formes', longLabel:'Suite logique de formes', defaultLevels:[0,1,2], tag:'Suite logique',
     levels:[ { units:['AB'] }, { units:['AAB','ABB','ABC'] }, { units:['ABC','AABB','ABAC','ABCD'] } ],
     forms:[ { vars:{ unit:{pick:'units'}, seq:'suiteSeq(unit)', ans:'at(seq,6)', motif:'suiteMotif(unit,seq)' }, answer:'ans', wrong:'others(suiteSymbols(), ans, 3)',
-      question:"Quelle forme vient à la place du point d'interrogation ?", sub:'Trouve le motif qui se répète, puis continue la suite.',
+      question:'Quelle forme vient ensuite ?',
       explain:'Le motif qui se répète est : {motif}. La suite continue avec {ans}.', scene:{ type:'suite', items:'masque(seq,6)' } } ],
     note:'Un motif de formes/couleurs se répète (ex. rond, carré, rond, carré…) : on trouve la suivante. Facile : motif à 2 éléments (AB). Moyen : AAB, ABB ou ABC. Difficile : ABC, AABB, ABAC ou ABCD. Les symboles sont tirés au hasard.' });
 
@@ -5789,14 +5991,13 @@ function phrase(tpl, vars){
     levels:[ {}, {}, {} ],
     forms:[
       { levels:[0,1], vars:{ i:{int:[0,'UNITE_N-1']}, txt:'at(UNITE_TXT,i)', u:'at(UNITE_U,i)' }, answer:'u', wrong:"others(['mm','cm','m','km'], u, 3)",
-        question:'Avec quelle unité mesure-t-on {txt} ?', sub:'Pense à la taille : petit, moyen ou très grand.', explain:'Pour {txt}, on utilise {uniteNom(u)}.',
-        scene:{ type:'emoji', icon:"'📏'", caption:'' } },
+        question:'Avec quelle unité mesure-t-on {txt} ?', explain:'Pour {txt}, on utilise {uniteNom(u)}.', icon:'at(UNITE_ICON,i)' },
       { levels:[1,2], vars:{ v:'mesLongs()', m:'mesMax(v)' }, answer:'mesFmt(m)', wrong:'mesOthers(v)',
-        question:'Quelle est la plus grande longueur ?', sub:'Attention aux unités : 1 m = 100 cm.', explain:'{mesFmt(m)} est la plus grande : {mesSorted(v)}.', scene:{ type:'ruler' } },
+        question:'Quelle est la plus grande longueur ?', explain:'{mesFmt(m)} est la plus grande : {mesSorted(v)}.', scene:{ type:'ruler' } },
       { levels:[2], w:2, vars:{ n:{int:[1,5]}, r:'n*100' }, answer:'r', wrong:'others([n*10, n*1000, n+100, n*100+10], r, 3)',
-        question:'Convertis : {n} m = ? cm', sub:'1 m = 100 cm et 1 km = 1 000 m.', explain:'{n} m = {r} cm.', eq:'{n} m = ? cm' },
+        question:'Convertis : {n} m = ? cm', sub:'{n>1 ? \'1 m = 100 cm\' : \'\'}', explain:'{n} m = {r} cm.' },
       { levels:[2], vars:{ n:{int:[1,5]}, r:'n*1000' }, answer:'r', wrong:'others([n*100, n*10000, n*100+1000, n+1000], r, 3)',
-        question:'Convertis : {n} km = ? m', sub:'1 m = 100 cm et 1 km = 1 000 m.', explain:'{n} km = {r} m.', eq:'{n} km = ? m' }
+        question:'Convertis : {n} km = ? m', sub:'{n>1 ? \'1 km = 1 000 m\' : \'\'}', explain:'{n} km = {r} m.' }
     ],
     note:"Facile : choisir l'unité (mm, cm, m, km). Moyen : + comparer des longueurs en cm et en m. Difficile : conversions (m → cm, km → m) et comparaisons." });
 
@@ -5804,16 +6005,16 @@ function phrase(tpl, vars){
     levels:[ {}, {}, {} ],
     forms:[
       { levels:[0], vars:{ w:{int:[2,5]}, h:{int:[1,4]}, ans:'2*(w+h)' }, where:['w!=h'], answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*h,ans+1,ans-1], ans, 3))',
-        question:'Chaque carreau a un côté de 1 cm. Quel est le périmètre du rectangle (le tour) ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
+        question:'Chaque carreau a un côté de 1 cm. Quel est le périmètre du rectangle ?', sub:"Le périmètre, c'est la longueur du tour.",
         explain:'Le tour : {w} + {h} + {w} + {h} = {ans} cm.', scene:{ type:'perimGrid', w:'w', h:'h' } },
       { levels:[1], w:0.4, vars:{ w:{int:[3,12]}, ans:'4*w' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*w,ans+1,ans-1], ans, 3))',
-        question:'Un carré a des côtés de {w} cm. Quel est son périmètre ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
+        question:'Un carré a des côtés de {w} cm. Quel est son périmètre ?', titre:'Quel est le périmètre de ce carré ?', sub:"Le périmètre, c'est la longueur du tour.",
         explain:'Le carré a 4 côtés égaux : 4 × {w} = {ans} cm.', scene:{ type:'perimRect', w:'w', h:'w', sq:'1' } },
       { levels:[1], w:0.6, vars:{ w:{int:[3,12]}, h:{int:[2,'w-1']}, ans:'2*(w+h)' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,w*h,ans+1,ans-1], ans, 3))',
-        question:'Un rectangle mesure {w} cm de long et {h} cm de large. Quel est son périmètre ?', sub:"Le périmètre, c'est la longueur du tour de la figure.",
+        question:'Un rectangle mesure {w} cm de long et {h} cm de large. Quel est son périmètre ?', titre:'Quel est le périmètre de ce rectangle ?', sub:"Le périmètre, c'est la longueur du tour.",
         explain:'Le tour : {w} + {h} + {w} + {h} = {ans} cm.', scene:{ type:'perimRect', w:'w', h:'h', sq:'0' } },
       { levels:[2], vars:{ n:{pick:[3,5,6]}, side:{int:[2,9]}, ans:'n*side' }, answer:"ans+' cm'", wrong:'cmList(others([ans+2,ans-2,ans+4,ans-4,ans+1,ans-1,ans+side], ans, 3))',
-        question:"C'est {perimNom(n)} : tous ses côtés mesurent {side} cm. Quel est son périmètre ?", sub:"Le périmètre, c'est la longueur du tour de la figure.",
+        question:"C'est {perimNom(n)} : tous ses côtés mesurent {side} cm. Quel est son périmètre ?", titre:'Tous les côtés sont égaux. Quel est le périmètre ?', sub:"Le périmètre, c'est la longueur du tour.",
         explain:'{perimNomMaj(n)} a {n} côtés égaux : {n} × {side} = {ans} cm.', scene:{ type:'perimPoly', n:'n', side:'side' } }
     ],
     note:'Facile : rectangle sur quadrillage (on compte les carreaux du tour). Moyen : rectangle ou carré aux côtés donnés. Difficile : triangle équilatéral, pentagone ou hexagone régulier.' });
@@ -5822,10 +6023,10 @@ function phrase(tpl, vars){
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ p:'intrusPair(level)', maj:'at(p,0)', mino:'at(p,1)', pos:{int:[0,3]}, L:'at(' + ABCD + ',pos)' }, answer:'L', options:['A','B','C','D'], cols3:false,
-        question:"Trouve l'intrus : quelle forme est différente des trois autres ?", sub:'Compte les côtés et regarde bien chaque forme.',
+        question:'Quelle forme est différente des trois autres ?',
         explain:'{intrusExplain(maj,mino,L)}', scene:{ type:'intrus', maj:'maj', mino:'mino', pos:'pos' } },
       { levels:[2], vars:{ pos:{int:[0,3]}, L:'at(' + ABCD + ',pos)' }, answer:'L', options:['A','B','C','D'], cols3:false,
-        question:"Trouve l'intrus : quelle forme est différente des trois autres ?", sub:'Compte les côtés et regarde bien chaque forme.',
+        question:'Quelle forme est différente des trois autres ?',
         explain:'Les trois autres sont des carrés (4 côtés égaux). La forme {L} est un rectangle : ses côtés ne sont pas tous égaux.', scene:{ type:'intrus', maj:'0-1', mino:'0-1', pos:'pos' } }
     ],
     note:'Quatre formes A, B, C, D : trois se ressemblent, une est différente. Facile : triangle, carré ou cercle ; Moyen : polygones de 3 à 6 côtés ; Difficile : pentagone/hexagone/octogone, ou carrés contre un rectangle.' });
@@ -5838,10 +6039,8 @@ function phrase(tpl, vars){
      Deux modes : "Lire l'heure" (QCM, réutilise la fiche « heure » (en bas de ce fichier)) et
      "Régler l'heure" (l'enfant fait glisser les aiguilles au doigt). */
   function svgPointFromEvent(svg, evt){
-    var rect = svg.getBoundingClientRect();
-    var vb = svg.viewBox.baseVal;
-    var scaleX = vb.width/rect.width, scaleY = vb.height/rect.height;
-    return { x:(evt.clientX-rect.left)*scaleX+vb.x, y:(evt.clientY-rect.top)*scaleY+vb.y };
+    var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());   // juste quelle que soit la forme de la zone de dessin
   }
 
   // ---- Mode "Lire l'heure" (même moteur que le QCM, ciblé sur m5Svg) ----
@@ -5852,7 +6051,7 @@ function phrase(tpl, vars){
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m5-question">Quelle heure indique cette horloge ?</div>',
       '</div>',
-      '<p class="muted" id="m5-sub">Regarde bien la petite et la grande aiguille.</p>',
+      '<p class="muted" id="m5-sub"></p>',
       '<div class="shape-wrap"><svg id="m5Svg" viewBox="0 0 200 200" role="img" aria-label="Horloge à lire"></svg></div>',
       '<div class="qcm-choices" id="m5-choices"></div>',
       '<div class="feedback" id="m5-feedback"></div>',
@@ -5866,20 +6065,8 @@ function phrase(tpl, vars){
   var m5Current = null;
   function newM5Lire(){
     m5Current = quizTypeById('heure').generate(globalLevel, 'm5Svg');
-    document.getElementById('m5-question').textContent = m5Current.question;
-    document.getElementById('m5-sub').textContent = m5Current.sub;
-    m5Current.draw();
+    afficherQuestion(m5Current, { question:'m5-question', sub:'m5-sub', svg:'m5Svg', choices:'m5-choices', aria:'Horloge à lire' }, checkM5Lire);
     setCoachReaction('neutral');
-    var wrap = document.getElementById('m5-choices');
-    wrap.className = 'qcm-choices' + (m5Current.cols3 ? ' cols3' : '');
-    wrap.innerHTML = "";
-    m5Current.choices.forEach(function(c){
-      var b = document.createElement('button');
-      b.className = 'choice-btn'; b.type = 'button';
-      b.textContent = c.label.charAt(0).toUpperCase()+c.label.slice(1);
-      b.addEventListener('click', function(){ checkM5Lire(c, b); });
-      wrap.appendChild(b);
-    });
     m5Flow.start();
   }
   var m5Flow = makeQuestionFlow({ feedback:'m5-feedback', tries:1 });
@@ -5907,7 +6094,7 @@ function phrase(tpl, vars){
       '<div class="coach-row">',
       '  <div class="coach-bubble">Place les aiguilles sur <span id="m5-target">3 h</span></div>',
       '</div>',
-      '<p class="muted">Fais glisser la petite et la grande aiguille, puis vérifie.</p>',
+      '<p class="muted">Fais glisser les deux aiguilles.</p>',
       '<div class="shape-wrap"><svg id="m5ClockSvg" viewBox="0 0 200 200" role="group" aria-label="Horloge dont on règle les aiguilles : touche une aiguille, puis les flèches pour la tourner"></svg></div>',
       '<div class="feedback" id="m5r-feedback"></div>',
       '<div class="btn-row">',
@@ -5943,7 +6130,7 @@ function phrase(tpl, vars){
 
   function drawSettableClock(){
     var svg = document.getElementById('m5ClockSvg');
-    svg.setAttribute('viewBox','0 0 200 200');
+    svg.setAttribute('viewBox','18 18 164 164');
     svg.innerHTML = "";
     var ht = m5rHourTip(), mt = m5rMinTip();
     drawClockFace(svg, ht, mt);
@@ -6103,7 +6290,7 @@ function phrase(tpl, vars){
   // L'horloge ronde ne dit pas s'il est le matin ou l'après-midi : la question
   // donne donc le moment de la journée, et la bonne réponse est en heures de 0 à 23.
   function periodOfDay(h){
-    if(h < 6)  return { phrase:'cette nuit', emoji:'🌙' };
+    if(h < 6)  return { phrase:'la nuit', emoji:'🌙' };
     if(h < 12) return { phrase:'le matin', emoji:'🌅' };
     if(h < 18) return { phrase:'l\'après-midi', emoji:'☀️' };
     return { phrase:'le soir', emoji:'🌆' };
@@ -6120,13 +6307,13 @@ function phrase(tpl, vars){
     return m===0 ? (h + ' h') : (h + ' h ' + (m<10 ? '0'+m : m));
   }
   var DUREE_SCENES = [
-    { icon:'🎬', start:'Le film commence', end:'Il se termine', what:'Le film' },
-    { icon:'⚽', start:'Le match commence', end:'Il se termine', what:'Le match' },
-    { icon:'🍰', start:'Le gâteau entre au four', end:'Il en sort', what:'La cuisson' },
-    { icon:'🎨', start:'L\'atelier de peinture commence', end:'Il se termine', what:'L\'atelier' },
-    { icon:'🚌', start:'Le bus part', end:'Il arrive', what:'Le voyage en bus' },
-    { icon:'📚', start:'La lecture commence', end:'Elle se termine', what:'La lecture' },
-    { icon:'🏊', start:'La séance de piscine commence', end:'Elle se termine', what:'La séance' }
+    { start:'Le film commence', what:'Le film' },
+    { start:'Le match commence', what:'Le match' },
+    { start:'Le gâteau entre au four', what:'La cuisson' },
+    { start:'L\'atelier de peinture commence', what:'L\'atelier' },
+    { start:'Le bus part', what:'Le voyage en bus' },
+    { start:'La lecture commence', what:'La lecture' },
+    { start:'La séance de piscine commence', what:'La séance' }
   ];
   // ---- Durées : fiche (voir plus bas) ----
 
@@ -6190,11 +6377,11 @@ function phrase(tpl, vars){
     levels:[ { mins:[0,30], step:30 }, { mins:[0,15,30,45], step:15 }, {} ],
     forms:[
       { levels:[0,1], vars:{ hour:{int:[1,12]}, m:{pick:'mins'}, total:'(hour%12)*60+m', lab:'clockLabel(total)' }, answer:'lab', wrong:'heureWrong12(total,step)',
-        question:'Quelle heure indique cette horloge ?', sub:'Regarde bien la petite aiguille (les heures) et la grande (les minutes).',
+        question:'Quelle heure indique cette horloge ?', sub:'Petite aiguille : heures. Grande : minutes.',
         explain:'{clockExplain(hour,m,lab)}', scene:{ type:'clock', h:'hour', m:'m' } },
       { levels:[2], vars:{ hour:{int:[0,23]}, m:{pick:[0,5,10,15,20,25,30,35,40,45,50,55]}, total:'hour*60+m' }, answer:'clockLabel24(total)', wrong:'heureWrong24(total)',
         question:'C\'est {periodPhrase(hour)} {periodEmoji(hour)}. Quelle heure indique cette horloge ?',
-        sub:'Les heures vont de 0 h à 23 h (l\'après-midi : 13 h, 14 h, 15 h…). Regarde bien les deux aiguilles.',
+        sub:'{hour>=12 ? \'Après midi, on continue : 13 h, 14 h, 15 h…\' : hour<6 ? \'La journée commence à 0 h (minuit).\' : \'\'}',
         explain:'{heure24Explain(hour,m)}', scene:{ type:'clock', h:'hour', m:'m' } }
     ],
     note:'L\'heure affichée est tirée au hasard. C\'est le NIVEAU qui fixe la précision autorisée : à l\'heure pile/demie en Facile, + quarts d\'heure en Moyen, en Difficile toutes les 5 min ET les heures de 0 h à 23 h (l\'énoncé donne le moment de la journée : nuit, matin, après-midi, soir ; le piège : oublier d\'ajouter 12 h l\'après-midi).' });
@@ -6204,40 +6391,39 @@ function phrase(tpl, vars){
     levels:[ { steps:[0,30] }, { steps:[0,15,30,45] }, { steps:[0,5,10,15,20,25,30,35,40,45,50,55] } ],
     forms:[
       { vars:{ h:{int:[1,12]}, m:{pick:'steps'}, lab:'clockLabel(h*60+m)', opts:'clockOptions(h,m,level)' }, answer:'0',
-        question:'Quelle horloge indique {lab} ?', sub:'La petite aiguille montre l\'heure, la grande aiguille les minutes.',
-        explain:'{clockExplain(h,m,lab)}', eq:'{lab}', figures:{ scene:'clock', items:'opts', label:'Horloge' } }
+        question:'Quelle horloge indique {lab} ?', sub:'Petite aiguille : heures. Grande : minutes.',
+        explain:'{clockExplain(h,m,lab)}', figures:{ scene:'clock', items:'opts', label:'Horloge' } }
     ],
     note:'L\'heure est écrite en chiffres ; on choisit parmi 4 horloges dessinées. Les mauvaises réponses sont des pièges : aiguilles échangées, heure d\'à côté, minutes d\'à côté. Facile : heures pile et demies ; Moyen : + quarts ; Difficile : toutes les 5 minutes.' });
 
   // -- Calendrier : jours de la semaine et mois (banques JOURS et MOIS) --
-  var CAL_SUB = 'Réfléchis à l\'ordre des jours ou des mois.';
-  var CAL_SCENE = { type:'emoji', icon:"'📅'", caption:'' };
+  // les fausses réponses : jamais le jour (ou le mois) cité dans la question
+  TEMPLATE_FNS.autres = function(liste, bonne, cite){ return shuffle(liste.filter(function(x){ return x !== bonne && x !== cite; })).slice(0, 3); };
+  function voisinForm(levels, banque, quoi, apres){
+    var rep = 'at(' + banque + ',i' + (apres ? '+1' : '-1') + ')', cite = 'at(' + banque + ',i)';
+    return { levels:levels, vars:{ i:{int:[0, banque === 'JOURS' ? 6 : 11]} }, answer:rep, wrong:'autres(' + banque + ',' + rep + ',' + cite + ')',
+      question:'Quel ' + quoi + ' vient juste ' + (apres ? 'après' : 'avant') + ' {' + cite + '} ?',
+      explain:(apres ? 'Après' : 'Avant') + ' {' + cite + '}' + (apres ? ' vient ' : ' il y a ') + '{' + rep + '}.',
+      scene:{ type:'voisins', nom:'{' + cite + '}', apres:apres ? '1' : '0' } };
+  }
   registerTemplateType({ id:'calendrier', domain:'temps', label:'Calendrier', longLabel:'Calendrier (jours, mois)', defaultLevels:[0,1,2], tag:'Calendrier',
     levels:[ {}, {}, {} ],
     forms:[
-      { levels:[0,1], vars:{ i:{int:[0,6]} }, answer:'at(JOURS,i+1)', wrong:'others(JOURS,at(JOURS,i+1),3)',
-        question:'Quel jour vient juste après {at(JOURS,i)} ?', sub:CAL_SUB, explain:'Après {at(JOURS,i)} vient {at(JOURS,i+1)}.', scene:CAL_SCENE },
-      { levels:[0,1], vars:{ i:{int:[0,6]} }, answer:'at(JOURS,i-1)', wrong:'others(JOURS,at(JOURS,i-1),3)',
-        question:'Quel jour vient juste avant {at(JOURS,i)} ?', sub:CAL_SUB, explain:'Avant {at(JOURS,i)} il y a {at(JOURS,i-1)}.', scene:CAL_SCENE },
+      voisinForm([0,1], 'JOURS', 'jour', true), voisinForm([0,1], 'JOURS', 'jour', false),
       { levels:[0], vars:{}, answer:"'7 jours'", wrong:"others(['5 jours','6 jours','7 jours','8 jours','10 jours'],'7 jours',3)",
-        question:'Combien y a-t-il de jours dans une semaine ?', sub:CAL_SUB, explain:'La semaine a 7 jours : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.', scene:CAL_SCENE },
+        question:'Combien y a-t-il de jours dans une semaine ?', explain:'La semaine a 7 jours : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.' },
       { levels:[1], vars:{}, answer:"'12 mois'", wrong:"others(['10 mois','11 mois','12 mois','13 mois','52 mois'],'12 mois',3)",
-        question:'Combien y a-t-il de mois dans une année ?', sub:CAL_SUB, explain:'L\'année a 12 mois, de janvier à décembre.', scene:CAL_SCENE },
-      { levels:[1,2], vars:{ m:{int:[0,11]} }, answer:'at(MOIS,m+1)', wrong:'others(MOIS,at(MOIS,m+1),3)',
-        question:'Quel mois vient juste après {at(MOIS,m)} ?', sub:CAL_SUB, explain:'Après {at(MOIS,m)} vient {at(MOIS,m+1)}.', scene:CAL_SCENE },
-      { levels:[1,2], vars:{ m:{int:[0,11]} }, answer:'at(MOIS,m-1)', wrong:'others(MOIS,at(MOIS,m-1),3)',
-        question:'Quel mois vient juste avant {at(MOIS,m)} ?', sub:CAL_SUB, explain:'Avant {at(MOIS,m)} il y a {at(MOIS,m-1)}.', scene:CAL_SCENE },
+        question:'Combien y a-t-il de mois dans une année ?', explain:'L\'année a 12 mois, de janvier à décembre.' },
+      voisinForm([1,2], 'MOIS', 'mois', true), voisinForm([1,2], 'MOIS', 'mois', false),
       { levels:[2], vars:{ a:{int:[0,6]}, gap:{int:[2,5]} }, answer:"gap+' jours'", wrong:"others(['2 jours','3 jours','4 jours','5 jours','6 jours'],gap+' jours',3)",
-        question:'Combien de jours passent de {at(JOURS,a)} à {at(JOURS,a+gap)} ?', sub:'Compte les jours qui passent, un par un.',
-        explain:'De {at(JOURS,a)} à {at(JOURS,a+gap)}, on avance de {gap} jours.', scene:CAL_SCENE },
-      { levels:[2], w:2, vars:{ i:{int:[0,6]}, n:{int:[2,6]}, fwd:'rand()<0.6' }, answer:'at(JOURS,i+(fwd?n:-n))', wrong:'others(JOURS,at(JOURS,i+(fwd?n:-n)),3)',
+        question:'Combien de jours passent de {at(JOURS,a)} à {at(JOURS,a+gap)} ?',
+        explain:'De {at(JOURS,a)} à {at(JOURS,a+gap)}, on avance de {gap} jours.', scene:{ type:'frise', de:'{at(JOURS,a)}', a:'{at(JOURS,a+gap)}', duree:'? jours' } },
+      { levels:[2], w:2, vars:{ i:{int:[0,6]}, n:{int:[2,6]}, fwd:'rand()<0.6' }, answer:'at(JOURS,i+(fwd?n:-n))', wrong:'autres(JOURS,at(JOURS,i+(fwd?n:-n)),at(JOURS,i))',
         question:"Aujourd'hui, c'est {at(JOURS,i)}. Quel jour {fwd ? 'sera-t-on dans '+n+' jours ?' : 'était-on il y a '+n+' jours ?'}",
-        sub:"Compte les jours un par un, en {fwd ? 'avançant' : 'reculant'}.",
-        explain:"À partir de {at(JOURS,i)}, on {fwd ? 'avance' : 'recule'} de {n} jours : on arrive à {at(JOURS,i+(fwd?n:-n))}.", scene:CAL_SCENE }
+        explain:"À partir de {at(JOURS,i)}, on {fwd ? 'avance' : 'recule'} de {n} jours : on arrive à {at(JOURS,i+(fwd?n:-n))}.", scene:{ type:'sauts', n:'n', avance:'fwd ? 1 : 0', nom:'{at(JOURS,i)}' } }
     ],
     note:'Facile : jour d\'avant / d\'après, jours dans la semaine. Moyen : + mois d\'avant / d\'après, mois dans l\'année. Difficile : « dans 4 jours / il y a 3 jours », nombre de jours entre deux jours, mois.' });
 
-  BANKS.DUREE_ICON = DUREE_SCENES.map(function(d){ return d.icon; });
   BANKS.DUREE_START = DUREE_SCENES.map(function(d){ return d.start; });
   BANKS.DUREE_WHAT = DUREE_SCENES.map(function(d){ return d.what; });
   BANKS.DUREE_N = DUREE_SCENES.length;
@@ -6265,24 +6451,24 @@ function phrase(tpl, vars){
     ],
     forms:[
       { w:'level==0 ? 2 : 1', vars:dureeVars({ ans:'dureeT(e)', cands:'[e-60,e+60,e+120,e-120,e+30,e-30,e+15,e-15,e+10,e-10,s+d*2,s-d]' }), answer:'ans', wrong:"dureeWrong(e, cands, level, 'T')",
-        question:'{at(DUREE_START,i)} à {dureeT(s)} et cela dure {dureeFmt(d)}. À quelle heure est-ce fini ?', sub:"Ajoute la durée à l'heure de début.",
-        explain:DUREE_EXPL_END, scene:{ type:'emoji', icon:'at(DUREE_ICON,i)', caption:'{dureeT(s)} + {dureeFmt(d)}' } },
+        question:'{at(DUREE_START,i)} à {dureeT(s)} et cela dure {dureeFmt(d)}. À quelle heure est-ce fini ?',
+        explain:DUREE_EXPL_END, scene:{ type:'frise', de:'{dureeT(s)}', a:'?', duree:'{dureeFmt(d)}' } },
       { vars:dureeVars({ ans:'dureeFmt(d)', cands:'[d+30,d-30,d+60,d-60,d+120,d+180,d+15,d-15,d+10,d-10,d+5,d-5]' }), answer:'ans', wrong:"dureeWrong(d, cands, level, 'D')",
-        question:'{at(DUREE_WHAT,i)} commence à {dureeT(s)} et finit à {dureeT(e)}. Combien de temps cela dure-t-il ?', sub:'Compte le temps qui passe entre le début et la fin.',
-        explain:"De {dureeT(s)} à {dureeT(e)}, il s'écoule {dureeFmt(d)}.", scene:{ type:'emoji', icon:'at(DUREE_ICON,i)', caption:'{dureeT(s)} → {dureeT(e)}' } },
+        question:'{at(DUREE_WHAT,i)} commence à {dureeT(s)} et finit à {dureeT(e)}. Combien de temps cela dure-t-il ?',
+        explain:"De {dureeT(s)} à {dureeT(e)}, il s'écoule {dureeFmt(d)}.", scene:{ type:'frise', de:'{dureeT(s)}', a:'{dureeT(e)}', duree:'?' } },
       { levels:[1,2], vars:dureeVars({ ans:'dureeT(s)', cands:'[s-60,s+60,s-120,s+120,s+30,s-30,s+15,s-15,e+d,s+10,s-10]' }), answer:'ans', wrong:"dureeWrong(s, cands, level, 'T')",
-        question:'{at(DUREE_WHAT,i)} dure {dureeFmt(d)} et finit à {dureeT(e)}. À quelle heure cela a-t-il commencé ?', sub:"Retire la durée à l'heure de fin.",
-        explain:"On recule de {dureeFmt(d)} depuis {dureeT(e)} : {dureeT(e)} - {dureeFmt(d)} = {dureeT(s)}.", scene:{ type:'emoji', icon:'at(DUREE_ICON,i)', caption:'{dureeT(e)} - {dureeFmt(d)}' } },
+        question:'{at(DUREE_WHAT,i)} dure {dureeFmt(d)} et finit à {dureeT(e)}. À quelle heure cela a-t-il commencé ?',
+        explain:"On recule de {dureeFmt(d)} depuis {dureeT(e)} : {dureeT(e)} - {dureeFmt(d)} = {dureeT(s)}.", scene:{ type:'frise', de:'?', a:'{dureeT(e)}', duree:'{dureeFmt(d)}' } },
       { levels:[2], vars:{ hh:{int:[1,3]}, mm:{pick:[15,30,45]}, t:'hh*60+mm', ans:"t+' minutes'" }, answer:'ans',
         wrong:"minList(others([hh*100+mm, hh*10+mm, t+30, t-30, t+15, (hh+1)*60+mm, hh*60], t, 3))",
-        question:'{hh} h {mm} min, ça fait combien de minutes en tout ?', sub:'Une heure, c\'est 60 minutes.',
-        explain:'1 heure = 60 minutes. {hh} h = {hh*60} min, puis on ajoute {mm} min : {t} minutes.', scene:{ type:'emoji', icon:"'⏱️'", caption:'' } }
+        question:'{hh} h {mm} min, ça fait combien de minutes en tout ?', sub:'1 h = 60 min',
+        explain:'1 heure = 60 minutes. {hh} h = {hh*60} min, puis on ajoute {mm} min : {t} minutes.' }
     ],
     note:"On calcule avec le temps : trouver l'heure de fin, la durée, ou l'heure de début. Facile : heures pleines (ex. 3 h + 2 h). Moyen : demi-heures et quarts d'heure. Difficile : minutes quelconques, passage à l'heure suivante, et conversion heures → minutes." });
   /* ===================== NOMBRES JUSQU'À 1000 ET CALCUL ÉCRIT =====================
      Types de Quizz de numération (blocs, lettres, ±10/±100, droite graduée, encadrer)
      et de calcul (additions/soustractions posées, multiplier et partager).
-     Utilise les outils partagés de noyau.js (numChoices, bigNumQuestion…). */
+     Utilise les outils partagés de noyau.js (numChoices…). */
 
   // ---- Nombres en lettres (0 à 999, orthographe traditionnelle) ----
   var LETTRES_U = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
@@ -6357,10 +6543,10 @@ function phrase(tpl, vars){
     levels:[ { max:10 }, { max:20 }, { max:20 } ],
     forms:[
       { vars:{ a:{int:[0,'max']}, b:{int:[0,'max-a']}, s:'a+b' }, answer:'s',
-        question:'Combien font {a} + {b} ?', sub:'Calcule le résultat de cette addition.', explain:'{a} + {b} = {s}.', eq:'{a} + {b} = ?' },
+        question:'Combien font {a} + {b} ?', explain:'{a} + {b} = {s}.' },
       { w:'level==2 ? 1 : 0', vars:{ a:{int:[0,'max']}, x:{int:[0,'max-a']}, c:'a+x' }, answer:'x',
-        question:'Trouve x : {a} + x = {c}', sub:'Cherche le nombre qui manque pour que l\'égalité soit vraie.',
-        explain:'x = {c} - {a} = {x}, car {a} + {x} = {c}.', eq:'{a} + x = {c}' }
+        question:'Trouve x : {a} + x = {c}',
+        explain:'x = {c} - {a} = {x}, car {a} + {x} = {c}.' }
     ],
     note:'Les nombres de l\'opération sont tirés au hasard. C\'est le NIVEAU qui fixe la plage : a + b jusqu\'à {max0} en Facile, {max1} en Moyen, {max2} en Difficile, où l\'on trouve aussi parfois x dans « a + x = c ».' });
 
@@ -6369,8 +6555,8 @@ function phrase(tpl, vars){
     levels:[ { aLo:2, aHi:10, bLo:1 }, { aLo:8, aHi:20, bLo:1 }, { aLo:21, aHi:60, bLo:6 } ],
     forms:[
       { vars:{ a:{int:['aLo','aHi']}, b:{int:['bLo','a-1']}, d:'a-b' }, answer:'d', extras:['a+b','d+10','d-10'],
-        question:'Combien font {a} - {b} ?', sub:'Calcule le résultat de cette soustraction.',
-        explain:'{a} - {b} = {d}. (Vérification : {d} + {b} = {a}.)', eq:'{a} - {b} = ?' }
+        question:'Combien font {a} - {b} ?',
+        explain:'{a} - {b} = {d}. (Vérification : {d} + {b} = {a}.)' }
     ],
     note:'a - b avec b plus petit que a. Facile : nombres jusqu\'à {aHi0} ; Moyen : jusqu\'à {aHi1} ; Difficile : jusqu\'à {aHi2} (avec retenues).' });
 
@@ -6379,23 +6565,23 @@ function phrase(tpl, vars){
     levels:[ { hi:10 }, { hi:20 }, { hi:50 } ],
     forms:[
       { vars:{ n:{int:[1,'hi']}, r:'2*n' }, answer:'r', extras:['n','r+10','r-10','n*3'],
-        question:'Quel est le double de {n} ?', sub:'Le double, c\'est le nombre plus lui-même.',
-        explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
+        question:'Quel est le double de {n} ?', sub:'{level==0 ? \'Le double, c’est deux fois le nombre.\' : \'\'}',
+        explain:'Le double de {n} : {n} + {n} = {r}.' },
       { vars:{ h:{int:[1,'hi']}, m:'2*h' }, answer:'h', extras:['m','h+10','h-10','m-1'],
-        question:'Quelle est la moitié de {m} ?', sub:'La moitié, c\'est partager en deux parts égales.',
-        explain:'La moitié de {m} : {h} + {h} = {m}, donc la moitié est {h}.', eq:'moitié de {m} = ?' },
+        question:'Quelle est la moitié de {m} ?', sub:'{level==0 ? \'La moitié, c’est une des deux parts égales.\' : \'\'}',
+        explain:'La moitié de {m} : {h} + {h} = {m}, donc la moitié est {h}.' },
       // les centaines (Difficile) : double de 300, moitié de 800 (et de 100, 300… : 50, 150)
       { levels:[2], w:0.5, vars:{ c:{int:[1,4]}, n:'c*100', r:'2*n' }, answer:'r', extras:['n','r+100','r-100','c*2'],
-        question:'Quel est le double de {n} ?', sub:"Double de {nb(c, 'centaine')} = {nb(2*c, 'centaine')}.", explain:'Le double de {n} : {n} + {n} = {r}.', eq:'double de {n} = ?' },
+        question:'Quel est le double de {n} ?', explain:'Le double de {n} : {n} + {n} = {r}.' },
       { levels:[2], w:0.5, vars:{ m:{int:[1,9],step:100}, h:'m/2' }, answer:'h', extras:['m','h+100','h+50 == m ? h+10 : h+50','h*10'],
-        question:'Quelle est la moitié de {m} ?', sub:'Pense aux centaines : la moitié de 8 centaines, c\'est 4 centaines.', explain:'La moitié de {m} : {h} + {h} = {m}.', eq:'moitié de {m} = ?' }
+        question:'Quelle est la moitié de {m} ?', explain:'La moitié de {m} : {h} + {h} = {m}.' }
     ],
     note:'Le double ou la moitié d\'un nombre (la moitié porte toujours sur un nombre pair). Facile : jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1} ; Difficile : jusqu\'à {hi2}, et aussi les centaines (double de 300, moitié de 800, moitié de 300 = 150).' });
 
   // -- Compléments (à 10, à 20, à 100) --
   var COMPLEMENT_TEXT = {
-    question:'{a} + ? = {target}', sub:'Cherche le nombre à ajouter pour arriver à {target}.',
-    explain:'{target} - {a} = {x}, car {a} + {x} = {target}.', eq:'{a} + ? = {target}'
+    question:'{a} + ? = {target}',
+    explain:'{target} - {a} = {x}, car {a} + {x} = {target}.'
   };
   function complementForm(levels, aSpec, extras){
     var f = { levels:levels, vars:{ a:aSpec, x:'target-a' }, answer:'x', extras:extras };
@@ -6415,17 +6601,17 @@ function phrase(tpl, vars){
     levels:[ { tables:[2,10] }, { tables:[2,5,10] }, { tables:[2,3,4,5,6,10] } ],
     forms:[
       { w:'level==2 ? 0.6 : 1', vars:{ t:{pick:'tables'}, n:{int:[1,10]}, r:'t*n' }, answer:'r', extras:['r+t','r-t','r+10','r-10'],
-        question:'Combien font {t} × {n} ?', sub:'Utilise la table de {t}.', explain:'{t} × {n} = {r}. {tableHint(t)}', eq:'{t} × {n} = ?' },
+        question:'Combien font {t} × {n} ?', explain:'{t} × {n} = {r}. {tableHint(t)}' },
       { w:'level==2 ? 0.4 : 0', vars:{ t:{pick:'tables'}, n:{int:[1,10]}, r:'t*n' }, answer:'n', extras:['n+t','n-t','n*2'],
-        question:'{t} × ? = {r}', sub:'Cherche par combien il faut multiplier {t}.', explain:'{t} × {n} = {r}. {tableHint(t)}', eq:'{t} × ? = {r}' }
+        question:'{t} × ? = {r}', explain:'{t} × {n} = {r}. {tableHint(t)}' }
     ],
     note:'Facile : tables de {liste(tables0)} ; Moyen : {liste(tables1)} ; Difficile : {liste(tables2)}, avec parfois le facteur manquant (5 × ? = 35).' });
 
   // -- Additions posées (retenue) --
   var ADDITION_TEXT = {
     answer:'a+b', extras:['carry(a,b) ? s-10 : s+10', 'level==2 ? s+100 : s+20'],
-    question:'Calcule {a} + {b}.', sub:'Additionne en colonnes : unités, puis dizaines{hundreds} (n\'oublie pas la retenue).',
-    explain:'{explainAdd(a,b)}', eq:'{a} + {b}'
+    question:'Calcule {a} + {b}.', titre:'Calcule cette addition.', scene:{ type:'posee', a:'a', b:'b', op:"'+'" },
+    explain:'{explainAdd(a,b)}'
   };
   function additionForm(levels, vars, where){
     var f = { levels:levels, vars:vars, where:where };
@@ -6434,7 +6620,7 @@ function phrase(tpl, vars){
     return f;
   }
   registerTemplateType({ id:'addition', domain:'calcul', label:'Additions posées', longLabel:'Additions en colonnes (retenue)', defaultLevels:[0,1,2],
-    levels:[ { max:99, hundreds:'' }, { max:99, hundreds:'' }, { max:999, hundreds:', puis centaines' } ],
+    levels:[ { max:99 }, { max:99 }, { max:999 } ],
     forms:[
       additionForm([0], { a:{int:[11,89]}, b:{any:[ {int:[1,9]}, {int:[1,8], step:10} ]} }, ['a+b<=max', '!carry(a,b)']),
       additionForm([1], { a:{int:[15,89]}, b:{int:[11,60]} }, ['a+b<=max', 'carry(a,b) || tries>=100 || rand()>=0.6']),
@@ -6446,11 +6632,11 @@ function phrase(tpl, vars){
   function soustractionPoseeForm(levels, bSpec, where){
     return { levels:levels, vars:{ a:{int:['aLo','max']}, b:bSpec, r:'a-b' }, where:where, answer:'r',
       extras:['r+10','r-10','r+1','r-1','level==2 ? r+100 : r+20','level>0 ? abs(floor(a/10)%10 - floor(b/10)%10)*10 + abs(a%10 - b%10) : r+2'],
-      question:'Calcule {a} - {b}.', sub:'Soustrais en colonnes : unités, puis dizaines{hundreds} (emprunte 1 si le chiffre du haut est trop petit).',
-      explain:'{explainSub(a,b)}', eq:'{a} - {b}' };
+      question:'Calcule {a} - {b}.', titre:'Calcule cette soustraction.', scene:{ type:'posee', a:'a', b:'b', op:"'-'" },
+      explain:'{explainSub(a,b)}' };
   }
   registerTemplateType({ id:'soustractionPosee', domain:'calcul', label:'Soustractions posées', longLabel:'Soustractions en colonnes (emprunt)', defaultLevels:[0,1,2],
-    levels:[ { aLo:21, max:99, hundreds:'' }, { aLo:31, max:99, hundreds:'' }, { aLo:121, max:999, hundreds:', puis centaines' } ],
+    levels:[ { aLo:21, max:99 }, { aLo:31, max:99 }, { aLo:121, max:999 } ],
     forms:[
       soustractionPoseeForm([0], {any:[ {int:[1,9]}, {int:[1,'floor(a/10)-1'], step:10} ]}, ['a>b', '!borrow(a,b)']),
       soustractionPoseeForm([1], {int:[11,'a-5']}, ['a>b', 'borrow(a,b) || tries>=100 || rand()>=0.6']),
@@ -6463,7 +6649,7 @@ function phrase(tpl, vars){
     vars.tot = 'hu*100 + te*10 + un'; vars.sw = 'te*100 + hu*10 + un';
     return { levels:levels, vars:vars, answer:'tot',
       extras:['tot+10','tot-10','tot+100','tot-100','sw != tot ? sw : tot+1','tot+1','tot-1'],
-      question:'Quel nombre est représenté avec ces blocs ?', sub:'Une plaque = 100, une barre = 10, un petit cube = 1.',
+      question:'Quel nombre est représenté avec ces blocs ?', sub:'Plaque = 100, barre = 10, petit cube = 1.',
       explain:'{blocsExplain(hu,te,un)}', scene:{ type:'blocks', hu:'hu', te:'te', un:'un' } };
   }
   var COMPTAGE_ICONS = ['🍎','⭐','🐟','🚗','🎈','🐞','🍪','🌸'];
@@ -6471,7 +6657,7 @@ function phrase(tpl, vars){
     levels:[ { icons:COMPTAGE_ICONS, huMax:0 }, { icons:COMPTAGE_ICONS, huMax:0 }, { icons:COMPTAGE_ICONS, huMax:2 } ],
     forms:[
       { levels:[0], vars:{ n:{int:[3,12]}, icon:{pick:'icons'} }, answer:'n', extras:['n+1','n-1','n+2','n-2'],
-        question:'Combien y a-t-il d\'objets ?', sub:'Compte-les un par un, sans en oublier ni en compter deux fois.', explain:'Il y a {n} objets.',
+        question:'Combien y en a-t-il ?', explain:'Il y a {n} objets.',
         scene:{ type:'scatter', n:'n', icon:'icon' } },
       blocsForm([1,2], { hu:{int:[0,'huMax']}, te:{int:[1,5]}, un:{int:[0,9]} })
     ],
@@ -6485,8 +6671,7 @@ function phrase(tpl, vars){
   var PART_ICONS = ['🍬','🍪','⭐','🍎','🎈'];
   function repeteForm(levels, cSpec){
     return { levels:levels, vars:{ c:cSpec, r:{int:[3,'repR']}, total:'r*c' }, answer:'total', extras:['total+c','total-c','r+c','total+1','total-1','c*(r+1)'],
-      question:'Combien font {r} fois {c} ?', sub:'Additionne {c} à chaque fois, {r} fois.', explain:'{somme(c,r)} = {total} ({r} × {c}).',
-      eq:'{somme(c,r)}' };
+      question:'Combien font {r} fois {c} ?', explain:'{somme(c,r)} = {total} ({r} × {c}).' };
   }
   registerTemplateType({ id:'multiplier', domain:'calcul', label:'Multiplier, partager', longLabel:'Multiplier et partager (grilles, paquets)', defaultLevels:[0,1,2],
     levels:[
@@ -6496,17 +6681,24 @@ function phrase(tpl, vars){
     ],
     forms:[
       { vars:{ r:{int:[2,'rHi']}, c:{int:['cLo','cHi']}, total:'r*c' }, answer:'total', extras:['total+c','total-c','total+r','c+r','total+1','total-1'],
-        question:'Combien y a-t-il de points en tout ?', sub:'Compte les points d\'une ligne, puis répète : {r} lignes de {c}.',
+        question:'Combien y a-t-il de points en tout ?',
         explain:'{r} lignes de {c} : {somme(c,r)} = {total} ({r} × {c}).', scene:{ type:'grid', rows:'r', cols:'c' } },
       repeteForm([0], {pick:[2,5,10]}),
       repeteForm([1], {int:[2,6]}),
       repeteForm([2], {int:[3,9]}),
-      { vars:{ kids:{pick:'kids'}, each:{int:['eachLo','eachHi']}, total:'kids*each', ic:{pick:'icons'} }, answer:'each', extras:['each+1','each-1','total-kids','kids','each*2','each+2'],
-        question:'On partage {total} {ic} en parts égales entre {kids} enfants. Combien chacun en a-t-il ?', sub:'Cherche le nombre qui, répété {kids} fois, fait {total}.',
-        explain:'Chacun en a {each} car {kids} × {each} = {total}.', scene:{ type:'emoji', icon:'ic', caption:'{total} pour {kids}' } },
-      { w:'level==0 ? 0 : level==1 ? 1 : 2', vars:{ c:{pick:'gC'}, r:{int:['gLo','gHi']}, total:'r*c', ic:{pick:'icons'} }, answer:'r', extras:['r+1','r-1','total-c','c','r*2','r+2'],
-        question:'Avec {total} {ic}, on fait des paquets de {c}. Combien de paquets ?', sub:'Combien de fois {c} dans {total} ?',
-        explain:'{r} paquets car {r} × {c} = {total}.', scene:{ type:'emoji', icon:'ic', caption:'{total} → paquets de {c}' } }
+      { levels:[0,1], vars:{ kids:{pick:'kids'}, each:{int:['eachLo','eachHi']}, total:'kids*each', ic:{pick:'icons'} }, answer:'each', extras:['each+1','each-1','total-kids','kids','each*2','each+2'],
+        question:'On partage {total} {ic} en parts égales entre {kids} enfants. Combien chacun en a-t-il ?',
+        explain:'Chacun en a {each} car {kids} × {each} = {total}.', scene:{ type:'objets', n:'total', icon:'ic' } },
+      { levels:[1], vars:{ c:{pick:'gC'}, r:{int:['gLo','gHi']}, total:'r*c', ic:{pick:'icons'} }, answer:'r', extras:['r+1','r-1','total-c','c','r*2','r+2'],
+        question:'Avec {total} {ic}, on fait des paquets de {c}. Combien de paquets ?',
+        explain:'{r} paquets car {r} × {c} = {total}.', scene:{ type:'objets', n:'total', icon:'ic' } },
+      // Difficile : trop d'objets à dessiner, l'énoncé suffit
+      { levels:[2], vars:{ kids:{pick:'kids'}, each:{int:['eachLo','eachHi']}, total:'kids*each', ic:{pick:'icons'} }, answer:'each', extras:['each+1','each-1','total-kids','kids','each*2','each+2'],
+        question:'On partage {total} {ic} en parts égales entre {kids} enfants. Combien chacun en a-t-il ?',
+        explain:'Chacun en a {each} car {kids} × {each} = {total}.', icon:'ic' },
+      { levels:[2], w:2, vars:{ c:{pick:'gC'}, r:{int:['gLo','gHi']}, total:'r*c', ic:{pick:'icons'} }, answer:'r', extras:['r+1','r-1','total-c','c','r*2','r+2'],
+        question:'Avec {total} {ic}, on fait des paquets de {c}. Combien de paquets ?',
+        explain:'{r} paquets car {r} × {c} = {total}.', icon:'ic' }
     ],
     note:'Compter une grille de points, additionner plusieurs fois le même nombre, partager en parts égales (Moyen/Difficile : aussi faire des paquets). Facile : 2 à {rHi0} lignes, partage entre {liste(kids0)} ; Moyen : jusqu\'à {rHi1} lignes de {cHi1} points ; Difficile : jusqu\'à {cHi2} colonnes, partages entre {liste(kids2)}.' });
 
@@ -6514,7 +6706,7 @@ function phrase(tpl, vars){
   function droiteForm(levels, start, step){
     return { levels:levels, vars:{ start:start, step:step, k:{int:[1,9]}, v:'start + k*step' }, where:['k != 5'], answer:'v',
       extras:['v+step','v-step','v+2*step','v-2*step','start+(10-k)*step','v+10'],
-      question:'Quel nombre indique la flèche ?', sub:'Regarde de combien on avance à chaque graduation : {step}.',
+      question:'Quel nombre indique la flèche ?', sub:'Chaque graduation avance de {step}.',
       explain:'Chaque graduation vaut {step}. La flèche est à la graduation numéro {k} : {k} × {step}{start ? \' + \' + start : \'\'} = {v}.',
       scene:{ type:'numberline', start:'start', step:'step', nb:10, labelEvery:5, k:'k' } };
   }
@@ -6532,14 +6724,14 @@ function phrase(tpl, vars){
     levels:[ { lo:0, hi:20, pExpr:0 }, { lo:5, hi:30, pExpr:0.6 }, { lo:5, hi:99, pExpr:0.75 } ],
     forms:[
       { w:'1 - pExpr', vars:{ a:{int:['lo','hi']}, b:'rand() < 0.2 ? a : lo + floor(rand()*(hi-lo+1))' }, answer:'signe(a,b)', options:['<','=','>'],
-        question:'Quel signe faut-il mettre : {a} … {b} ?', sub:'< veut dire « plus petit que », > « plus grand que », = « égal à ».',
-        explain:'{compareExplain(a,b)}', eq:'{a}  ?  {b}' },
+        question:'Quel signe faut-il mettre : {a} … {b} ?', sub:'< plus petit que\u2003\u2003> plus grand que',
+        explain:'{compareExplain(a,b)}' },
       // deux additions à comparer ; une fois sur trois, elles ont la même somme (8 + 5 et 9 + 4)
       { w:'pExpr', vars:{ a:{int:[1,15]}, b:{int:[1,15]}, same:'rand() < 0.34',
           c:{int:['same ? max(1, a+b-15) : 1', 'same ? min(15, a+b-1) : 15']}, d:'same ? a+b-c : 1 + floor(rand()*15)' },
         where:['!same || (c != a && c != b) || tries >= 10'], answer:'signe(a+b, c+d)', options:['<','=','>'],
-        question:'Quel signe faut-il mettre : {a} + {b} … {c} + {d} ?', sub:'< veut dire « plus petit que », > « plus grand que », = « égal à ».',
-        explain:'{a} + {b} = {a+b} et {c} + {d} = {c+d}. {compareExplain(a+b, c+d)}', eq:'{a} + {b}  ?  {c} + {d}' }
+        question:'Quel signe faut-il mettre : {a} + {b} … {c} + {d} ?', sub:'< plus petit que\u2003\u2003> plus grand que',
+        explain:'{a} + {b} = {a+b} et {c} + {d} = {c+d}. {compareExplain(a+b, c+d)}' }
     ],
     note:'Choisir le bon signe. Facile : deux nombres de {lo0} à {hi0} ; Moyen : de {lo1} à {hi1}, et {round(pExpr1*100)} % du temps deux additions à comparer ; Difficile : de {lo2} à {hi2}, {round(pExpr2*100)} % d\'additions. Parfois les deux côtés sont égaux.' });
 
@@ -6581,11 +6773,11 @@ function phrase(tpl, vars){
     ],
     forms:[
       { w:'level==0 ? 0.5 : 0.4', vars:{ t:{int:[0,'tmax']}, num:'at(tnum,t)', den:'at(tden,t)', nom:'at(tnom,t)', figs:'fractionOptions(num,den,level)', on:'at(at(figs,0),0)', ok:'at(at(figs,0),1)' },
-        answer:'0', question:'Quelle figure a {nom} de sa surface coloriée ?', sub:'Regarde combien de parts sont coloriées sur le nombre total de parts.',
+        answer:'0', question:'Quelle figure a {nom} de sa surface coloriée ?', 
         explain:"La bonne figure est partagée en {on} parts égales avec {ok} coloriée{ok>1 ? 's' : ''} : {ok}/{on} = {num}/{den}.",
-        scene:{ type:'emoji', icon:"'🍕'", caption:'' }, figures:{ scene:'fraction', items:'figs', label:'Figure' } },
+        figures:{ scene:'fraction', items:'figs', label:'Figure' } },
       { w:'level==0 ? 0.5 : 0.6', vars:{ shape:{pick:['pie','bar']}, n:{pick:'dens'}, k:{int:[1,'n-1']} }, answer:"k+'/'+n", wrong:'fractionWrong(k,n)',
-        question:'Quelle fraction de la figure est coloriée ?', sub:'En bas : le nombre total de parts égales. En haut : les parts coloriées.',
+        question:'Quelle fraction de la figure est coloriée ?', sub:'En haut : les parts coloriées. En bas : toutes les parts.',
         explain:'La figure est partagée en {n} parts égales et {k} {k>1 ? \'sont coloriées\' : \'est coloriée\'} : {k}/{n}.', scene:{ type:'fraction', n:'n', k:'k', shape:'shape' } }
     ],
     note:'Un disque ou une bande partagé(e) en parts égales : soit on lit la fraction coloriée, soit on choisit LE DESSIN qui montre la moitié, le quart, les trois quarts ou le tiers. Facile : demis et quarts ; Moyen : + tiers ; Difficile : jusqu\'aux huitièmes, avec des fractions égales (2/4 = 1/2).' });
@@ -6634,16 +6826,16 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'numeration', domain:'nombres', label:'Dizaines et unités', longLabel:'Dizaines et unités (numération)', defaultLevels:[0,1,2], tag:'Nombres',
     levels:[ { lo:11, hi:59 }, { lo:11, hi:99 }, { lo:101, hi:999 } ],
     forms:[
-      { vars:NUM_VARS, answer:'d', extras:['c','u','d+1','d-1'], question:'Dans {n}, quel est le chiffre des dizaines ?', sub:'Le chiffre des dizaines est l\'avant-dernier chiffre.',
-        explain:"Dans {n}, le chiffre des dizaines est {d} ({d} dizaine{d>1 ? 's' : ''}).", eq:'{n}' },
-      { vars:NUM_VARS, answer:'u', extras:['c','d','u+1','u-1'], question:'Dans {n}, quel est le chiffre des unités ?', sub:'Le chiffre des unités est le dernier chiffre.',
-        explain:'Dans {n}, le chiffre des unités est {u}.', eq:'{n}' },
-      { levels:[2], vars:NUM_VARS, answer:'c', extras:['d','u','c+1','c-1'], question:'Dans {n}, quel est le chiffre des centaines ?', sub:'Le chiffre des centaines est le premier chiffre.',
-        explain:'Dans {n}, le chiffre des centaines est {c}.', eq:'{n}' },
+      { vars:NUM_VARS, answer:'d', extras:['c','u','d+1','d-1'], question:'Dans {n}, quel est le chiffre des dizaines ?',
+        explain:"Dans {n}, le chiffre des dizaines est {d} ({d} dizaine{d>1 ? 's' : ''})." },
+      { vars:NUM_VARS, answer:'u', extras:['c','d','u+1','u-1'], question:'Dans {n}, quel est le chiffre des unités ?',
+        explain:'Dans {n}, le chiffre des unités est {u}.' },
+      { levels:[2], vars:NUM_VARS, answer:'c', extras:['d','u','c+1','c-1'], question:'Dans {n}, quel est le chiffre des centaines ?',
+        explain:'Dans {n}, le chiffre des centaines est {c}.' },
       { levels:[1,2], vars:{ t0:{int:[2,9],step:10}, h:{int:[0,9],step:100}, t:'t0 + (level==2 ? h : 0)', nd:'t/10' }, answer:'nd', extras:['nd+1','nd-1','t','nd*10','nd+10'],
-        question:'Combien y a-t-il de dizaines dans {t} ?', sub:'Une dizaine = 10.', explain:'{t} = {nd} × 10, donc il y a {nd} dizaines.', eq:'{t}' },
+        question:'Combien y a-t-il de dizaines dans {t} ?', sub:'1 dizaine = 10.', explain:'{t} = {nd} × 10, donc il y a {nd} dizaines.' },
       { vars:numVars({ txt:"level==2 ? (d==0 ? c*100 + ' + ' + u : c*100 + ' + ' + d*10 + ' + ' + u) : d*10 + ' + ' + u" }), answer:'n', extras:['n+10','n-10','n+1','n-1','n+100','d*10+u'],
-        question:'Quel nombre obtient-on ?', sub:'Additionne les centaines, dizaines et unités.', explain:'{txt} = {n}.', eq:'{txt} = ?' }
+        question:'Combien font {txt} ?', explain:'{txt} = {n}.' }
     ],
     note:'Chiffre des dizaines/unités (centaines en Difficile), nombre de dizaines, ou composer un nombre (30 + 4). Facile : jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1} ; Difficile : jusqu\'à {hi2}.' });
 
@@ -6653,44 +6845,42 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'ordre', domain:'nombres', label:'Ordre des nombres', longLabel:'Ordre des nombres (avant, après, plus grand, pair)', defaultLevels:[0,1,2], tag:'Nombres',
     levels:[ { hi:20 }, { hi:100 }, { hi:1000 } ],
     forms:[
-      { vars:ORD_VARS, answer:'n+1', extras:['n+2','n-1','n+10','n'], question:'Quel nombre vient juste après {n} ?', sub:'Ajoute 1.',
-        explain:'{n+1} vient juste après {n} : {n} + 1 = {n+1}.', eq:'{n} → ?' },
-      { vars:ORD_VARS, answer:'n-1', extras:['n-2','n+1','n-10','n'], question:'Quel nombre vient juste avant {n} ?', sub:'Retire 1.',
-        explain:'{n-1} vient juste avant {n} : {n} - 1 = {n-1}.', eq:'? → {n}' },
-      { levels:[1,2], vars:ORD_VARS, answer:'n', extras:['n-2','n+2','n+10','n-10'], question:'Quel nombre est entre {n-1} et {n+1} ?', sub:'Cherche le nombre qui est juste au milieu.',
-        explain:'{n-1} < {n} < {n+1}.', eq:'{n-1} … {n+1}' },
-      { vars:ordVars({ vals:'quatreNombres(n, hi)', best:'plusGrand(vals)' }), answer:'best', wrong:'others(vals, best, 3)', question:'Quel est le plus grand de ces nombres ?', sub:'Compare-les un par un.',
-        explain:'{best} est le plus grand : {croissant(vals)}.', eq:'le plus grand ?' },
-      { vars:ordVars({ vals:'quatreNombres(n, hi)', best:'plusPetit(vals)' }), answer:'best', wrong:'others(vals, best, 3)', question:'Quel est le plus petit de ces nombres ?', sub:'Compare-les un par un.',
-        explain:'{best} est le plus petit : {croissant(vals)}.', eq:'le plus petit ?' },
-      { levels:[1,2], vars:{ ev:{int:[1,'floor(hi/2)-1'],step:2} }, answer:'ev', wrong:'impairs(hi, 3)', question:'Quel est le nombre pair ?', sub:'Un nombre pair se termine par 0, 2, 4, 6 ou 8.',
-        explain:'{ev} est pair (il se termine par {ev%10}) ; les autres sont impairs.', eq:'pair ou impair ?' }
+      { vars:ORD_VARS, answer:'n+1', extras:['n+2','n-1','n+10','n'], question:'Quel nombre vient juste après {n} ?',
+        explain:'{n+1} vient juste après {n} : {n} + 1 = {n+1}.' },
+      { vars:ORD_VARS, answer:'n-1', extras:['n-2','n+1','n-10','n'], question:'Quel nombre vient juste avant {n} ?',
+        explain:'{n-1} vient juste avant {n} : {n} - 1 = {n-1}.' },
+      { levels:[1,2], vars:ORD_VARS, answer:'n', extras:['n-2','n+2','n+10','n-10'], question:'Quel nombre est entre {n-1} et {n+1} ?',
+        explain:'{n-1} < {n} < {n+1}.' },
+      { vars:ordVars({ vals:'quatreNombres(n, hi)', best:'plusGrand(vals)' }), answer:'best', wrong:'others(vals, best, 3)', question:'Quel est le plus grand de ces nombres ?',
+        explain:'{best} est le plus grand : {croissant(vals)}.' },
+      { vars:ordVars({ vals:'quatreNombres(n, hi)', best:'plusPetit(vals)' }), answer:'best', wrong:'others(vals, best, 3)', question:'Quel est le plus petit de ces nombres ?',
+        explain:'{best} est le plus petit : {croissant(vals)}.' },
+      { levels:[1,2], vars:{ ev:{int:[1,'floor(hi/2)-1'],step:2} }, answer:'ev', wrong:'impairs(hi, 3)', question:'Quel nombre est pair ?', sub:'Un nombre pair se partage en deux parts égales.',
+        explain:'{ev} est pair (il se termine par {ev%10}) ; les autres sont impairs.' }
     ],
     note:'Nombre juste avant/après, nombre entre deux autres, plus grand / plus petit parmi 4, nombre pair (dès Moyen). Facile : jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1} ; Difficile : jusqu\'à {hi2}, souvent autour des changements de dizaine.' });
 
   // -- Ajouter ou enlever 10, 100… (jamais de résultat négatif ni au-dessus de 1000) --
-  var PM_DIZ = 'Seul le chiffre des dizaines change (attention à la centaine !).', PM_CENT = 'Seul le chiffre des centaines change.';
-  function pmForm(levels, w, stp, nVars, sub){
+  function pmForm(levels, w, stp, nVars){
     var v = { sg:{pick:[1,-1]}, stp:stp };
     for(var k in nVars) v[k] = nVars[k];
     v.res = 'n + sg*stp'; v.txt = "n + (sg>0 ? ' + ' : ' - ') + stp";
     return { levels:levels, w:w, vars:v, where:['res >= 0 && res <= 1000'], answer:'res', extras:['res+sg*stp','res-sg*stp*2','n+sg*stp*10','res+10*sg','res-10*sg','res+100*sg'],
-      question:'Quel est le résultat de {txt} ?', sub:sub, explain:'{txt} = {res}.', eq:'{txt}' };
+      question:'Combien font {txt} ?', explain:'{txt} = {res}.' };
   }
   registerTemplateType({ id:'plusMoins', domain:'nombres', label:'Ajouter 10, 100', longLabel:'Ajouter ou enlever 10, 100…', defaultLevels:[0,1,2], tag:'Nombres',
     levels:[ {}, {}, {} ],
     forms:[
       // Facile : ± 10
-      pmForm([0], 1, 10, { b:{int:['sg>0 ? 1 : 2', 'sg>0 ? 8 : 9'], step:10}, e:'rand() < 0.5 ? 0 : 1 + floor(rand()*9)', n:'b + e' }, PM_DIZ),
+      pmForm([0], 1, 10, { b:{int:['sg>0 ? 1 : 2', 'sg>0 ? 8 : 9'], step:10}, e:'rand() < 0.5 ? 0 : 1 + floor(rand()*9)', n:'b + e' }),
       // Moyen : ± 10 (2 fois sur 3) ou ± 100
-      pmForm([1], 2, 10, { n:{int:['sg>0 ? 11 : 20', 'sg>0 ? 89 : 99']} }, PM_DIZ),
-      pmForm([1], 1, 100, { n:{int:['sg>0 ? 100 : 200', 'sg>0 ? 899 : 999']} }, PM_CENT),
+      pmForm([1], 2, 10, { n:{int:['sg>0 ? 11 : 20', 'sg>0 ? 89 : 99']} }),
+      pmForm([1], 1, 100, { n:{int:['sg>0 ? 100 : 200', 'sg>0 ? 899 : 999']} }),
       // Difficile : ± 1 aux frontières, ± 10 / 20 / 30, ± 100 / 200
-      pmForm([2], 1, 1, { n:'at(sg>0 ? [99,199,299,399,499,599,699,799,899,109,119,129,139] : [100,200,300,400,500,600,700,800,900,110,120,130,140], floor(rand()*13))' },
-        "{sg>0 ? 'Ajoute 1 : le chiffre des unités passe à 0 et on retient.' : 'Enlève 1 : attention au passage de la dizaine ou de la centaine.'}"),
+      pmForm([2], 1, 1, { n:'at(sg>0 ? [99,199,299,399,499,599,699,799,899,109,119,129,139] : [100,200,300,400,500,600,700,800,900,110,120,130,140], floor(rand()*13))' }),
       pmForm([2], 3, {pick:[10,20,30]}, { n0:{int:['sg>0 ? 100 : 110+stp', 'sg>0 ? 970-stp : 999']}, alt:'rand() < 0.6', r2:'sg>0 ? 10 + floor(rand()*(100-stp)) : floor(rand()*(stp+1))',
-        n:'alt ? floor(n0/100)*100 + r2 : n0' }, PM_DIZ),
-      pmForm([2], 2, {pick:[100,200]}, { n:{int:['sg>0 ? 100 : 100+stp', 'sg>0 ? 999-stp : 999']} }, PM_CENT)
+        n:'alt ? floor(n0/100)*100 + r2 : n0' }),
+      pmForm([2], 2, {pick:[100,200]}, { n:{int:['sg>0 ? 100 : 100+stp', 'sg>0 ? 999-stp : 999']} })
     ],
     note:'Facile : +10 / -10 jusqu\'à 100 ; Moyen : +10 / -10 jusqu\'à 100 et +100 / -100 jusqu\'à 1000 ; Difficile : aussi +1 / -1 aux frontières (399 + 1), +20, +30, +200, avec passage de la centaine.' });
 
@@ -6701,12 +6891,12 @@ function phrase(tpl, vars){
     forms:[
       { w:'1 - pArrondi', vars:{ n:{int:['lo','hi']}, base:'b0', lo2:'floor(n/base)*base', up:'lo2 + base', ok:"'entre ' + lo2 + ' et ' + up" }, where:ENC_WHERE,
         answer:'ok', wrong:'encadrerWrong(lo2, base)',
-        question:"Entre quelles {base==100 ? 'centaines' : 'dizaines'} se trouve {n} ?", sub:"Trouve la {base==100 ? 'centaine' : 'dizaine'} juste avant et celle juste après.",
-        explain:'{lo2} < {n} < {up} : {n} est {ok}.', eq:'{n}' },
+        question:"Entre quelles {base==100 ? 'centaines' : 'dizaines'} se trouve {n} ?",
+        explain:'{lo2} < {n} < {up} : {n} est {ok}.' },
       { w:'pArrondi', vars:{ n:{int:['lo','hi']}, base:'level==2 && rand() < 0.4 ? 10 : b0', lo2:'floor(n/base)*base', up:'lo2 + base', near:'(n-lo2) < (up-n) ? lo2 : up' }, where:ENC_WHERE,
         answer:'near', extras:['lo2','up','lo2-base','up+base','near + (near==lo2 ? 1 : -1)*floor(base/10)'],
-        question:"Arrondis {n} à {base==100 ? 'la centaine' : 'la dizaine'} la plus proche.", sub:"Entre quelles {base==100 ? 'centaines' : 'dizaines'} est-il ? De laquelle est-il le plus proche ?",
-        explain:'{n} est entre {lo2} et {up}, plus proche de {near}.', eq:'{n} ≈ ?' }
+        question:"Arrondis {n} à {base==100 ? 'la centaine' : 'la dizaine'} la plus proche.",
+        explain:'{n} est entre {lo2} et {up}, plus proche de {near}.' }
     ],
     note:'Facile : entre quelles dizaines (jusqu\'à 99) ; Moyen : jusqu\'à 999, et arrondir à la dizaine ; Difficile : entre quelles centaines, arrondir à la centaine ou à la dizaine.' });
 
@@ -6716,9 +6906,9 @@ function phrase(tpl, vars){
     forms:[
       { vars:{ n:{int:['lo','hi']}, w:'enLettres(n)', c:'floor(n/100)', d:'floor(n/10)%10', u:'n%10', swap:'c ? c*100 + u*10 + d : u*10 + d' }, where:['level < 2 || n % 100 != 0'],
         answer:'n', extras:['n+10','n-10','swap','n+1','n-1','n%100 >= 70 ? n-20 : n+100'],
-        question:'Quel est ce nombre écrit en chiffres ?', sub:'Découpe le mot : cent, vingt, soixante… (quatre-vingt = 4 × 20).', explain:"{w} s'écrit {n}.", scene:{ type:'words', text:'{w}' } },
+        question:'Comment écrit-on « {w} » en chiffres ?', explain:"{w} s'écrit {n}." },
       { vars:{ n:{int:['lo','hi']}, w:'enLettres(n)' }, where:['level < 2 || n % 100 != 0'], answer:'w', wrong:'lettresWrong(n)',
-        question:"Comment s'écrit ce nombre en lettres ?", sub:'Cherche le mot qui correspond exactement au nombre.', explain:"{n} s'écrit « {w} ».", eq:'{n}' }
+        question:'Comment écrit-on {n} en lettres ?', explain:"{n} s'écrit « {w} »." }
     ],
     note:'Passer des lettres aux chiffres, ou des chiffres aux lettres. Facile : {lo0} à {hi0} ; Moyen : {lo1} à {hi1} (soixante-dix, quatre-vingts…) ; Difficile : {lo2} à {hi2}.' });
 
@@ -6728,7 +6918,7 @@ function phrase(tpl, vars){
     forms:[
       { vars:{ step:{pick:'steps'}, desc:'rand() < pDesc', first:'desc ? step*4 + floor(rand()*(dx+1)) : floor(rand()*(f0+1))', seq:'suite(first, step, 5, desc)',
           h:'hole > 0 ? hole : 1 + floor(rand()*4)', ans:'at(seq, h)', shown:'masque(seq, h)' },
-        answer:'ans', extras:['ans+step','ans-step','ans+2*step','ans-2*step'], question:'Quel nombre manque dans cette suite ?', sub:'Cherche de combien on avance (ou on recule) à chaque fois.',
+        answer:'ans', extras:['ans+step','ans-step','ans+2*step','ans-2*step'], question:'Quel nombre manque dans cette suite ?',
         explain:"On {desc ? 'recule' : 'avance'} de {step} à chaque fois : {joindre(seq, ', ')}. Le nombre qui manque est {ans}.", scene:{ type:'cells', items:'shown' } }
     ],
     note:'Une suite où l\'on avance (ou recule) du même nombre à chaque fois ; on trouve le nombre manquant. Facile : de {liste(steps0)} ; Moyen : de {liste(steps1)}, parfois en descendant ; Difficile : de {liste(steps2)}.' });
@@ -6738,54 +6928,50 @@ function phrase(tpl, vars){
     levels:[ { pool:[1,2,5], cmin:2, cmax:2 }, { pool:[1,2,5,10], cmin:2, cmax:3 }, { pool:[1,2,5,10,20], cmin:3, cmax:4 } ],
     forms:[
       { vars:{ k:{int:['cmin','cmax']}, items:'tirages(pool, k)', s:'total(items)' }, answer:'s', suffix:'€', extras:['s-5','s-2','s-1','s+1','s+2','s+5'],
-        question:"Combien d'argent y a-t-il en tout ?", sub:'Additionne la valeur de chaque pièce ou billet.', explain:"{joindre(items, '€ + ')}€ = {s}€.", scene:{ type:'money', items:'items' } }
+        question:"Combien d'argent y a-t-il en tout ?", explain:"{joindre(items, '€ + ')}€ = {s}€.", scene:{ type:'money', items:'items' } }
     ],
     note:'Le nombre de pièces/billets et leurs valeurs sont tirés au hasard. Facile : {cmin0} pièces ou billets de {liste(pool0)} € ; Moyen : {cmin1} à {cmax1}, de {liste(pool1)} € ; Difficile : {cmin2} à {cmax2}, de {liste(pool2)} €.' });
 
   // -- Problèmes écrits : prénoms (enfants et mascottes), objets et accords viennent de vocabulaire.js --
-  function icon(expr){ return { type:'emoji', icon:expr, caption:'' }; }
-  var CHOIX_SUB = 'Lis bien l\'énoncé avant de calculer.';
   registerTemplateType({ id:'vie', domain:'calcul', label:'Maths de la vie', longLabel:'Maths de la vie', defaultLevels:[1,2], tag:'Maths de la vie', freshForms:true,
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ a:{int:[1,10]}, b:{int:[1,10]}, s:'a+b', w:{person:true}, o:{thing:'jeu'}, c1:{color:true}, c2:{color:true} }, where:['c1.m != c2.m'], answer:'s', extras:['s-2','s-1','s+1','s+2','s+3'],
-        question:'{w.nom} a {nbc(a, o.sing, o.obj, o.genre, c1.m, c1.f)} et {nbc(b, o.sing, o.obj, o.genre, c2.m, c2.f)}. Combien {o.deObj} {w.at} en tout ?',
-        sub:CHOIX_SUB, explain:'{a} + {b} = {s} {o.obj}.', scene:icon('o.icon') },
+        question:'{w.nom} a {nbc(a, o.sing, o.obj, o.genre, c1.m, c1.f)} et {nbc(b, o.sing, o.obj, o.genre, c2.m, c2.f)}. Combien {o.deObj} {w.at} en tout ?', explain:'{a} + {b} = {s} {o.obj}.', icon:'o.icon' },
       { vars:{ a:{int:[2,15]}, b:{int:[1,'a-1']}, d:'a-b' }, answer:'d', extras:['d-2','d-1','d+1','d+2','d+3'],
-        question:'Un crayon mesure {a} cm. Un autre mesure {b} cm. Quelle est la différence de longueur ?', sub:CHOIX_SUB, explain:'{a} - {b} = {d} cm.', scene:icon("'📏'") },
+        question:'Un crayon mesure {a} cm. Un autre mesure {b} cm. Quelle est la différence de longueur ?', explain:'{a} - {b} = {d} cm.', icon:"'📏'" },
       { vars:{ p1:{int:[1,10]}, p2:{int:[1,10]}, s:'p1+p2', f1:{thing:'fruit'}, f2:{thing:'fruit'} }, where:['f1.sing != f2.sing'], answer:'s', extras:['s-2','s-1','s+1','s+2','s+3'],
-        question:'Au marché, {f1.un} coûte {p1}€ et {f2.un} coûte {p2}€. Combien coûtent les deux fruits ensemble ?', sub:CHOIX_SUB, explain:'{p1}€ + {p2}€ = {s}€.', scene:icon("'💶'") },
+        question:'Au marché, {f1.un} coûte {p1}€ et {f2.un} coûte {p2}€. Combien coûtent les deux fruits ensemble ?', explain:'{p1}€ + {p2}€ = {s}€.', icon:"'💶'" },
       { vars:{ total:{int:[10,20]}, done:{int:[1,'total-1']}, remain:'total-done', w:{person:true} }, answer:'remain', extras:['remain-2','remain-1','remain+1','remain+2','remain+3'],
-        question:'Sur le chemin de l\'école, il y a {total} arbres. {w.nom} en a déjà compté {done}. Combien lui en reste-t-il à compter ?', sub:CHOIX_SUB, explain:'{total} - {done} = {remain}.', scene:icon("'🚶'") },
+        question:'Sur le chemin de l\'école, il y a {total} arbres. {w.nom} en a déjà compté {done}. Combien lui en reste-t-il à compter ?', explain:'{total} - {done} = {remain}.', icon:"'🚶'" },
       { vars:{ boxes:{int:[2,6]}, per:{int:[2,5]}, t:'boxes*per', o:{thing:'gourmand'} }, answer:'t', extras:['t-4','t-2','t+2','t+4','t+6'],
-        question:'Il y a {boxes} boîtes {o.deObj}. Chaque boîte contient {per} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', sub:CHOIX_SUB, explain:'{boxes} × {per} = {t} {o.obj}.', scene:icon('o.icon') },
+        question:'Il y a {boxes} boîtes {o.deObj}. Chaque boîte contient {per} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', explain:'{boxes} × {per} = {t} {o.obj}.', icon:'o.icon' },
       { vars:{ paid:{pick:[5,10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', extras:['change-2','change-1','change+1','change+2','change+3'],
-        question:'{w.nom} paie avec un billet de {paid}€ {x.un} qui coûte {cost}€. Combien de monnaie va-t-on lui rendre ?', sub:CHOIX_SUB, explain:'{paid}€ - {cost}€ = {change}€.', scene:icon("'💰'") }
+        question:'{w.nom} paie avec un billet de {paid}€ {x.un} qui coûte {cost}€. Combien de monnaie va-t-on lui rendre ?', explain:'{paid}€ - {cost}€ = {change}€.', icon:"'💶'" }
     ],
     note:'Le modèle de problème est tiré au hasard parmi 6 scénarios fixes (sans répétition tant qu\'on ne les a pas tous vus), puis les nombres de l\'énoncé sont eux aussi tirés au hasard à l\'intérieur de chaque modèle.' });
 
   // -- Problèmes à deux étapes --
-  var P2_SUB = 'Il y a deux étapes : fais-les l\'une après l\'autre.';
   registerTemplateType({ id:'probleme2', domain:'calcul', label:'Problèmes à 2 étapes', longLabel:'Problèmes à deux étapes', defaultLevels:[1,2], tag:'Problèmes', freshForms:true,
     levels:[ { L:0 }, { L:0 }, { L:1 } ],
     forms:[
       { vars:{ A:{int:['L ? 40 : 10','L ? 90 : 20']}, B:{int:[3,'floor(A/2)']}, C:{int:[3,'L ? 30 : 9']}, r:'A-B+C', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['A-B','A+C','A+B+C','A-B-C'],
-        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {B}, puis {w.il} en gagne {C}. Combien {o.deObj} {w.at} maintenant ?', sub:P2_SUB, explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', scene:icon('o.icon') },
+        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {B}, puis {w.il} en gagne {C}. Combien {o.deObj} {w.at} maintenant ?', explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', icon:'o.icon' },
       { vars:{ A:{int:['L ? 30 : 8','L ? 70 : 15']}, B:{int:[2,'floor(A/2)']}, C:{int:[3,'L ? 25 : 9']}, r:'A-B+C' }, answer:'r', extras:['A-B','A+C','A+B+C','A-B-C'],
-        question:'Dans un bus, il y a {A} personnes. À l\'arrêt, {B} personnes descendent et {C} montent. Combien y a-t-il de personnes dans le bus ?', sub:P2_SUB, explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', scene:icon("'🚌'") },
+        question:'Dans un bus, il y a {A} personnes. À l\'arrêt, {B} personnes descendent et {C} montent. Combien y a-t-il de personnes dans le bus ?', explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', icon:"'🚌'" },
       { vars:{ B:{int:['L ? 12 : 2','L ? 35 : 8']}, C:{int:['L ? 10 : 2','L ? 30 : 8']}, e:{int:[1,'L ? 30 : 8']}, A:'B+C+e', r:'A-B-C', w:{person:true}, x1:{thing:'article'}, x2:{thing:'article'} }, where:['x1.sing != x2.sing'],
         answer:'r', extras:['A-B','A-C','B+C','A+B+C'],
-        question:'{w.nom} a {A}€. {w.Il} achète {x1.un} à {B}€ et {x2.un} à {C}€. Combien d\'euros lui reste-t-il ?', sub:P2_SUB, explain:'{B} + {C} = {B+C}, puis {A} - {B+C} = {r}.', scene:icon("'💰'") },
+        question:'{w.nom} a {A}€. {w.Il} achète {x1.un} à {B}€ et {x2.un} à {C}€. Combien d\'euros lui reste-t-il ?', explain:'{B} + {C} = {B+C}, puis {A} - {B+C} = {r}.', icon:"'💶'" },
       { vars:{ B:{int:['L ? 20 : 3','L ? 60 : 9']}, C:{int:['L ? 15 : 3','L ? 50 : 9']}, e:{int:[2,'L ? 40 : 9']}, T:'B+C+e', r:'T-B-C', w:{person:true} }, answer:'r', extras:['T-B','T-C','B+C','T+B+C'],
-        question:'{w.nom} lit {B} pages lundi et {C} pages mardi. Son livre a {T} pages. Combien de pages lui reste-t-il à lire ?', sub:P2_SUB, explain:'{B} + {C} = {B+C}, puis {T} - {B+C} = {r}.', scene:icon("'📖'") },
+        question:'{w.nom} lit {B} pages lundi et {C} pages mardi. Son livre a {T} pages. Combien de pages lui reste-t-il à lire ?', explain:'{B} + {C} = {B+C}, puis {T} - {B+C} = {r}.', icon:"'📖'" },
       { levels:[0,2], vars:{ b:{int:[3,6]}, p:{int:[3,6]}, e:{int:[2,'b*p-2']}, r:'b*p-e', o:{thing:'gourmand'} }, answer:'r', extras:['b*p','b*p+e','p-e > 0 ? p-e : r+2','b+p-e > 0 ? b+p-e : r+3'],
-        question:'Il y a {b} boîtes de {p} {o.obj}. On mange {e} {o.obj}. Combien {o.deObj} reste-t-il ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} - {e} = {r}.', scene:icon('o.icon') },
+        question:'Il y a {b} boîtes de {p} {o.obj}. On mange {e} {o.obj}. Combien {o.deObj} reste-t-il ?', explain:'{b} × {p} = {b*p}, puis {b*p} - {e} = {r}.', icon:'o.icon' },
       { levels:[0,2], vars:{ n:{int:[2,5]}, c:{int:[2,5]}, e:{int:[1,15]}, A:'n*c+e', r:'A-n*c', w:{person:true}, x:{thing:'article'} }, answer:'r', extras:['n*c','A-c','A-n','A+n*c'],
-        question:'{w.nom} a {A}€. {w.Il} achète {n} {x.obj} à {c}€ {x.chacun}. Combien d\'euros lui reste-t-il ?', sub:P2_SUB, explain:'{n} × {c} = {n*c}, puis {A} - {n*c} = {r}.', scene:icon("'📒'") },
+        question:'{w.nom} a {A}€. {w.Il} achète {n} {x.obj} à {c}€ {x.chacun}. Combien d\'euros lui reste-t-il ?', explain:'{n} × {c} = {n*c}, puis {A} - {n*c} = {r}.', icon:"'📒'" },
       { levels:[0,2], vars:{ b:{int:[3,6]}, p:{int:[3,6]}, x:{int:[2,9]}, r:'b*p+x', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['b*p','b+p+x','r-x*2 > 0 ? r-x*2 : r+4','r+p'],
-        question:'{w.nom} a {b} paquets de {p} {o.obj} et {x} {o.obj} {o.seuls}. Combien {o.deObj} {w.at} en tout ?', sub:P2_SUB, explain:'{b} × {p} = {b*p}, puis {b*p} + {x} = {r}.', scene:icon('o.icon') },
+        question:'{w.nom} a {b} paquets de {p} {o.obj} et {x} {o.obj} {o.seuls}. Combien {o.deObj} {w.at} en tout ?', explain:'{b} × {p} = {b*p}, puis {b*p} + {x} = {r}.', icon:'o.icon' },
       { levels:[0,2], vars:{ p:{int:[2,5]}, k:{int:[2,5]}, u:{int:[2,5]}, r:'p*(k+u)', o:{thing:'fruit'} }, answer:'r', extras:['k+u','p*k','p*u','r+p'],
-        question:'Un panier contient {k} {o.obj}. Un autre en contient {u}. On remplit {p} fois chaque panier. Combien {o.deObj} cela fait-il en tout ?', sub:P2_SUB, explain:'{k} + {u} = {k+u}, puis {p} × {k+u} = {r}.', scene:icon('o.icon') }
+        question:'Un panier contient {k} {o.obj}. Un autre en contient {u}. On remplit {p} fois chaque panier. Combien {o.deObj} cela fait-il en tout ?', explain:'{k} + {u} = {k+u}, puis {p} × {k+u} = {r}.', icon:'o.icon' }
     ],
     note:'Un énoncé qui demande deux calculs à la suite (perdre puis gagner, deux achats, boîtes de gâteaux…). Moyen : additions et soustractions, nombres jusqu\'à environ 30 ; Difficile : nombres jusqu\'à environ 100 et énoncés avec une multiplication. Les modèles sont tirés sans répétition.' });
   /* ===================== FICHES D'ACTIVITÉS : programme du cahier CE1 (suite) =====================
@@ -6855,58 +7041,57 @@ function phrase(tpl, vars){
       svg.appendChild(el('line', { x1:X0 + ls, y1:44, x2:X0 + ls, y2:158, stroke:'#c0392b', 'stroke-width':1.5, 'stroke-dasharray':'4,3' }));
       scText(svg, 100, 186, 11, 'l\'écart est en rouge', 'var(--text-soft)', '700');
     } };
-  var BAR_SUB = 'Regarde le schéma : le « ? » est ce que tu cherches.';
   registerTemplateType({ id:'barres', domain:'calcul', label:'Schéma en barres', longLabel:'Schéma en barres (problèmes)', defaultLevels:[0,1,2], tag:'Schéma en barres', freshForms:true,
     levels:[ { hi:20, nLo:2, nHi:3, vHi:5 }, { hi:50, nLo:2, nHi:5, vHi:9 }, { hi:100, nLo:3, nHi:6, vHi:10 } ],
     forms:[
       // chercher le tout
       { vars:{ a:{int:[2,'hi-3']}, b:{int:[2,'hi-a']}, s:'a+b' }, answer:'s', extras:['a','b','abs(a-b)','s+10','s-1'],
-        question:'Dans la classe, il y a {a} filles et {b} garçons. Combien d\'élèves y a-t-il en tout ?', sub:BAR_SUB,
+        question:'Dans la classe, il y a {a} filles et {b} garçons. Combien d\'élèves y a-t-il en tout ?',
         explain:'Le tout = les deux parties ensemble : {a} + {b} = {s}.', scene:{ type:'barres', tout:"'?'", parts:'[a, b]', labels:'[a, b]' } },
       // chercher une partie
       { vars:{ T:{int:[6,'hi']}, a:{int:[2,'T-2']}, r:'T-a' }, answer:'r', extras:['T+a','a','r+1','r-1','r+10'],
-        question:'Il y a {T} élèves dans la classe, dont {a} filles. Combien y a-t-il de garçons ?', sub:BAR_SUB,
+        question:'Il y a {T} élèves dans la classe, dont {a} filles. Combien y a-t-il de garçons ?',
         explain:'Il manque une partie : on enlève la partie connue au tout. {T} - {a} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, r]', labels:"[a, '?']" } },
       // état final : on gagne
       { vars:{ a:{int:[2,'hi-3']}, b:{int:[2,'hi-a']}, s:'a+b', w:{person:true}, o:{thing:'jeu'} }, answer:'s', extras:['abs(a-b)','s+1','s-1','s+10'],
-        question:'{w.nom} a {a} {o.obj}. {w.Il} en gagne {b}. Combien {o.deObj} {w.at} maintenant ?', sub:BAR_SUB,
+        question:'{w.nom} a {a} {o.obj}. {w.Il} en gagne {b}. Combien {o.deObj} {w.at} maintenant ?',
         explain:'Gagner, c\'est ajouter : {a} + {b} = {s}.', scene:{ type:'barres', tout:"'?'", parts:'[a, b]', labels:'[a, b]' } },
       // état final : on perd
       { vars:{ A:{int:[6,'hi']}, b:{int:[2,'A-2']}, r:'A-b', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['A+b','b','r+1','r-1','r+10'],
-        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {b}. Combien {o.deObj} lui reste-t-il ?', sub:'La barre du haut, c\'est ce qu\'{w.il} avait au début.',
+        question:'{w.nom} a {A} {o.obj}. {w.Il} en perd {b}. Combien {o.deObj} lui reste-t-il ?',
         explain:'Perdre, c\'est enlever : {A} - {b} = {r}.', scene:{ type:'barres', tout:'A', parts:'[b, r]', labels:"[b, '?']" } },
       // état initial
       { levels:[1,2], vars:{ T:{int:[8,'hi']}, b:{int:[2,'T-3']}, r:'T-b', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['T+b','b','r+1','r-1','r+10'],
-        question:'{w.nom} gagne {b} {o.obj}. Maintenant, {w.il} en a {T}. Combien {o.deObj} {w.nom} avait-{w.il} au début ?', sub:BAR_SUB,
+        question:'{w.nom} gagne {b} {o.obj}. Maintenant, {w.il} en a {T}. Combien {o.deObj} {w.nom} avait-{w.il} au début ?',
         explain:'Le début et ce qu\'{w.il} a gagné font le tout : {T} - {b} = {r}.', scene:{ type:'barres', tout:'T', parts:"[r, b]", labels:"['?', b]" } },
       // transformation
       { levels:[1,2], vars:{ T:{int:[8,'hi']}, a:{int:[2,'T-3']}, r:'T-a', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['T+a','a','r+1','r-1','r+10'],
-        question:'{w.nom} avait {a} {o.obj}. Maintenant, {w.il} en a {T}. Combien {o.deObj} {w.nom} a-t-{w.il} gagnés ?', sub:BAR_SUB,
+        question:'{w.nom} avait {a} {o.obj}. Maintenant, {w.il} en a {T}. Combien {o.deObj} {w.nom} a-t-{w.il} gagnés ?',
         explain:'Ce qui a été gagné, c\'est la partie qui manque : {T} - {a} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, r]', labels:"[a, '?']" } },
       // plus de 2 parties
       { vars:{ a:{int:[2,'floor(hi/3)']}, b:{int:[2,'floor(hi/3)']}, c:{int:[2,'floor(hi/3)']}, s:'a+b+c' }, answer:'s', extras:['a+b','b+c','s+1','s-1','s+10'],
-        question:'Au parc, il y a {a} chiens, {b} chats et {c} lapins. Combien d\'animaux y a-t-il en tout ?', sub:BAR_SUB,
+        question:'Au parc, il y a {a} chiens, {b} chats et {c} lapins. Combien d\'animaux y a-t-il en tout ?',
         explain:'On ajoute toutes les parties : {a} + {b} + {c} = {s}.', scene:{ type:'barres', tout:"'?'", parts:'[a, b, c]', labels:'[a, b, c]' } },
       { levels:[1,2], vars:{ a:{int:[2,'floor(hi/3)']}, b:{int:[2,'floor(hi/3)']}, r:{int:[2,'floor(hi/3)']}, T:'a+b+r' }, answer:'r', extras:['a+b','T-a','T-b','r+1','r-1'],
-        question:'Un fleuriste a {T} fleurs : {a} roses, {b} tulipes, et des marguerites. Combien a-t-il de marguerites ?', sub:BAR_SUB,
+        question:'Un fleuriste a {T} fleurs : {a} roses, {b} tulipes, et des marguerites. Combien a-t-il de marguerites ?',
         explain:'On enlève les parties connues : {T} - {a} - {b} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, b, r]', labels:"[a, b, '?']" } },
       // comparaison : combien de plus / la plus grande quantité
       { vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'d', extras:['b','a','a+b','d+1','d-1'],
-        question:'{w1.nom} a {a} billes. {w2.nom} en a {b}. Combien de billes {w2.nom} a-t-{w2.il} de plus {w1.que} ?', sub:'Compare les deux barres : le « ? » est l\'écart.',
+        question:'{w1.nom} a {a} billes. {w2.nom} en a {b}. Combien de billes {w2.nom} a-t-{w2.il} de plus {w1.que} ?',
         explain:'L\'écart entre les deux : {b} - {a} = {d}.', scene:{ type:'barresComp', a:'a', b:'b', la:'a', lb:'b', ld:"'?'", na:'{w1.nom}', nb:'{w2.nom}' } },
       { vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'b', extras:['abs(a-d)','d','a','b+1','b-1'],
-        question:'{w1.nom} a {a} billes. {w2.nom} en a {d} de plus. Combien de billes a {w2.nom} ?', sub:'« De plus » : la barre {w2.de} est plus longue.',
+        question:'{w1.nom} a {a} billes. {w2.nom} en a {d} de plus. Combien de billes a {w2.nom} ?',
         explain:'{a} + {d} = {b}.', scene:{ type:'barresComp', a:'a', b:'b', la:'a', lb:"'?'", ld:'d', na:'{w1.nom}', nb:'{w2.nom}' } },
       { levels:[1,2], vars:{ a:{int:[2,'floor(hi/2)']}, d:{int:[1,'floor(hi/2)']}, b:'a+d', w1:{person:true}, w2:{person:true} }, where:['w1.nom != w2.nom'], answer:'a', extras:['b+d','d','b','a+1','a-1'],
-        question:'{w2.nom} a {b} billes. {w1.nom} en a {d} de moins. Combien de billes a {w1.nom} ?', sub:'« De moins » : la barre {w1.de} est plus courte.',
+        question:'{w2.nom} a {b} billes. {w1.nom} en a {d} de moins. Combien de billes a {w1.nom} ?',
         explain:'{b} - {d} = {a}.', scene:{ type:'barresComp', a:'a', b:'b', la:"'?'", lb:'b', ld:'d', na:'{w1.nom}', nb:'{w2.nom}' } },
       // plusieurs parties identiques
       { vars:{ n:{int:['nLo','nHi']}, v:{int:[2,'vHi']}, t:'n*v', o:{thing:'gourmand'} }, answer:'t', extras:['n+v','t+v','t-v','t+1'],
-        question:'Il y a {n} sachets de {v} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', sub:'Toutes les parties sont pareilles.',
+        question:'Il y a {n} sachets de {v} {o.obj}. Combien {o.deObj} y a-t-il en tout ?',
         explain:'{n} parties de {v} : {n} × {v} = {t}.', scene:{ type:'barres', tout:"'?'", parts:'tirages([v], n)', labels:'tirages([v], n)' } },
       // partage
       { vars:{ n:{int:['nLo','nHi']}, v:{int:[2,'vHi']}, t:'n*v', o:{thing:'gourmand'} }, answer:'v', extras:['n','t-n','v+1','v-1','v+2'],
-        question:'On partage {t} {o.obj} en {n} parts égales. Combien y a-t-il {o.deObj} dans chaque part ?', sub:'Les parts sont toutes pareilles.',
+        question:'On partage {t} {o.obj} en {n} parts égales. Combien y a-t-il {o.deObj} dans chaque part ?',
         explain:'{n} × {v} = {t}, donc chaque part a {v} {o.obj}.', scene:{ type:'barres', tout:'t', parts:'tirages([v], n)', labels:"tirages(['?'], n)" } }
     ],
     note:'Problèmes lus sur un schéma en barres (le tout en haut, les parties en bas, le « ? » est cherché) : chercher le tout ou une partie, état final (gagner/perdre), comparaison (de plus, de moins), parties identiques et partage. Facile : nombres jusqu\'à {hi0} ; Moyen : jusqu\'à {hi1}, + état initial, transformation et 3 parties avec une inconnue ; Difficile : jusqu\'à {hi2}.' });
@@ -6932,7 +7117,10 @@ function phrase(tpl, vars){
       items = level === 2 ? [1000] : []; tot = level === 2 ? 1000 : 0;
       for(i=items.length;i<n;i++){ var v = pick(pool); items.push(v); tot += v; }
     } while((tot < o[2] || tot > o[3]) && ++g < 800);
-    return { icon:o[0], nom:o[1], tot:tot, pas:Math.min.apply(null, items), labels:items.map(function(v){ return level === 0 ? v + ' kg' : masseTxt(v); }), unit:level === 0 ? 'kg' : 'g' };
+    var unit = level === 0 ? 'kg' : 'g', pas = Math.min.apply(null, items), vus = {}, wrong = [];
+    vus[tot] = 1;
+    shuffle([tot + pas, tot - pas, tot + 2*pas, tot*2, tot + 1, tot + 3*pas]).forEach(function(v){ if(v > 0 && !vus[v] && wrong.length < 3){ vus[v] = 1; wrong.push(v + ' ' + unit); } });
+    return { icon:o[0], nom:o[1], tot:tot, labels:items.map(function(v){ return level === 0 ? v + ' kg' : masseTxt(v); }), unit:unit, good:tot + ' ' + unit, wrong:wrong };
   };
   SCENES.balance = { exprs:['icon','items'], texts:[],
     make:function(a){ return { icon:a.icon, items:(a.items || []).slice(0, 4).map(String) }; },
@@ -6953,22 +7141,21 @@ function phrase(tpl, vars){
         svg.appendChild(el('path', { d:'M ' + (x-14) + ' ' + (y+8) + ' L ' + (x-10) + ' ' + (y-12) + ' L ' + (x+10) + ' ' + (y-12) + ' L ' + (x+14) + ' ' + (y+8) + ' Z', fill:'var(--accent3)', stroke:'var(--text)', 'stroke-width':1.5 }));
         scText(svg, x, y + 3, lab.length > 5 ? 8 : 10, lab, null, '800');
       });
-      scText(svg, 100, 30, 13, '⚖️ en équilibre', null, '800');
     } };
   registerTemplateType({ id:'masses', domain:'mesures', label:'Masses (g, kg)', longLabel:'Masses : grammes, kilogrammes, balance', defaultLevels:[0,1,2], tag:'Masses',
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ P:{obj:'masseUnite()', fields:['icon','nom','u']} }, answer:'P.u', options:['g','kg'],
-        question:'Pour peser {P.nom}, quelle unité utilise-t-on ?', sub:'g (gramme) pour ce qui est léger, kg (kilogramme) pour ce qui est lourd.',
-        explain:'Pour {P.nom}, on utilise les {P.u == \'kg\' ? \'kilogrammes (kg) : c’est lourd\' : \'grammes (g) : c’est léger\'}.', scene:{ type:'emoji', icon:'P.icon', caption:'?' } },
-      { vars:{ P:{obj:'balance(level)', fields:['icon','nom','tot','pas','labels','unit']} }, answer:'P.tot', extras:['P.tot+P.pas','P.tot-P.pas','P.tot+2*P.pas','P.tot*2'],
-        question:'La balance est en équilibre. Combien pèse {P.nom} ?', sub:'Ajoute toutes les masses de l\'autre côté{level==2 ? \' (1 kg = 1 000 g)\' : \'\'}.',
+        question:'Pour peser {P.nom}, quelle unité utilise-t-on ?', sub:'g : gramme (léger)\u2003\u2003kg : kilogramme (lourd)',
+        explain:'Pour {P.nom}, on utilise les {P.u == \'kg\' ? \'kilogrammes (kg) : c’est lourd\' : \'grammes (g) : c’est léger\'}.', icon:'P.icon' },
+      { vars:{ P:{obj:'balance(level)', fields:['icon','nom','tot','labels','unit','good','wrong']} }, answer:'P.good', wrong:'P.wrong',
+        question:'La balance est en équilibre. Combien pèse {P.nom} ?', sub:'{level==2 ? \'1 kg = 1 000 g\' : \'\'}',
         explain:'{joindre(P.labels, \' + \')} = {P.tot} {P.unit}.', scene:{ type:'balance', icon:'P.icon', items:'P.labels' } },
-      { levels:[1,2], vars:{ k:{int:[1,'level==2 ? 9 : 3']}, g:'k*1000' }, answer:'g', extras:['k*100','k*10','g+1000','k'],
-        question:'{k} kg = combien de grammes ?', sub:'1 kg = 1 000 g.', explain:'{k} kg = {k} × 1 000 g = {g} g.', eq:'{k} kg = ? g' },
+      { levels:[1,2], vars:{ k:{int:[1,'level==2 ? 9 : 3']}, g:'k*1000' }, answer:'g', suffix:' g', extras:['k*100','k*10','g+1000','k'],
+        question:'{k} kg = combien de grammes ?', sub:'{k>1 ? \'1 kg = 1 000 g\' : \'\'}', explain:'{k} kg = {k} × 1 000 g = {g} g.' },
       { levels:[1,2], vars:{ a:{pick:[1000,2000,500,800,1500,3000]}, b:{pick:[1000,2000,500,800,1200,900]}, ta:'masseTxt(a)', tb:'masseTxt(b)' }, where:['a != b || tries > 30'],
         answer:"a > b ? '>' : (a < b ? '<' : '=')", options:['<','=','>'],
-        question:'Compare : {ta} … {tb}', sub:'Mets les deux masses dans la même unité (1 kg = 1 000 g).', explain:'{ta} = {a} g et {tb} = {b} g.', eq:'{ta} ? {tb}' }
+        question:'Compare : {ta} … {tb}', sub:'1 kg = 1 000 g', explain:'{ta} = {a} g et {tb} = {b} g.' }
     ],
     note:'Facile : choisir l\'unité (g ou kg), lire une balance en équilibre avec des masses de 1, 2 et 5 kg. Moyen : balance avec des masses en grammes (10 g à 500 g), convertir les kg en g, comparer. Difficile : balance avec 1 kg et des grammes (1 kg = 1 000 g), conversions jusqu\'à 9 kg.' });
 
@@ -6997,18 +7184,18 @@ function phrase(tpl, vars){
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ P:{obj:'contUnite()', fields:['icon','nom','u']} }, answer:'P.u', options:['L','cL'],
-        question:'Pour mesurer ce que contient {P.nom}, quelle unité utilise-t-on ?', sub:'L (litre) pour ce qui contient beaucoup, cL (centilitre) pour ce qui contient peu.',
-        explain:'Pour {P.nom}, on utilise les {P.u == \'L\' ? \'litres (L) : c’est une grande quantité\' : \'centilitres (cL) : c’est une petite quantité\'}.', scene:{ type:'emoji', icon:'P.icon', caption:'?' } },
+        question:'Pour mesurer ce que contient {P.nom}, quelle unité utilise-t-on ?', sub:'L : litre (beaucoup)\u2003\u2003cL : centilitre (peu)',
+        explain:'Pour {P.nom}, on utilise les {P.u == \'L\' ? \'litres (L) : c’est une grande quantité\' : \'centilitres (cL) : c’est une petite quantité\'}.', icon:'P.icon' },
       { vars:{ P:{obj:'bouteilles(level)', fields:['labels','tot']} }, answer:'P.tot', suffix:' L', extras:['P.tot+1','P.tot-1','P.tot+2','P.tot*2'],
-        question:'On vide toutes ces bouteilles dans une bassine. Combien de litres d\'eau y a-t-il dans la bassine ?', sub:'Ajoute ce que contient chaque bouteille{level==2 ? \' (2 bouteilles de 50 cL = 1 L)\' : \'\'}.',
+        question:'Combien de litres d\'eau y a-t-il en tout ?', sub:'{level==2 ? \'1 L = 100 cL\' : \'\'}',
         explain:'{joindre(P.labels, \' + \')} = {P.tot} L.', scene:{ type:'bouteilles', items:'P.labels' } },
       { levels:[1,2], vars:{ k:{int:[1,'level==2 ? 5 : 3']}, c:'k*100' }, answer:'c', suffix:' cL', extras:['k*10','k*1000','c+100','c+50'],
-        question:'{k} L = combien de centilitres ?', sub:'1 L = 100 cL.', explain:'{k} L = {k} × 100 cL = {c} cL.', eq:'{k} L = ? cL' },
+        question:'{k} L = combien de centilitres ?', sub:'{k>1 ? \'1 L = 100 cL\' : \'\'}', explain:'{k} L = {k} × 100 cL = {c} cL.' },
       { levels:[2], vars:{ v:{pick:[10,20,25,50]}, n:'100/v' }, answer:'n', extras:['n+1','n-1','n*2','v'],
-        question:'Combien de verres de {v} cL faut-il pour remplir une bouteille de 1 L ?', sub:'1 L = 100 cL.', explain:'{n} × {v} cL = 100 cL = 1 L.', eq:'? × {v} cL = 1 L' },
+        question:'Combien de verres de {v} cL faut-il pour remplir une bouteille de 1 L ?', sub:'1 L = 100 cL', explain:'{n} × {v} cL = 100 cL = 1 L.' },
       { levels:[1,2], vars:{ a:{pick:[100,200,50,75,150,300]}, b:{pick:[100,200,80,25,150,90]}, ta:"a % 100 == 0 ? (a/100) + ' L' : a + ' cL'", tb:"b % 100 == 0 ? (b/100) + ' L' : b + ' cL'" },
         where:['a != b || tries > 30'], answer:"a > b ? '>' : (a < b ? '<' : '=')", options:['<','=','>'],
-        question:'Compare : {ta} … {tb}', sub:'Mets les deux dans la même unité (1 L = 100 cL).', explain:'{ta} = {a} cL et {tb} = {b} cL.', eq:'{ta} ? {tb}' }
+        question:'Compare : {ta} … {tb}', sub:'1 L = 100 cL', explain:'{ta} = {a} cL et {tb} = {b} cL.' }
     ],
     note:'Facile : choisir l\'unité (L ou cL), additionner des bouteilles de 1 L et 2 L. Moyen : + convertir les litres en centilitres (1 L = 100 cL), comparer. Difficile : bouteilles de 50 cL aussi, conversions jusqu\'à 5 L, combien de verres pour remplir 1 L.' });
 
@@ -7055,7 +7242,7 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'situer', domain:'repere', label:'Situer un objet', longLabel:'Situer un objet (gauche, droite, dessus, dessous, entre)', defaultLevels:[0,1,2], tag:'Se repérer',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ P:{obj:'situer(level)', fields:['grid','q','ans','le','wrong']} }, answer:'P.ans', wrong:'P.wrong',
-      question:'{P.q}', sub:'Regarde le dessin : ta gauche est la gauche du dessin.', explain:'C\'est {P.le}.', scene:{ type:'situer', g:'P.grid' } } ],
+      question:'{P.q}', explain:'C\'est {P.le}.', scene:{ type:'situer', g:'P.grid' } } ],
     note:'Facile : 6 animaux en ligne : juste à gauche, juste à droite, entre deux. Moyen : grille de 3 × 3 : à gauche, à droite, au-dessus, en dessous. Difficile : entre (en ligne ou en colonne), les coins, deux cases à droite, tout en bas de la colonne.' });
 
   // ---------------------------------------------------------------------------------------------
@@ -7077,7 +7264,7 @@ function phrase(tpl, vars){
   SCENES.pieces = { exprs:['items'], texts:[],
     make:function(a){ return { items:(a.items || []).slice(0, 4) }; },
     draw:function(svg, d){
-      var pos = [[55,100],[100,62],[145,100],[100,142]];
+      var pos = placesMonnaie(d.items.length);
       d.items.forEach(function(v, i){
         var cx = pos[i][0], cy = pos[i][1], r = v >= 100 ? 28 : v >= 10 ? 24 : 19;
         svg.appendChild(el('circle', { cx:cx, cy:cy, r:r, fill:v >= 100 ? 'var(--accent3)' : v >= 10 ? '#e8c55a' : '#c8875a', stroke:'var(--text)', 'stroke-width':2.5 }));
@@ -7089,14 +7276,14 @@ function phrase(tpl, vars){
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ P:{obj:'pieces(level)', fields:['items','labels','tot','good','wrong']} }, answer:'P.good', wrong:'P.wrong',
-        question:'Combien d\'argent y a-t-il en tout ?', sub:'Ajoute la valeur de chaque pièce{level==2 ? \' (100 centimes = 1 €)\' : \'\'}.',
+        question:'Combien d\'argent y a-t-il en tout ?', sub:'{level==2 ? \'100 c = 1 €\' : \'\'}',
         explain:'{joindre(P.labels, \' + \')} = {P.good}.', scene:{ type:'pieces', items:'P.items' } },
       { levels:[1,2], vars:{ e:{int:[1,'level==2 ? 9 : 3']}, c:'e*100' }, answer:'c', suffix:' c', extras:['e*10','e*1000','c+10','e'],
-        question:'{e} € = combien de centimes ?', sub:'1 € = 100 centimes.', explain:'{e} € = {e} × 100 c = {c} c.', eq:'{e} € = ? c' },
+        question:'{e} € = combien de centimes ?', sub:'{e>1 ? \'1 € = 100 centimes\' : \'\'}', explain:'{e} € = {e} × 100 c = {c} c.' },
       { levels:[1,2], vars:{ a:{int:[1,9],step:10}, m:'100-a' }, answer:'m', suffix:' c', extras:['m+10','m-10','a','100'],
-        question:'J\'ai {a} centimes. Combien me manque-t-il pour avoir 1 € ?', sub:'1 € = 100 centimes.', explain:'{a} + {m} = 100 centimes = 1 €.', eq:'{a} c + ? = 1 €' },
+        question:'J\'ai {a} centimes. Combien me manque-t-il pour avoir 1 € ?', sub:'1 € = 100 centimes', explain:'{a} + {m} = 100 centimes = 1 €.' },
       { levels:[2], vars:{ e:{int:[1,5]}, c:{int:[1,9],step:10}, t:'e*100+c' }, answer:'t', suffix:' c', extras:['e+c','e*10+c','t+100','t-10'],
-        question:'{e} € et {c} c, c\'est combien de centimes ?', sub:'1 € = 100 centimes.', explain:'{e} € = {e*100} c, et {e*100} + {c} = {t} c.', eq:'{e} € {c} c = ? c' }
+        question:'{e} € et {c} c, c\'est combien de centimes ?', sub:'1 € = 100 centimes', explain:'{e} € = {e*100} c, et {e*100} + {c} = {t} c.' }
     ],
     note:'Facile : additionner des pièces de 1, 2, 5, 10 et 20 centimes. Moyen : pièces de 5 à 50 c, convertir les euros en centimes (1 € = 100 c), compléter jusqu\'à 1 €. Difficile : pièces de 10 c à 2 € (résultat en euros et centimes), conversions.' });
 
@@ -7127,7 +7314,7 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'tableMul', domain:'calcul', label:'Tableau de multiplication', longLabel:'Tableau de multiplication (lire une case)', defaultLevels:[1,2], tag:'Tables',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ P:{obj:'tabmul(level)', fields:['rows','cols','qr','qc','r','c','ans']} }, answer:'P.ans', extras:['P.ans+P.r','P.ans-P.r','P.ans+P.c','P.ans+1','P.r+P.c'],
-      question:'Quel nombre se cache sous le « ? » ?', sub:'Croise la ligne et la colonne : ligne × colonne.',
+      question:'Quel nombre se cache sous le « ? » ?', sub:'Ligne × colonne',
       explain:'Ligne {P.r}, colonne {P.c} : {P.r} × {P.c} = {P.ans}.', scene:{ type:'tabmul', p:'P' } } ],
     note:'Un morceau du tableau de multiplication (3 lignes, 5 colonnes), une case cachée. Facile : lignes 1, 2 et 10, colonnes 1 à 5. Moyen : lignes de 2 à 5, colonnes jusqu\'à 10. Difficile : lignes de 3 à 6, colonnes jusqu\'à 10.' });
 
@@ -7159,12 +7346,12 @@ function phrase(tpl, vars){
     levels:[ { maisons:[5,6,7], tadd:[2,3] }, { maisons:[6,7,8,9], tadd:[3,4,5,6] }, { maisons:[8,9,10], tadd:[6,7,8,9] } ],
     forms:[
       { vars:{ n:{pick:'maisons'}, a:{int:[0,'n']}, r:'n-a', rows:'maisonRows(n, a)' }, answer:'r', extras:['r+1','r-1','n','a'],
-        question:'Dans la maison du {n}, quel nombre va avec {a} ?', sub:'Dans chaque étage, les deux nombres font {n} ensemble.',
+        question:'Dans la maison du {n}, quel nombre va avec {a} ?', sub:'À chaque étage, les deux nombres font {n}.',
         explain:'{a} + {r} = {n}.', scene:{ type:'maison', n:'n', rows:'rows' } },
       { vars:{ t:{pick:'tadd'}, k:{int:[1,9]}, s:'t+k' }, answer:'s', extras:['s+1','s-1','s+10','t*k'],
-        question:'Table d\'addition de {t} : combien font {t} + {k} ?', sub:'Récite la table de {t}.', explain:'{t} + {k} = {s}.', eq:'{t} + {k} = ?' },
+        question:'Combien font {t} + {k} ?', explain:'{t} + {k} = {s}.' },
       { levels:[1,2], vars:{ t:{pick:'tadd'}, k:{int:[1,9]}, s:'t+k' }, answer:'k', extras:['k+1','k-1','s','t'],
-        question:'Table d\'addition de {t} : {t} + ? = {s}', sub:'Cherche ce qu\'il faut ajouter à {t}.', explain:'{t} + {k} = {s}.', eq:'{t} + ? = {s}' }
+        question:'{t} + ? = {s}', explain:'{t} + {k} = {s}.' }
     ],
     note:'Maison d\'un nombre (ses décompositions : 7 = 3 + 4) et tables d\'addition. Facile : maisons de {liste(maisons0)}, tables de {liste(tadd0)}. Moyen : maisons de {liste(maisons1)}, tables de {liste(tadd1)}, aussi le nombre manquant. Difficile : maisons de {liste(maisons2)}, tables de {liste(tadd2)}.' });
 
@@ -7198,7 +7385,7 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'tableau100', domain:'nombres', label:'Tableau des nombres', longLabel:'Tableau des nombres (de 1 à 100)', defaultLevels:[0,1,2], tag:'Nombres',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ P:{obj:'tab100(level)', fields:['cells','ans','n','dir']} }, answer:'P.ans', extras:['P.ans+1','P.ans-1','P.ans+10','P.ans-10','P.ans+2'],
-      question:'Dans le tableau des nombres, quel nombre se cache sous le « ? » ?', sub:'Dans une ligne, on avance de 1 ; d\'une ligne à la suivante, on avance de 10.',
+      question:'Quel nombre se cache sous le « ? » ?', sub:'{level==0 ? \'\' : \'Une ligne plus bas : 10 de plus.\'}',
       explain:'Le « ? » est {P.dir} {P.n} : c\'est {P.ans}.', scene:{ type:'tab100', cells:'P.cells' } } ],
     note:'Un morceau du tableau des nombres de 1 à 100 (10 nombres par ligne). Facile : le nombre juste avant ou juste après, voisins écrits. Moyen : aussi au-dessus (−10) et en dessous (+10). Difficile : aussi en diagonale, avec seulement le nombre du milieu écrit.' });
 
@@ -7209,11 +7396,11 @@ function phrase(tpl, vars){
     levels:[ { lo:1, hi:9 }, { lo:10, hi:50 }, { lo:10, hi:99 } ],
     forms:[
       { vars:{ n:{int:['lo','hi']}, r:'n*10' }, answer:'r', extras:['n+10','r+10','n*100','r+1'],
-        question:'Combien font {n} × 10 ?', sub:'Multiplier par 10 : on ajoute un 0 à droite.', explain:'{n} × 10 = {r} : chaque unité devient une dizaine.', eq:'{n} × 10 = ?' },
+        question:'Combien font {n} × 10 ?', explain:'{n} × 10 = {r} : chaque unité devient une dizaine.' },
       { vars:{ n:{int:['lo','hi']}, r:'n*10' }, answer:'n', extras:['n+1','r','n*100','n+10'],
-        question:'Quel nombre, multiplié par 10, donne {r} ?', sub:'Enlève le 0 de droite.', explain:'{n} × 10 = {r}.', eq:'? × 10 = {r}' },
+        question:'Quel nombre, multiplié par 10, donne {r} ?', explain:'{n} × 10 = {r}.' },
       { vars:{ n:{int:['lo','hi']}, r:'n*10' }, answer:'r', extras:['n','n+10','r+10','n*100'],
-        question:"{nb(n, 'dizaine')}, c'est combien d'unités ?", sub:'Une dizaine = 10 unités.', explain:'{n} × 10 = {r} unités.', eq:"{nb(n, 'dizaine')} = ?" }
+        question:"{nb(n, 'dizaine')}, c'est combien d'unités ?", explain:'{n} × 10 = {r} unités.' }
     ],
     note:'n × 10, le nombre manquant (? × 10), n dizaines en unités. Facile : n de {lo0} à {hi0} ; Moyen : de {lo1} à {hi1} ; Difficile : de {lo2} à {hi2}.' });
 
@@ -7221,15 +7408,15 @@ function phrase(tpl, vars){
     levels:[ { lo:20, hi:99 }, { lo:100, hi:499 }, { lo:100, hi:999 } ],
     forms:[
       { vars:{ n:{int:['lo','hi']}, D:'floor(n/10)', d:'floor(n/10)%10' }, where:['D != d || level == 0'], answer:'D', extras:['d','D+1','D-1','n%10','floor(n/100)'],
-        question:'Combien y a-t-il de dizaines en tout dans {n} ?', sub:'On compte toutes les dizaines, celles des centaines aussi (1 centaine = 10 dizaines).',
-        explain:"{n} = {nb(D, 'dizaine')} et {nb(n%10, 'unité')} : il y a {nb(D, 'dizaine')} en tout.", eq:'{n}' },
+        question:'Combien y a-t-il de dizaines en tout dans {n} ?', sub:'{level==0 ? \'\' : \'1 centaine = 10 dizaines\'}',
+        explain:"{n} = {nb(D, 'dizaine')} et {nb(n%10, 'unité')} : il y a {nb(D, 'dizaine')} en tout." },
       { vars:{ n:{int:['lo','hi']}, u:'n%10' }, answer:'u', extras:['floor(n/10)','u+1','u+2','10-u'],
-        question:'On range {n} cubes par paquets de 10. Combien reste-t-il de cubes tout seuls ?', sub:'Les cubes restants, ce sont les unités.',
-        explain:"{n} = {nb(floor(n/10), 'paquet')} de 10 et {nb(u, 'cube restant', 'cubes restants')}.", eq:'{n} cubes' },
+        question:'On range {n} cubes par paquets de 10. Combien reste-t-il de cubes tout seuls ?',
+        explain:"{n} = {nb(floor(n/10), 'paquet')} de 10 et {nb(u, 'cube restant', 'cubes restants')}." },
       { levels:[1,2], vars:{ n:{int:['lo','hi']}, c:'floor(n/100)', d:'floor(n/10)%10', u:'n%10' }, answer:'d', extras:['floor(n/10)','c','u','d+1'],
-        question:"{n} = {nb(c, 'centaine')} + ? dizaines + {nb(u, 'unité')}", sub:'Après les centaines, combien reste-t-il de dizaines ?', explain:"{n} = {nb(c, 'centaine')}, {nb(d, 'dizaine')} et {nb(u, 'unité')}.", eq:'{c} c + ? d + {u} u' },
+        question:"{n} = {nb(c, 'centaine')} + ? dizaines + {nb(u, 'unité')}", explain:"{n} = {nb(c, 'centaine')}, {nb(d, 'dizaine')} et {nb(u, 'unité')}." },
       { levels:[2], vars:{ n:{int:['lo','hi']}, C:'floor(n/100)', D:'floor(n/10)' }, answer:'C', extras:['D','C+1','n%100','floor(n/10)%10'],
-        question:'Combien de paquets de 100 peut-on faire avec {n} cubes ?', sub:'Un paquet de 100, c\'est une centaine.', explain:"{n} = {nb(C, 'centaine')} et {nb(n%100, 'cube restant', 'cubes restants')}.", eq:'{n} cubes' }
+        question:'Combien de paquets de 100 peut-on faire avec {n} cubes ?', explain:"{n} = {nb(C, 'centaine')} et {nb(n%100, 'cube restant', 'cubes restants')}." }
     ],
     note:'Nombre de dizaines en tout, unités restantes après des paquets de 10, dizaines restantes après les centaines. Facile : de {lo0} à {hi0} ; Moyen : de {lo1} à {hi1} ; Difficile : de {lo2} à {hi2}, aussi les paquets de 100.' });
 
@@ -7284,7 +7471,7 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'cercle', domain:'formes', label:'Le cercle', longLabel:'Le cercle (centre, rayon, diamètre)', defaultLevels:[0,1,2], tag:'Formes',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ P:{obj:'cercle(level)', fields:['pts','seg','label','q','ans','wrong','centre','exp']} }, answer:'P.ans', wrong:'P.wrong',
-      question:'{P.q}', sub:'Le centre est au milieu ; tous les points du cercle sont à la même distance du centre.',
+      question:'{P.q}',
       explain:'{P.exp}', scene:{ type:'cercle', p:'P' } } ],
     note:'Facile : trouver le centre, ou un point sur le cercle. Moyen : + reconnaître un rayon, un diamètre (ou ni l\'un ni l\'autre). Difficile : rayon ou diamètre, et calculer l\'un à partir de l\'autre (diamètre = 2 rayons).' });
 
@@ -7333,7 +7520,7 @@ function phrase(tpl, vars){
   registerTemplateType({ id:'completerForme', domain:'formes', label:'Compléter une figure', longLabel:'Compléter un rectangle ou un carré (4e sommet)', defaultLevels:[0,1,2], tag:'Formes',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ P:{obj:'completer(level)', fields:['N','given','cands','ans','kind']} }, answer:'P.ans', options:['A','B','C','D'], cols3:false,
-      question:'Quel point faut-il relier pour finir le {P.kind == \'carré penché\' ? \'carré\' : P.kind} ?', sub:'Les côtés opposés sont pareils : même longueur, même direction.',
+      question:'Quel point faut-il relier pour finir le {P.kind == \'carré penché\' ? \'carré\' : P.kind} ?', sub:'Les côtés opposés ont la même longueur.',
       explain:'C\'est le point {P.ans} : on refait le même chemin que le côté d\'en face{P.kind == \'rectangle\' ? \'\' : \', et les 4 côtés ont la même longueur\'}.', scene:{ type:'completer', p:'P' } } ],
     note:'Trois sommets sont reliés sur le quadrillage : on choisit, parmi 4 points, le 4e sommet. Facile : rectangle. Moyen : rectangle ou carré. Difficile : aussi un carré penché.' });
   /* ===================== THÈME PATRON / SOLIDES 3D =====================
@@ -7648,7 +7835,7 @@ function phrase(tpl, vars){
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m3-question">Quel solide peut-on fabriquer avec ce patron ?</div>',
       '</div>',
-      '<p class="muted" id="m3-sub">Observe les faces à plat, puis choisis le bon solide.</p>',
+      '<p class="muted" id="m3-sub"></p>',
       '<div class="stage" id="stage">',
       '  <svg id="netSvg" viewBox="0 0 340 250" role="img" aria-label="Patron à plat"></svg>',
       '  <button class="stage-btn" id="m3-replay" type="button" hidden>↺ Revoir le pliage</button>',
@@ -7903,7 +8090,7 @@ function phrase(tpl, vars){
       wrap.appendChild(b);
     });
     m3Flow.start();
-    document.getElementById('m3-sub').textContent = 'Observe les faces à plat, puis choisis le bon solide.';
+    document.getElementById('m3-sub').textContent = '';
   }
 
   function pickNetForLevel(idx){
@@ -8204,7 +8391,6 @@ function phrase(tpl, vars){
     return {
       tag:'Solides',
       question:'Quel est le nom de ce solide ?',
-      sub:'Observe bien sa forme en 3D.',
       explain:'C\'est ' + unMot(meta.label) + ' : ' + (SOLID_FACTS[meta.label] || 'observe bien ses faces.'),
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
@@ -8226,7 +8412,7 @@ function phrase(tpl, vars){
     return {
       tag:'Solides',
       question:'Combien ' + deMot(attrLabel) + ' a ce solide (' + meta.label + ') ?',
-      sub:'Essaie de bien visualiser toutes les faces, même celles qu\'on ne voit pas directement.',
+      sub:'Compte aussi ce qui est caché derrière.',
       explain: COUNT_DEFS[attr] + ' ' + countTip(key, attr) + ' (' + unMot(meta.label).replace(/^u/, 'U') + ' a ' + meta.faces + ' faces, ' + meta.aretes + ' arêtes et ' + meta.sommets + ' sommets.)',
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
@@ -8407,7 +8593,7 @@ function phrase(tpl, vars){
     note:'Une moitié de figure est donnée ; on touche les cases de l\'autre côté de la ligne rouge pour la compléter en miroir. Facile : 4 cases sur 3×4 ; Moyen : 6 cases sur 3×5 ; Difficile : 9 cases, et la ligne peut être verticale OU horizontale. La figure est tirée au hasard (au moins une case touche la ligne).',
     build:function(wrap){ atSym.ui = makeAtelier('atelier-sym', wrap, atSymCheck); },
     generate:function(level){
-      atSym.ui.reset('Complète la figure comme dans un miroir.', 'Touche les cases à colorier de l\'autre côté de la ligne rouge, puis vérifie.', 'Figure à compléter en symétrie : touche les cases');
+      atSym.ui.reset('Complète la figure comme dans un miroir.', 'Touche les cases à colorier de l\'autre côté de la ligne rouge.', 'Figure à compléter en symétrie : touche les cases');
       atSymGenerate(level);
     },
     signature:function(){ return (atSym.horizontal ? 'H' : 'V') + JSON.stringify(atSym.given); }
@@ -8431,7 +8617,7 @@ function phrase(tpl, vars){
     if(level===2 && rnd()<0.4){ n = 8; k = randInt(1,7); label = k + '/8'; }
     atFrac.n = n; atFrac.k = k; atFrac.kind = pick(['pie','bar']); atFrac.label = label;
     atFrac.on = []; for(var i=0;i<n;i++) atFrac.on.push(false);
-    atFrac.ui.reset('Colorie ' + label + ' de la figure.', 'Touche les parts pour les colorier, puis vérifie.', 'Figure partagée en ' + n + ' parts égales : touche les parts à colorier');
+    atFrac.ui.reset('Colorie ' + label + ' de la figure.', 'Touche les parts pour les colorier.', 'Figure partagée en ' + n + ' parts égales : touche les parts à colorier');
     atFracDraw();
   }
   function atFracDraw(){
@@ -8485,7 +8671,7 @@ function phrase(tpl, vars){
     while(placed<count && guard++<300){ r = randInt(0,n-1); c = randInt(0,n-1); if(!model[r][c]){ model[r][c] = true; placed++; } }
     atCopy.n = n; atCopy.model = model;
     atCopy.mine = model.map(function(row){ return row.map(function(){ return false; }); });
-    atCopy.ui.reset('Reproduis le modèle sur la grille vide.', 'Le modèle est à gauche. Touche les cases de la grille de droite, puis vérifie.', 'Modèle à reproduire et grille vide : touche les cases', '0 0 260 150');
+    atCopy.ui.reset('Reproduis le modèle sur la grille vide.', 'Touche les cases de la grille de droite.', 'Modèle à reproduire et grille vide : touche les cases', '0 0 260 150');
     atCopyDraw(false);
   }
   function atCopyDraw(showErrors){
@@ -8552,8 +8738,7 @@ function phrase(tpl, vars){
     });
     atErr.n = n; atErr.model = model; atErr.copy = copy; atErr.diff = diff; atErr.told = level<2;
     atErr.marks = model.map(function(row){ return row.map(function(){ return false; }); });
-    var how = level===2 ? 'Il y a des erreurs : trouve-les toutes.' : (nDiff===1 ? 'Il y a 1 erreur.' : 'Il y a ' + nDiff + ' erreurs.');
-    atErr.ui.reset('Trouve ' + (nDiff===1 ? 'l\'erreur' : 'les erreurs') + ' dans la copie.', 'Compare la copie (à droite) avec le modèle (à gauche). ' + how + ' Touche chaque case en trop ou manquante dans la copie, puis vérifie.', 'Modèle et copie avec erreurs : touche les cases fausses de la copie', '0 0 260 150');
+    atErr.ui.reset(level===2 ? 'Trouve toutes les erreurs de la copie.' : nDiff===1 ? 'Trouve l\'erreur de la copie.' : 'Trouve les ' + nDiff + ' erreurs de la copie.', 'Touche chaque case en trop ou manquante.', 'Modèle et copie avec erreurs : touche les cases fausses de la copie', '0 0 260 150');
     atErrDraw(null);
   }
   function atErrIsDiff(r, c){ return atErr.diff.some(function(d){ return d[0]===r && d[1]===c; }); }
@@ -8645,8 +8830,7 @@ function phrase(tpl, vars){
     } while(!okShape && ++guard < 400);
     atAxe.n = n; atAxe.fig = fig; atAxe.cands = cands; atAxe.truth = axTruth(fig, n, cands);
     atAxe.sel = {}; cands.forEach(function(a){ atAxe.sel[a] = false; });
-    var how = level===0 ? 'Cette figure a un axe de symétrie : touche-le.' : 'Touche toutes les lignes qui sont des axes de symétrie (il peut y en avoir 0, 1' + (cands.length>2 ? ', 2 ou plus' : ' ou 2') + ').';
-    atAxe.ui.reset(level===0 ? 'Touche l\'axe de symétrie de la figure.' : 'Touche les axes de symétrie de la figure.', how + ' Un axe partage la figure en deux moitiés qui se superposent quand on plie. Puis vérifie.', 'Figure et lignes candidates : touche les axes de symétrie');
+    atAxe.ui.reset(level===0 ? 'Touche l\'axe de symétrie de la figure.' : 'Touche tous les axes de symétrie de la figure.', level===0 ? 'Si on plie dessus, les deux moitiés se superposent.' : 'Il peut y en avoir plusieurs, ou aucun.', 'Figure et lignes candidates : touche les axes de symétrie');
     atAxeDraw(null);
   }
   function atAxeDraw(wrongAxes){
@@ -8784,7 +8968,7 @@ function phrase(tpl, vars){
     if(!Array.isArray(f.forms) || f.forms.length < 1 || f.forms.length > 20) err('« forms » : de 1 à 20 formes de question');
     (f.forms || []).forEach(function(form, fi){
       if(!packIsObj(form)){ err('forme ' + fi + ' invalide'); return; }
-      var strs = [form.w, form.answer, form.question, form.sub, form.explain, form.eq, form.wrong].concat(form.where || [], form.extras || [], form.options || []);
+      var strs = [form.w, form.answer, form.question, form.sub, form.titre, form.icon, form.explain, form.wrong].concat(form.where || [], form.extras || [], form.options || []);
       if(strs.some(function(x){ return x !== undefined && (typeof x !== 'string' && typeof x !== 'number' || String(x).length > PACK_LIMITS.expr * 2); })) err('forme ' + fi + ' : texte ou expression trop long');
       if(JSON.stringify(form).length > 6000) err('forme ' + fi + ' : trop longue');
       if(form.vars !== undefined && (!packIsObj(form.vars) || Object.keys(form.vars).length > 14 || Object.keys(form.vars).some(function(k){ return !PARAM_RE.test(k) || PACK_RESERVED[k]; }))) err('forme ' + fi + ' : variables invalides');
@@ -8876,12 +9060,9 @@ function phrase(tpl, vars){
       generate:function(){
         var q = pickFresh(id, qs);
         var bonne = q.bonnes[0], opts = shuffle([bonne].concat(q.fausses));
-        return { tag:act.label, question:q.q, sub:'Choisis la bonne réponse.',
+        return { tag:act.label, question:q.q, sub:'', visuel:false, icon:q.icone || act.icone || '',
           explain:q.explication || ('La bonne réponse est : ' + bonne + '.'),
-          draw:function(){
-            var svg = document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML = "";
-            svg.appendChild(svgText(100,125,72,q.icone || act.icone || '❓'));
-          },
+          draw:function(){},
           cols3:false, choices:opts.map(function(l){ return { label:l, ok:l === bonne }; }) };
       } };
   }
@@ -9145,7 +9326,7 @@ function phrase(tpl, vars){
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m4-question">Combien de côtés a cette forme ?</div>',
       '</div>',
-      '<p class="muted" id="m4-sub">Observe la forme, puis choisis la bonne réponse.</p>',
+      '<p class="muted" id="m4-sub"></p>',
       '<div class="shape-wrap"><svg id="m4Svg" viewBox="0 0 200 200" role="img" aria-label="Illustration de la question"></svg></div>',
       '<div class="qcm-choices" id="m4-choices"></div>',
       '<div class="feedback" id="m4-feedback"></div>',
@@ -9200,34 +9381,8 @@ function phrase(tpl, vars){
   function newQCM(){
     m4Current = genQuestion();
     document.getElementById('practice-family-tag').textContent = m4Current.tag;
-    document.getElementById('m4-question').textContent = milliers(m4Current.question);
-    document.getElementById('m4-sub').textContent = milliers(m4Current.sub);
-    m4Current.draw();
+    afficherQuestion(m4Current, { question:'m4-question', sub:'m4-sub', svg:'m4Svg', choices:'m4-choices' }, checkQCM);
     setCoachReaction('neutral');
-    var wrap = document.getElementById('m4-choices');
-    wrap.className = 'qcm-choices' + (m4Current.cols3 ? ' cols3' : '');
-    wrap.innerHTML = "";
-    m4Current.choices.forEach(function(c){
-      var b = document.createElement('button');
-      b.className = 'choice-btn';
-      b.type = 'button';
-      b._ok = !!c.ok;
-      if(c.draw){
-        // Réponse VISUELLE : le bouton contient un petit dessin (c.draw(svg)) ;
-        // c.label ne sert qu'à l'accessibilité.
-        b.className += ' visual';
-        b.setAttribute('aria-label', c.label);
-        var csvg = document.createElementNS(svgNS,'svg');
-        csvg.setAttribute('viewBox', c.viewBox || '0 0 200 200');
-        b.appendChild(csvg);
-        c.draw(csvg);
-      } else {
-        // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
-        b.textContent = milliers(/^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
-      }
-      b.addEventListener('click', function(){ checkQCM(c, b); });
-      wrap.appendChild(b);
-    });
     m4Flow.start();
   }
 

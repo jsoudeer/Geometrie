@@ -32,6 +32,7 @@ src/
     horloge.js          Lire l'heure, Régler l'heure, la question « Durées » et les fiches Lire l'heure, Choisir l'horloge, Calendrier (en bas du fichier)
     niveaux.js          un niveau par thème (« À mon niveau ») : `levelMode`, `domLevel(id)`, `levelFor(u)`, `levelUnits()`, `nivRecord` ; avant orchestrateur.js.
                         `globalLevel` = niveau de la question AFFICHÉE : une activité n'a rien à savoir de ce fichier
+    ecran.js            mise en page d'une question à choix selon son contenu (`afficherQuestion`, `cadrer`, `cadrerEnsemble`, `questionHtml`), + css/ecran.css
     voix.js             lecture à voix haute : bouton 🔊 posé par registerFamily (`addReadButton`), `voixTexte` (ce qui est dit), `voixQuestion`
     sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : toutes les clés `geo_…` (`saveKeys` : rien à déclarer pour une nouvelle clé), `saveParse` (vérification), annulation `kvb_avant`
     seance.js           mémoire des erreurs (`memo`, `memoRecord`, 1/3/7/15 jours), reprise d'une question ratée (`retryQueue`), séance du jour
@@ -69,9 +70,10 @@ function genMaQuestion(level){          // level : 0 Facile, 1 Moyen, 2 Difficil
   return {
     tag: 'Calcul',                       // petit titre affiché
     question: 'Combien font 3 + 4 ?',
-    sub: 'Calcule le résultat.',         // consigne sous la question
+    sub: '',                             // consigne : seulement si elle apprend quelque chose (voir « Un écran cohérent »)
     explain: '3 + 4 = 7.',               // explication après la réponse
-    draw: function(){ drawEquation('3 + 4 = ?'); },   // dessine l'illustration (#m4Svg)
+    visuel: false,                       // pas de figure : l'énoncé s'affiche en grand (sinon, draw() dessine dans #m4Svg)
+    draw: function(){},
     cols3: false,                        // true = 3 boutons de réponse par ligne
     choices: [ { label:'7', ok:true }, { label:'6', ok:false }, { label:'8', ok:false } ]
   };
@@ -93,6 +95,20 @@ Une réponse peut être un **dessin** : `{ label:'Horloge 1', ok:true, viewBox:'
 Elle apparaît alors toute seule dans le Quizz, le mode Manuel et « Configurer les
 activités ». Les paramètres propres à un niveau vivent dans le thème (`GEO_LEVELS`,
 `CALC_LEVELS`).
+
+## Un écran cohérent : chaque information une seule fois
+
+`ecran.js` (`afficherQuestion`) et `ecran.css` mettent en page le Quizz et « Lire l'heure » selon le contenu :
+
+| La question a… | Classe | Ce qui prend la place |
+|---|---|---|
+| une figure | `.vue-figure` | la figure, recadrée sur son contenu (`cadrer`) |
+| aucune figure (`visuel:false`, ou fiche sans `scene`) | `.vue-texte` | l'énoncé, en grand ; un calcul est mis en valeur (`.q-calc`) |
+| des réponses dessinées et aucune figure | `.vue-choix` | les dessins à choisir, tous à la même échelle (`cadrerEnsemble`) |
+
+- **Figure** : seulement si elle aide à répondre. Elle ne recopie pas la question, ne montre pas la réponse, et n'est jamais un décor (📅 affiche toujours « 17 juillet »).
+- **Consigne** (`sub`) : une définition, une unité, une légende ou un geste, en 62 caractères au plus. Jamais « observe bien », ni la question redite, ni la réponse. Sinon, rien.
+- `coherence_check.js` vérifie ces règles sur chaque type et chaque niveau, et la mise en page sur trois formats d'écran.
 
 ## Ajouter un nouveau thème (arithmétique, géographie…)
 
@@ -131,11 +147,11 @@ Une question « calcul » à une opération se déclare par une **fiche de donn�
 registerTemplateType({ id:'soustraction', domain:'calcul', label:'Soustraction', longLabel:'Soustraction',
   levels:[ { aLo:2, aHi:10, bLo:1 }, { aLo:8, aHi:20, bLo:1 }, { aLo:21, aHi:60, bLo:6 } ],   // réglages Facile / Moyen / Difficile
   forms:[ { vars:{ a:{int:['aLo','aHi']}, b:{int:['bLo','a-1']}, d:'a-b' }, answer:'d', extras:['a+b','d-10'],
-            question:'Combien font {a} - {b} ?', sub:'…', explain:'{a} - {b} = {d}.', eq:'{a} - {b} = ?' } ],
+            question:'Combien font {a} - {b} ?', explain:'{a} - {b} = {d}.' } ],
   note:'Facile : jusqu\'à {aHi0} ; Moyen : jusqu\'à {aHi1} ; Difficile : jusqu\'à {aHi2}.' });   // note GÉNÉRÉE : k0, k1, k2 = réglage k du niveau 0, 1, 2
 ```
 
-Scène (ce qui est dessiné) : `eq:'texte'` (équation écrite) ou `scene:{type:'blocks'|'scatter'|'grid'|'emoji'|'numberline'|'equation', …}` ; réponses non numériques : `options:['<','=','>']` avec `answer` = l'une d'elles (chaînes entre apostrophes dans les expressions) (paramètres = expressions ou textes à {trous}, voir `SCENES` dans `gabarits.js` ; le tirage se fait dans `make`, le dessin dans `draw`, qui ne tire rien).
+Scène (ce qui est dessiné, facultatif) : `scene:{type:'blocks'|'scatter'|'grid'|'objets'|'numberline'|'posee'|'frise'|'voisins'|'sauts', …}`. `titre` = question abrégée affichée quand la figure porte déjà les nombres (`question` reste complète : voix, historique). `icon` = emoji de l'énoncé, quand il n'y a pas de scène ; réponses non numériques : `options:['<','=','>']` avec `answer` = l'une d'elles (chaînes entre apostrophes dans les expressions) (paramètres = expressions ou textes à {trous}, voir `SCENES` dans `gabarits.js` ; le tirage se fait dans `make`, le dessin dans `draw`, qui ne tire rien).
 
 Variables : une expression, `{int:[lo,hi], step?}`, `{pick:[…]}` (ou nom d'un réglage), `{any:[spec,…]}`, `{obj:'monTirage(level)', fields:['a','b']}` (un objet calculé par une fonction de `TEMPLATE_FNS`, lu par `P.a`, `P.b` : pour un tirage trop riche pour des formules, voir fiches-cahier.js) ; `where` = contraintes (rejet borné, `tries` = n° d'essai) ; `w` = poids de la forme ; `levels:[…]` = niveaux où la forme existe. Expressions : `+ - * / %`, comparaisons, `&& || !`, `?:`, `min max abs floor round rand liste`, plus les fonctions déclarées dans `TEMPLATE_FNS` (`carry`, `explainAdd`, `tableHint`). La fiche est validée à l'enregistrement (`validateFiche`) : un nom inconnu ou une faute de syntaxe lève une erreur claire. Test : `gabarits_check.js` (et `nombres_check.js`, `formes_check.js`).
 
@@ -184,7 +200,7 @@ niveau de son écran. Dans la rangée, « Nouvelle activité » (id en `-next` o
 L'orchestrateur ne nomme aucune activité : retirer `horloge.js`, `patron3d.js`,
 `nombres.js`, `atelier.js` ou `geometrie.js` du manifeste retire simplement ses activités
 et ses questions de Quizz. Les outils de dessin utilisés par plusieurs thèmes (`palette`,
-`isoPoly`, `ngonPoints`, `drawEquation`, `svgText`…) vivent dans `noyau.js`.
+`isoPoly`, `ngonPoints`, `svgText`…) vivent dans `noyau.js`.
 `tools/tests/theme_removal_check.js` le vérifie pour chaque thème.
 
 ## Ajouter un patron (Patron → Solide)

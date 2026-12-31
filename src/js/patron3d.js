@@ -310,7 +310,7 @@
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m3-question">Quel solide peut-on fabriquer avec ce patron ?</div>',
       '</div>',
-      '<p class="muted" id="m3-sub">Observe les faces à plat, puis choisis le bon solide.</p>',
+      '<p class="muted" id="m3-sub"></p>',
       '<div class="stage" id="stage">',
       '  <svg id="netSvg" viewBox="0 0 340 250" role="img" aria-label="Patron à plat"></svg>',
       '  <button class="stage-btn" id="m3-replay" type="button" hidden>↺ Revoir le pliage</button>',
@@ -565,7 +565,7 @@
       wrap.appendChild(b);
     });
     m3Flow.start();
-    document.getElementById('m3-sub').textContent = 'Observe les faces à plat, puis choisis le bon solide.';
+    document.getElementById('m3-sub').textContent = '';
   }
 
   function pickNetForLevel(idx){
@@ -866,7 +866,6 @@
     return {
       tag:'Solides',
       question:'Quel est le nom de ce solide ?',
-      sub:'Observe bien sa forme en 3D.',
       explain:'C\'est ' + unMot(meta.label) + ' : ' + (SOLID_FACTS[meta.label] || 'observe bien ses faces.'),
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
@@ -888,7 +887,7 @@
     return {
       tag:'Solides',
       question:'Combien ' + deMot(attrLabel) + ' a ce solide (' + meta.label + ') ?',
-      sub:'Essaie de bien visualiser toutes les faces, même celles qu\'on ne voit pas directement.',
+      sub:'Compte aussi ce qui est caché derrière.',
       explain: COUNT_DEFS[attr] + ' ' + countTip(key, attr) + ' (' + unMot(meta.label).replace(/^u/, 'U') + ' a ' + meta.faces + ' faces, ' + meta.aretes + ' arêtes et ' + meta.sommets + ' sommets.)',
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,

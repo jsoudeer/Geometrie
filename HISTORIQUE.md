@@ -587,3 +587,13 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
 - **Hors ligne** : `sw.js` garde les images dans une mémoire à part (`images-kvb`), conservée d'une version à l'autre. Elles se téléchargent après l'ouverture du jeu, reprennent à l'ouverture suivante si c'est interrompu, et une mise à jour ne prend que les nouvelles.
 - Affichage : le dessin de secours ne paraît que si l'image manque ; une image arrivée après un nouveau dessin du conteneur est ignorée (`__tour`).
 - Tests : `images_check` (nouveau), `pwa_check` (mise en mémoire, reprise, mises à jour, 481 images hors ligne).
+
+## 100. Écrans cohérents : chaque information une seule fois (31/12/2026)
+**Demandé par l'utilisateur** (bilan d'une vraie partie) : même phrase plusieurs fois à l'écran, calendrier 📅 « 17 juillet » sous « Quel jour vient avant mercredi ? », place identique pour toutes les questions.
+- **Mise en page selon le contenu** (`ecran.js`, `ecran.css`) : énoncé seul en grand, ou figure en grand, ou dessins à choisir en grand. Figures recadrées sur leur contenu, réponses plus grosses, coupures de ligne propres (« 7 h 45 » reste entier). Après la réponse, sur petit écran, la consigne laisse sa place à l'explication.
+- **Figures** : retirées quand elles recopiaient la question (`eq`, scènes `equation`, `words`, `emoji` supprimées). Nouvelles scènes : `posee` (opération en colonnes), `frise` (durées), `voisins` (jour ou mois d'avant / d'après), `sauts` (dans n jours), `objets`. Pièces et billets ne se chevauchent plus.
+- **Consignes** : toutes relues. Les formules creuses et celles qui donnaient la réponse sont retirées ; restent les définitions, unités et légendes utiles. Les réponses de la balance ont leur unité.
+- `titre` et `icon` dans les fiches ; un paquet qui contient encore `eq` est refusé avec un message.
+- Symétrie : les quatre réponses de « compléter » tiennent sur une rangée et sont deux fois plus grandes ; verdict du pliage raccourci, placé sous la figure.
+- Tests : `coherence_check` (nouveau) ; `gabarits`, `nombres`, `cahier`, `langue` et `pack` adaptés.
+- **Relevé dans la partie du joueur, non traité** : horloges sans chiffres, difficiles à lire pour un débutant.

@@ -46,7 +46,7 @@
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m4-question">Combien de côtés a cette forme ?</div>',
       '</div>',
-      '<p class="muted" id="m4-sub">Observe la forme, puis choisis la bonne réponse.</p>',
+      '<p class="muted" id="m4-sub"></p>',
       '<div class="shape-wrap"><svg id="m4Svg" viewBox="0 0 200 200" role="img" aria-label="Illustration de la question"></svg></div>',
       '<div class="qcm-choices" id="m4-choices"></div>',
       '<div class="feedback" id="m4-feedback"></div>',
@@ -101,34 +101,8 @@
   function newQCM(){
     m4Current = genQuestion();
     document.getElementById('practice-family-tag').textContent = m4Current.tag;
-    document.getElementById('m4-question').textContent = milliers(m4Current.question);
-    document.getElementById('m4-sub').textContent = milliers(m4Current.sub);
-    m4Current.draw();
+    afficherQuestion(m4Current, { question:'m4-question', sub:'m4-sub', svg:'m4Svg', choices:'m4-choices' }, checkQCM);
     setCoachReaction('neutral');
-    var wrap = document.getElementById('m4-choices');
-    wrap.className = 'qcm-choices' + (m4Current.cols3 ? ' cols3' : '');
-    wrap.innerHTML = "";
-    m4Current.choices.forEach(function(c){
-      var b = document.createElement('button');
-      b.className = 'choice-btn';
-      b.type = 'button';
-      b._ok = !!c.ok;
-      if(c.draw){
-        // Réponse VISUELLE : le bouton contient un petit dessin (c.draw(svg)) ;
-        // c.label ne sert qu'à l'accessibilité.
-        b.className += ' visual';
-        b.setAttribute('aria-label', c.label);
-        var csvg = document.createElementNS(svgNS,'svg');
-        csvg.setAttribute('viewBox', c.viewBox || '0 0 200 200');
-        b.appendChild(csvg);
-        c.draw(csvg);
-      } else {
-        // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
-        b.textContent = milliers(/^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
-      }
-      b.addEventListener('click', function(){ checkQCM(c, b); });
-      wrap.appendChild(b);
-    });
     m4Flow.start();
   }
 

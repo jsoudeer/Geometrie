@@ -6,10 +6,8 @@
      Deux modes : "Lire l'heure" (QCM, réutilise la fiche « heure » (en bas de ce fichier)) et
      "Régler l'heure" (l'enfant fait glisser les aiguilles au doigt). */
   function svgPointFromEvent(svg, evt){
-    var rect = svg.getBoundingClientRect();
-    var vb = svg.viewBox.baseVal;
-    var scaleX = vb.width/rect.width, scaleY = vb.height/rect.height;
-    return { x:(evt.clientX-rect.left)*scaleX+vb.x, y:(evt.clientY-rect.top)*scaleY+vb.y };
+    var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());   // juste quelle que soit la forme de la zone de dessin
   }
 
   // ---- Mode "Lire l'heure" (même moteur que le QCM, ciblé sur m5Svg) ----
@@ -20,7 +18,7 @@
       '<div class="coach-row">',
       '  <div class="coach-bubble" id="m5-question">Quelle heure indique cette horloge ?</div>',
       '</div>',
-      '<p class="muted" id="m5-sub">Regarde bien la petite et la grande aiguille.</p>',
+      '<p class="muted" id="m5-sub"></p>',
       '<div class="shape-wrap"><svg id="m5Svg" viewBox="0 0 200 200" role="img" aria-label="Horloge à lire"></svg></div>',
       '<div class="qcm-choices" id="m5-choices"></div>',
       '<div class="feedback" id="m5-feedback"></div>',
@@ -34,20 +32,8 @@
   var m5Current = null;
   function newM5Lire(){
     m5Current = quizTypeById('heure').generate(globalLevel, 'm5Svg');
-    document.getElementById('m5-question').textContent = m5Current.question;
-    document.getElementById('m5-sub').textContent = m5Current.sub;
-    m5Current.draw();
+    afficherQuestion(m5Current, { question:'m5-question', sub:'m5-sub', svg:'m5Svg', choices:'m5-choices', aria:'Horloge à lire' }, checkM5Lire);
     setCoachReaction('neutral');
-    var wrap = document.getElementById('m5-choices');
-    wrap.className = 'qcm-choices' + (m5Current.cols3 ? ' cols3' : '');
-    wrap.innerHTML = "";
-    m5Current.choices.forEach(function(c){
-      var b = document.createElement('button');
-      b.className = 'choice-btn'; b.type = 'button';
-      b.textContent = c.label.charAt(0).toUpperCase()+c.label.slice(1);
-      b.addEventListener('click', function(){ checkM5Lire(c, b); });
-      wrap.appendChild(b);
-    });
     m5Flow.start();
   }
   var m5Flow = makeQuestionFlow({ feedback:'m5-feedback', tries:1 });
@@ -75,7 +61,7 @@
       '<div class="coach-row">',
       '  <div class="coach-bubble">Place les aiguilles sur <span id="m5-target">3 h</span></div>',
       '</div>',
-      '<p class="muted">Fais glisser la petite et la grande aiguille, puis vérifie.</p>',
+      '<p class="muted">Fais glisser les deux aiguilles.</p>',
       '<div class="shape-wrap"><svg id="m5ClockSvg" viewBox="0 0 200 200" role="group" aria-label="Horloge dont on règle les aiguilles : touche une aiguille, puis les flèches pour la tourner"></svg></div>',
       '<div class="feedback" id="m5r-feedback"></div>',
       '<div class="btn-row">',
@@ -111,7 +97,7 @@
 
   function drawSettableClock(){
     var svg = document.getElementById('m5ClockSvg');
-    svg.setAttribute('viewBox','0 0 200 200');
+    svg.setAttribute('viewBox','18 18 164 164');
     svg.innerHTML = "";
     var ht = m5rHourTip(), mt = m5rMinTip();
     drawClockFace(svg, ht, mt);
@@ -271,7 +257,7 @@
   // L'horloge ronde ne dit pas s'il est le matin ou l'après-midi : la question
   // donne donc le moment de la journée, et la bonne réponse est en heures de 0 à 23.
   function periodOfDay(h){
-    if(h < 6)  return { phrase:'cette nuit', emoji:'🌙' };
+    if(h < 6)  return { phrase:'la nuit', emoji:'🌙' };
     if(h < 12) return { phrase:'le matin', emoji:'🌅' };
     if(h < 18) return { phrase:'l\'après-midi', emoji:'☀️' };
     return { phrase:'le soir', emoji:'🌆' };
@@ -288,13 +274,13 @@
     return m===0 ? (h + ' h') : (h + ' h ' + (m<10 ? '0'+m : m));
   }
   var DUREE_SCENES = [
-    { icon:'🎬', start:'Le film commence', end:'Il se termine', what:'Le film' },
-    { icon:'⚽', start:'Le match commence', end:'Il se termine', what:'Le match' },
-    { icon:'🍰', start:'Le gâteau entre au four', end:'Il en sort', what:'La cuisson' },
-    { icon:'🎨', start:'L\'atelier de peinture commence', end:'Il se termine', what:'L\'atelier' },
-    { icon:'🚌', start:'Le bus part', end:'Il arrive', what:'Le voyage en bus' },
-    { icon:'📚', start:'La lecture commence', end:'Elle se termine', what:'La lecture' },
-    { icon:'🏊', start:'La séance de piscine commence', end:'Elle se termine', what:'La séance' }
+    { start:'Le film commence', what:'Le film' },
+    { start:'Le match commence', what:'Le match' },
+    { start:'Le gâteau entre au four', what:'La cuisson' },
+    { start:'L\'atelier de peinture commence', what:'L\'atelier' },
+    { start:'Le bus part', what:'Le voyage en bus' },
+    { start:'La lecture commence', what:'La lecture' },
+    { start:'La séance de piscine commence', what:'La séance' }
   ];
   // ---- Durées : fiche (voir plus bas) ----
 
@@ -358,11 +344,11 @@
     levels:[ { mins:[0,30], step:30 }, { mins:[0,15,30,45], step:15 }, {} ],
     forms:[
       { levels:[0,1], vars:{ hour:{int:[1,12]}, m:{pick:'mins'}, total:'(hour%12)*60+m', lab:'clockLabel(total)' }, answer:'lab', wrong:'heureWrong12(total,step)',
-        question:'Quelle heure indique cette horloge ?', sub:'Regarde bien la petite aiguille (les heures) et la grande (les minutes).',
+        question:'Quelle heure indique cette horloge ?', sub:'Petite aiguille : heures. Grande : minutes.',
         explain:'{clockExplain(hour,m,lab)}', scene:{ type:'clock', h:'hour', m:'m' } },
       { levels:[2], vars:{ hour:{int:[0,23]}, m:{pick:[0,5,10,15,20,25,30,35,40,45,50,55]}, total:'hour*60+m' }, answer:'clockLabel24(total)', wrong:'heureWrong24(total)',
         question:'C\'est {periodPhrase(hour)} {periodEmoji(hour)}. Quelle heure indique cette horloge ?',
-        sub:'Les heures vont de 0 h à 23 h (l\'après-midi : 13 h, 14 h, 15 h…). Regarde bien les deux aiguilles.',
+        sub:'{hour>=12 ? \'Après midi, on continue : 13 h, 14 h, 15 h…\' : hour<6 ? \'La journée commence à 0 h (minuit).\' : \'\'}',
         explain:'{heure24Explain(hour,m)}', scene:{ type:'clock', h:'hour', m:'m' } }
     ],
     note:'L\'heure affichée est tirée au hasard. C\'est le NIVEAU qui fixe la précision autorisée : à l\'heure pile/demie en Facile, + quarts d\'heure en Moyen, en Difficile toutes les 5 min ET les heures de 0 h à 23 h (l\'énoncé donne le moment de la journée : nuit, matin, après-midi, soir ; le piège : oublier d\'ajouter 12 h l\'après-midi).' });
@@ -372,40 +358,39 @@
     levels:[ { steps:[0,30] }, { steps:[0,15,30,45] }, { steps:[0,5,10,15,20,25,30,35,40,45,50,55] } ],
     forms:[
       { vars:{ h:{int:[1,12]}, m:{pick:'steps'}, lab:'clockLabel(h*60+m)', opts:'clockOptions(h,m,level)' }, answer:'0',
-        question:'Quelle horloge indique {lab} ?', sub:'La petite aiguille montre l\'heure, la grande aiguille les minutes.',
-        explain:'{clockExplain(h,m,lab)}', eq:'{lab}', figures:{ scene:'clock', items:'opts', label:'Horloge' } }
+        question:'Quelle horloge indique {lab} ?', sub:'Petite aiguille : heures. Grande : minutes.',
+        explain:'{clockExplain(h,m,lab)}', figures:{ scene:'clock', items:'opts', label:'Horloge' } }
     ],
     note:'L\'heure est écrite en chiffres ; on choisit parmi 4 horloges dessinées. Les mauvaises réponses sont des pièges : aiguilles échangées, heure d\'à côté, minutes d\'à côté. Facile : heures pile et demies ; Moyen : + quarts ; Difficile : toutes les 5 minutes.' });
 
   // -- Calendrier : jours de la semaine et mois (banques JOURS et MOIS) --
-  var CAL_SUB = 'Réfléchis à l\'ordre des jours ou des mois.';
-  var CAL_SCENE = { type:'emoji', icon:"'📅'", caption:'' };
+  // les fausses réponses : jamais le jour (ou le mois) cité dans la question
+  TEMPLATE_FNS.autres = function(liste, bonne, cite){ return shuffle(liste.filter(function(x){ return x !== bonne && x !== cite; })).slice(0, 3); };
+  function voisinForm(levels, banque, quoi, apres){
+    var rep = 'at(' + banque + ',i' + (apres ? '+1' : '-1') + ')', cite = 'at(' + banque + ',i)';
+    return { levels:levels, vars:{ i:{int:[0, banque === 'JOURS' ? 6 : 11]} }, answer:rep, wrong:'autres(' + banque + ',' + rep + ',' + cite + ')',
+      question:'Quel ' + quoi + ' vient juste ' + (apres ? 'après' : 'avant') + ' {' + cite + '} ?',
+      explain:(apres ? 'Après' : 'Avant') + ' {' + cite + '}' + (apres ? ' vient ' : ' il y a ') + '{' + rep + '}.',
+      scene:{ type:'voisins', nom:'{' + cite + '}', apres:apres ? '1' : '0' } };
+  }
   registerTemplateType({ id:'calendrier', domain:'temps', label:'Calendrier', longLabel:'Calendrier (jours, mois)', defaultLevels:[0,1,2], tag:'Calendrier',
     levels:[ {}, {}, {} ],
     forms:[
-      { levels:[0,1], vars:{ i:{int:[0,6]} }, answer:'at(JOURS,i+1)', wrong:'others(JOURS,at(JOURS,i+1),3)',
-        question:'Quel jour vient juste après {at(JOURS,i)} ?', sub:CAL_SUB, explain:'Après {at(JOURS,i)} vient {at(JOURS,i+1)}.', scene:CAL_SCENE },
-      { levels:[0,1], vars:{ i:{int:[0,6]} }, answer:'at(JOURS,i-1)', wrong:'others(JOURS,at(JOURS,i-1),3)',
-        question:'Quel jour vient juste avant {at(JOURS,i)} ?', sub:CAL_SUB, explain:'Avant {at(JOURS,i)} il y a {at(JOURS,i-1)}.', scene:CAL_SCENE },
+      voisinForm([0,1], 'JOURS', 'jour', true), voisinForm([0,1], 'JOURS', 'jour', false),
       { levels:[0], vars:{}, answer:"'7 jours'", wrong:"others(['5 jours','6 jours','7 jours','8 jours','10 jours'],'7 jours',3)",
-        question:'Combien y a-t-il de jours dans une semaine ?', sub:CAL_SUB, explain:'La semaine a 7 jours : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.', scene:CAL_SCENE },
+        question:'Combien y a-t-il de jours dans une semaine ?', explain:'La semaine a 7 jours : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.' },
       { levels:[1], vars:{}, answer:"'12 mois'", wrong:"others(['10 mois','11 mois','12 mois','13 mois','52 mois'],'12 mois',3)",
-        question:'Combien y a-t-il de mois dans une année ?', sub:CAL_SUB, explain:'L\'année a 12 mois, de janvier à décembre.', scene:CAL_SCENE },
-      { levels:[1,2], vars:{ m:{int:[0,11]} }, answer:'at(MOIS,m+1)', wrong:'others(MOIS,at(MOIS,m+1),3)',
-        question:'Quel mois vient juste après {at(MOIS,m)} ?', sub:CAL_SUB, explain:'Après {at(MOIS,m)} vient {at(MOIS,m+1)}.', scene:CAL_SCENE },
-      { levels:[1,2], vars:{ m:{int:[0,11]} }, answer:'at(MOIS,m-1)', wrong:'others(MOIS,at(MOIS,m-1),3)',
-        question:'Quel mois vient juste avant {at(MOIS,m)} ?', sub:CAL_SUB, explain:'Avant {at(MOIS,m)} il y a {at(MOIS,m-1)}.', scene:CAL_SCENE },
+        question:'Combien y a-t-il de mois dans une année ?', explain:'L\'année a 12 mois, de janvier à décembre.' },
+      voisinForm([1,2], 'MOIS', 'mois', true), voisinForm([1,2], 'MOIS', 'mois', false),
       { levels:[2], vars:{ a:{int:[0,6]}, gap:{int:[2,5]} }, answer:"gap+' jours'", wrong:"others(['2 jours','3 jours','4 jours','5 jours','6 jours'],gap+' jours',3)",
-        question:'Combien de jours passent de {at(JOURS,a)} à {at(JOURS,a+gap)} ?', sub:'Compte les jours qui passent, un par un.',
-        explain:'De {at(JOURS,a)} à {at(JOURS,a+gap)}, on avance de {gap} jours.', scene:CAL_SCENE },
-      { levels:[2], w:2, vars:{ i:{int:[0,6]}, n:{int:[2,6]}, fwd:'rand()<0.6' }, answer:'at(JOURS,i+(fwd?n:-n))', wrong:'others(JOURS,at(JOURS,i+(fwd?n:-n)),3)',
+        question:'Combien de jours passent de {at(JOURS,a)} à {at(JOURS,a+gap)} ?',
+        explain:'De {at(JOURS,a)} à {at(JOURS,a+gap)}, on avance de {gap} jours.', scene:{ type:'frise', de:'{at(JOURS,a)}', a:'{at(JOURS,a+gap)}', duree:'? jours' } },
+      { levels:[2], w:2, vars:{ i:{int:[0,6]}, n:{int:[2,6]}, fwd:'rand()<0.6' }, answer:'at(JOURS,i+(fwd?n:-n))', wrong:'autres(JOURS,at(JOURS,i+(fwd?n:-n)),at(JOURS,i))',
         question:"Aujourd'hui, c'est {at(JOURS,i)}. Quel jour {fwd ? 'sera-t-on dans '+n+' jours ?' : 'était-on il y a '+n+' jours ?'}",
-        sub:"Compte les jours un par un, en {fwd ? 'avançant' : 'reculant'}.",
-        explain:"À partir de {at(JOURS,i)}, on {fwd ? 'avance' : 'recule'} de {n} jours : on arrive à {at(JOURS,i+(fwd?n:-n))}.", scene:CAL_SCENE }
+        explain:"À partir de {at(JOURS,i)}, on {fwd ? 'avance' : 'recule'} de {n} jours : on arrive à {at(JOURS,i+(fwd?n:-n))}.", scene:{ type:'sauts', n:'n', avance:'fwd ? 1 : 0', nom:'{at(JOURS,i)}' } }
     ],
     note:'Facile : jour d\'avant / d\'après, jours dans la semaine. Moyen : + mois d\'avant / d\'après, mois dans l\'année. Difficile : « dans 4 jours / il y a 3 jours », nombre de jours entre deux jours, mois.' });
 
-  BANKS.DUREE_ICON = DUREE_SCENES.map(function(d){ return d.icon; });
   BANKS.DUREE_START = DUREE_SCENES.map(function(d){ return d.start; });
   BANKS.DUREE_WHAT = DUREE_SCENES.map(function(d){ return d.what; });
   BANKS.DUREE_N = DUREE_SCENES.length;
@@ -433,17 +418,17 @@
     ],
     forms:[
       { w:'level==0 ? 2 : 1', vars:dureeVars({ ans:'dureeT(e)', cands:'[e-60,e+60,e+120,e-120,e+30,e-30,e+15,e-15,e+10,e-10,s+d*2,s-d]' }), answer:'ans', wrong:"dureeWrong(e, cands, level, 'T')",
-        question:'{at(DUREE_START,i)} à {dureeT(s)} et cela dure {dureeFmt(d)}. À quelle heure est-ce fini ?', sub:"Ajoute la durée à l'heure de début.",
-        explain:DUREE_EXPL_END, scene:{ type:'emoji', icon:'at(DUREE_ICON,i)', caption:'{dureeT(s)} + {dureeFmt(d)}' } },
+        question:'{at(DUREE_START,i)} à {dureeT(s)} et cela dure {dureeFmt(d)}. À quelle heure est-ce fini ?',
+        explain:DUREE_EXPL_END, scene:{ type:'frise', de:'{dureeT(s)}', a:'?', duree:'{dureeFmt(d)}' } },
       { vars:dureeVars({ ans:'dureeFmt(d)', cands:'[d+30,d-30,d+60,d-60,d+120,d+180,d+15,d-15,d+10,d-10,d+5,d-5]' }), answer:'ans', wrong:"dureeWrong(d, cands, level, 'D')",
-        question:'{at(DUREE_WHAT,i)} commence à {dureeT(s)} et finit à {dureeT(e)}. Combien de temps cela dure-t-il ?', sub:'Compte le temps qui passe entre le début et la fin.',
-        explain:"De {dureeT(s)} à {dureeT(e)}, il s'écoule {dureeFmt(d)}.", scene:{ type:'emoji', icon:'at(DUREE_ICON,i)', caption:'{dureeT(s)} → {dureeT(e)}' } },
+        question:'{at(DUREE_WHAT,i)} commence à {dureeT(s)} et finit à {dureeT(e)}. Combien de temps cela dure-t-il ?',
+        explain:"De {dureeT(s)} à {dureeT(e)}, il s'écoule {dureeFmt(d)}.", scene:{ type:'frise', de:'{dureeT(s)}', a:'{dureeT(e)}', duree:'?' } },
       { levels:[1,2], vars:dureeVars({ ans:'dureeT(s)', cands:'[s-60,s+60,s-120,s+120,s+30,s-30,s+15,s-15,e+d,s+10,s-10]' }), answer:'ans', wrong:"dureeWrong(s, cands, level, 'T')",
-        question:'{at(DUREE_WHAT,i)} dure {dureeFmt(d)} et finit à {dureeT(e)}. À quelle heure cela a-t-il commencé ?', sub:"Retire la durée à l'heure de fin.",
-        explain:"On recule de {dureeFmt(d)} depuis {dureeT(e)} : {dureeT(e)} - {dureeFmt(d)} = {dureeT(s)}.", scene:{ type:'emoji', icon:'at(DUREE_ICON,i)', caption:'{dureeT(e)} - {dureeFmt(d)}' } },
+        question:'{at(DUREE_WHAT,i)} dure {dureeFmt(d)} et finit à {dureeT(e)}. À quelle heure cela a-t-il commencé ?',
+        explain:"On recule de {dureeFmt(d)} depuis {dureeT(e)} : {dureeT(e)} - {dureeFmt(d)} = {dureeT(s)}.", scene:{ type:'frise', de:'?', a:'{dureeT(e)}', duree:'{dureeFmt(d)}' } },
       { levels:[2], vars:{ hh:{int:[1,3]}, mm:{pick:[15,30,45]}, t:'hh*60+mm', ans:"t+' minutes'" }, answer:'ans',
         wrong:"minList(others([hh*100+mm, hh*10+mm, t+30, t-30, t+15, (hh+1)*60+mm, hh*60], t, 3))",
-        question:'{hh} h {mm} min, ça fait combien de minutes en tout ?', sub:'Une heure, c\'est 60 minutes.',
-        explain:'1 heure = 60 minutes. {hh} h = {hh*60} min, puis on ajoute {mm} min : {t} minutes.', scene:{ type:'emoji', icon:"'⏱️'", caption:'' } }
+        question:'{hh} h {mm} min, ça fait combien de minutes en tout ?', sub:'1 h = 60 min',
+        explain:'1 heure = 60 minutes. {hh} h = {hh*60} min, puis on ajoute {mm} min : {t} minutes.' }
     ],
     note:"On calcule avec le temps : trouver l'heure de fin, la durée, ou l'heure de début. Facile : heures pleines (ex. 3 h + 2 h). Moyen : demi-heures et quarts d'heure. Difficile : minutes quelconques, passage à l'heure suivante, et conversion heures → minutes." });

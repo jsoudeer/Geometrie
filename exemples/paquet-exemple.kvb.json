@@ -20,9 +20,7 @@
             "answer": "r",
             "extras": ["r+7", "r-7", "r+10", "r-10"],
             "question": "Combien font 7 × {n} ?",
-            "sub": "Utilise la table de 7.",
-            "explain": "7 × {n} = {r}.",
-            "eq": "7 × {n} = ?"
+            "explain": "7 × {n} = {r}."
           }
         ],
         "note": "La table de 7 jusqu'à 7 × {maxN0} en Facile, 7 × {maxN1} en Moyen, 7 × {maxN2} en Difficile."
@@ -33,7 +31,7 @@
       "type": "fixe",
       "label": "Les mois de l'année",
       "domain": "temps",
-      "icone": "📅",
+      "icone": "🎒",
       "tirage": "sans remise",
       "niveaux": [0, 1, 2],
       "questions": [

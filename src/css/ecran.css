@@ -1,0 +1,69 @@
+  /* ============ LA PLACE VA À CE QUI COMPTE (ecran.js) ============
+     Quizz et « Lire l'heure » : la mise en page suit le contenu de la question.
+       .vue-figure  question compacte, la figure prend toute la hauteur libre
+       .vue-texte   pas de figure : l'énoncé en grand, au milieu
+       .vue-choix   les réponses sont les dessins : ce sont eux qui prennent la place */
+  #practice-exercise p.muted:empty{ display:none; }
+  .q-lie, .q-calc, .q-fleches{ white-space:nowrap; }
+  .q-fleches{ font-size:1.3em; letter-spacing:.08em; }
+
+  /* figures : plus de plafond de hauteur, le dessin est recadré sur son contenu */
+  #practice-exercise .shape-wrap{ max-height:none; margin:4px 0; }
+  #practice-exercise .shape-wrap > svg{ overflow:visible; }
+  #practice-exercise .ruler-wrap{ flex:1 1 0; min-height:92px; align-items:center; margin:0; }
+  #practice-exercise .ruler-wrap svg{ max-width:none; }
+  #practice-exercise .stage, #practice-exercise .deform-wrap{ max-height:none; }
+
+  /* énoncé seul */
+  .vue-texte .shape-wrap, .vue-choix .shape-wrap{ display:none; }
+  .vue-texte .coach-row{ flex:1 1 auto; align-items:stretch; min-height:0; }
+  .vue-texte .coach-bubble{ display:flex; align-items:center; justify-content:center; text-align:center; padding:14px 16px; line-height:1.32; font-size:26px; overflow-wrap:anywhere; }
+  .vue-texte .q-bloc{ display:block; text-wrap:balance; }
+  .vue-texte .coach-row.has-read .coach-bubble{ padding:46px 16px 18px; }
+  .vue-texte .coach-row .read-btn{ top:9px; right:9px; transform:none; }
+  .vue-texte .coach-bubble[data-long="0"]{ font-size:31px; }
+  .vue-texte .coach-bubble[data-long="1"]{ font-size:28px; }
+  .vue-texte .coach-bubble[data-long="2"]{ font-size:24px; }
+  .vue-texte .coach-bubble[data-long="3"]{ font-size:21.5px; }
+  .vue-texte .q-calc{ display:block; font-size:1.75em; line-height:1.25; margin:4px 0; }
+  .vue-texte .q-calc.q-long{ font-size:1.25em; }
+  .vue-texte .q-bloc[data-icon]::before{ content:attr(data-icon); display:block; font-size:2.6em; line-height:1.25; }
+  .vue-texte p.muted, .vue-choix p.muted{ text-align:center; }
+
+  /* réponses : plus grandes quand il y a de la place */
+  #practice-exercise .qcm-choices .choice-btn{ font-size:18px; }
+  #practice-exercise .vue-texte .qcm-choices .choice-btn{ font-size:20px; padding-top:15px; padding-bottom:15px; }
+
+  #practice-exercise .qcm-choices.longs .choice-btn, #practice-exercise .vue-texte .qcm-choices.longs .choice-btn{ font-size:16px; padding-left:6px; padding-right:6px; }
+
+  /* réponses dessinées : elles se partagent la hauteur libre */
+  #practice-exercise .choix-dessins .q-bottom > .qcm-choices{ flex:1 1 0; min-height:0; grid-auto-rows:minmax(0,1fr); }
+  #practice-exercise .choix-dessins .choice-btn.visual{ min-height:0; padding:6px; display:flex; align-items:center; justify-content:center; }
+  #practice-exercise .choix-dessins .choice-btn.visual svg{ width:100%; height:100%; max-width:none; max-height:none; }
+  @media not all and (orientation:landscape) and (max-height:520px){
+    .choix-dessins .q-bottom{ flex:1 1 0; min-height:min-content; margin-top:0; }
+    #practice-exercise .choix-dessins .q-bottom > .qcm-choices{ min-height:128px; }
+    #practice-exercise .qcm-choices.rangee{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+    #practice-exercise .choix-dessins .rangee .choice-btn.visual{ padding:4px 3px; }
+    #practice-exercise .choix-dessins .q-bottom > .qcm-choices.rangee{ min-height:88px; }       /* jamais écrasées par l'explication */
+    .choix-dessins.vue-figure .q-bottom{ flex:1 1 0; }
+    .choix-dessins .coach-bubble{ font-size:17px; }
+  }
+  @media (max-height:780px){
+    #practice-exercise .vue-texte .qcm-choices .choice-btn{ padding-top:12px; padding-bottom:12px; }
+  }
+  @media (max-height:680px){
+    .vue-texte .coach-bubble, .vue-texte .coach-bubble[data-long="0"], .vue-texte .coach-bubble[data-long="1"]{ font-size:22px; }
+    .vue-texte .coach-bubble[data-long="2"]{ font-size:19px; }
+    .vue-texte .coach-bubble[data-long="3"]{ font-size:17px; }
+    [id^="fam-"]:has(.feedback.show) p.muted{ display:none; }       /* après la réponse, la consigne laisse sa place à l'explication */
+    #practice-exercise .qcm-choices .choice-btn, #practice-exercise .vue-texte .qcm-choices .choice-btn{ font-size:17px; padding-top:9px; padding-bottom:9px; }
+  }
+  /* téléphone couché : même principe dans la colonne de gauche, en plus petit */
+  @media (orientation:landscape) and (max-height:520px){
+    .vue-texte .coach-bubble, .vue-texte .coach-bubble[data-long]{ font-size:19px; }
+    .vue-texte .coach-bubble[data-long="3"]{ font-size:16px; }
+    #practice-exercise .vue-choix .q-bottom{ flex:1 1 60%; }       /* les dessins à choisir occupent la plus grande colonne */
+    #practice-exercise .vue-choix .q-top{ flex:1 1 32%; }
+    #practice-exercise .qcm-choices .choice-btn, #practice-exercise .vue-texte .qcm-choices .choice-btn{ font-size:16px; padding-top:8px; padding-bottom:8px; }
+  }
