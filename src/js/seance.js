@@ -32,16 +32,18 @@
   var retryQueue = [], retryShown = null;
   function memoRecord(correct){
     var id = lessonUnitNow(); if(!id) return;
+    memoNoter(id, correct);
+    if(!correct && appMode === 'auto' && practiceMode === 'free' && retryShown !== id && retryQueue.length < 2 && !retryQueue.some(function(q){ return q.id === id; }))
+      retryQueue.push({ id:id, key:currentFamily, type:currentFamily === 'qcm' ? m4Current.typeId : null, wait:SEANCE_RETRY_GAP });
+    retryShown = null;
+  }
+  function memoNoter(id, correct){
     var o = memo[id], today = dayNumber();
-    if(!correct){
-      memo[id] = { due:today + MEMO_DAYS[0], step:0 };
-      if(appMode === 'auto' && practiceMode === 'free' && retryShown !== id && retryQueue.length < 2 && !retryQueue.some(function(q){ return q.id === id; }))
-        retryQueue.push({ id:id, key:currentFamily, type:currentFamily === 'qcm' ? m4Current.typeId : null, wait:SEANCE_RETRY_GAP });
-    } else if(o && o.due <= today){
+    if(!correct) memo[id] = { due:today + MEMO_DAYS[0], step:0 };
+    else if(o && o.due <= today){
       if(o.step + 1 >= MEMO_DAYS.length) delete memo[id];
       else { o.step++; o.due = today + MEMO_DAYS[o.step]; }
     }
-    retryShown = null;
     memoSave();
   }
 
@@ -197,3 +199,4 @@
   // ---- 3) démarrage (dernier fichier chargé : tout le reste est prêt) ----
   setAutoLevel();                                   // première question, chaque thème à son niveau
   if(!seanceDoneToday()) practiceModeButton('seance').click();
+  showTab('home');                                  // on choisit d'abord sa classe et sa matière (accueil.js)

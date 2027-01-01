@@ -36,10 +36,11 @@
   function progRecord(correct){
     if(!progEvents) return;
     var fam = currentFamily, isQcm = (fam==='qcm' && m4Current);
-    progEvents.push([
-      Date.now(), progDomain(fam, isQcm ? m4Current.domain : null), fam,
-      isQcm ? (m4Current.typeId || '') : '', globalLevel, correct ? 1 : 0
-    ]);
+    progNoter(progDomain(fam, isQcm ? m4Current.domain : null), fam, isQcm ? (m4Current.typeId || '') : '', globalLevel, correct);
+  }
+  // (aussi appelé par les jeux qui posent leurs questions sur leur propre écran : reponseNoter, jeux.js)
+  function progNoter(dom, fam, type, lv, correct){
+    progEvents.push([Date.now(), dom, fam, type, lv, correct ? 1 : 0]);
     if(progEvents.length > PROG_MAX_EVENTS) progEvents.splice(0, progEvents.length - PROG_MAX_EVENTS);
     progSaveSoon();
   }

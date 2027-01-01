@@ -1,4 +1,4 @@
-# Kawaii vs Brainrot — jeu de maths CE1
+# Kawalouf (nom provisoire) — jeu éducatif, maths du CE1
 
 > Pour travailler sur le projet (humain ou Claude) : lire d'abord `CLAUDE.md`, puis `src/README.md` et `HISTORIQUE.md`.
 
@@ -8,7 +8,8 @@ débloquer. Une page et ses images, sans bibliothèque. Rien n'est envoyé : la 
 - **Séance du jour** : 10 questions choisies (notions suivies, à revoir, nouveauté), +5 ⭐.
 - **Aléatoire, Révision, Chrono, Manuel** : jouer librement, retravailler, relever un défi, choisir un thème.
 - **À mon niveau** : chaque thème a son niveau, qui monte et descend.
-- **Boutique, Bataille, Défis** : dépenser les étoiles gagnées.
+- **Accueil** : la classe, puis la matière (les maths du CE1 sont prêtes, les autres cases viendront). **Mon espace** : le niveau de l'enfant partout.
+- **Dix jeux et la Bataille** : toute la collection de personnages sert. **Boutique, Défis** : débloquer des personnages.
 - **🔊** : écouter la question. **💾** : sauvegarder ou restaurer la progression (Réglages).
 
 Le détail de chaque activité et de chaque règle est dans `cours.md`.

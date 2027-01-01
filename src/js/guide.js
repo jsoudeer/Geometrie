@@ -3,7 +3,7 @@
      (voile sombre + trou) et l'explique dans une bulle. Comme on s'appuie sur les
      éléments réels, les explications restent justes quand l'interface change
      (aucune capture d'écran à refaire).
-       accueil  : au premier lancement (boutons, niveaux, série, étoiles, bataille, réglages) ;
+       accueil  : au premier lancement (classe, matière, jeux, mon espace, puis les exercices) ;
        boutique : dès 10 étoiles (le prix du moins cher) quand on n'a jamais rien acheté ;
        bataille : la première fois qu'on ouvre la Bataille ;
        serie    : à la première série de 10 bonnes réponses d'affilée.
@@ -39,14 +39,17 @@
     accueil: {
       title:'Découvrir le jeu',
       steps:[
-        { text:'Bienvenue ! Je te montre en une minute à quoi servent les boutons. Tu pourras revoir ce guide quand tu veux dans les réglages ⚙️.' },
-        { sel:'#menu-btn', text:'Touche ton personnage, en haut à gauche, pour ouvrir le menu : « À mon niveau » règle la difficulté tout seul, thème par thème. Tu peux aussi choisir Facile, Moyen ou Difficile, ou le mode Manuel pour choisir toi-même l\'activité.' },
-        { sel:'#practice-mode', text:'Séance : 10 questions choisies pour toi chaque jour, avec un bonus de 5 ⭐. Aléatoire : les activités changent toutes seules. Révision : surtout les exercices ratés ou pas encore faits. Chrono : tu réponds à un maximum de questions avant la fin du temps.' },
+        { enter:function(){ showTab('home'); }, text:'Bienvenue ! Je te montre en une minute où tout se trouve. Tu pourras revoir ce guide quand tu veux dans les réglages ⚙️.' },
+        { sel:'#acc-classes', enter:function(){ showTab('home'); }, text:'D\'abord, choisis ta classe. Le jeu s\'en souviendra.' },
+        { sel:'#acc-mondes', enter:function(){ showTab('home'); }, text:'Puis ta matière. Pour l\'instant, les maths du CE1 sont prêtes ; les autres arriveront petit à petit.' },
+        { sel:'#acc-jeux', enter:function(){ showTab('home'); }, text:'Les jeux : la bataille, l\'expédition, le marché… C\'est là que tes personnages servent.' },
+        { sel:'#acc-espace', enter:function(){ showTab('home'); }, text:'Mon espace : ton niveau dans chaque thème, et tout ce que tu as gagné.' },
+        { sel:'#menu-btn', enter:function(){ showTab(lastPracticeTab); }, text:'Dans les exercices, touche ton personnage pour ouvrir le menu : « À mon niveau » règle la difficulté tout seul, thème par thème. Tu peux aussi choisir Facile, Moyen ou Difficile, ou le mode Manuel pour choisir toi-même l\'activité.' },
+        { sel:'#practice-mode', enter:function(){ showTab(lastPracticeTab); }, text:'Séance : 10 questions choisies pour toi chaque jour, avec trois personnages qui t\'aident et un bonus de 5 ⭐. Aléatoire : les activités changent toutes seules. Révision : surtout les exercices ratés ou pas encore faits. Chrono : tu réponds à un maximum de questions avant la fin du temps.' },
         { sel:'#streak-pill', text:'La série (en Aléatoire) : réponds juste 20 fois de suite, sans te tromper, pour débloquer un nouveau personnage ! Et si tu continues jusqu\'à 25 puis 30, d\'autres personnages t\'attendent.' },
         { sel:'#stars-btn', text:'Chaque bonne réponse te donne des étoiles ⭐. Touche ce bouton pour ouvrir la boutique et acheter de nouveaux personnages.' },
-        { sel:'#battle-btn', text:'La Bataille : fais combattre tes personnages contre l\'autre clan.' },
-        { sel:'#settings-btn', text:'Les réglages : sons, thème, progression de l\'enfant… et le bouton « Guides » pour revoir ces explications.' },
-        { text:'À toi de jouer ! Réponds aux questions pour gagner des étoiles.' }
+        { sel:'#home-btn', text:'La maison te ramène toujours à l\'accueil.' },
+        { text:'À toi de jouer ! Commence par la Séance du jour.' }
       ]
     },
     boutique: {
@@ -209,12 +212,14 @@
     if(typeof countdownRunning !== 'undefined' && countdownRunning) return false;   // jamais en plein défi chronométré
     var blocked = ['settings-overlay','guides-overlay','progress-overlay','info-overlay','activity-config-overlay'].some(function(id){ var e = document.getElementById(id); return e && !e.hidden; });
     if(blocked) return false;
-    return !document.getElementById('tab-practice').hidden || !document.getElementById('tab-battle').hidden;
+    if(mission) return false;                                       // ni au milieu d'un jeu
+    return ['home','practice','battle'].indexOf(ecranCourant()) !== -1;
   }
   function guideTick(){
     if(!guideCanInterrupt()) return;
     var inBattle = !document.getElementById('tab-battle').hidden;
     if(!guideSeen.accueil && !inBattle){ guideStart('accueil'); return; }
+    if(ecranCourant() === 'home') return;      // les autres guides attendent les exercices
     if(inBattle){ if(!guideSeen.bataille) guideStart('bataille'); return; }   // première entrée dans la Bataille
     if(!guideSeen.serie && appMode==='auto' && practiceMode==='free' && freeStreak >= GUIDE_SERIE_START){ guideStart('serie'); return; }
     if(!guideSeen.boutique && !guideBought() && stars >= GUIDE_SHOP_STARS){ guideStart('boutique'); return; }
@@ -235,7 +240,6 @@
     b.addEventListener('click', function(){
       var id = b.getAttribute('data-guide');
       document.getElementById('guides-overlay').hidden = true;
-      if(id === 'accueil') showTab(lastPracticeTab);
       guideStart(id);
     });
   });

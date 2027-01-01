@@ -3,7 +3,8 @@
      sur l'appareil (clé geo_dom_levels). On peut être en Difficile en Calcul et en Facile en Mesures.
        - il MONTE après NIV_UP bonnes réponses d'affilée dans ce thème ;
        - il DESCEND quand NIV_DOWN des NIV_WINDOW dernières réponses du thème sont fausses ;
-       - après un changement, le compte repart de zéro (pas de yo-yo sur une seule réponse).
+       - après un changement, le compte repart de zéro (pas de yo-yo sur une seule réponse) ;
+       - Mon espace (espace.js) permet de le choisir à la main, et de le garder (`fixe`).
      Choisir Facile, Moyen ou Difficile dans le menu impose ce niveau à tous les thèmes (rien ne bouge alors) ; le
      Chronométré et le mode Manuel utilisent le niveau choisi sur leur écran. `globalLevel` (orchestrateur.js) reste le
      niveau de la question AFFICHÉE : les activités n'ont rien à savoir de tout ceci. */
@@ -30,7 +31,14 @@
     DOMAINS.forEach(function(d){
       var o = raw[d.id], ok = o && o.lv >= 0 && o.lv <= 2;
       domLevels[d.id] = { lv: ok ? Math.floor(o.lv) : nivFromHistory(d.id), last: ok && Array.isArray(o.last) ? o.last.slice(-NIV_WINDOW) : [] };
+      if(ok && o.fixe) domLevels[d.id].fixe = 1;      // « garder ce niveau » (Mon espace, espace.js)
     });
+  }
+  // Niveau choisi à la main dans Mon espace ; fixe : il ne monte et ne descend plus tout seul.
+  function nivChoisir(id, lv, fixe){
+    domLevel(id);
+    domLevels[id] = { lv:lv, last:[] }; if(fixe) domLevels[id].fixe = 1;
+    nivSave();
   }
   function nivReset(){ stockEffacer('geo_dom_levels'); nivLoad(); }
   function domLevel(id){ if(!domLevels) nivLoad(); return domLevels[id] ? domLevels[id].lv : 0; }
@@ -58,10 +66,13 @@
   // Appelé à chaque réponse (onPracticeAnswered) : fait monter ou descendre le niveau du thème de la question.
   function nivRecord(correct){
     if(levelMode !== 'auto' || appMode !== 'auto' || practiceMode === 'countdown') return;
-    var id = progDomain(currentFamily, currentFamily==='qcm' && m4Current ? m4Current.domain : null);
+    nivNoter(progDomain(currentFamily, currentFamily==='qcm' && m4Current ? m4Current.domain : null), globalLevel, correct);
+  }
+  // id : thème, lv : niveau de la question posée
+  function nivNoter(id, lv, correct){
     if(!domLevels) nivLoad();
     var o = domLevels[id];
-    if(!o || o.lv !== globalLevel) return;
+    if(!o || o.fixe || o.lv !== lv) return;
     o.last.push(correct ? 1 : 0); if(o.last.length > NIV_WINDOW) o.last.shift();
     var dom = DOMAINS.filter(function(d){ return d.id===id; })[0], tail = o.last.slice(-NIV_UP);
     var wrong = o.last.filter(function(x){ return !x; }).length;

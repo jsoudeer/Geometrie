@@ -51,6 +51,8 @@ async function withPage(opts, fn) {
   await page.waitForTimeout(250);
   const startBtn = await page.$('#splash-start-btn');
   if (startBtn && !opts.splash) { await startBtn.click(); await page.waitForTimeout(250); }
+  // l'accueil (classe, matière) : on entre dans les maths du CE1, sauf withPage({ accueil:true })
+  if (!opts.splash && !opts.accueil && await page.$('#tab-home:not([hidden])')) { await page.click('.monde:not(.bientot)'); await page.waitForTimeout(150); }
   try { await fn(page, port); } finally {
     await browser.close(); srv.close();
   }

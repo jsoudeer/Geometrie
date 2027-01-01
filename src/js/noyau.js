@@ -84,6 +84,7 @@
     stockEcrire('geo_theme', th);
     renderTopMascotIcon();
     renderMascotDock();
+    accueilRendre();   // les guides des matières sont ceux du clan
     renderShop(); // la boutique suit le clan actif (voir syncShopThemeToAppTheme)
     if(typeof onThemeChangedForBattle === 'function') onThemeChangedForBattle();
   }
@@ -223,7 +224,21 @@
   // menu ; la Boutique (compteur d'étoiles) et la Bataille (icône ⚔️) s'ouvrent
   // depuis l'en-tête et se referment en retouchant leur bouton ou « Retour ».
   var lastPracticeTab = 'auto';
+  // L'écran affiché est écrit sur <body data-ecran> : 'practice' (exercices), 'home', 'espace', 'jeux', 'jeu', 'shop', 'battle'.
+  // La Boutique et la Bataille se referment sur l'écran d'où l'on vient (ecranAvant).
+  var ecranAvant = 'practice';
+  function ecranCourant(){ return document.body.getAttribute('data-ecran') || 'practice'; }
+  function revenir(){
+    if(ecranAvant === 'jeu' && jeuOuvert && jeuOuvert.fermer) jeuOuvrir(jeuOuvert.id);      // musique, duel : arrêtés en partant, on les rouvre
+    else showTab(ecranAvant === 'practice' ? lastPracticeTab : ecranAvant);
+  }
   function showTab(tab){
+    if(mission) missionFermer();      // on quitte un jeu au milieu d'une question (orchestrateur.js)
+    var avant = ecranCourant(), exercices = tab === 'auto' || tab === 'manuel' || tab in DIFFICULTY_TABS;
+    if(avant !== 'shop' && avant !== 'battle') ecranAvant = avant;
+    if(avant === 'jeu' && tab !== 'jeu' && jeuOuvert && jeuOuvert.fermer) jeuOuvert.fermer();
+    voixStop();
+    document.body.setAttribute('data-ecran', exercices ? 'practice' : tab);
     document.querySelectorAll('.tab-btn').forEach(function(b){
       var on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -246,6 +261,9 @@
     } else {
       document.getElementById('tab-'+tab).hidden = false;
       if(tab === 'battle') renderBtSetup();
+      if(tab === 'home') accueilRendre();
+      if(tab === 'espace') espaceRendre();
+      if(tab === 'jeux') jeuxRendre();
       // la boutique est redessinée à chaque ouverture : les étoiles gagnées
       // depuis la dernière visite débloquent les boutons « Acheter »
       if(tab === 'shop') renderShop();
@@ -256,13 +274,14 @@
     btn.addEventListener('click', function(){ showTab(btn.getAttribute('data-tab')); });
   });
   function toggleSidePanel(tab){
-    showTab(document.getElementById('tab-'+tab).hidden ? tab : lastPracticeTab);
+    if(document.getElementById('tab-'+tab).hidden) showTab(tab); else revenir();
   }
   document.getElementById('stars-btn').addEventListener('click', function(){ toggleSidePanel('shop'); });
   document.getElementById('battle-btn').addEventListener('click', function(){ toggleSidePanel('battle'); });
   document.querySelectorAll('[data-back]').forEach(function(b){
-    b.addEventListener('click', function(){ showTab(lastPracticeTab); });
+    b.addEventListener('click', revenir);
   });
+  document.getElementById('home-btn').addEventListener('click', function(){ showTab('home'); });
 
   var svgNS = "http://www.w3.org/2000/svg";
   function el(name, attrs){
@@ -714,6 +733,7 @@
     setTimeout(function(){ t.remove(); }, 2600);
   }
   var qfFocusNext = false;   // la question suivante a été demandée depuis le retour, au clavier
+  var flowCourant = null;    // déroulé de la question affichée (aides de l'équipe du jour : jeux-equipe.js)
   function makeQuestionFlow(opts){
     var fb = typeof opts.feedback==='string' ? document.getElementById(opts.feedback) : opts.feedback;
     var row = fb.parentNode.querySelector('.btn-row');
@@ -761,7 +781,7 @@
       skipRun = 0;          // il a répondu : les « questions passées d'affilée » repartent de zéro
       show(ok, html, true);
       if(hadFocus) fb.focus();
-      if(ok) addStar(1);
+      if(ok) addStar(1 + (flow.bonus || 0));
       onPracticeAnswered(ok);
     }
     // Nouvelle question : tout est remis à zéro.
@@ -769,7 +789,7 @@
       var q = famWrap().querySelector('.coach-bubble');
       if(qfFocusNext && q){ q.tabIndex = -1; q.focus(); }   // on vient du retour (clavier) : on lit la nouvelle question
       qfFocusNext = false;
-      flow.tries = 0; flow.closed = false;
+      flow.tries = 0; flow.closed = false; flow.maxTries = opts.tries || 1; flow.bonus = 0; flowCourant = flow;
       fb.className = 'feedback'; fb.innerHTML = '';
       if(row) row.hidden = false;
       startCooldown();
@@ -801,8 +821,17 @@
         return 'failed';
       }
       show(false, line('fb-title', '✘ Pas encore.') + line('', msg.hint) +
-        line('explain-line', '🔁 Essai ' + flow.tries + ' sur ' + flow.maxTries + ' : corrige puis vérifie.'), false);
+        line('explain-line', msg.encore || '🔁 Essai ' + flow.tries + ' sur ' + flow.maxTries + ' : corrige puis vérifie.'), false);
       return 'retry';
+    };
+    // Réponse à choisir, fausse, mais l'équipe du jour a offert une deuxième chance (maxTries + 1) : seule cette réponse est
+    // écartée, on peut toucher les autres. Renvoie false s'il n'y a pas de deuxième chance (la question se ferme alors comme d'habitude).
+    flow.encore = function(btn, boutons){
+      if(flow.closed || flow.tries + 1 >= flow.maxTries) return false;
+      btn.classList.add('wrong'); btn._vu = true;
+      [].forEach.call(boutons, function(b){ b.disabled = !!b._vu; });
+      flow.answer(false, { hint:'Ce n\'est pas celle-là.', encore:'💖 Deuxième chance : touche une autre réponse.' });
+      return true;
     };
     // Bouton « Nouvelle activité ».
     flow.skip = function(){
@@ -814,6 +843,7 @@
         if(countdownRunning){
           countdownEndAt -= SKIP_CHRONO_COST_MS; updateCountdownHud();
           showSmallToast('⏱️ Question passée : −' + (SKIP_CHRONO_COST_MS / 1000) + ' s');
+        } else if(mission){ skipRun = 0;
         } else if(skipRun >= SKIP_RUN_MAX){
           skipRun = 0;
           if(freeStreak > 0){ resetFreeStreak(); showSmallToast('⚠️ ' + SKIP_RUN_MAX + ' questions passées d\'affilée : ta série sans faute repart à zéro.'); }
@@ -900,11 +930,11 @@
     { id:'calcul',   icon:'➕', label:'Calcul & problèmes',  short:'Calcul' },
     { id:'logique',  icon:'🧩', label:'Logique & énigmes',   short:'Logique' }
   ];
-  /* ---- Écran d'accueil : symboles de maths qui flottent en fond + pastilles « au programme » (les 9 thèmes) ---- */
+  /* ---- Écran de démarrage : lettres, chiffres et signes qui flottent en fond ---- */
   (function buildSplashDecor(){
-    var bg = document.getElementById('splash-bg'), ul = document.getElementById('splash-topics');
+    var bg = document.getElementById('splash-bg');
     if(bg){
-      var SYMS = ['+','−','×','÷','=','π','½','7','3','▲','●','■','∞','%','12','100','★','9'];
+      var SYMS = ['+','A','×','é','=','½','7','B','?','▲','●','ou','!','z','12','ABC','★','9'];
       var COLS = ['#FF8FC1','#7C5CFF','#3DB887','#F2A900','#4DA3FF'];
       for(var i=0;i<22;i++){
         var s = document.createElement('span');
@@ -917,15 +947,6 @@
         s.style.color = COLS[i % COLS.length];
         bg.appendChild(s);
       }
-    }
-    if(ul){
-      DOMAINS.forEach(function(d, k){
-        var li = document.createElement('li');
-        li.style.setProperty('--k', k);
-        li.innerHTML = '<span aria-hidden="true"></span><b></b>';
-        li.firstChild.textContent = d.icon; li.lastChild.textContent = d.short;
-        ul.appendChild(li);
-      });
     }
   })();
   function domainOrFallback(id){

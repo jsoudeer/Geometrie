@@ -1,4 +1,4 @@
-<title>Kawaii vs Brainrot</title>
+<title>@@NOM@@</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Bungee&family=Rubik:wght@400;600;700;800&display=swap">
@@ -14,19 +14,21 @@
   <div class="splash-overlay" id="splash-overlay">
     <div class="splash-bg" id="splash-bg" aria-hidden="true"></div>
     <div class="splash-card sp-wait">
-      <p class="splash-badge"><span aria-hidden="true">🎓</span> Maths · CE1</p>
+      <p class="splash-badge"><span aria-hidden="true">🎓</span> Apprendre en jouant</p>
       <svg id="splashSvg" class="splash-art" viewBox="0 0 320 180" role="img" aria-label="Un chat kawaii et un personnage brainrot face à face"></svg>
-      <h1 class="splash-title">Kawaii <span class="splash-vs-inline">VS</span> Brainrot</h1>
-      <p class="splash-tagline">Le grand jeu de maths du CE1</p>
-      <p class="splash-sub">Nombres, calcul, formes, mesures, heure… Réponds juste, gagne des ⭐ et envoie tes personnages au combat !</p>
-      <ul class="splash-topics" id="splash-topics" aria-label="Au programme"></ul>
+      <h1 class="splash-title">@@LOGO@@</h1>
+      <p class="splash-tagline">Kawaii contre Brainrot</p>
+      <p class="splash-sub">Réponds juste, gagne des ⭐ et fais grandir ta collection de personnages !</p>
       <button class="btn primary splash-start-btn" id="splash-start-btn" type="button">Commencer à jouer ▶</button>
     </div>
   </div>
 
   <header class="topbar">
     <!-- Titre de la page pour les lecteurs d'écran (le nom du clan n'est plus affiché). -->
-    <h1 class="vh" id="appTitle">Kawaii vs Brainrot</h1>
+    <h1 class="vh" id="appTitle">@@NOM@@</h1>
+    <div class="topbar-left">
+    <button class="home-btn" id="home-btn" type="button" aria-label="Accueil : classes et matières" title="Accueil">🏠</button>
+    <span class="topbar-logo" aria-hidden="true">@@LOGO@@</span>
     <!-- L'icône de la mascotte EST le bouton du menu : elle ouvre, juste en
          dessous d'elle, la colonne À mon niveau / Facile / Moyen / Difficile / Manuel. La
          pastille rappelle le niveau en cours. Pendant un défi chronométré, ce
@@ -43,6 +45,7 @@
         <button class="tab-btn" data-tab="difficile" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🔥</span>Difficile</button>
         <button class="tab-btn" data-tab="manuel" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">🎯</span>Manuel</button>
       </nav>
+    </div>
     </div>
     <div class="topbar-right">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer en mode Brainrot" title="Changer de clan">👹</button>
@@ -102,11 +105,11 @@
 
       <details class="settings-more" id="about-more">
         <summary>ℹ️ À propos et confidentialité</summary>
-        <p><strong>Kawaii vs Brainrot</strong>, version <span id="about-version"></span>. Jeu de maths pour le CE1, sans publicité ni achat.</p>
-        <p><strong>Ce que le jeu retient</strong> : les étoiles, les personnages, les réponses données et les réglages. Tout reste sur cet appareil. Le jeu ne demande ni nom, ni âge, ni adresse, et n'envoie rien.</p>
+        <p><strong>@@NOM@@</strong>, version <span id="about-version"></span>. Jeu éducatif (maths du CE1 pour l'instant), sans publicité ni achat.</p>
+        <p><strong>Ce que le jeu retient</strong> : les étoiles, les personnages, les réponses données, les histoires écrites dans le Carnet et les réglages. Tout reste sur cet appareil. Le jeu ne demande ni nom, ni âge, ni adresse, et n'envoie rien.</p>
         <p><strong>Effacer</strong> : « Effacer ma progression » (étoiles et personnages) et « Effacer l'historique » (dans Progression) suffisent. Désinstaller le jeu efface tout.</p>
       </details>
-      <!-- @debug : absent de l'application (tools/build.py, --app) -->
+      <!-- @debug : absent de la version magasin de l'application (tools/build.py, --app --magasin) -->
       <hr class="settings-divider">
       <!-- Outils de test : cachés derrière un code, à ressaisir à chaque session (rien n'est mémorisé). -->
       <button class="btn ghost" id="debug-open-btn" type="button" style="width:100%;" aria-expanded="false" aria-controls="debug-panel">🔧 Mode débogage</button>
@@ -214,6 +217,45 @@
 
   <main id="tabContent">
 
+    <!-- ACCUEIL (accueil.js) : ma classe, ma matière, les jeux, mon espace. Tient dans l'écran, sans défiler. -->
+    <section class="tabpanel plein" id="tab-home" hidden>
+      <h2 class="acc-titre" id="acc-t1">Ma classe</h2>
+      <div class="acc-classes" id="acc-classes" role="group" aria-labelledby="acc-t1"></div>
+      <h2 class="acc-titre" id="acc-t2">Ma matière</h2>
+      <div class="acc-mondes" id="acc-mondes" role="group" aria-labelledby="acc-t2"></div>
+      <div class="acc-bas">
+        <button class="acc-gros acc-jeux" id="acc-jeux" type="button"><span class="acc-ico" aria-hidden="true">🎮</span><span><b>Les jeux</b><small id="acc-jeux-etat"></small></span></button>
+        <button class="acc-gros acc-espace" id="acc-espace" type="button"><span class="acc-ico" id="acc-espace-ico" aria-hidden="true">🧒</span><span><b>Mon espace</b><small id="acc-espace-etat"></small></span></button>
+      </div>
+    </section>
+
+    <!-- MON ESPACE (espace.js) : le niveau de l'enfant dans toutes les matières et toutes les classes, et sa collection. -->
+    <section class="tabpanel plein" id="tab-espace" hidden>
+      <h2 class="vh">Mon espace</h2>
+      <div class="esp-resume" id="esp-resume"></div>
+      <div class="esp-bloc">
+        <table class="esp-table" id="esp-table"></table>
+      </div>
+      <div class="esp-bloc esp-detail">
+        <h3 class="esp-titre" id="esp-titre"></h3>
+        <div class="esp-themes" id="esp-themes"></div>
+      </div>
+    </section>
+
+    <!-- LES JEUX (jeux.js) : la liste, puis le jeu ouvert. Chaque jeu dessine dans #jeu-zone. -->
+    <section class="tabpanel plein" id="tab-jeux" hidden>
+      <h2 class="acc-titre">Les jeux</h2>
+      <div class="jeux-grille" id="jeux-grille"></div>
+    </section>
+    <section class="tabpanel plein" id="tab-jeu" hidden>
+      <div class="jeu-tete">
+        <button class="jeu-rond" id="jeu-retour" type="button" aria-label="Retour aux jeux" title="Retour aux jeux">◀</button>
+        <h2 id="jeu-titre" tabindex="-1"></h2>
+        <button class="jeu-rond" id="jeu-aide" type="button" aria-label="Règles du jeu" title="Règles du jeu">?</button>
+      </div>
+      <div class="jeu-zone" id="jeu-zone"></div>
+    </section>
+
     <!-- ENTRAINEMENT : fusion de tous les anciens onglets (Mesurer,
          Déformer, Patron->Solide, QCM Formes, Horloge). Le niveau
          (Facile/Moyen/Difficile) est choisi tout en haut et détermine à la
@@ -223,6 +265,12 @@
       <div class="card">
         <h2 class="vh">Entraînement</h2>
         <div class="level-row" id="practice-mode"></div>
+        <!-- Mission : un jeu pose ses questions ici (missionLancer, orchestrateur.js) -->
+        <div class="mission-hud" id="mission-hud" hidden>
+          <span class="mission-txt" id="mission-txt"></span>
+          <span class="mission-pas" id="mission-pas" role="img"></span>
+          <button class="mission-stop" id="mission-stop" type="button" aria-label="Arrêter et revenir au jeu">✕</button>
+        </div>
 
         <!-- Mode "Manuel" : choix d'une activité précise, à travailler en
              boucle (au lieu d'un tirage aléatoire parmi toutes les familles).
@@ -295,6 +343,7 @@
             <span class="qtype-tag level-pill" id="level-pill" hidden></span>
             <span class="qtype-tag seance-pill" id="seance-pill" hidden></span>
             <span class="qtype-tag streak-pill" id="streak-pill" hidden></span>
+            <span class="equipe-aides" id="equipe-aides" role="group" aria-label="Les aides de ton équipe du jour" hidden></span>
           </div>
         </div>
         <!-- Mascotte : personnage qui réagit aux réponses (setCoachReaction, celebrate).
@@ -311,7 +360,7 @@
     <!-- BOUTIQUE : ouverte par le compteur d'étoiles (en haut à droite) -->
     <section class="tabpanel" id="tab-shop" hidden>
       <div class="card">
-        <div class="panel-head"><h2>Boutique 🛒</h2><button class="btn ghost small" type="button" data-back>↩️ Retour aux exercices</button></div>
+        <div class="panel-head"><h2>Boutique 🛒</h2><button class="btn ghost small" type="button" data-back>↩️ Retour</button></div>
         <p class="muted">Débloque des personnages avec tes étoiles ⭐ (10 ⭐ un commun, 20 ⭐ un rare) ou en relevant des défis. Le clan affiché est le clan actif (bouton 👹 / 🐱 en haut).</p>
         <div id="arena-shop-wrap">
           <div class="arena-star-note"><span id="shop-star-note">Tu as <strong id="shop-star-count">0</strong> ⭐ à dépenser.</span></div>
@@ -326,7 +375,7 @@
     <!-- BATAILLE : ouverte par l'icône ⚔️ (à droite du compteur d'étoiles) -->
     <section class="tabpanel" id="tab-battle" hidden>
       <div class="card">
-        <div class="panel-head"><h2>Bataille ⚔️</h2><button class="btn ghost small" type="button" data-back>↩️ Retour aux exercices</button></div>
+        <div class="panel-head"><h2>Bataille ⚔️</h2><button class="btn ghost small" type="button" data-back>↩️ Retour</button></div>
         <!-- ===== BATAILLE (équipes de cartes) =====
              Tu joues avec le clan actif (celui du bouton en haut : Chats
              Kawaii ou Brainrot) et tu affrontes l'autre clan. Une seule

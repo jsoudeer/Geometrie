@@ -1,8 +1,8 @@
 {
-  "name": "Kawaii vs Brainrot",
-  "short_name": "Kawaii vs Brainrot",
+  "name": "Kawalouf",
+  "short_name": "Kawalouf",
   "lang": "fr",
-  "description": "Le grand jeu de maths du CE1",
+  "description": "Apprendre en jouant, avec des personnages à débloquer",
   "start_url": "./",
   "scope": "./",
   "id": "./",

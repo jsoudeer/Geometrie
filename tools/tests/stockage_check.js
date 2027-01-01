@@ -16,7 +16,9 @@ const ABIME = ['', '{', 'null', '[]', '{}', '42', '-5', 'NaN', '"x"', '[null,1,"
       let r = '';
       try {
         await recharge('?depart');
-        r = await page.evaluate(() => [...document.querySelectorAll('#practice-exercise > [id^=fam-]')].some(x => !x.hidden && x.offsetParent) ? '' : 'pas de question');
+        if (await ev('ecranCourant()') !== 'home' || await page.$$eval('.monde', l => l.length) !== 4) r = 'pas d\'accueil';
+        await ev(`showTab('espace'); showTab('jeux'); JEUX.forEach(function(j){ jeuOuvrir(j.id); }); showTab('home')`); await page.click('.monde:not(.bientot)').catch(() => page.evaluate(() => { document.querySelector('.acc-classe:nth-child(2)').click(); document.querySelector('.monde-maths').click(); }));
+        r = r || await page.evaluate(() => [...document.querySelectorAll('#practice-exercise > [id^=fam-]')].some(x => !x.hidden && x.offsetParent) ? '' : 'pas de question');
         await ev(`renderShop(); renderBtSetup(); document.getElementById('open-progress-btn').click(); document.getElementById('progress-close').click(); document.getElementById('open-save-btn').click(); closeInfoDialog(); addStar(1); 0`);
       } catch (e) { r = String(e).slice(0, 160); }
       chk(!r, 'données abîmées « ' + v.slice(0, 40) + ' » : le jeu démarre ' + r);

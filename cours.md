@@ -6,14 +6,19 @@ Ce fichier reprend, sur le même modèle que **⚙️ Réglages → Configurer l
 
 ---
 
-## 0. L'écran d'accueil
-Au lancement : une carte « 🎓 Maths · CE1 » avec le duo Kawaii VS Brainrot qui s'entrechoque, le titre, « Le grand jeu de maths du CE1 », une phrase d'accroche, les **9 thèmes au programme** en pastilles (Formes, Symétrie, Repérage, Solides, Heure, Mesures, Nombres, Calcul, Logique) et un gros bouton « Commencer à jouer ▶ » qui brille. En fond, des symboles de maths (+ − × ÷ = π ½ 100…) montent doucement. Sur un écran bas, les pastilles sont masquées pour que le bouton reste visible.
+## 0. L'accueil et Mon espace
+Après l'écran de démarrage (« Commencer à jouer ▶ »), l'**accueil** : on choisit **sa classe** (CP à CM2, retenue pour la prochaine fois), puis **sa matière**. Pour l'instant, seules les **maths du CE1** sont prêtes ; les autres cases affichent « 🚧 Bientôt ». En bas : **🎮 Les jeux** et **🧒 Mon espace**. Le bouton **🏠** ramène toujours ici.
+
+**Mon espace** réunit tout :
+- la **collection** : étoiles, personnages, diplômes, souvenirs, étage de la tour ;
+- une **grille** des matières et des classes, avec l'avancement de chaque case ;
+- les **neuf thèmes** : ●○○ Facile, ●●○ Moyen, ●●● Difficile, et une barre d'avancement (pleine quand toutes les activités du thème sont acquises en Difficile). Toucher un thème permet de **changer son niveau**, de le **garder** 🔒 (il ne bouge plus tout seul) ou de faire **5 questions** dessus.
 
 ---
 
 ## 1. Les façons de jouer
 
-**Au lancement, la 📅 Séance du jour s'ouvre toute seule** si elle n'est pas encore faite ; ensuite le jeu s'ouvre en Aléatoire. L'écran a quatre boutons : **Séance · Aléatoire · Révision · Chrono** ; le mode Manuel est dans le menu (la mascotte en haut à gauche).
+**En entrant dans les maths, la 📅 Séance du jour s'ouvre toute seule** si elle n'est pas encore faite ; ensuite, c'est Aléatoire. L'écran a quatre boutons : **Séance · Aléatoire · Révision · Chrono** ; le mode Manuel est dans le menu (la mascotte en haut à gauche).
 
 ### 📅 La Séance du jour (10 questions)
 Une séance courte, choisie pour **apprendre** :
@@ -283,6 +288,24 @@ Chaque personnage possédé peut **évoluer deux fois** (bouton « ⬆ Évolué 
 
 ---
 
+## 3 bis. Les dix jeux (accueil → 🎮 Les jeux)
+Des parties courtes qui font servir **tous** les personnages débloqués. Chaque jeu a ses règles derrière « ? ». Au plus **3 parties récompensées par jour et par jeu** ; on ne perd jamais ce qu'on a gagné.
+
+| Jeu | Comment on joue | Ce qu'on travaille |
+|---|---|---|
+| 🤝 **Équipe du jour** | Chaque jour, trois personnages aident pendant la Séance, une fois chacun : 🏹 retire deux mauvaises réponses, 💖 donne une deuxième chance, ⚔️ parie (bonne réponse = 3 ⭐) | Savoir quand on est sûr de soi |
+| 🎓 **Les diplômes** | Chaque personnage a son activité. 5 questions avec lui, 4 justes : un tampon. Trois tampons, trois jours différents : diplômé, +5 ⭐, et il aide deux fois dans l'Équipe du jour | Les 70 activités |
+| 🧑‍🏫 **Le professeur, c'est toi** | Trois personnages rendent une copie de trois lignes : juste ou faux ? Si c'est faux, trouver la bonne réponse | Repérer une erreur |
+| 🗺️ **L'expédition** | Trois personnages partent vers un lieu (un par thème). Sentier : question à son niveau, 1 pas. Raccourci : question plus difficile, 2 pas, mais une erreur coûte 2 provisions 🎒. Au bout, un souvenir (27 à trouver). Chacun ne part qu'une fois par jour | Un thème au choix |
+| 🗼 **La tour** | Un gardien par étage, un personnage par combat. Coup sûr ou grand coup (question plus difficile, double dégâts) ; une erreur coûte un cœur | La compétence du personnage |
+| 🎺 **L'orchestre** | Chaque personnage a son propre son. On compose sur 8 temps, ou on refait le rythme du chef | Rythme, mémoire |
+| 🕵️ **Qui est-ce ?** | Poser des questions (pair ? plus de 20 points ? un « o » dans le nom ?) et retourner soi-même les cartes impossibles | Logique, nombres |
+| 🧺 **Le marché** | Préparer la commande, taper le prix, rendre la monnaie | Calcul, euros |
+| 🤺 **Duel en famille** | Deux joueurs face à face sur un téléphone, chacun son niveau (Facile à Expert) | Calcul rapide |
+| 📖 **Le carnet d'histoires** | Une histoire par personnage (24 pour l'instant), trois questions, puis la suite à écrire, gardée sur l'appareil | Lire, comprendre, écrire |
+
+---
+
 ## 4. Réglages utiles
 - **Effets** : Normal, ou Mode Overload (gros sons et effets).
 - **Lecture à voix haute** : quand on touche 🔊, ou automatique à chaque question.
@@ -334,7 +357,7 @@ Le jeu garde les 3000 dernières réponses (séparées du bouton « Effacer ma p
 - **Angles** : on compare des angles (la longueur des branches ne compte pas ; deux angles peuvent être égaux), on compte les angles droits d'une figure, ou on classe un angle (droit, aigu, obtus).
 
 ## Écran de lancement
-Au démarrage, l'image se coupe en deux : le côté Kawaii et le côté Brainrot se percutent avec éclair et étincelles. Un clic sur l'image rejoue le choc.
+Les deux moitiés de l'image (Kawaii à gauche, Brainrot à droite) arrivent chacune de leur côté et s'entrechoquent ; toucher l'image rejoue le choc. Le nom du jeu s'affiche en deux couleurs, avec des lettres et des chiffres qui flottent en fond.
 
 ## Guides (tutoriels)
 Quatre guides en surbrillance (un voile sombre éclaire le vrai bouton expliqué) : **Découvrir le jeu** au premier lancement, **Acheter un personnage** dès 10 étoiles (le prix du moins cher) quand on n'a jamais rien acheté, **Combattre** la première fois qu'on ouvre la Bataille, **Série sans faute** au premier 10 d'affilée. Ils se rejouent depuis ⚙️ Réglages → 📖 Guides. « Passer » ou la touche Échap les ferme ; ils ne reviennent pas une fois vus. « Effacer ma progression » rend les guides Boutique et Bataille rejouables automatiquement.

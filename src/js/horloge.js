@@ -40,6 +40,7 @@
   function checkM5Lire(choice, btn){
     if(m5Flow.closed) return;
     var buttons = document.querySelectorAll('#m5-choices .choice-btn');
+    if(!choice.ok && m5Flow.encore(btn, buttons)) return;
     buttons.forEach(function(b){ b.disabled = true; });
     if(choice.ok){
       btn.classList.add('correct');
