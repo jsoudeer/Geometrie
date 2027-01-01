@@ -23,6 +23,10 @@ function comparer(jeu, ia) {
   if (a === b) return 'egal';
   const serre = t => t.replace(/[\ufe0f ]/g, '');
   if (serre(a) === serre(b)) return 'egal';
+  if (/^(oui|non|aucune?)$/.test(b) && a.split(/[ ,]/)[0] === b) return 'egal';          // « non » pour « Non, pas alignés »
+  const e = a.match(/^(\p{Extended_Pictographic}\ufe0f?) (.+)$/u);                        // « 🐼 » ou « panda » pour « 🐼 panda »
+  if (e && (b === e[1] || b === e[2])) return 'egal';
+  if (/^[a-z]/.test(a) && b.startsWith(a + ' ')) return 'proche';                        // « triangle équilatéral » pour « triangle »
   if (valeur(a) !== null && valeur(a) === valeur(b)) return 'proche';
   if (/\d/.test(a) && nombres(a) === nombres(b)) {         // « 12 » pour « 12 cm », « 80 et 90 » pour « entre 80 et 90 »
     const ma = mots(a), mb = mots(b);

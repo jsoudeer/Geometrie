@@ -38,8 +38,10 @@
     for(i=0;i<A.length;i++){
       da = +A.charAt(A.length-1-i); db = +(B.charAt(B.length-1-i) || 0);
       var need = db + borrow;
-      if(da<need){ parts.push(COL_NAMES[i] + ' : ' + (da+10) + ' - ' + need + ' = ' + (da+10-need) + ' (on emprunte 1)'); borrow = 1; }
-      else { parts.push(COL_NAMES[i] + ' : ' + da + ' - ' + need + ' = ' + (da-need)); borrow = 0; }
+      // même méthode que la leçon : la dizaine empruntée s'enlève en haut, « 5 - 1 (l'emprunt) - 3 »
+      var moins = (borrow ? ' - 1 (l\'emprunt)' : '') + (borrow && !db ? '' : ' - ' + db), haut = da<need ? da+10 : da;
+      parts.push(COL_NAMES[i] + ' : ' + haut + moins + ' = ' + (haut-need) + (da<need ? ' (on emprunte 1)' : ''));
+      borrow = da<need ? 1 : 0;
     }
     return parts.join(' ; ') + '. Résultat : ' + (a-b) + '.';
   }

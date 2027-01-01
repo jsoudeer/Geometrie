@@ -47,8 +47,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     var m = { calcX:[0,0,0], subMin:[99,99,99], subMax:[0,0,0], bMin2:99, dblMax:[0,0,0], compT:[{},{},{}], tabs:[{},{},{}], tabMiss:[0,0,0], add:[{c:0,n:0,max:0,min:999},{c:0,n:0,max:0,min:999},{c:0,n:0,max:0,min:999}], calcMax:[0,0,0], free:0 };
     for(var lv=0; lv<3; lv++) for(var i=0;i<600;i++){
       var q = def('calc').generate(lv), t = q.question, n = ints(q);
-      if(/Trouve x/.test(t)) m.calcX[lv]++;
-      m.calcMax[lv] = Math.max(m.calcMax[lv], /Trouve x/.test(t) ? n[1] : n[0]+n[1]);
+      if(/\\+ \\? =/.test(t)) m.calcX[lv]++;
+      m.calcMax[lv] = Math.max(m.calcMax[lv], /\\+ \\? =/.test(t) ? n[1] : n[0]+n[1]);
       q = def('soustraction').generate(lv); n = ints(q); m.subMin[lv]=Math.min(m.subMin[lv],n[0]); m.subMax[lv]=Math.max(m.subMax[lv],n[0]); if(lv===2) m.bMin2=Math.min(m.bMin2,n[1]);
       q = def('doubleMoitie').generate(lv); n = ints(q); m.dblMax[lv] = Math.max(m.dblMax[lv], /double/.test(q.question) ? n[0] : n[0]/2);
       q = def('complement').generate(lv); n = ints(q); m.compT[lv][n[1]] = 1;
@@ -59,7 +59,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     o.m = m; return JSON.stringify(o); })()`);
   const m = r.m;
   chk(r.reg.every(Boolean), '6 activités enregistrées par fiche (calc, soustraction, doubleMoitie, complement, tables, addition)');
-  chk(m.calcX[0] === 0 && m.calcX[1] === 0 && m.calcX[2] > 200 && m.calcX[2] < 400 && m.calcMax.join() === '10,20,20', 'calc : « trouve x » seulement en Difficile (' + m.calcX[2] + '/600) ; sommes jusqu\'à ' + m.calcMax.join('/'));
+  chk(m.calcX[0] === 0 && m.calcX[1] === 0 && m.calcX[2] > 200 && m.calcX[2] < 400 && m.calcMax.join() === '10,20,20', 'calc : « a + ? = c » seulement en Difficile (' + m.calcX[2] + '/600) ; sommes jusqu\'à ' + m.calcMax.join('/'));
   chk(m.subMax.join() === '10,20,60' && m.subMin.join() === '2,8,21' && m.bMin2 >= 6, 'soustraction : a de 2-10, 8-20, 21-60 ; b ≥ 6 en Difficile');
   chk(m.dblMax[0] === 10 && m.dblMax[1] === 20 && m.dblMax[2] >= 50 && m.dblMax[2] <= 450, 'doubles/moitiés : jusqu\'à 10 / 20 / 50, et les centaines en Difficile (max ' + m.dblMax[2] + ')');
   chk(Object.keys(m.compT[0]).join() === '10' && Object.keys(m.compT[1]).join() === '20' && Object.keys(m.compT[2]).join() === '100', 'compléments : à 10 / 20 / 100');

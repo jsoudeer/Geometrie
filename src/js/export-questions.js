@@ -106,7 +106,7 @@
   function expPhrase(t){ t = t.charAt(0).toUpperCase() + t.slice(1); return /[.!?]$/.test(t) ? t : t + '.'; }
 
   // Sans les choix, ces questions ont plusieurs bonnes réponses, ou ne veulent rien dire : on les donne aussi dans le fichier « libre ».
-  var EXP_CHOIX_UTILES = /\bces nombres|parmi|plus grande longueur|quelle unité|trajet va du|segment rouge est/i;
+  var EXP_CHOIX_UTILES = /\bces nombres|est pair|parmi|plus grande longueur|quelle unité|trajet va du|segment rouge est/i;
   var EXP_NIVEAUX = ['facile', 'moyen', 'difficile'], EXP_MAX = 30;
 
   // n questions différentes d'une activité, réparties entre les niveaux où l'enfant la rencontre
@@ -152,6 +152,7 @@
     ],
     methode:[
       'Traite toutes les questions, dans l\'ordre, sans en sauter. Résous chacune par toi-même, en refaisant les calculs.',
+      'N\'écris pas de programme qui répond à la chaîne : lis chaque énoncé et sa figure. Si le lot est trop long, arrête-toi et rends ce qui est fait.',
       'Ne cherche pas à deviner ce que le jeu attend : si ta réponse est différente, c\'est justement ce qui nous intéresse.',
       'Si l\'énoncé est faux, ambigu, mal écrit, peu vraisemblable, ou a plusieurs bonnes réponses, dis-le dans « commentaire ».'
     ],

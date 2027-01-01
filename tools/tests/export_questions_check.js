@@ -42,7 +42,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
 
   // 4. comparer
   const paires = [['12 cm', '12', 'egal'], ['12 cm', '12 cm', 'egal'], ['3000', '3 000 m', 'proche'], ['entre 80 et 90', '80 et 90', 'egal'], ['2/4', '1/2', 'proche'], ['carré', 'Un carré', 'egal'], ['3€', '3 euros', 'egal'],
-    ['12 cm', '13 cm', 'different'], ['12 cm', '12 m', 'different'], ['carré', 'rectangle', 'different'], ['⬅ ⬆', '⬅⬆', 'egal'], ['<', '>', 'different'], ['1 h 30', '1h30', 'egal'], ['étoile', 'etoile', 'egal'], ['1 € 10 c', '1 € 20 c', 'different']];
+    ['12 cm', '13 cm', 'different'], ['12 cm', '12 m', 'different'], ['carré', 'rectangle', 'different'], ['⬅ ⬆', '⬅⬆', 'egal'], ['<', '>', 'different'], ['1 h 30', '1h30', 'egal'], ['étoile', 'etoile', 'egal'], ['Non, pas alignés', 'non', 'egal'], ['Non, pas alignés', 'oui', 'different'], ['🐼 panda', '🐼', 'egal'], ['🐼 panda', 'le panda', 'egal'], ['🐼 panda', '🐻', 'different'], ['Aucune forme', 'aucune', 'egal'], ['triangle', 'triangle équilatéral', 'proche'], ['prisme hexagonal', 'prisme', 'different'], ['1 € 10 c', '1 € 20 c', 'different']];
   const ratees = paires.filter(p => comparer(p[0], p[1]) !== p[2]);
   chk(!ratees.length, 'comparaison de ' + paires.length + ' réponses' + (ratees.length ? ' — ' + ratees.map(p => p.concat(comparer(p[0], p[1])).join(' / ')).join(' ; ') : ''));
   const ia = { type: 'reponses-ia', lot: 'essai', mode: 'qcm', ia: 'test', reponses: rep.reponses.map(x => ({ id: x.id, reponse: x.reponse, etat: 'ok' })) };

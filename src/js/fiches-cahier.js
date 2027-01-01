@@ -70,11 +70,11 @@
     forms:[
       // chercher le tout
       { vars:{ a:{int:[2,'hi-3']}, b:{int:[2,'hi-a']}, s:'a+b' }, answer:'s', extras:['a','b','abs(a-b)','s+10','s-1'],
-        question:'Dans la classe, il y a {a} filles et {b} garçons. Combien d\'élèves y a-t-il en tout ?',
+        question:'Dans la cour de l\'école, il y a {a} filles et {b} garçons. Combien d\'enfants y a-t-il en tout ?',
         explain:'Le tout = les deux parties ensemble : {a} + {b} = {s}.', scene:{ type:'barres', tout:"'?'", parts:'[a, b]', labels:'[a, b]' } },
       // chercher une partie
       { vars:{ T:{int:[6,'hi']}, a:{int:[2,'T-2']}, r:'T-a' }, answer:'r', extras:['T+a','a','r+1','r-1','r+10'],
-        question:'Il y a {T} élèves dans la classe, dont {a} filles. Combien y a-t-il de garçons ?',
+        question:'Il y a {T} enfants dans la cour, dont {a} filles. Combien y a-t-il de garçons ?',
         explain:'Il manque une partie : on enlève la partie connue au tout. {T} - {a} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, r]', labels:"[a, '?']" } },
       // état final : on gagne
       { vars:{ a:{int:[2,'hi-3']}, b:{int:[2,'hi-a']}, s:'a+b', w:{person:true}, o:{thing:'jeu'} }, answer:'s', extras:['abs(a-b)','s+1','s-1','s+10'],
@@ -131,6 +131,11 @@
     kgg:[['🍍','un ananas',1050,1900],['🍈','un melon',1050,2000],['🐱','un chaton',1050,2200],['🍗','un poulet',1100,2200],['📚','une pile de livres',1200,2500]] };
   function masseTxt(g){ return g >= 1000 && g % 1000 === 0 ? (g/1000) + ' kg' : g >= 1000 ? Math.floor(g/1000) + ' kg ' + (g % 1000) + ' g' : g + ' g'; }
   TEMPLATE_FNS.masseTxt = masseTxt;
+  // « 1 kg = 1000 g. 500 g < 1000 g. » : on ne convertit que ce qui n'est pas déjà dans l'unité
+  TEMPLATE_FNS.comparerUnites = function(ta, a, tb, b, u){
+    var conv = [[ta, a], [tb, b]].filter(function(x){ return x[0] !== x[1] + ' ' + u; }).map(function(x){ return x[0] + ' = ' + x[1] + ' ' + u; });
+    return (conv.length ? conv.join(' et ') + '. ' : '') + a + ' ' + u + ' ' + (a < b ? '<' : a > b ? '>' : '=') + ' ' + b + ' ' + u + '.';
+  };
   TEMPLATE_FNS.masseUnite = function(){ var u = rnd() < .5 ? 'kg' : 'g', o = pick(MASSE_OBJ[u]); return { icon:o[0], nom:o[1], u:u }; };
   // balance en équilibre : l'objet d'un côté, des masses marquées de l'autre ; leur total est une masse possible pour l'objet
   TEMPLATE_FNS.balance = function(level){
@@ -179,7 +184,7 @@
         question:'{k} kg = combien de grammes ?', sub:'{k>1 ? \'1 kg = 1 000 g\' : \'\'}', explain:'{k} kg = {k} × 1 000 g = {g} g.' },
       { levels:[1,2], vars:{ a:{pick:[1000,2000,500,800,1500,3000]}, b:{pick:[1000,2000,500,800,1200,900]}, ta:'masseTxt(a)', tb:'masseTxt(b)' }, where:['a != b || tries > 30'],
         answer:"a > b ? '>' : (a < b ? '<' : '=')", options:['<','=','>'],
-        question:'Compare : {ta} … {tb}', sub:'1 kg = 1 000 g', explain:'{ta} = {a} g et {tb} = {b} g.' }
+        question:'Compare : {ta} … {tb}', sub:'{ta==a+\' g\' && tb==b+\' g\' ? \'\' : \'1 kg = 1 000 g\'}', explain:'{comparerUnites(ta, a, tb, b, \'g\')}' }
     ],
     note:'Facile : choisir l\'unité (g ou kg), lire une balance en équilibre avec des masses de 1, 2 et 5 kg. Moyen : balance avec des masses en grammes (10 g à 500 g), convertir les kg en g, comparer. Difficile : balance avec 1 kg et des grammes (1 kg = 1 000 g), conversions jusqu\'à 9 kg.' });
 
@@ -219,7 +224,7 @@
         question:'Combien de verres de {v} cL faut-il pour remplir une bouteille de 1 L ?', sub:'1 L = 100 cL', explain:'{n} × {v} cL = 100 cL = 1 L.' },
       { levels:[1,2], vars:{ a:{pick:[100,200,50,75,150,300]}, b:{pick:[100,200,80,25,150,90]}, ta:"a % 100 == 0 ? (a/100) + ' L' : a + ' cL'", tb:"b % 100 == 0 ? (b/100) + ' L' : b + ' cL'" },
         where:['a != b || tries > 30'], answer:"a > b ? '>' : (a < b ? '<' : '=')", options:['<','=','>'],
-        question:'Compare : {ta} … {tb}', sub:'1 L = 100 cL', explain:'{ta} = {a} cL et {tb} = {b} cL.' }
+        question:'Compare : {ta} … {tb}', sub:'{ta==a+\' cL\' && tb==b+\' cL\' ? \'\' : \'1 L = 100 cL\'}', explain:'{comparerUnites(ta, a, tb, b, \'cL\')}' }
     ],
     note:'Facile : choisir l\'unité (L ou cL), additionner des bouteilles de 1 L et 2 L. Moyen : + convertir les litres en centilitres (1 L = 100 cL), comparer. Difficile : bouteilles de 50 cL aussi, conversions jusqu\'à 5 L, combien de verres pour remplir 1 L.' });
 

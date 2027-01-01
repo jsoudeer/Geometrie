@@ -135,7 +135,7 @@ Question à choix multiples. **Chaque information n'est écrite qu'une fois** : 
 | Compter les côtés | ✔ | ✔ | ✔ | La forme ; le nombre de côtés en découle |
 | Compter les sommets | ✔ | ✔ | ✔ | La forme ; le nombre de sommets en découle |
 | Nom de la forme | ✔ | ✔ | ✔ | La forme ; son nom en découle |
-| Calcul | ✔ | ✔ | ✔ | Les nombres (jusqu'à 10 en F, jusqu'à 20 en M/D). En D : variante « trouve x » |
+| Calcul | ✔ | ✔ | ✔ | Les nombres (jusqu'à 10 en F, jusqu'à 20 en M/D). En D : variante avec le nombre qui manque (« 5 + ? = 18 ») |
 | Alignement | ✔ | ✔ | ✔ | Les 3 points, alignés ou non |
 | Milieu d'un segment | ✔ | ✔ | ✔ | Position du segment et formes-repères |
 | Lire des coordonnées | ✔ | ✔ | ✔ | Le point sur le quadrillage |
