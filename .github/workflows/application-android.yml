@@ -1,7 +1,11 @@
-# Application Android d'essai : lancée à la main (onglet Actions → Run workflow). Rien ne se lance tout seul.
+# Application Android d'essai : construite à chaque nouvelle version du jeu (src/manifest.json) ou quand app/ change,
+# et à la demande (onglet Actions → Run workflow).
 name: Application Android (essai)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', 'src/manifest.json', '.github/workflows/application-android.yml']
 permissions:
   contents: read
 jobs:
@@ -10,6 +14,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            app
+            docs
+            src
+            tools
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -20,7 +30,7 @@ jobs:
       - name: Page de l'application et projet Android
         working-directory: app
         run: |
-          pip install --quiet pillow
+          pip install --quiet --break-system-packages pillow
           npm ci --no-audit --no-fund
           npm run android
           python3 preparer_android.py
