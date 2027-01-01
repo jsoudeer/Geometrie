@@ -1,11 +1,11 @@
 // Exporter des questions à faire vérifier par une autre IA (export-questions.js) et comparer les réponses (tools/verifier_questions.js).
 const fs = require('fs');
 const { withPage, SHOTS } = require('./lib');
-const { comparer, verifier, rapport } = require('../verifier_questions');
+const { comparer, verifier, rapport, relire, rapportRelecture } = require('../verifier_questions');
 withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, async (page) => {
   let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', m); if (!ok) bad++; };
   const ev = c => page.evaluate(x => window.__t.__eval(x), c), J = async c => JSON.parse(await ev('JSON.stringify(' + c + ')'));
-  const TOUS = 'DOMAINS.map(function(d){ return d.id; })';
+  const TOUS = '[PARCOURS]';
 
   // 1. toutes les scènes sont décrites (ou déclarées trop visuelles)
   const sans = await J('Object.keys(SCENES).filter(function(k){ return !(k in EXP_FIGURES); })');
@@ -17,7 +17,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   chk(manque.join() === 'heure,horlogeChoix', 'seules les horloges sont écartées des questions à choix : ' + manque.join(', '));
   chk(r.exclues.every(x => x.raison === 'figure trop visuelle (clock)' || /doigt/.test(x.raison)), 'raisons des activités écartées');
   chk(new Set(r.qs.map(q => q.id)).size === r.qs.length, r.qs.length + ' questions, numéros uniques');
-  const faux = r.qs.filter(q => q.choix.filter(c => c === q.reponse).length !== 1 || /undefined|NaN|\[object|\{|null/.test(q.question + q.figure + q.aide + q.reponse));
+  const faux = r.qs.filter(q => (q.format === 'choisir' && q.choix.filter(c => c === q.reponse).length !== 1) || /undefined|NaN|\[object|\{|null/.test([q.question, q.figure, q.aide, String(q.reponse)].filter(Boolean).join(' ')));
   chk(!faux.length, 'réponse présente une fois dans les choix, aucun texte cassé' + (faux[0] ? ' — ' + JSON.stringify(faux[0]) : ''));
   chk(r.qs.filter(q => /^coord-/.test(q.id)).every(q => !q.figure.includes(q.reponse)) && r.qs.filter(q => /^(name|solideNom)-/.test(q.id)).every(q => !q.figure.toLowerCase().includes(q.reponse)),
     'la description ne donne pas la réponse (coordonnées, noms des formes et des solides)');
@@ -34,10 +34,11 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   chk(await ev(`JSON.stringify(expQuestions(${TOUS}, 2, 5)) === JSON.stringify(expQuestions(${TOUS}, 2, 5))`), 'même graine, même lot');
 
   // 3. les trois fichiers
-  const [lib, qcm, rep] = (await J(`expFichiers('essai', expQuestions(${TOUS}, 30, 7), {})`)).map(f => f.o);
+  const [rel, qcm, lib, rep] = (await J(`expFichiers('essai', expQuestions(${TOUS}, 30, 7), {})`)).map(f => f.o);
   chk([qcm.questions, rep.reponses].every(l => l.map(q => q.id).join() === lib.questions.map(q => q.id).join()), 'mêmes numéros dans les trois fichiers');
-  chk(qcm.questions.every(q => q.choix.length > 1) && lib.questions.filter(q => q.choix).length < lib.questions.length / 8, 'choix : partout en QCM, seulement si indispensables en réponse libre (' + lib.questions.filter(q => q.choix).length + ')');
+  chk(qcm.questions.every(q => q.format !== 'choisir' || q.choix.length > 1) && lib.questions.filter(q => q.choix).length < lib.questions.length / 6, 'choix : partout en QCM, seulement si indispensables en réponse libre (' + lib.questions.filter(q => q.choix).length + ')');
   chk([lib, qcm].every(f => !/"reponse-jeu|"explication"|"ok":/.test(JSON.stringify(f)) && f.consignes.role && f.modele_de_reponse.lot === 'essai'), 'fichiers de questions : consignes et modèle, aucune réponse du jeu');
+  chk(rel.type === 'relecture' && rel.questions.length === rep.reponses.length && rel.questions.every((q, i) => JSON.stringify(q.reponse) === JSON.stringify(rep.reponses[i].reponse) && q.explication) && rel.modele_de_reponse.type === 'relecture-ia', 'fichier à relire : tout est dedans');
   chk(Object.keys(qcm).indexOf('consignes') < Object.keys(qcm).indexOf('questions'), 'consignes au début');
 
   // 4. comparer
@@ -53,22 +54,39 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   let refus = ''; try { verifier([qcm, rep, { ...ia, lot: 'autre' }]); } catch (e) { refus = e.message; }
   chk(/même lot/.test(refus), 'lots différents : refusé');
 
+  // 4 bis. les autres matières : listes, rangements, et pas de fichier « libre » inutile
+  const fr = (await J(`expFichiers('fr', expQuestions(['francais-cp', 'decouverte-ce1/espace', 'anglais-ce1'], 2, 9), {})`)).map(f => f.o);
+  chk(fr.map(f => f.type + (f.mode || '')).join() === 'relecture,questionsqcm,reponses-jeu', 'sans maths : trois fichiers');
+  chk(fr[0].parcours.join() === 'francais-cp,decouverte-ce1,anglais-ce1' && Object.keys(fr[0].consignes.public).join() === 'programme,cp,ce1', 'parcours et public annoncés');
+  const memes = { type: 'reponses-ia', lot: 'fr', mode: 'qcm', ia: 'test', reponses: fr[2].reponses.map(x => ({ id: x.id, reponse: x.reponse, etat: 'ok' })) };
+  chk(verifier([fr[1], fr[2], memes]).egales === fr[2].reponses.length, 'listes et rangements comparés');
+  chk(comparer(['a', 'b'], ['b', 'a'], 'toucher') === 'egal' && comparer(['a', 'b'], ['b', 'a'], 'ordonner') === 'different' && comparer({ 'un chat': 'vivant' }, { 'Un chat': 'vivant' }) === 'egal'
+    && comparer({ a: 'x', b: 'y' }, { a: 'y', b: 'x' }) === 'different' && comparer(['5 €', '5 €', '1 €'], ['5 €', '1 €', '1 €'], 'toucher') === 'different', 'l\'ordre compte seulement quand il faut');
+  const avis = { type: 'relecture-ia', lot: 'fr', ia: 'test', relu_jusqu_a: 'x', remarques: [{ id: fr[0].questions[0].id, gravite: 'style', probleme: 'Lourd.' }, { id: fr[0].questions[1].id, gravite: 'erreur', probleme: 'Faux.', proposition: 'Corriger.' }, { id: 'zz-1', gravite: 'style', probleme: '?' }] };
+  const lu = relire([avis, fr[0]]);
+  chk(lu.lignes.length === 2 && lu.lignes[0].l[0].gravite === 'erreur' && lu.inconnues.length === 1 && /Faux\. → Corriger\./.test(rapportRelecture(lu)), 'remarques d\'une relecture : les erreurs d\'abord');
+
   // 5. l'écran
   await page.click('#settings-btn'); await page.click('#debug-open-btn'); await page.fill('#debug-code', '0303'); await page.keyboard.press('Enter');
   await page.click('#export-questions-btn'); await page.waitForTimeout(200);
   await page.screenshot({ path: SHOTS + 'export_choix.png' });
   await page.fill('#exp-n', '2');
-  for (const c of await page.$$('.exp-themes input')) if (await c.getAttribute('value') !== 'logique') await c.uncheck();
-  chk(/Environ 8 questions/.test(await page.textContent('#info-body')), 'nombre de questions annoncé');
+  chk(await page.locator('.exp-parcours input').count() === 8 && await page.locator('.exp-parcours input:checked').count() === 1, 'huit parcours proposés, maths du CE1 coché');
+  await page.click('.exp-details summary'); await page.screenshot({ path: SHOTS + 'export_themes.png' });
+  for (const c of await page.$$('.exp-details input:visible')) if (await c.getAttribute('value') !== 'maths/logique') await c.uncheck();
+  chk(/Environ 12 questions/.test(await page.textContent('#info-body')), 'nombre de questions annoncé');
   await page.click('#exp-go');
-  chk(await page.locator('.exp-fichier').count() === 3, 'trois fichiers proposés');
+  chk(await page.locator('.exp-fichier').count() === 4, 'quatre fichiers proposés');
   const noms = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.exp-fichier').nth(i).locator('button').first().click()]);
     const o = JSON.parse(fs.readFileSync(await dl.path(), 'utf8')); noms.push(dl.suggestedFilename());
-    chk((o.questions || o.reponses).length === 8 && dl.suggestedFilename().includes(o.lot), 'téléchargé : ' + dl.suggestedFilename());
+    chk((o.questions || o.reponses).length === 12 && dl.suggestedFilename().includes(o.lot), 'téléchargé : ' + dl.suggestedFilename());
   }
   await page.locator('.exp-fichier').last().scrollIntoViewIfNeeded(); await page.screenshot({ path: SHOTS + 'export_fichiers.png' });
   chk(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rien ne dépasse en largeur');
+  await page.uncheck('.exp-parcours input[value=maths-ce1]'); await page.check('.exp-parcours input[value=francais-cp]'); await page.check('.exp-parcours input[value=anglais-cp]');
+  chk(await page.locator('.exp-details fieldset:visible').count() === 2 && /Environ 96 questions/.test(await page.textContent('#info-body')), 'deux matières à la fois : ' + (await page.textContent('#info-body')).match(/Environ[^.]*/)[0]);
+  await page.click('#exp-go'); chk(await page.locator('.exp-fichier').count() === 3, 'lot de deux matières prêt');
   console.log(bad ? 'ÉCHEC ' + bad : 'OK'); if (bad) process.exitCode = 1;
 }).then(e => { if (e.length) process.exitCode = 1; });

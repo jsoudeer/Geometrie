@@ -193,9 +193,9 @@ def site(fragment):
 
 
 def sans_debug(html):
-    """Retire les outils de test (entre @debug et @fin-debug) : un magasin refuse les fonctions cachées."""
+    """Retire ce qui est entre @debug et @fin-debug : outils de test (un magasin refuse les fonctions cachées) et questions pas encore jouables."""
     html, n = re.subn(r'[ \t]*(?:<!--|/\*) @debug\b.*?@fin-debug (?:-->|\*/)\n', '', html, flags=re.S)
-    if n != 3 or 'debug-open-btn' in html or 'EXPORT_CONSIGNES' in html or 'DEBUG_CODE' in html:
+    if n != 9 or any(x in html for x in ('debug-open-btn', 'EXPORT_CONSIGNES', 'DEBUG_CODE', 'registerContenu')):
         raise SystemExit('Outils de test mal repérés (@debug … @fin-debug)')
     return html
 

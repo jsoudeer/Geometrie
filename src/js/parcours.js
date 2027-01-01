@@ -9,7 +9,7 @@
     { id:'maths',      nom:'Maths',      icone:'🔢', quoi:'Nombres, calcul, formes', guide:{ cats:'cat10', brainrot:'br56' } },
     { id:'francais',   nom:'Français',   icone:'📖', quoi:'Lire, écrire, les mots',  guide:{ cats:'cat04', brainrot:'br59' } },
     { id:'decouverte', nom:'Découverte', icone:'🌍', quoi:'Sciences, histoire, géo', guide:{ cats:'cat45', brainrot:'br57' } },
-    { id:'anglais',    nom:'Anglais',    icone:'💬', quoi:'Écouter et parler',       guide:{ cats:'cat07', brainrot:'br29' } }
+    { id:'anglais',    nom:'Anglais',    icone:'💬', quoi:'Écouter et comprendre', guide:{ cats:'cat07', brainrot:'br29' } }
   ];
   var PARCOURS_PRETS = [PARCOURS];
   function parcoursPret(id){ return PARCOURS_PRETS.indexOf(id) !== -1; }

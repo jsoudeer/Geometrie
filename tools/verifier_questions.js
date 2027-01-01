@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Compare les réponses du jeu et celles d'une autre IA (fichiers de « Exporter des questions », VERIFICATION_QUESTIONS.md).
 //   node tools/verifier_questions.js questions.json reponses.json reponse-ia.json [suite-ia.json…]
+//   node tools/verifier_questions.js relecture.json relecture-ia.json [autre-ia.json…]      (remarques sur un fichier « relecture »)
 // L'ordre des fichiers est libre : chacun est reconnu par son champ « type ». Le rapport sort en Markdown.
 const fs = require('fs');
 
@@ -18,7 +19,16 @@ const mots = t => t.replace(/[\d.]+/g, ' ').split(/[^a-z€]+/).filter(Boolean);
 function valeur(t) { const f = t.match(/^(\d+)\/(\d+)$/); return f ? f[1] / f[2] : null; }
 
 // 'egal', 'proche' (même valeur écrite autrement : à regarder vite) ou 'different'
-function comparer(jeu, ia) {
+// format : ordonner (liste, l'ordre compte), toucher (liste sans ordre), trier et relier ({ gauche: droite }) ; sinon un texte
+function comparer(jeu, ia, format) {
+  if (jeu && typeof jeu === 'object') {
+    if (!ia || typeof ia !== 'object' || Array.isArray(jeu) !== Array.isArray(ia)) return 'different';
+    const c = Array.isArray(jeu) ? listes(jeu, ia, format === 'toucher') : Object.keys(jeu).length === Object.keys(ia).length && Object.keys(jeu).every(k => {
+      const l = Object.keys(ia).find(x => comparer(k, x) === 'egal'); return l !== undefined && comparer(jeu[k], ia[l]) === 'egal';
+    });
+    return c ? 'egal' : 'different';
+  }
+  if (ia && typeof ia === 'object') return Array.isArray(ia) && ia.length === 1 ? comparer(jeu, ia[0]) : 'different';
   const a = net(jeu), b = net(ia);
   if (a === b) return 'egal';
   const serre = t => t.replace(/[\ufe0f ]/g, '');
@@ -34,6 +44,42 @@ function comparer(jeu, ia) {
     if (ma.every(m => mb.includes(m))) return 'proche';
   }
   return 'different';
+}
+
+function listes(a, b, sansOrdre) {
+  if (a.length !== b.length) return false;
+  const reste = b.slice();
+  return a.every((x, i) => { const k = sansOrdre ? reste.findIndex(y => comparer(x, y) === 'egal') : comparer(x, b[i]) === 'egal' ? 0 : -1; if (k >= 0 && sansOrdre) reste.splice(k, 1); return k >= 0; });
+}
+
+// Les remarques d'une ou plusieurs IA sur un fichier « relecture », les plus graves d'abord.
+const GRAVITES = ['erreur', 'ambigu', 'niveau', 'style'];
+function relire(fichiers) {
+  const lot = fichiers.find(f => f && f.type === 'relecture'), ias = fichiers.filter(f => f && f.type === 'relecture-ia');
+  if (!lot) throw new Error('Il manque le fichier relecture-….json.');
+  if (!ias.length) throw new Error('Il manque la réponse de l\'autre IA (type « relecture-ia »).');
+  ias.forEach(f => { if (f.lot !== lot.lot) throw new Error('Ces fichiers ne sont pas du même lot : ' + f.lot + ' et ' + lot.lot + '.'); });
+  const noms = new Map(lot.questions.map(q => [q.id, q])), par = new Map(), inconnues = [];
+  ias.forEach(f => (f.remarques || []).forEach(m => { if (!noms.has(m.id)) return inconnues.push(m.id); if (!par.has(m.id)) par.set(m.id, []); par.get(m.id).push({ ...m, ia: f.ia || 'IA' }); }));
+  const rang = l => Math.min(...l.map(m => { const k = GRAVITES.indexOf(m.gravite); return k < 0 ? 9 : k; }));
+  const lignes = [...par].map(([id, l]) => ({ q: noms.get(id), l })).sort((a, b) => rang(a.l) - rang(b.l) || b.l.length - a.l.length);
+  return { lot: lot.lot, total: lot.questions.length, lignes, inconnues, lu: ias.map(f => (f.ia || 'IA') + ' : ' + (f.relu_jusqu_a || '?')) };
+}
+function enClair(r) { return r === null || typeof r !== 'object' ? String(r) : Array.isArray(r) ? r.join(' · ') : Object.entries(r).map(x => x.join(' → ')).join(' ; '); }
+function enonce(q) {
+  const t = [`- Question : ${q.question}${q.aide ? ' [' + q.aide + ']' : ''}`];
+  [['Texte', q.texte], ['Entendu', q.entendu], ['Mot montré une seconde', q.eclair], ['Figure', q.figure], ['Choix', q.choix], ['Étiquettes', q.etiquettes], ['Colonnes', q.colonnes], ['Gauche', q.gauche], ['Droite', q.droite]]
+    .forEach(([n, v]) => { if (v) t.push(`- ${n} : ${Array.isArray(v) ? v.join(' | ') : v}`); });
+  return t;
+}
+function rapportRelecture(r) {
+  const t = ['# Relecture du lot ' + r.lot, '', `${r.total} questions, ${r.lignes.length} avec une remarque. Dernier numéro relu : ${r.lu.join(' ; ')}.`];
+  r.lignes.forEach(({ q, l }) => {
+    t.push('', `## ${q.id} · ${q.activite} (${q.parcours}, ${q.niveau})`, ...enonce(q), `- Jeu : **${enClair(q.reponse)}** (${q.explication})`);
+    l.forEach(m => t.push(`- ${m.ia} [${m.gravite}] ${m.probleme}${m.proposition ? ' → ' + m.proposition : ''}`));
+  });
+  if (r.inconnues.length) t.push('', '## Numéros inconnus', r.inconnues.join(', '));
+  return t.join('\n') + '\n';
 }
 
 function verifier(fichiers) {
@@ -54,7 +100,7 @@ function verifier(fichiers) {
     const r = rep.get(j.id), q = noms.get(j.id);
     if (!r) return out.sans_reponse.push(j.id);
     const l = { q, jeu: j, ia: r }, vide = r.reponse === null || r.reponse === undefined || r.reponse === '';
-    const c = vide ? null : comparer(j.reponse, r.reponse), signale = vide || (r.etat && r.etat !== 'ok');
+    const c = vide ? null : comparer(j.reponse, r.reponse, q.format), signale = vide || (r.etat && r.etat !== 'ok');
     if (c === 'egal') out.egales++;
     if (c === 'different') out.differentes.push(l);
     else if (signale) out.signalees.push(l);
@@ -70,10 +116,8 @@ function rapport(r) {
     if (!l.length) return;
     t.push('', `## ${titre} (${l.length})`);
     l.forEach(({ q, jeu, ia }) => {
-      t.push('', `### ${q.id} · ${q.activite} (${q.niveau})`, `- Question : ${q.question}${q.aide ? ' [' + q.aide + ']' : ''}`);
-      if (q.figure) t.push('- Figure : ' + q.figure);
-      if (q.choix) t.push('- Choix : ' + q.choix.join(' | '));
-      t.push(`- Jeu : **${jeu.reponse}** (${jeu.explication})`, `- IA : **${ia.reponse}** [${ia.etat || 'ok'}]${ia.commentaire ? ' ' + ia.commentaire : ''}`);
+      t.push('', `### ${q.id} · ${q.activite} (${q.niveau})`, ...enonce(q));
+      t.push(`- Jeu : **${enClair(jeu.reponse)}** (${jeu.explication})`, `- IA : **${enClair(ia.reponse)}** [${ia.etat || 'ok'}]${ia.commentaire ? ' ' + ia.commentaire : ''}`);
     });
   };
   bloc('Réponses différentes', r.differentes); bloc('Questions signalées par l\'IA', r.signalees);
@@ -82,10 +126,10 @@ function rapport(r) {
   return t.join('\n') + '\n';
 }
 
-module.exports = { net, comparer, verifier, rapport };
+module.exports = { net, comparer, verifier, rapport, relire, rapportRelecture };
 if (require.main === module) {
   try {
     const f = process.argv.slice(2).map(p => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\ufeff/, '').replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '')));
-    process.stdout.write(rapport(verifier(f)));
+    process.stdout.write(f.some(x => x && x.type === 'relecture') ? rapportRelecture(relire(f)) : rapport(verifier(f)));
   } catch (e) { console.error('Erreur : ' + e.message); process.exit(1); }
 }

@@ -1,7 +1,9 @@
   /* @debug : absent de la version magasin de l'application (tools/build.py, --app --magasin) */
   // ===================== EXPORTER DES QUESTIONS À FAIRE VÉRIFIER PAR UNE AUTRE IA =====================
-  // Réglages → Mode débogage → « Exporter des questions à vérifier ». Trois fichiers JSON du même lot, mêmes numéros :
-  //   questions-libres  les énoncés seuls ; questions-qcm  les énoncés et les choix ; reponses  les réponses du jeu.
+  // Réglages → Mode débogage → « Exporter des questions à vérifier ». Des fichiers JSON du même lot, mêmes numéros :
+  //   relecture         tout dans un fichier (question, réponse, explication), à relire comme un maître ou une maîtresse ;
+  //   questions-libres  les énoncés seuls (lots avec des maths) ; questions-qcm  les énoncés et les choix ; reponses  les réponses du jeu.
+  // Classes et matières : les activités jouables (maths du CE1) et celles qui attendent leurs écrans (contenu.js).
   // Une autre IA remplit un fichier de réponses, et tools/verifier_questions.js compare. Format : VERIFICATION_QUESTIONS.md.
   // Les figures sont DÉCRITES à partir des données mêmes qui servent à les dessiner (q.figure = { type, d }) ; une
   // description ne fait que dire ce qu'on voit : elle ne donne jamais la réponse.
@@ -109,47 +111,78 @@
   var EXP_CHOIX_UTILES = /\bces nombres|est pair|parmi|plus grande longueur|quelle unité|trajet va du|segment rouge est/i;
   var EXP_NIVEAUX = ['facile', 'moyen', 'difficile'], EXP_MAX = 30;
 
+  // Une question d'activité à choix (registerQuizType) mise au format de contenu.js
+  function expQuiz(q){
+    var figure = q.figure ? expPhrase(expFigure(q.figure)) : '';
+    if(q.visuel !== false && !q.figure) throw new Error('figure non décrite');
+    var dessins = q.choices.filter(function(c){ return c.draw; });
+    if(dessins.length) figure += (figure ? ' ' : '') + expPhrase(dessins.map(function(c){ return c.label + ' : ' + expFigure(c.figure); }).join(' ; '));
+    return { format:'choisir', question:q.question, aide:q.sub.replace(/\u2003+/g, ' ; '), figure:figure, choix:q.choices.map(function(c){ return String(c.label); }),
+      reponse:String(q.choices.filter(function(c){ return c.ok; })[0].label), explication:q.explain };
+  }
+  // Ce qui distingue deux questions de la même activité (l'ordre des choix et des étiquettes ne compte pas)
+  function expCle(q){ var r = q.reponse; return [q.question, q.figure, q.texte, q.entendu, q.choix && q.format !== 'choisir' ? q.choix.slice().sort() : '', typeof r !== 'object' ? r : JSON.stringify(Array.isArray(r) ? r : Object.keys(r).sort().map(function(k){ return [k, r[k]]; }))].join('|'); }
+
+  // Les thèmes d'une matière, et toutes les activités d'un parcours (« maths-cp », « francais-ce1 »…) : { id, nom, theme, niveaux, gen(niveau) }
+  function expThemes(matiere){ return matiere === 'maths' ? DOMAINS : CONTENU_THEMES[matiere]; }
+  function expActivites(parcours){
+    var m = parcours.split('-')[0], cl = parcours.split('-')[1], l = [];
+    if(parcours === PARCOURS) QCM_TYPE_DEFS.forEach(function(d){ l.push({ id:d.id, nom:d.longLabel, theme:quizDomainId(d), niveaux:d.defaultLevels, gen:function(lv){ return expQuiz(d.generate(lv)); } }); });
+    CONTENUS.forEach(function(c){
+      if(c.matiere !== m || !c[cl]) return;
+      var nv = c[cl + 'Niveaux'] || [0, 1, 2];
+      l.push({ id:c.quiz ? c.id : cl + '-' + c.id, nom:c.nom, theme:c.theme, niveaux:nv, rang:!!c.quiz, gen:function(lv){ var q = c[cl](lv); return c.quiz ? expQuiz(q) : q; } });
+    });
+    return l;
+  }
   // n questions différentes d'une activité, réparties entre les niveaux où l'enfant la rencontre
-  function expActivite(def, n){
-    var vus = {}, out = [], lvs = def.defaultLevels, rates = 0, i = 0;
+  function expActivite(act, n){
+    var vus = {}, out = [], lvs = act.niveaux, rates = 0, i = 0;
     while(out.length < n && rates < 40){
-      var lv = lvs[i % lvs.length], q = def.generate(lv), figure = q.figure ? expPhrase(expFigure(q.figure)) : '';
-      if(q.visuel !== false && !q.figure) throw new Error('figure non décrite');
-      var dessins = q.choices.filter(function(c){ return c.draw; });
-      if(dessins.length) figure += (figure ? ' ' : '') + expPhrase(dessins.map(function(c){ return c.label + ' : ' + expFigure(c.figure); }).join(' ; '));
-      var cle = q.question + '|' + figure;
-      if(vus[cle]){ rates++; i++; continue; }
-      vus[cle] = 1; i++;
-      out.push({ lv:lv, question:q.question, aide:q.sub.replace(/\u2003+/g, ' ; '), figure:figure, choix:q.choices.map(function(c){ return String(c.label); }),
-        reponse:String(q.choices.filter(function(c){ return c.ok; })[0].label), explication:q.explain });
+      var k = i++ % lvs.length, q = act.gen(lvs[k]), cle = expCle(q);
+      if(vus[cle]){ rates++; continue; }
+      vus[cle] = 1; q.lv = act.rang ? k : lvs[k]; out.push(q);   // une activité du CE1 reprise au CP : son premier niveau devient « facile »
     }
     return out;
   }
-  // themes : ids de DOMAINS ; n : questions par activité ; graine : même graine = même lot
-  function expQuestions(themes, n, graine){
+  // choix : liste de « parcours/thème » (maths-ce1/formes) ou de parcours entiers ; n : questions par activité ; graine : même graine = même lot
+  function expQuestions(choix, n, graine){
     return withSeed(graine, function(){
       var qs = [], exclues = [];
-      DOMAINS.forEach(function(dom){
-        if(themes.indexOf(dom.id) === -1) return;
-        FAMILIES.forEach(function(f){ if(f.key !== 'qcm' && f.domain === dom.id) exclues.push({ activite:f.tag, raison:'se fait avec le doigt sur l\'écran' }); });
-        QCM_TYPE_DEFS.forEach(function(def){
-          if(quizDomainId(def) !== dom.id) return;
-          var l; try{ l = expActivite(def, n); }catch(e){ exclues.push({ activite:def.longLabel, raison:e.message }); return; }
-          l.forEach(function(q, i){ q.id = def.id + '-' + (i + 1); q.activite = def.longLabel; q.theme = dom.label; qs.push(q); });
+      expParcours().forEach(function(p){ var acts = expActivites(p); expThemes(p.split('-')[0]).forEach(function(th){
+        if(choix.indexOf(p) === -1 && choix.indexOf(p + '/' + th.id) === -1) return;
+        if(p === PARCOURS) FAMILIES.forEach(function(f){ if(f.key !== 'qcm' && f.domain === th.id) exclues.push({ activite:f.tag, raison:'se fait avec le doigt sur l\'écran' }); });
+        acts.forEach(function(act){
+          if(act.theme !== th.id) return;
+          var l; try{ l = expActivite(act, n); }catch(e){ exclues.push({ activite:act.nom, raison:e.message }); return; }
+          l.forEach(function(q, i){ q.id = act.id + '-' + (i + 1); q.activite = act.nom; q.theme = th.label; q.parcours = p; qs.push(q); });
         });
-      });
+      }); });
       return { qs:qs, exclues:exclues };
     });
   }
+  // Les parcours qui ont des questions, classe par classe
+  function expParcours(){
+    var l = []; CLASSES.forEach(function(c){ MATIERES.forEach(function(m){ var p = m.id + '-' + c.id; if(p === PARCOURS || CONTENUS.some(function(x){ return x.matiere === m.id && x[c.id]; })) l.push(p); }); });
+    return l;
+  }
+  function expNom(p){ var t = p.split('-'); function nom(l, id){ return l.filter(function(x){ return x.id === id; })[0].nom; } return nom(MATIERES, t[0]) + ' ' + nom(CLASSES, t[1]); }
 
   var EXPORT_CONSIGNES = {
     role:'Tu relis les questions d\'un jeu éducatif. Le but est de trouver les erreurs du jeu : réponds par toi-même, puis tes réponses seront comparées à celles du jeu.',
-    public:'Les questions s\'adressent à des enfants de 7 et 8 ans (CE1, programme français). Réponds selon ce programme, avec le vocabulaire de cette classe.',
     lecture:[
       '« question » est l\'énoncé lu par l\'enfant ; « aide » est la petite phrase affichée dessous ; « figure » décrit avec des mots le dessin montré à l\'écran.',
       'L\'enfant voit le dessin, pas la description : ne signale pas qu\'une description est trop longue ou trop difficile pour lui.',
       'Le signe « ? » remplace ce qu\'il faut trouver.'
     ],
+    formats:{
+      choisir:'une seule bonne réponse parmi les choix. reponse : le texte exact du choix',
+      toucher:'une ou plusieurs bonnes réponses parmi les choix. reponse : la liste des bons choix',
+      ordonner:'remettre les étiquettes dans l\'ordre (il peut y avoir une étiquette de trop). reponse : la liste dans l\'ordre',
+      trier:'ranger chaque étiquette dans une colonne. reponse : { "étiquette": "colonne" }',
+      relier:'associer chaque élément de gauche à un élément de droite. reponse : { "gauche": "droite" }',
+      ecrire:'l\'enfant tape un nombre, un mot ou une phrase. reponse : le texte exact'
+    },
     methode:[
       'Traite toutes les questions, dans l\'ordre, sans en sauter. Résous chacune par toi-même, en refaisant les calculs.',
       'N\'écris pas de programme qui répond à la chaîne : lis chaque énoncé et sa figure. Si le lot est trop long, arrête-toi et rends ce qui est fait.',
@@ -158,39 +191,72 @@
     ],
     champs:{
       id:'le numéro de la question, recopié tel quel',
-      reponse:'ta réponse seule, courte, sans phrase. Avec l\'unité si elle est demandée ou affichée (« 12 cm »). Si tu ne peux pas répondre : null',
+      reponse:'ta réponse seule, courte, sans phrase (ou la liste, ou l\'objet, selon le format). Avec l\'unité si elle est demandée ou affichée (« 12 cm »). Si tu ne peux pas répondre : null',
       etat:'"ok" si tu es sûr ; "doute" si l\'énoncé ou la réponse pose problème ; "impossible" si on ne peut pas répondre',
       commentaire:'obligatoire pour "doute" et "impossible" ; sinon facultatif, si ton raisonnement mérite une explication. Une ou deux phrases'
     },
     rendu:'Rends un seul fichier JSON valide, sans texte autour, de la forme de « modele_de_reponse ». Recopie « lot » et « mode ». Si tu dois t\'arrêter avant la fin, rends un JSON valide avec ce qui est fait : la suite viendra dans un deuxième fichier.'
   };
+  var EXP_PUBLIC = {
+    cp:'CP : enfants de 6 et 7 ans, qui apprennent à lire. Les énoncés leur sont lus par l\'appareil ; ce que l\'enfant doit lire lui-même (mots, choix, textes) doit rester très simple.',
+    ce1:'CE1 : enfants de 7 et 8 ans, lecteurs débutants.'
+  };
+  // « relecture » : un fichier où tout est visible, à relire comme un maître ou une maîtresse
+  var EXP_RELECTURE = {
+    role:'Tu es un maître ou une maîtresse de CP et de CE1, exigeant sur la langue et l\'exactitude. Tu relis les questions d\'un jeu éducatif avant qu\'elles soient montrées à des enfants.',
+    a_verifier:[
+      'La réponse est juste, et elle est la seule possible : aucun autre choix, ordre ou rangement ne convient aussi.',
+      'L\'explication est vraie, utile à l\'enfant et ne se contente pas de répéter la réponse.',
+      'Le français est correct (orthographe, accords, ponctuation) et la consigne se comprend du premier coup. L\'anglais est juste et naturel.',
+      'C\'est au programme de la classe indiquée, ni trop dur ni trop facile pour le niveau annoncé.',
+      'Les faits (sciences, histoire, géographie, sécurité) sont exacts ; rien ne peut blesser, inquiéter ou mettre un enfant en danger.',
+      'Les mauvaises réponses sont plausibles sans être des pièges injustes.'
+    ],
+    methode:['Relis toutes les questions, dans l\'ordre. Ne signale que les vrais problèmes : une question sans défaut n\'apparaît pas dans ta réponse.', 'N\'écris pas de programme : lis chaque question. Si le lot est trop long, arrête-toi et indique dans « relu_jusqu_a » le dernier numéro relu.'],
+    champs:{ id:'le numéro de la question, recopié tel quel', gravite:'"erreur" (faux, ou plusieurs bonnes réponses) ; "ambigu" (peut être mal compris) ; "style" (à mieux dire) ; "niveau" (pas pour cette classe)', probleme:'ce qui ne va pas, en une ou deux phrases', proposition:'la question, la réponse ou l\'explication corrigée' },
+    rendu:'Rends un seul fichier JSON valide, sans texte autour, de la forme de « modele_de_reponse ». Recopie « lot ».'
+  };
   function expFichiers(lot, r, infos){
-    var base = { lot:lot, parcours:[PARCOURS], version_du_jeu:APP_VERSION, nombre_de_questions:r.qs.length };
+    var parcours = []; r.qs.forEach(function(q){ if(parcours.indexOf(q.parcours) === -1) parcours.push(q.parcours); });
+    var classes = {}; parcours.forEach(function(p){ var c = p.split('-')[1]; classes[c] = EXP_PUBLIC[c]; });
+    var formats = {}; r.qs.forEach(function(q){ formats[q.format] = EXPORT_CONSIGNES.formats[q.format]; });
+    var base = { lot:lot, parcours:parcours, version_du_jeu:APP_VERSION, nombre_de_questions:r.qs.length };
+    function consignes(src){ var c = {}; for(var k in src){ c[k] = src[k]; if(k === 'role') c.public = Object.assign({ programme:'Programme de l\'école française. Réponds avec le vocabulaire de la classe.' }, classes); } return c; }
+    // une question telle que l'enfant la voit ; choix : on donne les choix
+    function enonce(q, choix){
+      var e = { id:q.id, parcours:q.parcours, theme:q.theme, activite:q.activite, niveau:EXP_NIVEAUX[q.lv], format:q.format, question:q.question };
+      ['aide', 'texte', 'entendu', 'figure', 'eclair'].forEach(function(k){ if(q[k]) e[k] = q[k]; });
+      if(q.choix && (choix || q.format !== 'choisir' || !/^maths/.test(q.parcours) || q.entendu || q.texte || EXP_CHOIX_UTILES.test(q.question))) e.choix = q.choix;
+      ['etiquettes', 'colonnes', 'gauche', 'droite'].forEach(function(k){ if(q[k]) e[k] = q[k]; });
+      return e;
+    }
     function questions(mode){
-      var qcm = mode === 'qcm', c = {}, o = { type:'questions', mode:mode };
-      for(var k in EXPORT_CONSIGNES) c[k] = EXPORT_CONSIGNES[k];
-      c.choix = qcm ? 'Chaque question a des « choix » : une seule réponse est bonne. Recopie dans « reponse » le texte exact du choix. Signale dans « commentaire » si aucun choix, ou plusieurs, conviennent.'
-        : 'Réponse libre : tu n\'as pas les choix. Quelques questions ont quand même des « choix », parce qu\'elles ne veulent rien dire sans eux : recopie alors le texte exact du choix.';
-      for(k in base) o[k] = base[k];
+      var qcm = mode === 'qcm', o = { type:'questions', mode:mode }, c = consignes(EXPORT_CONSIGNES); c.formats = formats;
+      c.choix = qcm ? 'Recopie dans « reponse » le texte exact du choix ou de l\'étiquette. Signale dans « commentaire » si aucun choix, ou plusieurs, conviennent.'
+        : 'Réponse libre : les questions de maths sont données sans les choix, sauf quand elles ne veulent rien dire sans eux. Quand il y a des « choix », recopie le texte exact.';
+      for(var k in base) o[k] = base[k];
       o.consignes = c;
       o.modele_de_reponse = { type:'reponses-ia', lot:lot, mode:mode, ia:'nom et version de ton modèle', reponses:[{ id:'exemple-1', reponse:'12', etat:'ok' }, { id:'exemple-2', reponse:'cm', etat:'doute', commentaire:'On pourrait aussi répondre en mm.' }] };
-      o.questions = r.qs.map(function(q){
-        var e = { id:q.id, parcours:PARCOURS, theme:q.theme, activite:q.activite, niveau:EXP_NIVEAUX[q.lv], question:q.question };
-        if(q.aide) e.aide = q.aide;
-        if(q.figure) e.figure = q.figure;
-        if(qcm || EXP_CHOIX_UTILES.test(q.question)) e.choix = q.choix;
-        return e;
-      });
+      if(formats.ordonner || formats.toucher) o.modele_de_reponse.reponses.push({ id:'exemple-3', reponse:['lundi', 'mardi'], etat:'ok' });
+      if(formats.trier || formats.relier) o.modele_de_reponse.reponses.push({ id:'exemple-4', reponse:{ 'un chat':'vivant', 'un caillou':'non vivant' }, etat:'ok' });
+      o.questions = r.qs.map(function(q){ return enonce(q, qcm); });
       return o;
     }
-    var rep = { type:'reponses-jeu' }; for(var k in base) rep[k] = base[k];
+    var rep = { type:'reponses-jeu' }, rel = { type:'relecture' }, k;
+    for(k in base) rep[k] = rel[k] = base[k];
     rep.tirage = infos; rep.activites_non_exportees = r.exclues;
     rep.reponses = r.qs.map(function(q){ return { id:q.id, reponse:q.reponse, explication:q.explication }; });
-    return [
-      { nom:'questions-libres-' + lot + '.json', titre:'1. Questions, réponse libre', quoi:'À donner à l\'autre IA.', o:questions('libre') },
-      { nom:'questions-qcm-' + lot + '.json', titre:'2. Questions avec les choix', quoi:'À donner à l\'autre IA, dans une autre conversation.', o:questions('qcm') },
-      { nom:'reponses-' + lot + '.json', titre:'3. Réponses du jeu', quoi:'À ne pas montrer à l\'autre IA.', o:rep }
+    rel.consignes = consignes(EXP_RELECTURE); rel.consignes.lecture = EXPORT_CONSIGNES.lecture; rel.consignes.formats = formats;
+    rel.modele_de_reponse = { type:'relecture-ia', lot:lot, ia:'nom et version de ton modèle', relu_jusqu_a:'le numéro de la dernière question relue', remarques:[{ id:'exemple-1', gravite:'ambigu', probleme:'Deux choix conviennent.', proposition:'Remplacer « carré » par « triangle ».' }] };
+    rel.questions = r.qs.map(function(q){ var e = enonce(q, true); e.reponse = q.reponse; e.explication = q.explication; return e; });
+    var l = [
+      { nom:'relecture-' + lot + '.json', titre:'À relire', quoi:'Questions, réponses et explications. Un seul fichier à donner à une autre IA.', o:rel },
+      { nom:'questions-qcm-' + lot + '.json', titre:'Questions avec les choix', quoi:'Pour que l\'autre IA réponde elle-même, sans voir nos réponses.', o:questions('qcm') },
+      { nom:'questions-libres-' + lot + '.json', titre:'Questions, réponse libre', quoi:'La même chose sans les choix, dans une autre conversation.', o:questions('libre') },
+      { nom:'reponses-' + lot + '.json', titre:'Réponses du jeu', quoi:'Pour comparer ensuite. À ne pas montrer à l\'autre IA.', o:rep }
     ];
+    if(!parcours.some(function(p){ return /^maths/.test(p); })) l.splice(2, 1);   // hors des maths, les choix sont toujours donnés : le fichier « libre » serait le même
+    return l;
   }
   function expTexte(o){ return JSON.stringify(o, null, 1); }
 
@@ -198,32 +264,39 @@
     document.getElementById('settings-overlay').hidden = true;
     openInfoDialog('🧾 Exporter des questions', function(body){
       function ajout(tag, cls, txt, dans){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.textContent = txt; (dans || body).appendChild(e); return e; }
-      ajout('p', 'lesson-p', 'Trois fichiers, pour faire vérifier les questions par une autre IA. La progression de l\'enfant ne change pas.');
-      var fs = ajout('fieldset', 'exp-themes'); ajout('legend', '', 'Maths CE1', fs);
-      var cases = DOMAINS.map(function(d){
-        var l = ajout('label', '', '', fs), c = document.createElement('input'); c.type = 'checkbox'; c.checked = true; c.value = d.id;
-        l.appendChild(c); l.appendChild(document.createTextNode(' ' + d.icon + ' ' + d.short)); c.addEventListener('change', total); return c;
+      ajout('p', 'lesson-p', 'Pour faire relire ou vérifier les questions par une autre IA. La progression de l\'enfant ne change pas. Les questions du CP, du français, de la découverte et de l\'anglais ne sont pas encore dans le jeu.');
+      function coche(txt, valeur, oui, dans){ var l = ajout('label', '', '', dans), c = document.createElement('input'); c.type = 'checkbox'; c.checked = oui; c.value = valeur; l.appendChild(c); l.appendChild(document.createTextNode(' ' + txt)); c.addEventListener('change', total); return c; }
+      var fs = ajout('fieldset', 'exp-themes exp-parcours'), tousP = expParcours(); ajout('legend', '', 'Classes et matières', fs);
+      // deux colonnes : CP et CE1 côte à côte, une matière par ligne
+      var casesP = []; MATIERES.forEach(function(m){ tousP.forEach(function(p){ if(p.split('-')[0] === m.id) casesP.push(coche(m.icone + ' ' + expNom(p), p, p === PARCOURS, fs)); }); });
+      var det = ajout('details', 'exp-details'), casesT = []; ajout('summary', '', 'Choisir des thèmes', det);
+      var groupes = MATIERES.map(function(m){
+        var f = ajout('fieldset', 'exp-themes', '', det); ajout('legend', '', m.nom, f);
+        expThemes(m.id).forEach(function(t){ casesT.push(coche(t.icon + ' ' + t.short, m.id + '/' + t.id, true, f)); }); return { f:f, m:m.id };
       });
       var ln = ajout('label', 'exp-n', 'Questions par activité : '), inp = document.createElement('input');
       inp.type = 'number'; inp.id = 'exp-n'; inp.min = 1; inp.max = EXP_MAX; inp.value = 3; inp.inputMode = 'numeric'; ln.appendChild(inp); inp.addEventListener('input', total);
       var tot = ajout('p', 'muted'); tot.setAttribute('role', 'status');
       var go = ajout('button', 'btn primary', 'Préparer les fichiers'); go.type = 'button'; go.id = 'exp-go'; go.style.width = '100%';
       var zone = ajout('div', 'exp-fichiers'); zone.id = 'exp-fichiers';
-      function themes(){ return cases.filter(function(c){ return c.checked; }).map(function(c){ return c.value; }); }
+      function valeurs(l){ return l.filter(function(c){ return c.checked; }).map(function(c){ return c.value; }); }
+      function choix(){ var t = valeurs(casesT), l = []; valeurs(casesP).forEach(function(p){ t.forEach(function(x){ x = x.split('/'); if(x[0] === p.split('-')[0]) l.push(p + '/' + x[1]); }); }); return l; }
       function nombre(){ return Math.max(1, Math.min(EXP_MAX, parseInt(inp.value, 10) || 1)); }
       function total(){
-        var t = themes(), a = QCM_TYPE_DEFS.filter(function(d){ return t.indexOf(quizDomainId(d)) !== -1; }).length, q = a * nombre();
-        tot.textContent = 'Environ ' + nb(q, 'question') + '.' + (q > 200 ? ' C\'est beaucoup pour une seule demande : mieux vaut un ou deux thèmes à la fois.' : '');
-        go.disabled = !a; zone.textContent = '';
+        var ps = valeurs(casesP), l = choix(), q = 0;
+        groupes.forEach(function(g){ g.f.hidden = !ps.some(function(p){ return p.split('-')[0] === g.m; }); });
+        ps.forEach(function(p){ expActivites(p).forEach(function(a){ if(l.indexOf(p + '/' + a.theme) !== -1) q += nombre(); }); });
+        tot.textContent = 'Environ ' + nb(q, 'question') + '.' + (q > 200 ? ' C\'est beaucoup pour une seule demande : mieux vaut une matière et une classe à la fois.' : '');
+        go.disabled = !q; zone.textContent = '';
       }
       go.addEventListener('click', function(){
-        var graine = 1 + Math.floor(Math.random() * 99999), t = themes(), n = nombre(), r = expQuestions(t, n, graine);
-        var j = new Date(), jour = [j.getFullYear(), ('0' + (j.getMonth() + 1)).slice(-2), ('0' + j.getDate()).slice(-2)].join('-');
+        var graine = 1 + Math.floor(Math.random() * 99999), t = choix(), n = nombre(), r = expQuestions(t, n, graine);
+        var j = new Date(), jour = [j.getFullYear(), ('0' + (j.getMonth() + 1)).slice(-2), ('0' + j.getDate()).slice(-2)].join('-'), ps = valeurs(casesP);
         zone.textContent = '';
         var msg = ajout('p', 'lesson-p', '', zone); msg.setAttribute('role', 'status');
-        msg.textContent = r.qs.length ? '✔ ' + nb(r.qs.length, 'question prête', 'questions prêtes') + '. Prends les trois fichiers maintenant : le prochain lot sera différent.' : 'Ces activités sont trop visuelles pour être exportées.';
+        msg.textContent = r.qs.length ? '✔ ' + nb(r.qs.length, 'question prête', 'questions prêtes') + '. Prends les fichiers maintenant : le prochain lot sera différent.' : 'Ces activités sont trop visuelles pour être exportées.';
         if(!r.qs.length) return;
-        expFichiers(PARCOURS + '-' + jour + '-' + graine, r, { graine:graine, themes:t, questions_par_activite:n }).forEach(function(f){
+        expFichiers((ps.length === 1 ? ps[0] : 'plusieurs') + '-' + jour + '-' + graine, r, { graine:graine, themes:t, questions_par_activite:n }).forEach(function(f){
           var b = ajout('div', 'exp-fichier', '', zone); ajout('b', '', f.titre, b); ajout('small', 'muted', f.quoi, b);
           var row = ajout('div', 'btn-row', '', b), txt = expTexte(f.o);
           function bouton(nom, aria, fn){ var x = ajout('button', 'btn ghost', nom, row); x.type = 'button'; x.setAttribute('aria-label', nom + ' : ' + aria); x.addEventListener('click', function(){ fn(x); }); }

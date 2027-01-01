@@ -6,7 +6,7 @@ ligne quand elle est faite, puis la reporter dans `HISTORIQUE.md`.
 
 ## 0. Feuille de route (01/01/2027)
 
-Version actuelle : 0.10. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
+Version actuelle : 0.12. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
 
 **Pour clore ce chapitre**
 - [x] Accueil (classe, matière), Mon espace, dix jeux : première version (HISTORIQUE § 103).
@@ -19,11 +19,13 @@ Version actuelle : 0.10. **But** : un jeu familial fini, installé par un fichie
 **Jeux : suites possibles**
 - [ ] Carnet : 56 histoires restantes (24 écrites). Réserver les jeux sans exercice à l'après-Séance. Plus de questions dans Qui est-ce ?
 
-**Contenu CE1 encore absent** (programme de cycle 2 : BO n° 41 du 31/10/2024)
-- [ ] Données : tableau à double entrée, diagramme en barres.
-- [ ] Fractions : 1/6, 1/8, 1/10, numérateur et dénominateur, comparer, ajouter, compléter à 1.
-- [ ] Nombres ordinaux jusqu'à 100 ; prix à virgule ; multiples de 25 ; ajouter 9, 19, 29 ; 11 à 19 fois un nombre à un chiffre ; km.
-- [ ] Calcul rapide en une minute (additions à trou, multiplications) : utiliser le Chrono.
+**Questions du CP et du CE1** : écrites pour toutes les matières (HISTORIQUE § 106, `contenu*.js`), pas encore jouables
+- [ ] Les faire relire (fichier « À relire » de l'export) par une autre IA ou un enseignant, matière par matière.
+- [ ] Maths du CE1 : rendre jouables les 21 nouvelles (tableau, diagramme, fractions, rang, prix à virgule, × 25, + 9, 11 à 19 fois, km…). Presque toutes se contentent du choix et du clavier de nombres (`jeuClavier`).
+- [ ] Écrans à construire : écrire un nombre ; toucher plusieurs réponses ; ordonner ; trier ; relier ; écrire un mot (clavier de lettres avec accents) ; écouter.
+- [ ] Anglais : vrais enregistrements d'une personne anglophone. Français : vérifier que la voix du téléphone suffit pour les sons et les dictées.
+- [ ] Des figures seulement décrites sont à dessiner : tableau, diagramme, balance, thermomètre, calendrier, plan de la classe, cartes, circuit électrique.
+- [ ] Allonger les banques de moins de 10 questions avant d'ouvrir une case.
 
 **Ouvrir d'autres cases de l'accueil**
 - [ ] Ranger par parcours : `DOMAINS`, manifeste, clés de la part « parcours » (aujourd'hui `PARCOURS = 'maths-ce1'`, une constante de `stockage.js`), `bilanParcours`.
