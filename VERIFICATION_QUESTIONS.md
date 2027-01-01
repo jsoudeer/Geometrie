@@ -2,7 +2,6 @@
 
 ## Marche à suivre
 1. Dans le jeu : Réglages → Mode débogage (code) → « 🧾 Exporter des questions à vérifier ». Choisir les classes et les matières, au besoin les thèmes, et le nombre de questions par activité (1 à 30), puis « Préparer les fichiers ».
-   Le CP, le français, la découverte et l'anglais ne sont pas encore jouables, mais leurs questions sortent déjà.
 
 **Relire** (le plus simple, à faire en premier pour un contenu neuf) : donner `relecture-<lot>.json` seul à l'autre IA. Il contient tout ; elle rend la liste de ses remarques. Donner ensuite à Claude ce fichier et la réponse de l'IA.
 

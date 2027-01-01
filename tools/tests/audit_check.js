@@ -40,6 +40,7 @@ withPage({ page: "index_test.html", viewport: { width: 390, height: 900 } }, asy
     }
     var res=[];
     QCM_TYPE_DEFS.forEach(function(t){
+      if(t.contenu) return;      // contenu_check s'en charge
       var row={id:t.id, label:t.label, domain:quizDomainId(t), dl:t.defaultLevels, levels:[]};
       for(var lv=0;lv<3;lv++){
         var st={lv:lv, n:0, err:0, errMsg:'', distinct:{}, dText:{}, nch:{}, noOk:0, multiOk:0, dupLab:0, bad:0, negLab:0,

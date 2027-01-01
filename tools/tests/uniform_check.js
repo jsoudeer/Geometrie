@@ -61,7 +61,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   // mode Aléatoire, sans montée de niveau automatique (elle changerait l'écran pendant le test)
   await ev(`appMode='auto'; practiceMode='free'; autoAdvanceThreshold=1e9;`);
   const streak = () => ev('freeStreak');
-  const gen = key => ev(`globalLevel=1; resetFreeStreak(); freeStreak=5; lastFamily=null; generateFamilyQuestion('${key}'); currentFamily`);
+  const gen = key => ev(`globalLevel=1; resetFreeStreak(); freeStreak=5; lastFamily=null; forcedQcmType=pick(QCM_TYPE_DEFS.filter(function(d){ return !d.contenu && d.defaultLevels.indexOf(1) !== -1; })).id; generateFamilyQuestion('${key}'); forcedQcmType=null; currentFamily`);      // (les autres formats : parcours_check)
   const state = f => page.evaluate(f => {
     const fb = document.getElementById(f.fb), row = fb.parentNode.querySelector('.btn-row');
     return { shown: fb.classList.contains('show'), good: fb.classList.contains('good'), tappable: fb.classList.contains('tappable'), rowHidden: !!row.hidden, text: fb.textContent };
@@ -89,7 +89,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     const order = await page.evaluate(k => {
       const btns = [...document.querySelectorAll('#fam-' + k + ' .btn-row .btn')];
       const next = btns.find(b => /-(next|new)$/.test(b.id)), check = btns.find(b => /-check$/.test(b.id));
-      return { first: btns[0] === next, dessous: !check || (check.getBoundingClientRect().top >= next.getBoundingClientRect().bottom && check.getBoundingClientRect().width > next.getBoundingClientRect().width), labels: btns.map(b => b.textContent.trim()).join(' | ') };
+      return { first: btns[0] === next, dessous: !check || check.hidden || (check.getBoundingClientRect().top >= next.getBoundingClientRect().bottom && check.getBoundingClientRect().width > next.getBoundingClientRect().width), labels: btns.map(b => b.textContent.trim()).join(' | ') };
     }, key);
     chk(order.first && order.dessous, 'Nouvelle activité en premier, Vérifier dessous, plus large (' + order.labels + ')');
     // (le « ? » de la leçon est un petit bouton rond secondaire, volontairement plus pâle : pas compté)

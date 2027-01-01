@@ -74,7 +74,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(!l2.some(l => /🔒/.test(l)) && l2.some(l => /×2,5/.test(l)), 'commun au niveau Ultime : compétence visible, ×2,5 (' + l2.join(' | ') + ')');
   await page.screenshot({ path: SHOTS + 'competences_boutique.png', fullPage: true });
   // --- choix d'équipe : l'icône de la compétence apparaît
-  await page.evaluate(() => document.getElementById('battle-btn').click());
+  await page.bataille();
   await page.waitForTimeout(200);
   const pt = await page.evaluate(() => [...document.querySelectorAll('#bt-grid-classic .sp-role')].map(e => e.textContent));
   chk(pt.some(t => /🧩/.test(t)) , 'choix d\'équipe : icône de compétence sur la carte (' + pt.join(' | ') + ')');

@@ -1,5 +1,7 @@
   /* ===================== CLASSES, MATIÈRES, PARCOURS =====================
      Un PARCOURS = une matière dans une classe, désigné par « matière-classe » (maths-ce1, francais-ce2…).
+     Un seul est ouvert à la fois (PARCOURS) ; en ouvrir un autre recharge le jeu (parcoursOuvrir) : ses thèmes, ses activités et
+     ses résultats remplacent ceux du précédent.
      L'accueil (accueil.js) et Mon espace (espace.js) montrent TOUTES les cases de la grille ; seules celles de
      PARCOURS_PRETS s'ouvrent. Ouvrir une case = écrire ses activités, puis l'ajouter ici.
      Chaque matière a deux guides, un par clan : leur image en pied sert d'illustration (sauf si une image
@@ -11,8 +13,13 @@
     { id:'decouverte', nom:'Découverte', icone:'🌍', quoi:'Sciences, histoire, géo', guide:{ cats:'cat45', brainrot:'br57' } },
     { id:'anglais',    nom:'Anglais',    icone:'💬', quoi:'Écouter et comprendre', guide:{ cats:'cat07', brainrot:'br29' } }
   ];
-  var PARCOURS_PRETS = [PARCOURS];
+  // PARCOURS_PRETS, PARCOURS : stockage.js
   function parcoursPret(id){ return PARCOURS_PRETS.indexOf(id) !== -1; }
+  function parcoursNom(id){ var t = id.split('-'); function nom(l, x){ return l.filter(function(o){ return o.id === x; })[0].nom; } return nom(MATIERES, t[0]) + ' ' + nom(CLASSES, t[1]); }
+  function parcoursOuvrir(id, ecran){
+    if(id === PARCOURS){ showTab(ecran === 'practice' ? lastPracticeTab : ecran); return; }
+    bilanGarder(); stockOuvrir({ parcours:id, ecran:ecran });
+  }
   // Classe choisie à l'accueil (gardée d'un jour à l'autre).
   var classeChoisie = stockLire('geo_classe') || 'ce1';
   function classeChoisir(id){ classeChoisie = id; stockEcrire('geo_classe', id); }

@@ -47,11 +47,14 @@
       '  <div class="coach-bubble" id="m4-question">Combien de côtés a cette forme ?</div>',
       '</div>',
       '<p class="muted" id="m4-sub"></p>',
+      '<div class="fo-ecoute" id="m4-ecoute" hidden></div>',
+      '<blockquote class="fo-texte" id="m4-texte" hidden></blockquote>',
       '<div class="shape-wrap"><svg id="m4Svg" viewBox="0 0 200 200" role="img" aria-label="Illustration de la question"></svg></div>',
       '<div class="qcm-choices" id="m4-choices"></div>',
       '<div class="feedback" id="m4-feedback"></div>',
       '<div class="btn-row">',
       '  <button class="btn primary" id="m4-next" type="button">Nouvelle activité ↻</button>',
+      '  <button class="btn primary" id="m4-check" type="button" hidden>Vérifier ✔</button>',
       '</div>'
     ].join('\n'),
     generate:function(){ newQCM(); },
@@ -104,6 +107,8 @@
     afficherQuestion(m4Current, { question:'m4-question', sub:'m4-sub', svg:'m4Svg', choices:'m4-choices' }, checkQCM);
     setCoachReaction('neutral');
     m4Flow.start();
+    formatAfficher(m4Current);                                       // texte, écoute, et les réponses qui ne sont pas des boutons à choisir (formats.js)
+    if(FO) m4Flow.maxTries = FO_ESSAIS;
   }
 
   var m4Flow = makeQuestionFlow({ feedback:'m4-feedback', tries:1 });
@@ -124,6 +129,7 @@
   }
 
   document.getElementById('m4-next').addEventListener('click', function(){ m4Flow.skip(); });
+  document.getElementById('m4-check').addEventListener('click', formatVerifier);
 
   /* ===================== ENTRAINEMENT : ORCHESTRATEUR =====================
      Un seul menu à 3 niveaux (Facile/Moyen/Difficile) : le niveau choisi
@@ -337,7 +343,7 @@
   // Chaque activité pèse donc pareil, quel que soit l'écran qui la porte. En Chronométré : seulement les activités chronométrées.
   function drawUnits(){
     var units = levelUnits();   // niveaux.js : chaque activité à son niveau
-    return practiceMode==='countdown' ? units.filter(function(u){ return familyDef(u.key).timed; }) : units;
+    return practiceMode==='countdown' ? units.filter(function(u){ if(!familyDef(u.key).timed) return false; var d = u.type && quizTypeById(u.type); return !d || !d.contenu || contenuRapide(d); }) : units;
   }
   function showFamily(key){
     currentFamily = key;
@@ -566,10 +572,14 @@
       var goal = nextStreakGoal();
       var marks = STREAK_GOALS.map(function(g, i){ return g + (isChallengeDone(12 + i) || freeStreak >= g ? '✔' : ''); }).join(' · ');
       // Texte court (une ligne sur téléphone) ; les paliers « (20 · 25 · 30) » ne s'affichent que sur grand écran.
-      pill.textContent = '🔥 Série ';
+      // Sur téléphone : « 🔥 0 / 20 », pour que toutes les étiquettes tiennent sur une ligne.
+      pill.textContent = '🔥 ';
+      var mot = document.createElement('span'); mot.className = 'pill-mot'; mot.textContent = 'Série ';
+      pill.appendChild(mot);
       var pl = document.createElement('span'); pl.className = 'pill-long'; pl.textContent = 'sans faute ';
       pill.appendChild(pl);
-      pill.appendChild(document.createTextNode(': ' + freeStreak + (goal ? ' / ' + goal : '')));
+      var deux = mot.cloneNode(); deux.textContent = ': '; pill.appendChild(deux);
+      pill.appendChild(document.createTextNode(freeStreak + (goal ? ' / ' + goal : '')));
       var pm = document.createElement('span'); pm.className = 'pill-marks'; pm.textContent = '  (' + marks + ')';
       pill.appendChild(pm);
       pill.setAttribute('aria-label', 'Série sans faute : ' + freeStreak + ' bonnes réponses' + (goal ? ', prochain palier ' + goal : '') + '. Paliers : ' + marks.replace(/✔/g, ' obtenu').replace(/ · /g, ', '));

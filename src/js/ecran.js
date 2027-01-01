@@ -4,12 +4,14 @@
        vue-texte    pas de figure : l'énoncé (calcul, problème, énigme) s'affiche en grand, au milieu
        vue-figure   une figure à lire : la question reste compacte, la figure prend toute la place libre
        vue-choix    les réponses sont des dessins et il n'y a pas d'autre figure : ce sont eux qui prennent la place
+       vue-lire     un texte à lire ; vue-ecoute : quelque chose à écouter, ou un mot montré une seconde (contenu.js)
+       vue-format   trier, relier, ordonner, toucher : la zone de réponse prend la place (formats.js)
      Les textes ne changent pas (mêmes caractères) : seules la taille et les coupures de ligne sont réglées ici. */
   var UNITE_RE = /^(?:mm|cm|dm|m|km|g|kg|cL|L|mL|h|min|c|€|ans|fois)[.,?!]?$/;
   function echappe(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   // Un calcul dans la phrase (« 8 + 2 ? », « 7 + ? = 10 », « 3 kg … 500 g », « ⬆ ⬅ ») : mis en valeur, jamais coupé.
   var CALC_RE = (function(){
-    var nb = '\\d[\\d\\u00a0]*', un = '(?:\\s(?:mm|cm|km|kg|cL|m|g|L|€|c)(?![\\wÀ-ÿ]))?', terme = '(?:(?:' + nb + un + '(?:\\s\\d+' + un + ')?)|\\?' + un + '|x(?![\\wÀ-ÿ]))';
+    var nb = '\\d[\\d\\u00a0]*(?:/\\d+)?', un = '(?:\\s(?:mm|cm|km|kg|cL|m|g|L|€|c)(?![\\wÀ-ÿ]))?', terme = '(?:(?:' + nb + un + '(?:\\s\\d+' + un + ')?)|\\?' + un + '|x(?![\\wÀ-ÿ]))';
     return new RegExp(terme + '(?:\\s*[+\\-×=<>…]\\s*' + terme + ')+(?:\\s\\?|\\.)?|[⬆⬇⬅➡](?:[\\s\\uFE0F]*[⬆⬇⬅➡])*\\.?', 'g');
   })();
   // Pas de coupure au milieu de « 7 h 45 », « 9 cm », « mesure-t-on », ni avant « ? » ou « : ».
@@ -22,6 +24,7 @@
     });
     return blocs.map(function(b){
       var t = b.join(' ');
+      if(t.length > 18 && /[^\s-]-[^\s-]/.test(t)) return echappe(t).replace(/ /g, '\u00a0');      // « quatre-vingt-quatorze » : se coupe à un trait d'union
       return t.length <= 24 && (b.length > 1 || /[^\s-]-[^\s-]/.test(t)) ? '<span class="q-lie">' + echappe(t) + '</span>' : echappe(t);
     }).join(' ');
   }
@@ -29,7 +32,7 @@
     var out = '', at = 0, m;
     CALC_RE.lastIndex = 0;
     while((m = CALC_RE.exec(txt))){
-      out += sansCoupure(txt.slice(at, m.index)) + '<span class="' + (/[⬆⬇⬅➡]/.test(m[0]) ? 'q-fleches' : 'q-calc' + (m[0].length > 12 ? ' q-long' : '')) + '">' + echappe(m[0]) + '</span>';
+      out += sansCoupure(txt.slice(at, m.index)) + '<span class="' + (/[⬆⬇⬅➡]/.test(m[0]) ? 'q-fleches' : 'q-calc' + (m[0].length > 15 ? ' q-long q-tres-long' : m[0].length > 12 ? ' q-long' : '')) + '">' + echappe(m[0]) + '</span>';
       at = m.index + m[0].length;
     }
     return out + sansCoupure(txt.slice(at));
@@ -57,8 +60,9 @@
   function afficherQuestion(q, ids, onChoix){
     var bulle = document.getElementById(ids.question), sub = document.getElementById(ids.sub), svg = document.getElementById(ids.svg), wrap = document.getElementById(ids.choices);
     var fam = bulle.closest('[id^="fam-"]'), visuels = q.choices.some(function(c){ return !!c.draw; });
-    var vue = q.visuel !== false ? 'figure' : visuels ? 'choix' : 'texte', texte = milliers(q.titre || q.question);
-    fam.classList.remove('vue-texte', 'vue-figure', 'vue-choix'); fam.classList.add('vue-' + vue);
+    var c = q.contenu, vue = c && c.texte && !foMots(c) ? 'lire' : q.visuel !== false ? 'figure' : visuels ? 'choix' : c && (c.entendu || c.ecoute === 'choix' || c.eclair) ? 'ecoute' : c && c.format !== 'choisir' && c.format !== 'ecrire' ? 'format' : 'texte', texte = milliers(q.titre || q.question);
+    fam.classList.remove('vue-texte', 'vue-figure', 'vue-choix', 'vue-lire', 'vue-ecoute', 'vue-format', 'a-clavier'); fam.classList.add('vue-' + vue);
+    fam.classList.toggle('a-clavier', !!c && c.format === 'ecrire');
     fam.classList.toggle('choix-dessins', visuels);
     // (un seul bloc dans la bulle : il est centré ; l'icône de l'énoncé est décorative, posée en CSS)
     bulle.innerHTML = '<span class="q-bloc"' + (vue === 'texte' && q.icon ? ' data-icon="' + echappe(q.icon) + '"' : '') + '>' + questionHtml(texte) + '</span>';
@@ -84,7 +88,7 @@
         c.draw(csvg);
       } else {
         // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
-        b.textContent = milliers(/^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
+        b.textContent = milliers(q.exact || /^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
       }
       b.addEventListener('click', function(){ onChoix(c, b); });
       wrap.appendChild(b);

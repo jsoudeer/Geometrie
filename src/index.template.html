@@ -50,7 +50,6 @@
     <div class="topbar-right">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer en mode Brainrot" title="Changer de clan">👹</button>
       <button class="stars" id="stars-btn" type="button" title="Boutique" aria-pressed="false"><span aria-hidden="true">⭐</span> <span id="starCount">0</span><span class="vh"> étoiles — ouvrir la boutique</span></button>
-      <button class="battle-btn" id="battle-btn" type="button" title="Bataille" aria-label="Bataille" aria-pressed="false">⚔️</button>
       <button class="settings-btn" id="settings-btn" type="button" aria-label="Réglages">⚙️</button>
     </div>
   </header>
@@ -105,8 +104,8 @@
 
       <details class="settings-more" id="about-more">
         <summary>ℹ️ À propos et confidentialité</summary>
-        <p><strong>@@NOM@@</strong>, version <span id="about-version"></span>. Jeu éducatif (maths du CE1 pour l'instant), sans publicité ni achat.</p>
-        <p><strong>Ce que le jeu retient</strong> : les étoiles, les personnages, les réponses données, les histoires écrites dans le Carnet et les réglages. Tout reste sur cet appareil. Le jeu ne demande ni nom, ni âge, ni adresse, et n'envoie rien.</p>
+        <p><strong>@@NOM@@</strong>, version <span id="about-version"></span>. Jeu éducatif pour le CP et le CE1 (maths, français, découverte du monde, anglais), sans publicité ni achat.</p>
+        <p><strong>Ce que le jeu retient</strong> : les étoiles, les personnages, les réponses données, les histoires écrites dans le Carnet et les réglages. Un prénom, écrit dans Mon espace, distingue les joueurs. Tout reste sur cet appareil : le jeu ne demande ni nom de famille, ni âge, ni adresse, et n'envoie rien.</p>
         <p><strong>Effacer</strong> : « Effacer ma progression » (étoiles et personnages) et « Effacer l'historique » (dans Progression) suffisent. Désinstaller le jeu efface tout.</p>
       </details>
       <!-- @debug : absent de la version magasin de l'application (tools/build.py, --app --magasin) -->
@@ -233,6 +232,7 @@
     <!-- MON ESPACE (espace.js) : le niveau de l'enfant dans toutes les matières et toutes les classes, et sa collection. -->
     <section class="tabpanel plein" id="tab-espace" hidden>
       <h2 class="vh">Mon espace</h2>
+      <button class="esp-profil" id="esp-profil" type="button"></button>
       <div class="esp-resume" id="esp-resume"></div>
       <div class="esp-bloc">
         <table class="esp-table" id="esp-table"></table>
@@ -373,7 +373,7 @@
       </div>
     </section>
 
-    <!-- BATAILLE : ouverte par l'icône ⚔️ (à droite du compteur d'étoiles) -->
+    <!-- BATAILLE : ouverte depuis les Jeux -->
     <section class="tabpanel" id="tab-battle" hidden>
       <div class="card">
         <div class="panel-head"><h2>Bataille ⚔️</h2><button class="btn ghost small" type="button" data-back>↩️ Retour</button></div>

@@ -77,7 +77,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
 
   // --- en bataille : l'évolution compte pour mon équipe, pas pour l'adversaire
   await ev(`BT_SPEED=0.05; evoCats.cat01=2; ['cat02','cat03','cat04','cat05'].forEach(function(id){ ownedCats[id]=true; }); evoBrain.br01=2; ownedBrain.br01=true; btSel.cats={classic:['cat01'],support:[],archer:[]}; renderBtSetup();`);
-  await page.evaluate(() => document.getElementById('battle-btn').click());
+  await page.bataille();
   await page.waitForTimeout(300);
   const cardTxt = await page.evaluate(() => [...document.querySelectorAll('#bt-grid-classic .sprite-card')][0].textContent);
   chk(cardTxt.indexOf('❤️ ' + ultime) !== -1, 'carte de choix : points évolués (' + cardTxt.replace(/\s+/g, ' ') + ')');

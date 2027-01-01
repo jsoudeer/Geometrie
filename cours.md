@@ -7,18 +7,19 @@ Ce fichier reprend, sur le même modèle que **⚙️ Réglages → Configurer l
 ---
 
 ## 0. L'accueil et Mon espace
-Après l'écran de démarrage (« Commencer à jouer ▶ »), l'**accueil** : on choisit **sa classe** (CP à CM2, retenue pour la prochaine fois), puis **sa matière**. Pour l'instant, seules les **maths du CE1** sont prêtes ; les autres cases affichent « 🚧 Bientôt ». En bas : **🎮 Les jeux** et **🧒 Mon espace**. Le bouton **🏠** ramène toujours ici.
+Après l'écran de démarrage (« Commencer à jouer ▶ »), l'**accueil** : on choisit **sa classe** (CP à CM2, retenue pour la prochaine fois), puis **sa matière**. Le **CP** et le **CE1** sont prêts dans les quatre matières : maths, français, découverte du monde, anglais ; les autres classes affichent « 🚧 Bientôt ». Chaque matière a ses niveaux et sa Séance du jour ; les étoiles et les personnages sont les mêmes partout. En bas : **🎮 Les jeux** et **🧒 Mon espace**. Le bouton **🏠** ramène toujours ici.
 
 **Mon espace** réunit tout :
+- **👤 qui joue** : à la première visite, on écrit son prénom ; la partie déjà commencée devient la sienne. Ensuite, toucher le prénom permet de **changer de joueur**, d'en ajouter un (six au plus), de renommer ou d'effacer un profil. Chacun a ses étoiles, ses personnages et ses niveaux ;
 - la **collection** : étoiles, personnages, diplômes, souvenirs, étage de la tour ;
-- une **grille** des matières et des classes, avec l'avancement de chaque case ;
-- les **neuf thèmes** : ●○○ Facile, ●●○ Moyen, ●●● Difficile, et une barre d'avancement (pleine quand toutes les activités du thème sont acquises en Difficile). Toucher un thème permet de **changer son niveau**, de le **garder** 🔒 (il ne bouge plus tout seul) ou de faire **5 questions** dessus.
+- une **grille** des matières et des classes, avec l'avancement de chaque case ; toucher une case l'ouvre ;
+- les **thèmes** de la matière ouverte : ●○○ Facile, ●●○ Moyen, ●●● Difficile, et une barre d'avancement (pleine quand toutes les activités du thème sont acquises en Difficile). Toucher un thème permet de **changer son niveau**, de le **garder** 🔒 (il ne bouge plus tout seul) ou de faire **5 questions** dessus.
 
 ---
 
 ## 1. Les façons de jouer
 
-**En entrant dans les maths, la 📅 Séance du jour s'ouvre toute seule** si elle n'est pas encore faite ; ensuite, c'est Aléatoire. L'écran a quatre boutons : **Séance · Aléatoire · Révision · Chrono** ; le mode Manuel est dans le menu (la mascotte en haut à gauche).
+**En entrant dans une matière, la 📅 Séance du jour s'ouvre toute seule** si elle n'est pas encore faite ; ensuite, c'est Aléatoire. L'écran a quatre boutons : **Séance · Aléatoire · Révision · Chrono** ; le mode Manuel est dans le menu (la mascotte en haut à gauche).
 
 ### 📅 La Séance du jour (10 questions)
 Une séance courte, choisie pour **apprendre** :
@@ -38,7 +39,7 @@ Une séance courte, choisie pour **apprendre** :
 Une activité ratée revient **le lendemain** ; réussie, elle revient **3 jours**, puis **7**, puis **15 jours** plus tard ; réussie à chaque fois, elle est acquise. Ratée à nouveau, on repart au lendemain.
 
 ### 🌟 « À mon niveau » : un niveau par thème (menu, choisi par défaut)
-Chacun des 9 thèmes a **son** niveau : on peut être en Difficile en Calcul et en Facile en Mesures. Le niveau est gardé d'un jour à l'autre et s'affiche au-dessus de la question : ●○○ Facile, ●●○ Moyen, ●●● Difficile.
+Chaque thème a **son** niveau : on peut être en Difficile en Calcul et en Facile en Mesures. Le niveau est gardé d'un jour à l'autre et s'affiche au-dessus de la question : ●○○ Facile, ●●○ Moyen, ●●● Difficile.
 - Il **monte** après **4 bonnes réponses d'affilée** dans le thème.
 - Il **descend** quand **3 des 5 dernières** réponses du thème sont fausses.
 - Le changement se fait à la question suivante, avec un petit message.
@@ -46,6 +47,8 @@ Chacun des 9 thèmes a **son** niveau : on peut être en Difficile en Calcul et 
 
 ### 🔊 Écouter la question
 Le bouton 🔊, dans la bulle de la question, la lit à voix haute avec les réponses ; il y en a un aussi dans les leçons. Réglages → « Lecture de la question à voix haute » : **Quand je touche 🔊** ou **Automatique**. Après la réponse, il lit l'explication. La voix est celle de l'appareil : s'il n'a pas de voix française, un message propose d'en ajouter une dans ses réglages.
+- **Au CP**, la lecture est automatique d'origine : l'enfant ne sait pas encore tout lire. Quand l'exercice est de lire, les réponses ne sont pas lues.
+- **« Écoute… »** (sons, dictées, anglais) : le mot est dit tout de suite ; **🔊 Écouter** le redit. Sans voix anglaise sur l'appareil, le mot s'écrit.
 
 ### Tous les modes
 
@@ -289,14 +292,14 @@ Chaque personnage possédé peut **évoluer deux fois** (bouton « ⬆ Évolué 
 ---
 
 ## 3 bis. Les dix jeux (accueil → 🎮 Les jeux)
-Des parties courtes qui font servir **tous** les personnages débloqués. Chaque jeu a ses règles derrière « ? ». Au plus **3 parties récompensées par jour et par jeu** ; on ne perd jamais ce qu'on a gagné.
+Des parties courtes qui font servir **tous** les personnages débloqués. La **Bataille** est ici aussi. Le professeur, les diplômes et l'expédition posent des questions de la matière ouverte ; les autres font calculer. Chaque jeu a ses règles derrière « ? ». Au plus **3 parties récompensées par jour et par jeu** ; on ne perd jamais ce qu'on a gagné.
 
 | Jeu | Comment on joue | Ce qu'on travaille |
 |---|---|---|
 | 🤝 **Équipe du jour** | Chaque jour, trois personnages aident pendant la Séance, une fois chacun : 🏹 retire deux mauvaises réponses, 💖 donne une deuxième chance, ⚔️ parie (bonne réponse = 3 ⭐) | Savoir quand on est sûr de soi |
-| 🎓 **Les diplômes** | Chaque personnage a son activité. 5 questions avec lui, 4 justes : un tampon. Trois tampons, trois jours différents : diplômé, +5 ⭐, et il aide deux fois dans l'Équipe du jour | Les 70 activités |
+| 🎓 **Les diplômes** | Chaque personnage a son activité. 5 questions avec lui, 4 justes : un tampon. Trois tampons, trois jours différents : diplômé, +5 ⭐, et il aide deux fois dans l'Équipe du jour | Une activité par personnage |
 | 🧑‍🏫 **Le professeur, c'est toi** | Trois personnages rendent une copie de trois lignes : juste ou faux ? Si c'est faux, trouver la bonne réponse | Repérer une erreur |
-| 🗺️ **L'expédition** | Trois personnages partent vers un lieu (un par thème). Sentier : question à son niveau, 1 pas. Raccourci : question plus difficile, 2 pas, mais une erreur coûte 2 provisions 🎒. Au bout, un souvenir (27 à trouver). Chacun ne part qu'une fois par jour | Un thème au choix |
+| 🗺️ **L'expédition** | Trois personnages partent vers un lieu (chacun a son thème). Sentier : question à son niveau, 1 pas. Raccourci : question plus difficile, 2 pas, mais une erreur coûte 2 provisions 🎒. Au bout, un souvenir (27 à trouver). Chacun ne part qu'une fois par jour | Un thème au choix |
 | 🗼 **La tour** | Un gardien par étage, un personnage par combat. Coup sûr ou grand coup (question plus difficile, double dégâts) ; une erreur coûte un cœur | La compétence du personnage |
 | 🎺 **L'orchestre** | Chaque personnage a son propre son. On compose sur 8 temps, ou on refait le rythme du chef | Rythme, mémoire |
 | 🕵️ **Qui est-ce ?** | Poser des questions (pair ? plus de 20 points ? un « o » dans le nom ?) et retourner soi-même les cartes impossibles | Logique, nombres |
@@ -315,7 +318,7 @@ Des parties courtes qui font servir **tous** les personnages débloqués. Chaque
 - **Avancement automatique (mode Manuel)** : après **5 bonnes réponses d'affilée**, on passe au niveau supérieur, à la question suivante. Ailleurs, c'est « À mon niveau » qui règle le niveau, thème par thème.
 - **💾 Sauvegarder ou restaurer** : enregistre dans un fichier (ou copie sous forme de code) les étoiles, les personnages, la progression et les réglages, pour changer d'appareil ou ne rien perdre. Restaurer montre d'abord ce que contient la copie et demande l'accord ; on peut annuler juste après. Dans la version ouverte depuis Claude, seul « Copier le code » est proposé (les téléchargements y sont bloqués).
 - **Copies automatiques** : le jeu garde aussi une copie par jour, les deux dernières, sur l'appareil. « Sauvegarder ou restaurer » propose de les rétablir. Elles ne remplacent pas un fichier : si l'appareil est perdu ou le jeu désinstallé, elles disparaissent avec lui.
-- **Effacer ma progression** : remet les étoiles à zéro et fait perdre tous les personnages débloqués **sauf le premier de chaque clan**, qui redevient la mascotte (en deux étapes). Les niveaux par thème, la séance et la liste « à revoir » repartent aussi de zéro. Il faut ensuite en débloquer d'autres (avec le bouton « +50 ⭐ » par exemple) pour pouvoir lancer une bataille.
+- **Effacer ma progression** : remet les étoiles à zéro et fait perdre tous les personnages débloqués **sauf le premier de chaque clan**, qui redevient la mascotte (en deux étapes). Seul le profil ouvert est concerné. Les niveaux par thème, la séance et la liste « à revoir » repartent aussi de zéro. Il faut ensuite en débloquer d'autres (avec le bouton « +50 ⭐ » par exemple) pour pouvoir lancer une bataille.
 
 ## 5. Un clan = sa propre progression
 - **Une mascotte par clan** : en changeant de clan on retrouve la mascotte de l'autre clan.
@@ -378,3 +381,16 @@ Douze nouvelles activités, toutes dans le Quizz (avec leur leçon « ? ») :
 - **Le cercle** (centre, rayon, diamètre = 2 rayons) et **compléter un rectangle ou un carré** sur quadrillage.
 - En Difficile : la **table de 6** s'ajoute aux tables, et les **doubles et moitiés des centaines** (double de 300, moitié de 800).
 
+## Le CP et le CE1, matière par matière (janvier 2027)
+Chaque activité a sa leçon « ? ». F, M et D : les mots, les nombres ou les phrases deviennent plus longs ou plus rares.
+
+**Répondre** : choisir ; **toucher** toutes les bonnes réponses ; **ranger dans l'ordre** ; **trier** dans des colonnes ; **relier** ; **écrire** un nombre, un mot ou une phrase sur le clavier du jeu (accents compris). Sauf pour « choisir », il y a **deux essais** : après le premier, ce qui est faux est en rouge ; après le deuxième, la solution s'affiche.
+
+| Matière | CP | CE1 |
+|---|---|---|
+| **Maths** | 49 activités : les nombres jusqu'à 100, calcul sans le signe ×, formes, repérage, heure, mesures, énigmes | 91 activités, dont 21 nouvelles : tableau, diagramme, fractions, rang, prix à virgule, × 25, + 9, 11 à 19 fois, conversions, robot, cubes… |
+| **Français** | 35 : sons et syllabes, lire des mots et des phrases, petits textes, copier, dictées, un ou une, pluriel, présent | 53 : sons complexes, textes, dictées, vocabulaire, dictionnaire, grammaire, accords, conjugaison, homophones |
+| **Découverte du monde** | 37 : vivant, corps, matière, objets, temps, plan et espace, vivre ensemble, arts | 49 : plantes, animaux, électricité, périodes de l'histoire, cartes, climats, droits, secours, arts |
+| **Anglais** | 13 : écouter et toucher, couleurs, animaux, école, corps, saluer, comptines | 19 : en plus, vêtements, météo, famille, jours et mois, j'aime, rimes, dialogues |
+
+Certaines activités des cahiers ne sont pas dans le jeu : lire ou répéter à voix haute (le jeu n'écoute pas), tracer, créer.

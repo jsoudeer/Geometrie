@@ -78,7 +78,12 @@ def images_a_cote(html):
     """Site : le dossier img/ est à côté de la page (index.html du dépôt, lui, lit docs/img/)."""
     if html.count('var IMG_BASE="docs/img/";') != 1:
         raise SystemExit('IMG_BASE introuvable dans images-data.js')
-    return html.replace('var IMG_BASE="docs/img/";', 'var IMG_BASE="img/";')
+    return html.replace('var IMG_BASE="docs/img/";', 'var IMG_BASE="img/";').replace('var AUDIO_BASE="docs/audio/";', 'var AUDIO_BASE="audio/";')
+
+
+def pistes(html):
+    """Pistes audio du jeu (docs/audio, listées par tools/audio.py)."""
+    return ['audio/%s.mp3' % k for k in json.loads(re.search(r'var PISTES=(\{.*?\});', html, re.S).group(1))]
 
 
 def font_files():
@@ -151,7 +156,7 @@ def site(fragment):
             {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
             {'src': 'icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]},
         ensure_ascii=False, indent=2) + '\n'
-    imgs = ['img/' + n for n in images(page)]
+    imgs = ['img/' + n for n in images(page)] + pistes(page)      # une piste remplacée change de nom ou attend la version suivante
     files = ['./', 'index.html', 'manifest.webmanifest'] + PRECACHE_ICONS + font_files()
     version = hashlib.sha1((page + manifest).encode('utf-8')).hexdigest()[:10]
     sw = ('// Généré par tools/build.py : ne pas modifier à la main.\n'
@@ -193,9 +198,9 @@ def site(fragment):
 
 
 def sans_debug(html):
-    """Retire ce qui est entre @debug et @fin-debug : outils de test (un magasin refuse les fonctions cachées) et questions pas encore jouables."""
+    """Retire ce qui est entre @debug et @fin-debug : les outils de test (un magasin refuse les fonctions cachées)."""
     html, n = re.subn(r'[ \t]*(?:<!--|/\*) @debug\b.*?@fin-debug (?:-->|\*/)\n', '', html, flags=re.S)
-    if n != 9 or any(x in html for x in ('debug-open-btn', 'EXPORT_CONSIGNES', 'DEBUG_CODE', 'registerContenu')):
+    if n != 3 or any(x in html for x in ('debug-open-btn', 'EXPORT_CONSIGNES', 'DEBUG_CODE')):
         raise SystemExit('Outils de test mal repérés (@debug … @fin-debug)')
     return html
 
@@ -223,7 +228,7 @@ def config_application():
 def ecrire_application(fragment):
     www = os.path.join(ROOT, 'app', 'www')
     shutil.rmtree(www, ignore_errors=True)
-    for f in ['img/' + n for n in images(fragment)] + font_files() + PRECACHE_ICONS[:1]:
+    for f in ['img/' + n for n in images(fragment)] + pistes(fragment) + font_files() + PRECACHE_ICONS[:1]:
         os.makedirs(os.path.dirname(os.path.join(www, f)), exist_ok=True)
         shutil.copyfile(os.path.join(DOCS, f), os.path.join(www, f))
     with open(os.path.join(www, 'index.html'), 'w', encoding='utf-8', newline='') as f:
@@ -246,11 +251,12 @@ def artefact(html):
         with open(os.path.join(DOCS, 'img', nom), 'rb') as f:
             paquets.setdefault(paquet(nom), []).append('KVB_IMG["%s"]="data:image/webp;base64,%s";\n' % (nom, base64.b64encode(f.read()).decode()))
     html = re.sub(r'IMG_BASE\+("[\w.-]+\.webp")', r'KVB_IMG[\1]', html)
+    html = re.sub(r'var PISTES=\{.*?\};', 'var PISTES={};', html, flags=re.S)      # pas de pistes audio dans l'artefact : la voix de l'appareil
     if html.count('\n<script>\n') != 1:
         raise SystemExit('Script du jeu introuvable')
     html = html.replace('\n<script>\n', ''.join('\n<script src="%s"></script>' % p for p in sorted(paquets)) + '\n<script>\n')
     head, body = html.split('\n</style>\n\n<div', 1)
-    search = ('Jeu de maths pour le CE1 : nombres, calcul, géométrie, mesures, heure et logique, avec une séance de 10 questions par jour. '
+    search = ('Jeu éducatif pour le CP et le CE1 : maths, français, découverte du monde et anglais, avec une séance de 10 questions par jour. '
               'Les bonnes réponses donnent des étoiles pour débloquer des personnages kawaii ou brainrot et livrer des batailles de cartes.')
     page = ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
@@ -276,7 +282,7 @@ def main():
     wanted = {out: html, os.path.join(ROOT, 'app', 'capacitor.config.json'): config_application()}
     for name, text in site(html).items():
         wanted[os.path.join(DOCS, name)] = text
-    missing = [f for f in font_files() + PRECACHE_ICONS + ['img/' + n for n in images(html)] if not os.path.exists(os.path.join(DOCS, f))]
+    missing = [f for f in font_files() + PRECACHE_ICONS + ['img/' + n for n in images(html)] + pistes(html) if not os.path.exists(os.path.join(DOCS, f))]
     if missing:
         raise SystemExit('Fichiers manquants dans docs/ (images : python3 tools/embed.py) : ' + ', '.join(missing))
     if '--check' in sys.argv:

@@ -60,7 +60,7 @@ const AUDIT = () => {
         ['menu-open', async () => { await page.click('#menu-btn'); }],
         ['settings', async () => { await page.click('#settings-btn'); }],
         ['shop', async () => { await page.evaluate(() => document.getElementById('settings-overlay').hidden = true); await page.click('#stars-btn'); }],
-        ['battle-setup', async () => { await page.click('#battle-btn'); }],
+        ['battle-setup', async () => { await page.bataille(); }],
         ['manual-formes', async () => {
           await openTab('manuel');
           await page.evaluate(() => [...document.querySelectorAll('#manual-domain-row .level-btn')].find(x => x.textContent.includes('Formes')).click());

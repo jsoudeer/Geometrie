@@ -12,19 +12,19 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(r.badFam.length === 0, 'chaque écran propre a un thème valide ' + r.badFam);
   chk(r.badType.length === 0, 'chaque type de Quizz a un thème valide ' + r.badType);
   chk(r.empty.length === 0, 'aucun thème vide ' + r.empty);
-  chk(['measure', 'estimate', 'mesures', 'perimetre', 'masses', 'contenances'].every(k => r.map.mesures.includes(k)) && r.map.mesures.length === 6, 'Mesures réunit Mesurer, Estimer, Unités de longueur, Périmètre, Masses, Contenances : ' + r.map.mesures);
+  chk(['measure', 'estimate', 'mesures', 'perimetre', 'masses', 'contenances'].every(k => r.map.mesures.includes(k)) && r.map.mesures.length === 8, 'Mesures réunit Mesurer, Estimer, Unités de longueur, Périmètre, Masses, Contenances : ' + r.map.mesures);
   chk(['atelier-sym', 'atelier-axe', 'symVrai', 'symVisuel'].every(k => r.map.symetrie.includes(k)) && r.map.symetrie.length === 4, 'Symétrie : ' + r.map.symetrie);
-  chk(Math.max(...Object.values(r.map).map(l => l.length)) <= 18, 'aucun thème démesuré : ' + Object.entries(r.map).map(([k, l]) => k + ' ' + l.length).join(', '));
+  chk(Math.max(...Object.values(r.map).map(l => l.length)) <= 28, 'aucun thème démesuré : ' + Object.entries(r.map).map(([k, l]) => k + ' ' + l.length).join(', '));
   // Progression : la compétence d'une réponse = le thème de l'activité
   const prog = JSON.parse(await ev(`JSON.stringify([progDomain('measure',null), progDomain('qcm','mesures'), progDomain('atelier-axe',null), progDomain('clock-lire',null), progDomain('qcm','calcul')])`));
   chk(prog.join() === 'mesures,mesures,symetrie,temps,calcul', 'la progression suit les mêmes thèmes : ' + prog);
   // Plus aucune trace des anciens regroupements
   chk(await ev(`typeof QCM_CATEGORIES === 'undefined' && typeof FAMILY_THEMES === 'undefined' && typeof PROG_SKILLS === 'undefined'`), 'anciens découpages supprimés');
-  // Mode Manuel, thème Mesures : les 6 activités + « un peu de tout »
+  // Mode Manuel, thème Mesures : les 8 activités + « un peu de tout »
   await page.click('#menu-btn'); await page.click('.tab-btn[data-tab="manuel"]');
   await page.evaluate(() => [...document.querySelectorAll('#manual-domain-row .level-btn')].find(x => x.textContent.includes('Mesures')).click());
   const units = await page.evaluate(() => [...document.querySelectorAll('#manual-unit-row .level-btn')].map(x => x.textContent));
-  chk(units.length === 7 && /Un peu de tout/.test(units[0]), 'Manuel › Mesures : ' + units.join(' | '));
+  chk(units.length === 9 && /Un peu de tout/.test(units[0]), 'Manuel › Mesures : ' + units.join(' | '));
   await page.screenshot({ path: SHOTS + 'manuel_themes.png' });
   console.log(bad ? 'ÉCHEC' : 'OK');
 });

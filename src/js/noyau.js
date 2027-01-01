@@ -221,8 +221,8 @@
     if(isMenuOpen() && !e.target.closest('.brand')) setMenuOpen(false);
   });
   // Navigation : les exercices (Facile/Moyen/Difficile/Manuel) passent par le
-  // menu ; la Boutique (compteur d'étoiles) et la Bataille (icône ⚔️) s'ouvrent
-  // depuis l'en-tête et se referment en retouchant leur bouton ou « Retour ».
+  // menu ; la Boutique s'ouvre depuis le compteur d'étoiles et se referme en le
+  // retouchant ou par « Retour » ; la Bataille s'ouvre depuis les Jeux.
   var lastPracticeTab = 'auto';
   // L'écran affiché est écrit sur <body data-ecran> : 'practice' (exercices), 'home', 'espace', 'jeux', 'jeu', 'shop', 'battle'.
   // La Boutique et la Bataille se referment sur l'écran d'où l'on vient (ecranAvant).
@@ -244,9 +244,7 @@
       b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     document.getElementById('stars-btn').setAttribute('aria-pressed', tab==='shop' ? 'true' : 'false');
-    document.getElementById('battle-btn').setAttribute('aria-pressed', tab==='battle' ? 'true' : 'false');
     document.getElementById('stars-btn').classList.toggle('active', tab==='shop');
-    document.getElementById('battle-btn').classList.toggle('active', tab==='battle');
     setMenuOpen(false);
     document.querySelectorAll('.tabpanel').forEach(function(p){ p.hidden = true; });
     if(tab === 'auto' || tab in DIFFICULTY_TABS){
@@ -260,9 +258,9 @@
       setAppMode('manual');
     } else {
       document.getElementById('tab-'+tab).hidden = false;
-      if(tab === 'battle') renderBtSetup();
+      if(tab === 'battle'){ renderBtSetup(); setTimeout(guideTick, 350); }
       if(tab === 'home') accueilRendre();
-      if(tab === 'espace') espaceRendre();
+      if(tab === 'espace'){ espaceRendre(); if(!profilNom()) profilBienvenue(); }      // première visite : à qui est cette partie ?
       if(tab === 'jeux') jeuxRendre();
       // la boutique est redessinée à chaque ouverture : les étoiles gagnées
       // depuis la dernière visite débloquent les boutons « Acheter »
@@ -273,11 +271,7 @@
   document.querySelectorAll('.tab-btn').forEach(function(btn){
     btn.addEventListener('click', function(){ showTab(btn.getAttribute('data-tab')); });
   });
-  function toggleSidePanel(tab){
-    if(document.getElementById('tab-'+tab).hidden) showTab(tab); else revenir();
-  }
-  document.getElementById('stars-btn').addEventListener('click', function(){ toggleSidePanel('shop'); });
-  document.getElementById('battle-btn').addEventListener('click', function(){ toggleSidePanel('battle'); });
+  document.getElementById('stars-btn').addEventListener('click', function(){ if(document.getElementById('tab-shop').hidden) showTab('shop'); else revenir(); });
   document.querySelectorAll('[data-back]').forEach(function(b){
     b.addEventListener('click', revenir);
   });
@@ -913,23 +907,47 @@
   //   generate(level)  renvoie la question :
   //     { tag, question, sub, explain, draw:function(){…}, cols3:bool, choices:[{label, ok}] }
   //     facultatif : titre (question affichée), visuel:false (pas de figure), icon (emoji de l'énoncé) ; voir ecran.js
-  var QCM_TYPE_DEFS = [];
-  // THÈMES (domaines) : UN seul découpage pour tout le jeu. Il sert au mode Manuel (thème puis
+  // Chaque type appartient à un PARCOURS (maths-ce1 si rien n'est dit) : TYPES_PAR_PARCOURS les garde tous, QCM_TYPE_DEFS est la
+  // liste du parcours ouvert (stockage.js). Les questions des autres parcours viennent de contenu.js.
+  var TYPES_PAR_PARCOURS = {};
+  PARCOURS_PRETS.forEach(function(p){ TYPES_PAR_PARCOURS[p] = []; });
+  var QCM_TYPE_DEFS = TYPES_PAR_PARCOURS[PARCOURS];
+  // THÈMES (domaines) : UN seul découpage par matière (MATIERE_THEMES) ; DOMAINS = celui du parcours ouvert. Il sert au mode Manuel (thème puis
   // activité), au panneau « Activités & difficulté », à la Progression (radar de 9 compétences)
   // et au ciblage des sujets faibles. Chaque activité y est rangée : une famille d'écran par son
   // champ `domain` (registerFamily), un type de Quizz par son champ `domain` (registerQuizType).
   // Un domaine inconnu tombe dans le dernier (« Logique & énigmes »).
-  var DOMAINS = [
-    { id:'formes',   icon:'🔷', label:'Formes & angles',     short:'Formes' },
-    { id:'symetrie', icon:'🦋', label:'Symétrie',            short:'Symétrie' },
-    { id:'repere',   icon:'🧭', label:'Repérage',            short:'Repérage' },
-    { id:'solides',  icon:'🧊', label:'Solides & patrons',   short:'Solides' },
-    { id:'temps',    icon:'🕒', label:'Heure & calendrier',  short:'Heure' },
-    { id:'mesures',  icon:'📏', label:'Mesures',             short:'Mesures' },
-    { id:'nombres',  icon:'🔢', label:'Nombres & fractions', short:'Nombres' },
-    { id:'calcul',   icon:'➕', label:'Calcul & problèmes',  short:'Calcul' },
-    { id:'logique',  icon:'🧩', label:'Logique & énigmes',   short:'Logique' }
-  ];
+  var MATIERE_THEMES = {
+    maths:[
+      { id:'formes',   icon:'🔷', label:'Formes & angles',     short:'Formes' },
+      { id:'symetrie', icon:'🦋', label:'Symétrie',            short:'Symétrie' },
+      { id:'repere',   icon:'🧭', label:'Repérage',            short:'Repérage' },
+      { id:'solides',  icon:'🧊', label:'Solides & patrons',   short:'Solides' },
+      { id:'temps',    icon:'🕒', label:'Heure & calendrier',  short:'Heure' },
+      { id:'mesures',  icon:'📏', label:'Mesures',             short:'Mesures' },
+      { id:'nombres',  icon:'🔢', label:'Nombres & fractions', short:'Nombres' },
+      { id:'calcul',   icon:'➕', label:'Calcul & problèmes',  short:'Calcul' },
+      { id:'logique',  icon:'🧩', label:'Logique & énigmes',   short:'Logique' }
+    ],
+    francais:[
+      { id:'sons', icon:'👂', short:'Sons', label:'Sons et lettres' }, { id:'lire', icon:'📖', short:'Lire', label:'Lire et comprendre' },
+      { id:'ecrire', icon:'✏️', short:'Écrire', label:'Écrire sans erreur' }, { id:'mots', icon:'💬', short:'Mots', label:'Vocabulaire' },
+      { id:'phrase', icon:'🧱', short:'Phrase', label:'Grammaire' }, { id:'accords', icon:'🤝', short:'Accords', label:'Accords' },
+      { id:'verbes', icon:'⏳', short:'Verbes', label:'Conjugaison' } ],
+    decouverte:[
+      { id:'vivant', icon:'🌱', short:'Vivant', label:'Êtres vivants' }, { id:'corps', icon:'🦷', short:'Corps', label:'Mon corps' },
+      { id:'matiere', icon:'🧊', short:'Matière', label:'Matière et énergie' }, { id:'objets', icon:'🔧', short:'Objets', label:'Objets et robots' },
+      { id:'planete', icon:'♻️', short:'Planète', label:'Prendre soin de la Terre' }, { id:'duree', icon:'📅', short:'Temps', label:'Le temps qui passe' },
+      { id:'histoire', icon:'🏰', short:'Histoire', label:'Histoire' }, { id:'espace', icon:'🗺️', short:'Espace', label:'Géographie' },
+      { id:'vivre', icon:'🫶', short:'Ensemble', label:'Vivre ensemble, sécurité' }, { id:'arts', icon:'🎨', short:'Arts', label:'Arts et musique' } ],
+    anglais:[
+      { id:'vocabulaire', icon:'🔤', short:'Mots', label:'Les mots' }, { id:'themes', icon:'🧺', short:'Thèmes', label:'Par thème' },
+      { id:'parler', icon:'👋', short:'Échanger', label:'Comprendre et répondre' } ]
+  };
+  // un thème sans activité dans une classe n'y apparaît pas
+  var THEMES_ABSENTS = { 'maths-cp':['symetrie'], 'decouverte-cp':['histoire'] };
+  function themesDe(parcours){ var sans = THEMES_ABSENTS[parcours] || []; return MATIERE_THEMES[parcours.split('-')[0]].filter(function(d){ return sans.indexOf(d.id) === -1; }); }
+  var DOMAINS = themesDe(PARCOURS);
   /* ---- Écran de démarrage : lettres, chiffres et signes qui flottent en fond ---- */
   (function buildSplashDecor(){
     var bg = document.getElementById('splash-bg');
@@ -954,10 +972,10 @@
     return DOMAINS[DOMAINS.length-1].id;
   }
   function quizDomainId(def){ return domainOrFallback(def.domain); }
-  function registerQuizType(def){
+  function registerQuizType(def, parcours){
     var tirer = def.generate;
     def.generate = function(){ var q = tirer.apply(def, arguments); q.sub = q.sub || ''; return q; };   // la consigne est facultative
-    QCM_TYPE_DEFS.push(def);
+    TYPES_PAR_PARCOURS[parcours || 'maths-ce1'].push(def);
   }
   /* ===================== REGISTRE DES ACTIVITÉS (familles) =====================
      TOUTES les activités (Mesurer, Déformer, Patron, Quizz, Horloge, ateliers…)
@@ -977,6 +995,7 @@
        build      facultatif : construit l'écran en JS dans le conteneur `wrap`
        generate   prépare une nouvelle question pour le niveau donné
        signature  empreinte de la question courante (évite les répétitions dans une série)
+       parcours   facultatif : les parcours où elle est proposée (['maths-ce1'] si rien n'est dit ; le Quizz est partout)
      Le conteneur existe dès le retour de registerFamily : le thème peut ensuite
      brancher ses boutons par leur id. */
   var FAMILIES = [];
@@ -988,7 +1007,7 @@
     wrap.hidden = true;
     if(def.markup) wrap.innerHTML = def.markup;
     document.getElementById('practice-exercise').appendChild(wrap);
-    FAMILIES.push(def);
+    if(def.key === 'qcm' || (def.parcours || ['maths-ce1']).indexOf(PARCOURS) !== -1) FAMILIES.push(def);   // ailleurs, l'écran existe mais n'est jamais proposé
     if(def.build) def.build(wrap);
     // RÈGLE DE MISE EN PAGE commune à toutes les activités : la zone de réponse
     // (réponses à choisir, retour, boutons Vérifier / Nouvelle activité) est
@@ -1025,6 +1044,7 @@
   }
   // Empreinte d'une question à choix (Quizz, Lire l'heure) pour l'anti-répétition.
   function quizSignature(q){
+    if(q.cle) return q.tag + '|' + q.cle;      // question de contenu.js : son contenu la distingue (contenuCle)
     return q.tag + '|' + q.question + '|' + q.explain + '|' + q.choices.map(function(c){ return c.label; }).sort().join('/');
   }
   // Niveaux où apparaît une épreuve réglable (Quizz, patron…) : réglage manuel
@@ -1033,7 +1053,9 @@
     var lv = overrides && overrides[def.id];
     return (lv && lv.length) ? lv : def.defaultLevels;
   }
-  function quizTypeById(id){
-    for(var i=0;i<QCM_TYPE_DEFS.length;i++){ if(QCM_TYPE_DEFS[i].id===id) return QCM_TYPE_DEFS[i]; }
+  // parcours : pour chercher dans un autre que celui qui est ouvert
+  function quizTypeById(id, parcours){
+    var l = parcours ? TYPES_PAR_PARCOURS[parcours] : QCM_TYPE_DEFS;
+    for(var i=0;i<l.length;i++){ if(l[i].id===id) return l[i]; }
     return null;
   }

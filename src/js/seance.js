@@ -63,6 +63,8 @@
     stockEcrire('geo_seance', JSON.stringify({ day:seanceInfo.day, doneDay:seanceInfo.doneDay, focus:seanceInfo.focus, cur:(seance && !seance.done) ? seance : null }));
   }
   function seanceDoneToday(){ return seanceInfo.doneDay === dayNumber(); }
+  // La même chose pour un parcours qui n'est pas ouvert (accueil).
+  function seanceFaite(parcours){ if(parcours === PARCOURS) return seanceDoneToday(); try{ return +JSON.parse(stockLire('geo_seance', parcours) || '{}').doneDay === dayNumber(); }catch(e){ return false; } }
   function seanceActive(){ return appMode === 'auto' && practiceMode === 'seance'; }
   // Acquise : au moins 4 bonnes réponses sur les 5 dernières (à son niveau actuel).
   function focusMastered(u){ var l = progUnitEvents(u).slice(-5); return l.length >= 5 && progRate(l) >= 0.8; }
@@ -199,4 +201,8 @@
   // ---- 3) démarrage (dernier fichier chargé : tout le reste est prêt) ----
   setAutoLevel();                                   // première question, chaque thème à son niveau
   if(!seanceDoneToday()) practiceModeButton('seance').click();
-  showTab('home');                                  // on choisit d'abord sa classe et sa matière (accueil.js)
+  if(stockReprise && /^(home|espace|practice)$/.test(stockReprise)){
+    // on vient de changer de classe, de matière ou de profil : pas d'écran de démarrage, on continue là où l'on allait
+    document.getElementById('splash-overlay').hidden = true;
+    showTab(stockReprise === 'practice' ? 'auto' : stockReprise);
+  } else showTab('home');                           // on choisit d'abord sa classe et sa matière (accueil.js)

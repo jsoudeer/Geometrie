@@ -98,8 +98,8 @@ function deMot(mot){ return (/^[aeiouyàâéèêëîïôöûùœ]/i.test(mot) ? 
 var FORMES_F = ['étoile', 'boule', 'pyramide', 'pyramide à base carrée'];
 function unMot(mot){ return (FORMES_F.indexOf(mot) !== -1 ? 'une ' : 'un ') + mot; }
 function leMot(mot){ return /^[aeiouyàâéèêëîïôöûùœ]/i.test(mot) ? 'l\'' + mot : (FORMES_F.indexOf(mot) !== -1 ? 'la ' : 'le ') + mot; }
-// À partir de 1 000, un espace entre les milliers et les centaines (à l'affichage seulement).
-function milliers(txt){ return String(txt).replace(/(^|[^\d.,])(\d{1,3})(\d{3})(?!\d)/g, '$1$2\u00a0$3'); }
+// À partir de 1 000, un espace entre les milliers et les centaines (à l'affichage seulement). Pas en découverte du monde : les nombres de quatre chiffres y sont des années.
+function milliers(txt){ if(/^decouverte/.test(PARCOURS) && !/\d{5}/.test(txt)) return String(txt); return String(txt).replace(/(^|[^\d.,])(\d{1,3})(\d{3})(?!\d)/g, '$1$2\u00a0$3'); }
 // L'espace avant ! ? : ; » ou une unité, et après «, ne se coupe pas en fin de ligne (« 2 € 50 c » reste entier).
 function insecables(txt){
   return String(txt).replace(/ (?=[!?:;»])/g, '\u00a0').replace(/« /g, '«\u00a0')
@@ -114,3 +114,8 @@ function phrase(tpl, vars){
     return vars[k];
   });
 }
+// Petits outils communs à plusieurs thèmes (un thème retiré du manifeste ne les emporte pas).
+function unique(a){ return a.filter(function(v, i){ return a.indexOf(v) === i; }); }
+var COL_LETTERS = ['A','B','C','D','E'];      // quadrillages : colonne en lettre, ligne en chiffre
+function coordLabel(col, row){ return COL_LETTERS[col] + (row + 1); }
+var SUITE_SYMBOLS = ['🔴','🟦','🔺','⭐','🟩','🔶'];

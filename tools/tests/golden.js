@@ -124,10 +124,10 @@ async function record(outFile) {
       await page.click('#stars-btn').catch(() => {});
       await page.waitForTimeout(150);
       await shot(`${theme}_arena_shop`);
-      await page.click('#battle-btn').catch(() => {});
+      await page.bataille().catch(() => {});
       await page.waitForTimeout(150);
       await shot(`${theme}_arena_battle`);
-      await page.click('#battle-btn').catch(() => {});   // referme : retour aux exercices
+      await page.bataille().catch(() => {});   // referme : retour aux exercices
     }
   });
   put0(snaps, 'page-errors', errors);

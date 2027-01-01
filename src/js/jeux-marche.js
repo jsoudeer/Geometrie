@@ -9,7 +9,7 @@
   var MARCHE_NIVEAUX = [{ sortes:[1,1], q:[2,4], prix:[1,3], billet:10 }, { sortes:[2,2], q:[1,3], prix:[2,4], billet:20 }, { sortes:[2,3], q:[2,4], prix:[3,7], billet:50 }];
   var MA = null;      // { lv, etal:[{p, prix}], clients:[perso], c, cmd:[{i, n}], panier:[…], etape, essais, total, main:[…], parfait, pour }
   function marcheNouveau(){
-    var lv = domLevel('calcul'), N = MARCHE_NIVEAUX[lv];
+    var lv = domLevelMaths('calcul'), N = MARCHE_NIVEAUX[lv];
     MA = { lv:lv, N:N, clients:jxTirer(jxPersos(), MARCHE_CLIENTS), c:0, pour:0, etal:jxTirer(MARCHE_PRODUITS, 6).map(function(p){ return { p:p, prix:randInt(N.prix[0], N.prix[1]) }; }) };
     marcheClient();
   }

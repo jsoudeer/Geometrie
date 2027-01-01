@@ -46,13 +46,13 @@ const montre = (nom, hit, dire) => chk(!hit.length, nom + (hit.length ? ' : ' + 
         const range = document.createRange(); range.selectNodeContents(bu.querySelector('.q-bloc')); const lignes = [...range.getClientRects()], B = bu.getBoundingClientRect();
         return { t: bu.textContent, vue: f.className.match(/vue-\w+/g), vis, petit: sv.viewBox.baseVal.width <= 120, z: [z.width, z.height], b, sort: lignes.some(x => x.left < B.left - 1 || x.right > B.right + 1 || x.top < B.top - 1 || x.bottom > B.bottom + 1),
           sousBouton: !!rr && lignes.some(x => x.right > rr.left + 2 && x.left < rr.right - 2 && x.bottom > rr.top + 2 && x.top < rr.bottom - 2),
-          btn: bt.filter(x => x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 2).map(x => x.textContent || x.getAttribute('aria-label')), dessins: bt.filter(x => x.classList.contains('visual')).map(x => Math.min(...box(x.querySelector('svg')))) , nv: f.querySelectorAll('.choix-dessins, .visual').length };
+          btn: bt.filter(x => x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 2).map(x => x.textContent || x.getAttribute('aria-label')), dessins: bt.filter(x => x.classList.contains('visual')).map(x => Math.min(...box(x.querySelector('svg')))) , nv: f.querySelectorAll('.choix-dessins, .visual').length, format: window.__t.__eval('m4Current.format') };
       });
       const a = await mesure(); a.id = id + '-' + l; R.push(a);
       if (a.dessins.length) { await page.evaluate(() => [...document.querySelectorAll('#m4-choices .choice-btn')].find(b => !b._ok).click()); a.apres = (await mesure()).dessins; }
     }
     const dit = (nom, h, d) => chk(!h.length, W + '×' + H + ' : ' + nom + (h.length ? ' — ' + h.slice(0, 6).map(r => r.id + ' ' + d(r)).join(' ; ') : ''));
-    dit('la mise en page suit le contenu (texte, figure ou dessins à choisir)', R.filter(r => !r.vue || r.vue.length !== 1 || r.vue[0] !== (r.vis ? 'vue-figure' : r.dessins.length ? 'vue-choix' : 'vue-texte')), r => r.vue);
+    dit('la mise en page suit le contenu (texte, figure ou dessins à choisir)', R.filter(r => !r.vue || r.vue.length !== 1 || r.vue[0] !== (r.vis ? 'vue-figure' : r.format && !/choisir|ecrire/.test(r.format) ? 'vue-format' : r.dessins.length ? 'vue-choix' : 'vue-texte')), r => r.vue);
     dit('la question reste dans sa bulle', R.filter(r => r.sort), r => r.t);
     dit('le bouton 🔊 ne couvre pas la question', R.filter(r => r.sousBouton), r => r.t);
     dit('les réponses tiennent dans leur bouton', R.filter(r => r.btn.length), r => r.btn.join(', '));

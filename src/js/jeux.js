@@ -133,15 +133,27 @@
   // ---- questions ----
   // Activités à énoncé court, sans figure : pour les jeux qui posent leurs questions sur leur propre écran.
   var TYPES_COURTS = ['calc','soustraction','doubleMoitie','complement','tables','compare','numeration','ordre','plusMoins','fois10','encadrer','multiplier','centimes','mesures','masses','contenances'];
+  // Une activité de contenu.js en une seule question courte. « Trier » et « relier » : une étiquette, et sa place ou sa paire parmi trois.
+  function questionDeContenu(q, d){
+    var c = q.contenu; if(c.entendu || c.eclair || c.ecoute || c.texte) return null;
+    if(c.format === 'choisir') return q.visuel === false ? { text:q.question, options:q.choices } : null;
+    if(c.format !== 'trier' && c.format !== 'relier') return null;
+    var e = pick(c.etiquettes || c.gauche), ok = c.reponse[e], autres = (c.colonnes || c.droite).filter(function(x){ return x !== ok; });
+    if(foEmoji(e) || foEmoji(ok)) return null;
+    return { text:d.label.replace(/\s*[?…]$/, '') + ' : ' + e.replace(/\.$/, '') + ' ?', options:shuffle([ok].concat(cPlusieurs(autres, Math.min(2, autres.length)))).map(function(x){ return { label:x, ok:x === ok }; }), explain:cMaj(e.replace(/\.$/, '')) + ' : ' + ok + '.' };
+  }
   function questionCourte(max){
-    var us = unitesMonNiveau().filter(function(u){ return u.type && TYPES_COURTS.indexOf(u.type) !== -1; });
+    var us = unitesMonNiveau().filter(function(u){ var d = u.type && quizTypeById(u.type); return d && (d.contenu || TYPES_COURTS.indexOf(u.type) !== -1); });
     for(var i=0;i<60 && us.length;i++){
-      var u = pickFresh('qcourte|' + us.length, us), d = quizTypeById(u.type), q = d.generate(u.lv), txt = q.titre || q.question;
-      if(q.visuel !== false || txt.length > max || /\bces\b|parmi|lequel|laquelle/i.test(txt) ||      // « de ces nombres » : ne veut rien dire sans les réponses
-        q.choices.some(function(c){ return c.draw || c.label.length > 16; })) continue;
-      return { text:txt, options:q.choices.map(function(c){ return { label:c.label, ok:!!c.ok }; }), explain:q.explain, type:u.type, dom:quizDomainId(d), lv:u.lv };
+      var u = pickFresh('qcourte|' + us.length, us), d = quizTypeById(u.type), q = d.generate(u.lv), x = q.contenu ? questionDeContenu(q, d) : q.visuel === false ? { text:q.titre || q.question, options:q.choices } : null;
+      if(!x || x.text.length > max || /\bces\b|parmi|lequel|laquelle/i.test(x.text) ||      // « de ces nombres » : ne veut rien dire sans les réponses
+        x.options.some(function(c){ return c.draw || c.label.length > 16; })) continue;
+      return { text:x.text, options:x.options.map(function(c){ return { label:c.label, ok:!!c.ok }; }), explain:x.explain || q.explain, type:u.type, dom:quizDomainId(d), lv:u.lv };
     }
-    return SKILLS.double.ask(0);
+    if(!/^anglais/.test(PARCOURS)) return SKILLS.double.ask(0);
+    // en anglais, presque tout s'écoute : une question toute simple, avec les mêmes mots
+    var m = cPlusieurs(PARCOURS === 'anglais-cp' ? EN_BASE : EN_BASE.concat(EN_PLUS), 3);
+    return { text:'En anglais, ' + m[0].fr + ', c\'est…', options:shuffle(m.map(function(y, k){ return { label:y.en, ok:!k }; })), explain:'« ' + m[0].en + ' » : ' + m[0].fr + '.' };
   }
   // Toutes les activités à leur niveau « À mon niveau », quel que soit le menu.
   function unitesMonNiveau(){

@@ -32,12 +32,12 @@ const TYPES = { html: 'text/html; charset=utf-8', webp: 'image/webp', woff2: 'fo
   page.on('request', q => { if (!q.url().startsWith(url) && !/^(data|blob):/.test(q.url())) dehors.push(q.url()); });
   await page.goto(url); await page.waitForTimeout(500); await page.click('#splash-start-btn'); await page.waitForTimeout(400); await page.click('.monde-maths'); await page.waitForTimeout(150);
   // répondre jusqu'à gagner une étoile
-  for (let i = 0; i < 40 && await page.textContent('#starCount') === '0'; i++) {
+  for (let i = 0; i < 200 && await page.textContent('#starCount') === '0'; i++) {
     await page.evaluate(() => { const f = [...document.querySelectorAll('#practice-exercise > [id^=fam-]')].find(x => !x.hidden), c = [...f.querySelectorAll('.choice-btn')]; const g = c.find(x => x._ok) || c[0]; if (g) g.click(); const fb = f.querySelector('.feedback.tappable'); if (fb) fb.click(); else { const n = f.querySelector('[id$="-next"],[id$="-new"]'); if (n) { n.disabled = false; n.click(); } } });
     await page.waitForTimeout(150);
   }
   const etoiles = await page.textContent('#starCount'); await page.waitForTimeout(2400);
-  chk(+etoiles > 0 && pref && JSON.parse(pref).commun.geo_stars === etoiles, 'la progression est recopiée dans la mémoire du téléphone (' + etoiles + ' ⭐)');
+  chk(+etoiles > 0 && pref && JSON.parse(pref).brut.geo_stars === etoiles, 'la progression est recopiée dans la mémoire du téléphone (' + etoiles + ' ⭐)');
   const avant = pref; await page.waitForTimeout(2600); chk(pref === avant, 'pas de copie en boucle quand rien ne change');
   // le système a vidé la mémoire de la page
   await page.evaluate(() => { Storage.prototype.setItem = () => {}; localStorage.clear(); }); await page.goto(url); await page.waitForTimeout(1200);
