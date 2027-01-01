@@ -302,6 +302,10 @@
 .exp-themes{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border:1px solid var(--border);border-radius:12px;margin:0 0 10px;padding:4px 10px 8px;}
 .exp-themes label{display:flex;align-items:center;gap:4px;min-height:44px;}
 .exp-themes input{width:20px;height:20px;flex:none;}
+.exp-details{margin:0 0 10px;}
+.exp-details summary{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;}
+.exp-details summary::before{content:'▸';}
+.exp-details[open] summary::before{content:'▾';}
 .exp-n{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .exp-n input{width:80px;min-height:44px;font-size:16px;text-align:center;}
 .exp-fichier{display:flex;flex-direction:column;gap:2px;margin:10px 0;}

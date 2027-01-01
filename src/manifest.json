@@ -1,6 +1,6 @@
 {
   "nom": "Kawa|louf",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "template": "index.template.html",
   "output": "../index.html",
   "css": [
@@ -52,6 +52,12 @@
     "js/chaleur.js",
     "js/sauvegarde.js",
     "js/appli.js",
+    "js/contenu.js",
+    "js/contenu-maths.js",
+    "js/contenu-francais.js",
+    "js/contenu-langue.js",
+    "js/contenu-decouverte.js",
+    "js/contenu-anglais.js",
     "js/export-questions.js",
     "js/jeux.js",
     "js/jeux-equipe.js",

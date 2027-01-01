@@ -44,7 +44,10 @@ src/
                         `STOCK_CLES` (part `commun` ou `parcours`, forme attendue). Copies automatiques, réparation, mises à jour (`STOCK_MIGRATIONS`) : voir SAUVEGARDE.md
     sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : `saveObjet`, `saveParse` (vérification), `saveApply`, annulation `kvb_avant`, parcours des autres jeux `kvb_autres`
     appli.js            propre à l'application (Capacitor) : double des données dans le téléphone, partage de la copie, bouton retour d'Android ; ne fait rien sur le site
-    export-questions.js (mode débogage) exporter des questions à faire vérifier par une autre IA : tirage, trois fichiers, et `EXP_FIGURES` : toute nouvelle scène
+    contenu.js          les questions du CP et du CE1 de toutes les matières qui n'ont PAS ENCORE D'ÉCRAN : registre (`registerContenu`, `repriseCP`), six formats, outils `q…`
+                        (section « Écrire du contenu ») ; puis contenu-maths, -francais (sons, lire, écrire), -langue (mots, phrase, accords, verbes), -decouverte, -anglais.
+                        Entre `@debug` et `@fin-debug` : absents de la version magasin tant qu'ils ne sont pas jouables
+    export-questions.js (mode débogage) exporter des questions à faire relire ou vérifier par une autre IA, classe par classe et matière par matière : tirage, fichiers, et `EXP_FIGURES` : toute nouvelle scène
                         (`SCENES.x`) ou question dessinée (`figure:{ type, d }`) y a sa description en mots, ou `null` si c'est trop visuel (`VERIFICATION_QUESTIONS.md`)
     accueil.js          premier écran : ma classe, ma matière, les jeux, mon espace
     espace.js           Mon espace : collection, grille matières × classes, niveau de chaque thème (`nivChoisir`), 5 questions sur un thème
@@ -229,6 +232,14 @@ registerJeu({ id:'tour', icone:'🗼', nom:'La tour', min:1,          // min : p
 - **Personnages** : `jxPersos()` (débloqués, deux clans), `jeuChoisir` (pages sans défilement), `jeuRepos(id)` (ceux qui ont déjà servi aujourd'hui), `jxAcc(s)` (accords).
 - **Mémoire** : `jeuMem(id)` puis `jeuSauver()` ; jamais de rang, toujours un identifiant. Récompense : `jeuEtoiles(id, n)`, trois fois par jour au plus.
 - **Règles** : une partie courte, rien ne se perd, aucune attente en temps réel, aucun texte coupé (ajouter les vues du jeu à `jeux_fit_check.js`, et son déroulé à `jeux_check.js`).
+
+## Écrire du contenu (sans écran)
+`registerContenu({ id, matiere, theme, nom, cp, ce1 })` : `cp` et `ce1` reçoivent le niveau (0, 1, 2) et rendent une question `{ format, question, reponse, explication… }`.
+Six formats : `choisir`, `toucher`, `ordonner`, `trier`, `relier`, `ecrire` (détail en tête de `contenu.js`). Écrire avec les outils : `qChoisir`, `qToucher`, `qOrdonner`, `qTrier`, `qRelier`, `qEcrire`, et `cBanque` pour une liste
+« question | bonne | fausse | fausse # explication ». Une activité de maths du CE1 reprise au CP : `repriseCP(id, niveaux, réglages)`.
+Règles : hasard avec `rnd`, `pick`… seulement ; une seule bonne réponse ; **jamais de réponse à dire à voix haute** ; un mot entendu va dans `entendu` (`langue:'en'` pour l'anglais) ; un dessin est décrit dans `figure`.
+Après : `contenu_check`, puis relire soi-même un tirage (« Exporter des questions », fichier « À relire »).
+Rendre un parcours jouable : écrire l'écran de ses formats, sortir ses fichiers des marques `@debug` (ajuster le compte dans `sans_debug`, `tools/build.py`), puis la section suivante.
 
 ## Ouvrir un parcours (une matière dans une classe)
 

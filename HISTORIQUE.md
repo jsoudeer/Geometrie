@@ -658,3 +658,15 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 - **Laissé** : partage de 10 objets dessinés en lignes de 6 et 4 (signalé par Haiku) : les ranger par 5 donnerait la réponse.
 - `tools/verifier_questions.js` reconnaît « non », « aucune », « 🐼 » ou « panda », et range « triangle équilatéral » à part. Consigne ajoutée pour l'IA : ne pas répondre avec un programme.
 - Test : `relecture_check`.
+
+## 106. Les questions du CP et du CE1, toutes matières (01/01/2027)
+**Demandé par l'utilisateur** : préparer les questions de tout le CP et de tout le CE1 ; on abandonne l'idée de réponses dites à voix haute. Version 0.12.0. **Rien de nouveau à jouer pour l'enfant** : ce sont les questions, pas les écrans.
+- 199 activités écrites (`contenu.js` et `contenu-*.js`). Avec l'existant, par classe : CP 49 maths, 35 français, 37 découverte, 13 anglais ; CE1 80 maths (59 déjà jouables), 53 français, 49 découverte, 19 anglais.
+- Six formats : choisir, toucher, ordonner, trier, relier, écrire. Les maths du CP reprennent des activités du CE1 avec des nombres plus petits (`repriseCP`) ; le signe × n'y apparaît jamais (« 4 fois 5 »).
+- Calculé quand c'est possible (calcul, conjugaison, alphabet, calendrier, robot, masses) ; sinon des banques écrites et relues, dont 16 petits textes et 6 documents originaux. Secours, harcèlement et casque vérifiés sur service-public.gouv.fr ; comptines du domaine public.
+- **Sans questions, exprès** : réponses à voix haute (Lecture minute, Lire avec le ton, Virelangues, Répète et compare), tracer, créer, rythme, tableaux célèbres (il faut des images). L'écoute reste, avec la voix de l'appareil ; l'anglais demandera de vrais enregistrements.
+- « Exporter des questions » : huit cases classe × matière, thèmes à part, et un fichier **« À relire »** où tout est visible, à donner seul à une autre IA. Hors des maths, pas de fichier « réponse libre » (les choix sont toujours donnés).
+  `tools/verifier_questions.js` compare aussi les listes et les rangements, et range les remarques d'une relecture, les erreurs d'abord.
+- Absent de la version magasin (`@debug`). Accueil : l'anglais dit « Écouter et comprendre ».
+- Test : `contenu_check` (30 000 questions bien formées, calculs, robot, calendrier, alphabet et paiements refaits autrement, citations retrouvées dans leur texte).
+- **Reste à faire** : une relecture par une autre IA ou un enseignant, puis les écrans (PROJETS § 0).
