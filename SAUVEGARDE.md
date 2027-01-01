@@ -40,5 +40,5 @@ Chaque valeur est le texte enregistré tel quel sur l'appareil. La clé de chaqu
 
 | `v` | Depuis | Différence |
 |---|---|---|
-| 1 | §85 | Tout dans `data`, thème de l'historique désigné par son rang |
-| 2 | 01/01/2027 | `commun` et `parcours` séparés, thème désigné par son nom |
+| 1 | 27/12/2026 (HISTORIQUE § 90) | Tout dans `data`, thème de l'historique désigné par son rang |
+| 2 | 01/01/2027 (HISTORIQUE § 102) | `commun` et `parcours` séparés, thème désigné par son nom |

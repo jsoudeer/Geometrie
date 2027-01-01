@@ -4,6 +4,33 @@ Ce qui reste à faire ou à envisager pour Kawaii vs Brainrot. Le travail déjà
 est dans `HISTORIQUE.md` ; ce fichier-ci ne liste que l'avenir. Cocher (`[x]`) et dater une
 ligne quand elle est faite, puis la reporter dans `HISTORIQUE.md`.
 
+## 0. Feuille de route de la v1 (01/01/2027)
+
+Version actuelle : 0.9. La 1.0 est la première version que des familles inconnues peuvent installer.
+
+**Essayer pour de vrai**
+- [ ] Construire l'application d'essai (GitHub → Actions → « Application Android (essai) »), l'installer, y jouer une semaine avec une vraie sauvegarde.
+- [ ] Nom et identifiant définitifs ; renommer « MiaoStation 5 » (évoque une marque).
+- [ ] Personnages retirés : les rendre à ceux qui les avaient gagnés (règle proposée : un personnage gagné ne disparaît jamais).
+
+**Contenu CE1 encore absent** (programme de cycle 2 : BO n° 41 du 31/10/2024)
+- [ ] Données : tableau à double entrée, diagramme en barres.
+- [ ] Fractions : 1/6, 1/8, 1/10, numérateur et dénominateur, comparer, ajouter, compléter à 1.
+- [ ] Nombres ordinaux jusqu'à 100 ; prix à virgule ; multiples de 25 ; ajouter 9, 19, 29 ; 11 à 19 fois un nombre à un chiffre ; km.
+- [ ] Calcul rapide en une minute (additions à trou, multiplications) : utiliser le Chrono.
+- [ ] Relecture par un enseignant.
+
+**Magasin**
+- [ ] Politique de confidentialité en ligne avec un contact, clé de signature hors du dépôt, fiche du magasin.
+- [ ] Test par 12 personnes pendant 14 jours si le compte Google Play est personnel.
+
+**Étendre à d'autres classes et matières** (une seule application, plusieurs parcours)
+- [ ] `DOMAINS` et le manifeste par parcours (aujourd'hui `PARCOURS = 'maths-ce1'`, une constante de `stockage.js`).
+- [ ] Choix du parcours dans les Réglages ; plusieurs enfants sur un même appareil.
+- [ ] Ordre proposé : maths CE2, français CE1, maths CP.
+
+**À trancher avant de retirer** : `paquets.js` (aucun écran), dessins de secours des personnages, mode Révision (proche de la Séance), trois difficultés d'Entraînement, images brutes de `wip/` (423 Mo), version Claude.
+
 ## 1. Référentiels et règles à suivre (en plus du RGAA)
 
 Le RGAA est déjà suivi (audit axe-core `tools/tests/a11y_audit.js`, 0 défaut ; contraste,
@@ -17,12 +44,10 @@ moins pertinent.
     (`localStorage`), rien n'est envoyé : c'est le cas le plus simple.
   - Si un jour des données partent ailleurs (comptes, statistiques, suivi par un enseignant) :
     information claire, accord des parents, données réduites au minimum, durée de conservation.
-  - À faire dès maintenant : une courte mention « ce que l'appli enregistre, et où » dans
-    les Réglages (le bouton « Effacer ma progression » existe déjà).
+  - Fait (01/01/2027) : Réglages → « À propos et confidentialité ».
 - [ ] **Droits d'auteur et licences des images** (point à surveiller en priorité avant toute diffusion publique)
   - Polices Google Fonts : licence libre (OFL), pas de souci.
-  - Personnages « brainrot » : ils reprennent des personnages d'Internet dont les droits
-    sont flous.
+  - Personnages : les 80 gardés ont des noms et des dessins propres au jeu (revus le 01/01/2027). Le mot « Brainrot » du titre reste à trancher.
   - Dossier `wip/` : images générées par IA (noms `grok-image-…`, `imagine-…`), avec les
     conditions d'utilisation propres à chaque outil.
   - Usage familial : sans enjeu. Diffusion publique : faire l'inventaire des images, noter
@@ -41,7 +66,6 @@ moins pertinent.
   RGAA pour la sobriété (poids, énergie, vieux appareils).
   - Fait (30/12/2026) : images sorties de la page (`docs/img`), 1 Mo au lieu de 16,5 (HISTORIQUE § 99).
     Reste possible : images de base en qualité 60 (environ −0,9 Mo), en pied à 340 px (environ −1,7 Mo de plus).
-  - Polices : les embarquer (voir § 3) évite aussi un appel réseau.
   - Vérifier que l'appli reste fluide sur une vieille tablette (animation du pliage des patrons).
 - [ ] **Opquast** : recueil français d'environ 240 bonnes pratiques de qualité web, très
   concrètes (contenus, navigation, confidentialité). À parcourir une fois, comme la repasse RGAA.
@@ -70,17 +94,9 @@ moins pertinent.
 
 ## 3. Idées en attente (reprises d'`HISTORIQUE.md`)
 
-- [ ] Illustrer les 58 personnages restants (priorité aux défis difficiles).
-- [ ] Renard à nœud bleu (deux plein pied sans visage) : à confirmer.
 - [ ] Réglage général du décor de l'écran de démarrage (n'existe pas encore).
 - [ ] Une appli par thème : le registre des activités est fait (`registerFamily`, chaque thème
   peut être retiré du manifeste) ; reste l'option `--themes` dans `tools/build.py`.
-- [ ] Polices Google Fonts chargées depuis Internet : les embarquer pour l'usage hors ligne
-  (empaquetage Tauri / Capacitor).
-- [ ] Nettoyer `wip/` (11 Mo d'images brutes versionnées).
-- [ ] Test fragile : `tools/tests/drag_check.js`, vérification « glisser rapide suivi », échoue
-  environ 1 fois sur 6 au hasard (déjà avant le 04/10/2026). Le geste simulé est très court (2 pas) :
-  rendre le test moins sensible au temps, ou vérifier que la poignée suit bien un geste très rapide.
 
 - [ ] (**non retenu pour l'instant : risque addictif**) **Boutique en « gatcha »** (idée du 04/10/2026, à étudier après les tests réels) : remplacer l'achat direct
   d'une mascotte par un tirage au sort payé en étoiles (probabilités par rareté) ; **si on tire un doublon, le

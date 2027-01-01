@@ -6,11 +6,16 @@ On modifie les fichiers de `src/`, puis on reconstruit :
 ```
 python3 tools/build.py           # écrit index.html (fragment de l'artefact) ET le site installable docs/ (index.html, manifest.webmanifest, sw.js)
 python3 tools/build.py --check   # vérifie que index.html et docs/ sont à jour
+python3 tools/build.py --page D  # écrit dans D la version Claude (index.html et 6 paquets d'images)
+python3 tools/build.py --app     # écrit app/www : la page de l'application Android / iPhone (voir app/README.md)
 ```
 
 L'ordre d'assemblage est dans `src/manifest.json`. Tout le JS tient dans une seule
 fonction : une fonction peut être appelée avant sa définition, pas une variable `var`.
 C'est pourquoi l'ordre des fichiers JS compte (voir ci-dessous).
+
+La **version** du jeu est dans `src/manifest.json` (`version`) : elle s'affiche dans Réglages → À propos, part dans les copies et numérote
+l'application. Ce qui se trouve entre `@debug` et `@fin-debug` est retiré de l'application (un magasin refuse les fonctions cachées).
 
 ## Organisation
 
@@ -34,7 +39,10 @@ src/
                         `globalLevel` = niveau de la question AFFICHÉE : une activité n'a rien à savoir de ce fichier
     ecran.js            mise en page d'une question à choix selon son contenu (`afficherQuestion`, `cadrer`, `cadrerEnsemble`, `questionHtml`), + css/ecran.css
     voix.js             lecture à voix haute : bouton 🔊 posé par registerFamily (`addReadButton`), `voixTexte` (ce qui est dit), `voixQuestion`
-    sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : toutes les clés `geo_…` (`saveKeys` : rien à déclarer pour une nouvelle clé), `saveParse` (vérification), annulation `kvb_avant`
+    stockage.js         LE SEUL fichier qui touche la mémoire de l'appareil : `stockLire`, `stockEcrire`, `stockEffacer`. Toute nouvelle clé se déclare dans
+                        `STOCK_CLES` (part `commun` ou `parcours`, forme attendue). Copies automatiques, réparation, mises à jour (`STOCK_MIGRATIONS`) : voir SAUVEGARDE.md
+    sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : `saveObjet`, `saveParse` (vérification), `saveApply`, annulation `kvb_avant`, parcours des autres jeux `kvb_autres`
+    appli.js            propre à l'application (Capacitor) : double des données dans le téléphone, partage de la copie, bouton retour d'Android ; ne fait rien sur le site
     seance.js           mémoire des erreurs (`memo`, `memoRecord`, 1/3/7/15 jours), reprise d'une question ratée (`retryQueue`), séance du jour
                         (`seanceBuild`, `seancePick`, `seanceRecord`, `seanceFinish`) et démarrage du jeu ; DERNIER fichier chargé
     vocabulaire.js      bibliothèques PRENOMS / mascottes / OBJETS / ARTICLES / COULEURS et accords (`phrase`, `accords`, `nb(n, singulier, pluriel)`, `deMot`, `unMot`, `leMot`, `milliers`) : à utiliser pour tout problème à histoire

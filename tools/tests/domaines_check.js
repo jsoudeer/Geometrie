@@ -16,7 +16,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(['atelier-sym', 'atelier-axe', 'symVrai', 'symVisuel'].every(k => r.map.symetrie.includes(k)) && r.map.symetrie.length === 4, 'Symétrie : ' + r.map.symetrie);
   chk(Math.max(...Object.values(r.map).map(l => l.length)) <= 18, 'aucun thème démesuré : ' + Object.entries(r.map).map(([k, l]) => k + ' ' + l.length).join(', '));
   // Progression : la compétence d'une réponse = le thème de l'activité
-  const prog = JSON.parse(await ev(`JSON.stringify([progSkillIndex('measure',null), progSkillIndex('qcm','mesures'), progSkillIndex('atelier-axe',null), progSkillIndex('clock-lire',null), progSkillIndex('qcm','calcul')].map(function(i){ return DOMAINS[i].id; }))`));
+  const prog = JSON.parse(await ev(`JSON.stringify([progDomain('measure',null), progDomain('qcm','mesures'), progDomain('atelier-axe',null), progDomain('clock-lire',null), progDomain('qcm','calcul')])`));
   chk(prog.join() === 'mesures,mesures,symetrie,temps,calcul', 'la progression suit les mêmes thèmes : ' + prog);
   // Plus aucune trace des anciens regroupements
   chk(await ev(`typeof QCM_CATEGORIES === 'undefined' && typeof FAMILY_THEMES === 'undefined' && typeof PROG_SKILLS === 'undefined'`), 'anciens découpages supprimés');

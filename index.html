@@ -6246,7 +6246,7 @@ function phrase(tpl, vars){
   var m5Target = { hour:3, minute:0, level:0 };
   var m5rHourTick = 0, m5rMinTick = 0, m5rDragWhich = null;   // m5rHourTick : 0..11 (l'heure choisie, 12 = 0)
   var M5R_MIN_STEP = [180, 90, 30];    // degrés par cran, grande aiguille
-  var CLOCK_H = 40, CLOCK_M = 57;      // longueur des aiguilles, sur un cadran de rayon 86 : elles s'arrêtent avant les chiffres
+  var CLOCK_H = 36, CLOCK_M = 52;      // longueur des aiguilles, sur un cadran de rayon 86 : elles s'arrêtent avant les chiffres
   function m5rMinutes(){ return Math.round(m5rMinTick * M5R_MIN_STEP[m5Target.level] / 6) % 60; }
   // Angle affiché de la petite aiguille : l'heure choisie + l'avance due aux minutes.
   function m5rHourAngle(){ return m5rHourTick * 30 + m5rMinutes() * 0.5; }

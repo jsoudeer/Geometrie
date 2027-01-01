@@ -25,6 +25,6 @@ cd android && ./gradlew assembleDebug
 ## Avant un magasin
 
 - Choisir le **nom** et l'**identifiant** définitifs.
-- Créer la clé de signature et la garder hors du dépôt (sans elle, plus aucune mise à jour possible).
+- Créer la clé de signature et la garder hors du dépôt, en deux endroits (la perdre complique ou empêche les mises à jour).
 - Mettre en ligne la politique de confidentialité, avec un contact.
 - iPhone : il faut un Mac avec Xcode (ou un service de compilation), et un compte développeur Apple.
