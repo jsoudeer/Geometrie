@@ -11,6 +11,8 @@ dans le nom : une image inchangée garde son nom et n'est pas retéléchargée),
 
     python3 tools/embed.py
 
+Images d'interface (matières, jeux, lieux…) : assets/ui/<nom>.png, voir IMAGES_INTERFACE.md.
+
 Procédure complète pour ajouter des personnages : voir HISTORIQUE.md §5
 (les images brutes vont dans wip/, tools/proc.py les détoure, puis on dépose
 les paires <id>.png / <id>_full.png dans assets/, puis on lance ce script).
@@ -87,7 +89,17 @@ os.makedirs(IMG, exist_ok=True)
 with ProcessPoolExecutor() as ex:   # même résultat qu'à la suite, plus vite
     faits = list(ex.map(personnage, ids_with_pair()))
 splash = ecrire('accueil', Image.open(os.path.join(ROOT, 'assets', 'branding', 'splash.png')).convert('RGB'), quality=80, method=6)
-utiles = {splash[2]}.union(*(f[2] for f in faits))
+# images d'interface (facultatives) : assets/ui/<nom>.png ; largeur la plus grande selon la famille (IMAGES_INTERFACE.md)
+UI_TAILLES = {'monde': 560, 'jeu': 192, 'lieu': 240, 'souvenir': 160, 'produit': 160, 'fond': 1280, 'decor': 1000, 'histoire': 720}
+ui = []
+for p in sorted(glob.glob(os.path.join(ROOT, 'assets', 'ui', '*.png'))):
+    nom = os.path.basename(p)[:-4]
+    im = Image.open(p)
+    im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+    t = UI_TAILLES.get(nom.split('-')[0], 480)
+    im.thumbnail((t, t), Image.LANCZOS)
+    ui.append((nom, ecrire('ui-' + nom, im, quality=82, method=6)))
+utiles = {splash[2]}.union(*(f[2] for f in faits)) | {u[1][2] for u in ui}
 for vieux in set(os.listdir(IMG)) - utiles:
     os.remove(os.path.join(IMG, vieux))
 
@@ -97,6 +109,7 @@ with open(OUT, 'w', encoding='utf-8', newline='') as f:
             "  // FICHIER GÉNÉRÉ par tools/embed.py à partir de assets/ : ne pas modifier à la main.\n"
             '  var IMG_BASE="docs/img/";\n'
             '  var CUSTOM_IMG={' + ',\n'.join(f[0] for f in faits) + '};\n'
-            '  var SPLASH_IMG=' + splash[0] + ';\n')
-print('%d personnages, %d images, %d Ko dans docs/img' % (len(faits), len(utiles), (splash[1] + sum(f[1] for f in faits)) // 1024))
+            '  var SPLASH_IMG=' + splash[0] + ';\n'
+            '  var UI_IMG={' + ',\n'.join('"%s":%s' % (n, e[0]) for n, e in ui) + '};\n')
+print('%d personnages, %d images, %d Ko dans docs/img' % (len(faits), len(utiles), (splash[1] + sum(f[1] for f in faits) + sum(u[1][1] for u in ui)) // 1024))
 subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build.py')], check=True)

@@ -13,7 +13,10 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 }, guide
   chk(/1 \/ \d+ · Découvrir le jeu/.test(await stepTxt()), 'compteur d\'étapes : ' + await stepTxt());
   await page.screenshot({ path: SHOTS + 'guide_0_bienvenue.png' });
   // on avance jusqu'à l'étape du menu : le cadre lumineux doit entourer #menu-btn
-  await next(); await page.waitForTimeout(450);   // fin de la transition du cadre
+  chk(await ev("ecranCourant()") === 'home', 'il commence sur l\'accueil');
+  const textes = []; for (let k = 0; k < 8 && !/touche ton personnage/.test(await txt()); k++) { await next(); textes.push(await txt()); }
+  chk(/classe/.test(textes[0]) && /matière/.test(textes[1]) && /jeux/.test(textes[2]) && /Mon espace/.test(textes[3]) && await ev('ecranCourant()') === 'practice', 'classe, matière, jeux, mon espace, puis les exercices');
+  await page.waitForTimeout(450);   // fin de la transition du cadre
   const r = await page.evaluate(() => { const s = document.getElementById('guide-spot').getBoundingClientRect(), t = document.getElementById('menu-btn').getBoundingClientRect(), b = document.getElementById('guide-bubble').getBoundingClientRect();
     return { around: s.left <= t.left && s.top <= t.top && s.right >= t.right && s.bottom >= t.bottom, bubbleInside: b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight, overlap: !(b.bottom < s.top || b.top > s.bottom) }; });
   chk(r.around, 'le cadre lumineux entoure le bouton Menu');
@@ -29,7 +32,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 }, guide
   chk(!(await open()), 'le guide ne revient pas une fois vu');
   // ---------- Échap passe le guide
   await ev(`guideStart('accueil')`); await page.keyboard.press('Escape');
-  chk(!(await open()), 'Échap ferme le guide');
+  chk(!(await open()), 'Échap ferme le guide'); await ev(`showTab('facile')`);
   // ---------- boutique : 10 étoiles (prix d'un personnage) et jamais acheté
   await ev(`stars=9; document.getElementById('starCount').textContent=9; delete guideSeen.boutique; guideSave();`);
   await page.waitForTimeout(3200);

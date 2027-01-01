@@ -110,6 +110,7 @@
   function checkQCM(choice, btn){
     if(m4Flow.closed) return;
     var buttons = document.querySelectorAll('#m4-choices .choice-btn');
+    if(!choice.ok && m4Flow.encore(btn, buttons)) return;
     buttons.forEach(function(b){ b.disabled = true; });
     if(choice.ok){
       btn.classList.add('correct');
@@ -131,7 +132,7 @@
      dans #practice-exercise ; génération, correction et dessin restent dans
      le thème qui l'a déclarée. L'orchestrateur ne nomme aucune activité. */
   var globalLevel = 0;
-  var practiceMode = 'free'; // 'seance' (Séance du jour, seance.js) | 'free' (Aléatoire) | 'review' (Révision) | 'countdown' (Chronométré)  (utilisé seulement en mode 'auto')
+  var practiceMode = 'free'; // 'seance' (Séance du jour, seance.js) | 'free' (Aléatoire) | 'review' (Révision) | 'countdown' (Chronométré) | 'mission' (un jeu, ci-dessous)  (utilisé seulement en mode 'auto')
   var appMode = 'auto'; // 'auto' (Facile/Moyen/Difficile) | 'manual' (activité choisie à la main)
   var manualFamily = null;
   var currentFamily = null;
@@ -400,7 +401,49 @@
   // (et non après un délai) : sinon elle remplaçait la question qu'il était en train de lire et
   // son toucher tombait sur la nouvelle (réponse comptée fausse, série perdue).
   var pendingAdvance = null;
+  /* ---- MISSION : un jeu (jeux.js) pose de vraies activités, sur cet écran -----------------------------------
+     missionLancer({ tirer, fini, texte, pas, quitter }) :
+       tirer()      renvoie l'activité à poser { key, type, lv } (rappelée si l'enfant la change)
+       fini(ok)     appelée quand l'enfant passe à la suite après avoir répondu. Le jeu rappelle missionSuite() pour une
+                    autre question, ou missionFermer() puis showTab('jeu') pour reprendre la main
+       texte()      ce qui s'affiche dans le bandeau ; pas() : liste de 1 (juste), 0 (faux), null (à venir), ou rien
+       quitter()    l'enfant est parti au milieu (✕, menu, accueil) ; ecran : où revenir avec ✕ ('jeu' par défaut)
+     Les réponses comptent comme partout : étoile, Progression, mémoire des erreurs, niveau du thème. */
+  var mission = null;
+  function missionLancer(m){
+    mission = { jeu:m, res:null, avant:{ app:appMode, mode:practiceMode, level:levelMode } };
+    appMode = 'auto'; practiceMode = 'mission'; levelMode = 'auto';
+    m4TypeFilter = 'random';
+    document.querySelectorAll('.tabpanel').forEach(function(p){ p.hidden = true; });
+    document.getElementById('tab-practice').hidden = false;
+    document.body.setAttribute('data-ecran', 'practice'); document.body.classList.add('en-mission');
+    ['practice-mode','manual-picker','countdown-setup','countdown-hud','countdown-results','seance-results'].forEach(function(id){ document.getElementById(id).hidden = true; });
+    document.getElementById('practice-exercise').hidden = false;
+    document.getElementById('mission-hud').hidden = false;
+    nextPracticeQuestion();
+  }
+  function missionSuite(){ mission.res = null; nextPracticeQuestion(); }
+  // Rend l'écran d'exercices à son état d'avant ; abandon : prévient le jeu.
+  function missionFermer(){
+    if(!mission) return;
+    var m = mission; mission = null;
+    appMode = m.avant.app; practiceMode = m.avant.mode; levelMode = m.avant.level;
+    document.body.classList.remove('en-mission');
+    document.getElementById('mission-hud').hidden = true;
+    document.getElementById('practice-mode').hidden = appMode === 'manual';
+    if(m.jeu.quitter && !m.rendu) m.jeu.quitter();
+  }
+  function missionBandeau(){
+    document.getElementById('mission-txt').textContent = mission.jeu.texte();
+    var pas = document.getElementById('mission-pas'), l = mission.jeu.pas ? mission.jeu.pas().slice() : [], ici = l.indexOf(null);
+    if(mission.res !== null && ici !== -1) l[ici] = mission.res;      // le résultat se voit dès la réponse
+    pas.innerHTML = ''; pas.hidden = !l.length;
+    l.forEach(function(x){ var s = document.createElement('i'); s.className = x === null ? '' : x ? 'ok' : 'ko'; s.textContent = x === null ? '' : x ? '✔' : '✘'; pas.appendChild(s); });
+    pas.setAttribute('aria-label', 'Question ' + Math.min(l.length, l.filter(function(x){ return x !== null; }).length + 1) + ' sur ' + l.length);
+  }
+  document.getElementById('mission-stop').addEventListener('click', function(){ showTab(mission && mission.jeu.ecran || 'jeu'); });   // showTab ferme la mission
   function nextPracticeQuestion(){
+    if(mission && mission.res !== null){ var bon = mission.res === 1, j = mission.jeu; mission.rendu = true; j.fini(bon); if(mission) mission.rendu = false; return; }
     clearTimeout(countdownAutoNext); countdownAutoNext = null;   // un seul « suivant » : à la main ou automatique, jamais les deux
     if(pendingAdvance){ var adv = pendingAdvance; pendingAdvance = null; if(adv()) return; }
     var sig = null, prevShown = lastFamily;
@@ -408,6 +451,7 @@
     var review = null;                                               // unité imposée : {key, type, why} (Révision ou « un peu de tout » du mode Manuel)
     var reviewing = (appMode==='auto' && practiceMode==='review');
     var lesson = seanceActive() ? seancePick() : null;               // question prévue par la séance du jour
+    var imposee = mission ? mission.jeu.tirer() : null;              // activité demandée par un jeu
     if(seanceActive() && !lesson) return;                            // séance finie : son bilan est affiché
     if(lesson) lesson = seanceFix(lesson);
     var mixing = (appMode==='manual' && manualMix);
@@ -415,7 +459,8 @@
     var nudge = (!focus && appMode==='auto' && practiceMode==='free' && !countdownRunning) ? progNudgePick() : null;
     for(var tries=0; tries<15; tries++){
       lastFamily = prevShown;   // on évite la famille réellement affichée, pas un essai rejeté
-      if(lesson) review = lesson;
+      if(imposee) review = { key:imposee.key, type:imposee.type, why:'' };
+      else if(lesson) review = lesson;
       else if(reviewing) review = progReviewPick();
       else if(mixing) review = manualMixPick();
       else review = (nudge && tries===0) ? nudge : null;
@@ -423,7 +468,7 @@
       var key = focus ? focus.key : (review ? review.key : (drawn ? drawn.key : manualFamily));
       forcedQcmType = focus ? (focus.type || null) : ((review && review.type) ? review.type : (drawn ? drawn.type : null));
       lastFamily = key;
-      if(appMode==='auto') globalLevel = levelFor({ key:key, type:forcedQcmType });   // le niveau de CE thème
+      if(appMode==='auto') globalLevel = imposee ? imposee.lv : levelFor({ key:key, type:forcedQcmType });   // le niveau de CE thème
       if(review) lastUnitId = review.type ? 'qcm|' + review.type : review.key;   // le tirage normal ne répète pas l'activité qui vient de sortir
       // d'abord on retente dans la même famille (elle garde son tour), puis on en change
       var fresh = false;
@@ -448,7 +493,8 @@
     seenSigs.push(sig);
     if(seenSigs.length > SEEN_MAX) seenSigs.shift();
     updateLessonButtons();
-    updateLevelPill(); updateSeancePill();
+    updateLevelPill(); updateSeancePill(); equipeAidesRendre();
+    if(mission) missionBandeau();
     voixNouvelleQuestion();
   }
   // Menu Facile / Moyen / Difficile : le même niveau pour tous les thèmes.
@@ -535,6 +581,8 @@
     memoRecord(correct);   // à revoir demain, puis dans 3, 7 et 15 jours (seance.js)
     nivRecord(correct);    // le niveau du thème monte ou descend (niveaux.js)
     seanceRecord(correct);
+    equipeAidesRendre();
+    if(mission){ mission.res = correct ? 1 : 0; missionBandeau(); return; }
     if(appMode==='auto' && practiceMode==='free'){
       if(correct) freeStreak++; else freeStreak = 0;
       var goalIdx = correct ? STREAK_GOALS.indexOf(freeStreak) : -1;

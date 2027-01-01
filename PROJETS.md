@@ -4,33 +4,33 @@ Ce qui reste à faire ou à envisager pour Kawaii vs Brainrot. Le travail déjà
 est dans `HISTORIQUE.md` ; ce fichier-ci ne liste que l'avenir. Cocher (`[x]`) et dater une
 ligne quand elle est faite, puis la reporter dans `HISTORIQUE.md`.
 
-## 0. Feuille de route de la v1 (01/01/2027)
+## 0. Feuille de route (01/01/2027)
 
-Version actuelle : 0.9. La 1.0 est la première version que des familles inconnues peuvent installer.
+Version actuelle : 0.10. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
 
-**Essayer pour de vrai**
-- [x] Construire l'application d'essai (GitHub → Actions → « Application Android (essai) »), 01/01/2027.
-- [ ] L'installer sur un téléphone, y jouer une semaine avec une vraie sauvegarde.
-- [ ] Nom et identifiant définitifs ; renommer « MiaoStation 5 » (évoque une marque).
+**Pour clore ce chapitre**
+- [x] Accueil (classe, matière), Mon espace, dix jeux : première version (HISTORIQUE § 103).
+- [ ] Essayer les dix jeux en famille, régler ce qui est trop dur, trop long ou ennuyeux.
+- [ ] Images de l'interface avec Nano Banana, dans une session dédiée : `IMAGES_INTERFACE.md`.
+- [ ] Nom définitif (`nom` dans `src/manifest.json`), puis logo et icône. Renommer « MiaoStation 5 » (évoque une marque) seulement en cas de diffusion.
+- [ ] APK : toujours signé avec la même clé (secret GitHub), pour s'installer par-dessus l'ancien sans rien perdre ; l'essayer sur un téléphone.
 - [ ] Personnages retirés : les rendre à ceux qui les avaient gagnés (règle proposée : un personnage gagné ne disparaît jamais).
+
+**Jeux : suites possibles**
+- [ ] Carnet : 56 histoires restantes (24 écrites). Réserver les jeux sans exercice à l'après-Séance. Plus de questions dans Qui est-ce ?
 
 **Contenu CE1 encore absent** (programme de cycle 2 : BO n° 41 du 31/10/2024)
 - [ ] Données : tableau à double entrée, diagramme en barres.
 - [ ] Fractions : 1/6, 1/8, 1/10, numérateur et dénominateur, comparer, ajouter, compléter à 1.
 - [ ] Nombres ordinaux jusqu'à 100 ; prix à virgule ; multiples de 25 ; ajouter 9, 19, 29 ; 11 à 19 fois un nombre à un chiffre ; km.
 - [ ] Calcul rapide en une minute (additions à trou, multiplications) : utiliser le Chrono.
-- [ ] Relecture par un enseignant.
 
-**Magasin**
-- [ ] Politique de confidentialité en ligne avec un contact, clé de signature hors du dépôt, fiche du magasin.
-- [ ] Test par 12 personnes pendant 14 jours si le compte Google Play est personnel.
+**Ouvrir d'autres cases de l'accueil**
+- [ ] Ranger par parcours : `DOMAINS`, manifeste, clés de la part « parcours » (aujourd'hui `PARCOURS = 'maths-ce1'`, une constante de `stockage.js`), `bilanParcours`.
+- [ ] Ordre proposé : mini-parcours de français CE1 (cinq activités, cinq nouveaux formats), maths CE2, français CE1 complet.
+- [ ] Plusieurs enfants sur un même appareil.
 
-**Étendre à d'autres classes et matières** (une seule application, plusieurs parcours)
-- [ ] `DOMAINS` et le manifeste par parcours (aujourd'hui `PARCOURS = 'maths-ce1'`, une constante de `stockage.js`).
-- [ ] Choix du parcours dans les Réglages ; plusieurs enfants sur un même appareil.
-- [ ] Ordre proposé : maths CE2, français CE1, maths CP.
-
-**À trancher avant de retirer** : `paquets.js` (aucun écran), dessins de secours des personnages, mode Révision (proche de la Séance), trois difficultés d'Entraînement, images brutes de `wip/` (423 Mo), version Claude.
+**À trancher avant de retirer** : dessins de secours des personnages, mode Révision (proche de la Séance), trois difficultés d'Entraînement, images brutes de `wip/` (423 Mo), version Claude. `paquets.js` (sans écran) est gardé : base d'un atelier pour enseignants.
 
 ## 1. Référentiels et règles à suivre (en plus du RGAA)
 

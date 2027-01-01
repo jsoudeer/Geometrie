@@ -16,6 +16,7 @@
     geo_mascot_cats:['commun','id'], geo_mascot_brainrot:['commun','id'], geo_mascot_lv_cats:['commun','n'], geo_mascot_lv_brainrot:['commun','n'],
     geo_bt_team_cats:['commun','o'], geo_bt_team_brainrot:['commun','o'], geo_bt_adv:['commun','o'], geo_bt_diff:['commun','n'], geo_bt_mode:['commun','train|adv'],
     geo_sfx_mode:['commun','id'], geo_voix:['commun','auto|touch'], geo_guides:['commun','o'],
+    geo_classe:['commun','cp|ce1|ce2|cm1|cm2'], geo_jeux:['commun','o'],
     geo_history:['parcours','l'], geo_dom_levels:['parcours','o'], geo_memo:['parcours','o'], geo_seance:['parcours','o'], geo_anims:['parcours','o'],
     geo_qcm_level_overrides:['parcours','o'], geo_net_level_overrides:['parcours','o'], geo_packs:['parcours','o']
   };

@@ -1,5 +1,6 @@
 {
-  "version": "0.9.0",
+  "nom": "Kawa|louf",
+  "version": "0.10.0",
   "template": "index.template.html",
   "output": "../index.html",
   "css": [
@@ -14,12 +15,15 @@
     "css/arene.css",
     "css/guide.css",
     "css/chaleur.css",
+    "css/accueil.css",
+    "css/jeux.css",
     "css/paysage.css"
   ],
   "js": [
     "js/images-data.js",
     "js/stockage.js",
     "js/noyau.js",
+    "js/parcours.js",
     "js/pedagogie.js",
     "js/voix.js",
     "js/vocabulaire.js",
@@ -48,6 +52,19 @@
     "js/chaleur.js",
     "js/sauvegarde.js",
     "js/appli.js",
+    "js/jeux.js",
+    "js/jeux-equipe.js",
+    "js/jeux-professeur.js",
+    "js/jeux-expedition.js",
+    "js/jeux-tour.js",
+    "js/jeux-orchestre.js",
+    "js/jeux-quiest.js",
+    "js/jeux-marche.js",
+    "js/jeux-duel.js",
+    "js/histoires.js",
+    "js/jeux-carnet.js",
+    "js/espace.js",
+    "js/accueil.js",
     "js/seance.js"
   ]
 }

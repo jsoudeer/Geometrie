@@ -835,7 +835,7 @@
     visualWrap.appendChild(custom);
     renderCreatureVisual(custom, sprite, 'full', mascotLevel(sprite));
   }
-  /* @debug : absent de l'application (tools/build.py, --app) */
+  /* @debug : absent de la version magasin de l'application (tools/build.py, --app --magasin) */
   function unlockAllSprites(){
     CAT_SPRITES.forEach(function(s){ ownedCats[s.id] = true; });
     BRAINROT_SPRITES.forEach(function(s){ ownedBrain[s.id] = true; });
@@ -971,6 +971,7 @@
     if(typeof btAdv !== 'undefined'){ btAdv.cats = 1; btAdv.brainrot = 1; }
     if(typeof resetFreeStreak === 'function') resetFreeStreak();
     if(typeof seanceReset === 'function') seanceReset();
+    jeuxEffacer();
     guideResetContextual();
     saveOwned();
     renderShop();

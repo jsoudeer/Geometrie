@@ -49,7 +49,18 @@ const FAMS = ['measure', 'estimate', 'deform', 'net', 'qcm', 'clock-lire', 'cloc
       await page.click('#activity-config-close');
       await page.click('#stars-btn'); await run('boutique');
       await page.click('#battle-btn'); await run('bataille');
-      await page.click('#battle-btn');
+      // accueil, Mon espace et les jeux
+      await ev(`CAT_SPRITES.slice(0,14).forEach(function(s){ ownedCats[s.id] = true; }); BRAINROT_SPRITES.slice(0,14).forEach(function(s){ ownedBrain[s.id] = true; }); showTab('home')`); await run('accueil');
+      await page.click('#acc-espace'); await run('mon espace'); await page.click('.esp-theme'); await run('mon espace : un thème'); await page.keyboard.press('Escape');
+      await ev(`showTab('jeux')`); await run('les jeux');
+      for (const j of ['equipe', 'diplomes', 'professeur', 'expedition', 'tour', 'orchestre', 'quiest', 'marche', 'duel', 'carnet']) { await ev(`jeuOuvrir('${j}')`); await run('jeu ' + j); }
+      await ev(`diplomeFiche(CAT_SPRITES[0])`); await run('diplôme : fiche'); await ev(`jeuOuvrir('professeur'); profPartie.copies[0].lignes[0].fait = { bon:true }; profRendre.retour = { bon:true, txt:'Oui.' }; profRendre()`); await run('professeur : retour');
+      await ev(`expeEquipe(LIEUX[0])`); await run('expédition : équipe'); await ev(`jeuMem('expedition').cours = { lieu:'formes', eq:['cat01','br01'], pas:2, prov:3, util:['cat01'], plus:0, doux:0, mot:'En avant !' }; expeEtape()`); await run('expédition : étape'); await ev(`jeuMem('expedition').cours = null; expeAlbum()`); await run('album');
+      await ev(`tourCombat(CAT_SPRITES[0])`); await run('tour : combat'); await page.click('.expe-route'); await page.click('.jx-reponses button'); await run('tour : réponse');
+      await ev(`orchOuvrir(); orchDefi(); orchArreter()`); await run('orchestre : défi'); await ev(`jeuOuvrir('marche'); MA.etape = 1; marcheRendre()`); await run('marché : prix'); await ev(`MA.etape = 2; MA.main = [5, 1]; marcheRendre()`); await run('marché : monnaie');
+      await ev(`DUEL_COMPTE = 5; duelOuvrir()`); await page.click('.jeu-zone .jx-large'); await page.waitForTimeout(100); await run('duel'); await ev(`DU = null; carnetLire(CAT_SPRITES[0], 0)`); await run('carnet : histoire'); await ev(`carnetQuestion(CAT_SPRITES[0], 0, 0)`); await run('carnet : question'); await ev(`carnetSuite(CAT_SPRITES[0])`); await run('carnet : suite');
+      await ev(`themeSerie(DOMAINS[7])`); await run('mission'); await ev(`showTab('auto'); seance = null; practiceModeButton('seance').click()`); await run('séance avec l\'équipe');
+      await ev(`showTab('facile')`);
       await page.click('#menu-btn'); await page.click('.tab-btn[data-tab="manuel"]'); await run('mode manuel');
       await page.click('#menu-btn'); await page.click('.tab-btn[data-tab="facile"]');
       await page.evaluate(() => [...document.querySelectorAll('#practice-mode .level-btn')].find(x => x.textContent.includes('Chrono')).click());

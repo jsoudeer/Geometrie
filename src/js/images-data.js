@@ -83,3 +83,4 @@
 "br58":{f:IMG_BASE+"br58-f-4962d3a3.webp",u:IMG_BASE+"br58-u-f918a1ca.webp",e1:{f:IMG_BASE+"br58-1f-1b820d88.webp",u:IMG_BASE+"br58-1u-921c1f5b.webp",t:1},e2:{f:IMG_BASE+"br58-2f-96febbd4.webp",u:IMG_BASE+"br58-2u-84f89f57.webp",t:1}},
 "br59":{f:IMG_BASE+"br59-f-3f9e53b6.webp",u:IMG_BASE+"br59-u-e852cb8b.webp",e1:{f:IMG_BASE+"br59-1f-3a506e64.webp",u:IMG_BASE+"br59-1u-712031f7.webp",t:1},e2:{f:IMG_BASE+"br59-2f-1f8b9dde.webp",u:IMG_BASE+"br59-2u-b30a4bd6.webp",t:1}}};
   var SPLASH_IMG=IMG_BASE+"accueil-5811707f.webp";
+  var UI_IMG={};

@@ -834,8 +834,8 @@
   });
   document.getElementById('bt-same-team').addEventListener('click', btStart);
   document.getElementById('bt-new-team').addEventListener('click', btBackToSetup);
-  // Arrêter : on quitte la bataille (retour aux exercices)
-  document.getElementById('bt-stop').addEventListener('click', function(){ btBackToSetup(); showTab(lastPracticeTab); });
+  // Arrêter : on quitte la bataille (retour à l'écran d'avant)
+  document.getElementById('bt-stop').addEventListener('click', function(){ btBackToSetup(); revenir(); });
   buildLevelRow(document.getElementById('bt-mode-row'), ['🎯 Entraînement','🗺️ Aventure'], btMode === 'adv' ? 1 : 0, function(idx){
     btMode = idx === 1 ? 'adv' : 'train';
     stockEcrire('geo_bt_mode', btMode);

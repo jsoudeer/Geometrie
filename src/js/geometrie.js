@@ -128,8 +128,9 @@
   function checkMeasure(v, btn){
     if(m1Flow.closed) return;
     var buttons = document.querySelectorAll('#m1-choices .choice-btn');
-    buttons.forEach(function(b){ b.disabled = true; });
     var ok = Math.abs(v-currentLen)<0.001;
+    if(!ok && m1Flow.encore(btn, buttons)) return;
+    buttons.forEach(function(b){ b.disabled = true; });
     if(ok){
       btn.classList.add('correct');
       m1Flow.answer(true, { success:'Bravo, ce trait mesure bien ' + fmtNum(currentLen) + ' cm !', explain:measureExplain() });
@@ -258,10 +259,11 @@
   function checkEstimate(v, btn){
     if(estFlow.closed) return;
     var buttons = document.querySelectorAll('#est-choices .choice-btn');
+    var ok = Math.abs(v - estLen) < 0.001;
+    if(!ok && estFlow.encore(btn, buttons)) return;
     buttons.forEach(function(b){ b.disabled = true; });
     drawEstimate(true);
     document.getElementById('estSvg').setAttribute('aria-label', 'Règle de 10 cm, graduations visibles : le trait mesure ' + fmtNum(estLen) + ' cm');
-    var ok = Math.abs(v - estLen) < 0.001;
     if(ok){
       btn.classList.add('correct');
       estFlow.answer(true, { success:'Bravo, bien vu : ' + fmtNum(estLen) + ' cm !', explain:estimateExplain() });

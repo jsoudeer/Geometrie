@@ -619,3 +619,21 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
 - **Retiré** : chargement des images et vidéos depuis `assets/` (jamais utilisé depuis le § 99).
 - **Corrigé** : un paquet d'activités abîmé dans la mémoire empêchait le jeu de démarrer. `cours.md` : nombre de personnages, raretés et réglages remis à jour.
 - Tests : `horloge_check`, `stockage_check`, `appli_check` (nouveaux). `drag_check` n'est plus instable (une figure au hasard pouvait placer un autre coin juste au-dessus de celui qu'on glisse) ; `domaines_check` suit la nouvelle fonction `progDomain`.
+
+## 103. Kawalouf : accueil, Mon espace et dix jeux (01/01/2027)
+**Demandé par l'utilisateur** : pas de dépôt à l'INPI ni de vente pour l'instant (le jeu reste très probablement familial, tout débloqué) ; il manque une **identité** ; un menu préalable (classe, puis matière) sans
+défilement ; un espace commun pour gérer le niveau de l'enfant dans toutes les matières et toutes les classes ; la liste des images à améliorer avec Nano Banana ; une première version des dix jeux, le jeu avant le visuel.
+Version 0.10.0. **« Kawalouf » est un nom provisoire** : il s'écrit à un seul endroit, `nom` dans `src/manifest.json` (« | » marque le changement de couleur du logo) ; titre, logo, site, application et fenêtre « À propos » suivent.
+L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (`io.github.jsoudeer.kvb`) ne changent pas.
+- **Accueil** (`accueil.js`, `parcours.js`) : cinq classes, quatre matières, les jeux, Mon espace. Seuls les maths du CE1 s'ouvrent (`PARCOURS_PRETS`) ; les autres cases disent « Bientôt ». Classe gardée (`geo_classe`). 🏠 y ramène.
+  La Boutique et la Bataille se referment sur l'écran d'où l'on vient (`ecranAvant`, `revenir`). Écran de démarrage simplifié : les pastilles des neuf thèmes sont retirées.
+- **Mon espace** (`espace.js`) : collection, grille 4 matières × 5 classes, neuf thèmes avec niveau et avancement ((niveau + part des activités acquises) / 3). On peut choisir un niveau, le **garder** (`fixe` dans `geo_dom_levels`), ou lancer 5 questions.
+- **Mission** (`missionLancer`, `orchestrateur.js`) : un jeu pose de vraies activités sur l'écran d'exercices, avec son bandeau ; les réponses comptent comme partout.
+- **Les dix jeux** (`jeux.js` et `jeux-*.js`) : Équipe du jour (trois aides pendant la Séance), Diplômes (les 70 activités réparties entre les 80 personnages), Professeur, Expédition (9 lieux, 27 souvenirs), Tour, Orchestre (sons calculés),
+  Qui est-ce ?, Marché (première saisie au clavier : `jeuClavier`), Duel en famille, Carnet (24 histoires, `histoires.js`). Mémoire : `geo_jeux`. La Bataille est la première tuile de la liste ; son bouton reste en haut pendant les exercices.
+  Tous sont ouverts dès le départ, pour pouvoir les essayer ; idée laissée de côté : réserver ceux sans exercice (Orchestre, Qui est-ce ?) à l'après-Séance.
+- **Images d'interface** : `IMAGES_INTERFACE.md` (73 noms, tailles, consignes, ordre, coût) ; il suffit de déposer `assets/ui/<nom>.png` et de lancer `tools/embed.py` (`UI_IMG`, `uiPicto`). Sans image, l'emoji reste.
+- **Application familiale** : l'APK garde le mode débogage (« Tout débloquer », derrière son code) ; `build.py --app --magasin` l'enlève.
+- Questions à choix : « deuxième chance » commune (`flow.encore`) ; `nivNoter`, `memoNoter`, `progNoter` enregistrent une réponse donnée hors de l'écran d'exercices.
+- Guide d'accueil refait (classe, matière, jeux, Mon espace, puis les exercices). Bouton Retour d'Android : jeu → liste des jeux → accueil → quitter.
+- Tests : `accueil_check` (réécrit), `jeux_check`, `jeux_fit_check` (36 écrans, six tailles), `images_interface_check` (nouveaux) ; `lib.js` entre tout seul dans les maths du CE1 (`withPage({ accueil:true })` pour rester sur l'accueil).

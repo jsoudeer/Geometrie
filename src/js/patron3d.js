@@ -587,8 +587,9 @@
   var m3Flow = makeQuestionFlow({ feedback:'m3-feedback', tries:1 });
   function answerNet(userChoice, btn){
     if(answered) return;
-    answered = true;
     var buttons = document.querySelectorAll('#m3-choices .choice-btn');
+    if(userChoice !== currentNet.answer && m3Flow.encore(btn, buttons)) return;
+    answered = true;
     buttons.forEach(function(b){ b.disabled = true; });
     var correct = (userChoice === currentNet.answer);
     if(correct){

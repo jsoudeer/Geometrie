@@ -23,12 +23,13 @@ l'application. Ce qui se trouve entre `@debug` et `@fin-debug` est retiré de l'
 src/
   index.template.html   structure de la page (les lignes @@CSS@@ et @@JS@@ sont remplacées)
   manifest.json         liste ordonnée des fichiers CSS et JS
-  css/                  base, exercices, interface (mascotte, effets…), boutique-bataille, evolution (cadres, halo et particules d'évolution), admiration (admirer, cérémonie), bataille-fx (effets sonores, boost), guide, chaleur, paysage (téléphone couché : barre à gauche, deux colonnes ; `.q-top` / `.q-bottom`)
+  css/                  base, exercices, interface (mascotte, effets…), boutique-bataille, evolution (cadres, halo et particules d'évolution), admiration (admirer, cérémonie), bataille-fx (effets sonores, boost), guide, chaleur, accueil (logo, accueil, Mon espace), jeux, paysage (téléphone couché : barre à gauche, deux colonnes ; `.q-top` / `.q-bottom`)
   js/
     noyau.js            outils partagés (el, shuffle, pick, rand…), thème, sons, effets,
                         mascotte, registre des types de Quizz
     pedagogie.js        animations d'explication réglables (`animOn(id)`, `EXPLAIN_ANIMS`, clé geo_anims), pliage de symétrie
                         (`symFoldAnim`, `symMark`, `symVerdict`), bouton « ? » et fenêtre de leçon (`registerLesson`, `openLesson`)
+    parcours.js         classes, matières, parcours prêts (`PARCOURS_PRETS`) ; images d'interface facultatives (`uiPicto`, `uiFond`, `UI_IMG`)
     fiches-cahier.js    activités du programme CE1 ajoutées d'après le sommaire du cahier (schéma en barres, masses, contenances,
                         situer, centimes, tableau de multiplication, maisons, tableau des nombres, × 10, dizaines en tout,
                         cercle, compléter une figure) et leurs scènes (SCENES.barres, balance, situer…)
@@ -43,6 +44,10 @@ src/
                         `STOCK_CLES` (part `commun` ou `parcours`, forme attendue). Copies automatiques, réparation, mises à jour (`STOCK_MIGRATIONS`) : voir SAUVEGARDE.md
     sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : `saveObjet`, `saveParse` (vérification), `saveApply`, annulation `kvb_avant`, parcours des autres jeux `kvb_autres`
     appli.js            propre à l'application (Capacitor) : double des données dans le téléphone, partage de la copie, bouton retour d'Android ; ne fait rien sur le site
+    accueil.js          premier écran : ma classe, ma matière, les jeux, mon espace
+    espace.js           Mon espace : collection, grille matières × classes, niveau de chaque thème (`nivChoisir`), 5 questions sur un thème
+    jeux.js             les jeux : registre (`registerJeu`), mémoire (`jeuMem`), choix des personnages, questions courtes, fin de partie
+    jeux-*.js           un fichier par jeu (equipe : Équipe du jour et Diplômes) ; histoires.js : les textes du Carnet
     seance.js           mémoire des erreurs (`memo`, `memoRecord`, 1/3/7/15 jours), reprise d'une question ratée (`retryQueue`), séance du jour
                         (`seanceBuild`, `seancePick`, `seanceRecord`, `seanceFinish`) et démarrage du jeu ; DERNIER fichier chargé
     vocabulaire.js      bibliothèques PRENOMS / mascottes / OBJETS / ARTICLES / COULEURS et accords (`phrase`, `accords`, `nb(n, singulier, pluriel)`, `deMot`, `unMot`, `leMot`, `milliers`) : à utiliser pour tout problème à histoire
@@ -203,6 +208,30 @@ c'est la `.q-bottom`. Tout le reste (question, consigne, illustration) reste en 
 nouvelle activité n'a rien à faire de plus : il suffit que ces éléments soient au premier
 niveau de son écran. Dans la rangée, « Nouvelle activité » (id en `-next` ou `-new`) est placée en premier et
 « Vérifier » dessous, sur toute la largeur (à côté en paysage). La mascotte est à droite (`.q-pied`). `uniform_check.js` vérifie que les boutons sont au même endroit partout.
+
+## Ajouter un jeu
+
+Créer `src/js/jeux-<nom>.js`, l'ajouter au manifeste avant `espace.js`, puis :
+
+```js
+registerJeu({ id:'tour', icone:'🗼', nom:'La tour', min:1,          // min : personnages débloqués nécessaires
+  etat:function(){ return 'Étage 3'; },                              // petite ligne de la tuile
+  regles:['…', '…'],                                                 // derrière « ? » (gras : **mot**)
+  ouvrir:function(zone){ … },                                        // jeuZone('classe') vide et rend la zone ; jeuFin({…}) termine
+  fermer:function(){ … } });                                         // facultatif : couper un son, une minuterie
+```
+
+- **Poser une vraie activité** (figure, leçon, voix) : `missionLancer({ tirer, fini, texte, pas, quitter })` (contrat en tête, `orchestrateur.js`) ou `missionSerie({ texte, n, tirer, fin })`.
+  Activité : `uniteDuTheme(theme, niveau)` ou `uniteParId('qcm|tables')`.
+- **Poser une question dans l'écran du jeu** : `questionCourte(longueur max)` puis `jeuQuestion(zone, q, fin)` ; `reponseNoter(q, ok)` l'ajoute à la Progression.
+- **Personnages** : `jxPersos()` (débloqués, deux clans), `jeuChoisir` (pages sans défilement), `jeuRepos(id)` (ceux qui ont déjà servi aujourd'hui), `jxAcc(s)` (accords).
+- **Mémoire** : `jeuMem(id)` puis `jeuSauver()` ; jamais de rang, toujours un identifiant. Récompense : `jeuEtoiles(id, n)`, trois fois par jour au plus.
+- **Règles** : une partie courte, rien ne se perd, aucune attente en temps réel, aucun texte coupé (ajouter les vues du jeu à `jeux_fit_check.js`, et son déroulé à `jeux_check.js`).
+
+## Ouvrir un parcours (une matière dans une classe)
+
+L'accueil et Mon espace montrent toute la grille ; une case s'ouvre quand son identifiant (`francais-ce1`) est dans `PARCOURS_PRETS`. **Pas encore fait** : `DOMAINS`, l'historique et les niveaux sont ceux de
+`PARCOURS` (`stockage.js`) ; un deuxième parcours demande d'abord de ranger ces données par parcours (`PROJETS.md` § 0).
 
 ## Retirer un thème
 

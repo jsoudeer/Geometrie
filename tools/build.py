@@ -4,7 +4,7 @@
     python3 tools/build.py            écrit index.html
     python3 tools/build.py --check    vérifie que index.html est à jour (sans l'écrire)
     python3 tools/build.py --page D   écrit dans le dossier D (hors du dépôt) l'artefact Claude : index.html et 6 paquets d'images
-    python3 tools/build.py --app      écrit app/www/ : la page de l'application Android / iPhone (voir app/README.md)
+    python3 tools/build.py --app      écrit app/www/ : la page de l'application Android / iPhone (voir app/README.md) ; --app --magasin : sans les outils de test
 
 Les fichiers à assembler, et leur ordre, sont dans src/manifest.json.
 
@@ -26,9 +26,19 @@ def read(rel):
         return f.read()
 
 
+M = json.loads(read('manifest.json'))
+NOM = M['nom'].replace('|', '')      # nom du jeu, à un seul endroit : src/manifest.json (« | » : là où le logo change de couleur)
+ACCROCHE = 'Apprendre en jouant, avec des personnages à débloquer'
+
+
+def logo():
+    a, b = (M['nom'].split('|') + [''])[:2]
+    return '<span class="logo"><span class="logo-a">%s</span><span class="logo-b">%s</span></span>' % (a, b)
+
+
 def build():
-    m = json.loads(read('manifest.json'))
-    tpl = insecables(read(m['template']))
+    m = M
+    tpl = insecables(read(m['template'])).replace('@@LOGO@@', logo()).replace('@@NOM@@', NOM).replace('@@ACCROCHE@@', ACCROCHE)
     for marker in ('@@CSS@@\n', '@@JS@@\n'):
         if tpl.count(marker) != 1:
             raise SystemExit('Le gabarit doit contenir exactement une ligne %r' % marker.strip())
@@ -36,7 +46,7 @@ def build():
     js = ''.join(read(p) for p in m['js'])
     if js.count('@@VERSION@@') != 1:
         raise SystemExit('stockage.js doit contenir exactement une fois @@VERSION@@')
-    js = js.replace('@@VERSION@@', m['version'])
+    js = js.replace('@@VERSION@@', m['version']).replace('@@NOM@@', NOM)
     return tpl.replace('@@CSS@@\n', css).replace('@@JS@@\n', js), os.path.normpath(os.path.join(SRC, m['output']))
 
 
@@ -87,9 +97,9 @@ def site(fragment):
     head = ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<meta name="theme-color" content="#CAC0E2">\n'
-            '<meta name="description" content="Le grand jeu de maths du CE1 : nombres, calcul, formes, mesures, heure.">\n'
+            '<meta name="description" content="%s.">\n' % ACCROCHE +
             '<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
-            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Kawaii vs Brainrot">\n'
+            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="%s">\n' % NOM +
             '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
             '<style>\n' + faces + 'html,body{margin:0}\n</style>\n'
             # Écran de démarrage : on attend la vérification des mises à jour AVANT de lancer l'animation du choc
@@ -131,8 +141,8 @@ def site(fragment):
     page = page.replace('\n</style>\n\n<div', '\n</style>\n</head>\n<body>\n<div', 1)
     page = page.rstrip('\n') + '\n</body>\n</html>\n'
     manifest = json.dumps({
-        'name': 'Kawaii vs Brainrot', 'short_name': 'Kawaii vs Brainrot', 'lang': 'fr',
-        'description': 'Le grand jeu de maths du CE1',
+        'name': NOM, 'short_name': NOM, 'lang': 'fr',
+        'description': ACCROCHE,
         'start_url': './', 'scope': './', 'id': './',
         'display': 'fullscreen', 'display_override': ['fullscreen', 'standalone'],
         'orientation': 'any', 'background_color': '#FFF6F0', 'theme_color': '#CAC0E2', 'categories': ['education', 'games'],
@@ -191,8 +201,11 @@ def sans_debug(html):
 
 
 def application(fragment):
-    """app/www/ : la page du site, sans service worker ni manifeste, sans outils de test, et sans aucune connexion possible."""
-    page = sans_debug(site(fragment)['index.html'])
+    """app/www/ : la page du site, sans service worker ni manifeste, et sans aucune connexion possible.
+    Application familiale : les outils de test restent (Réglages, derrière leur code : tout débloquer…) ; --magasin les retire."""
+    page = site(fragment)['index.html']
+    if '--magasin' in sys.argv:
+        page = sans_debug(page)
     page, n = re.subn(r'<script>\n(?:window\.KVB_READY|if\("serviceWorker").*?</script>\n', '', page, flags=re.S)
     page, k = re.subn(r'<link rel="manifest"[^>]*>\n|<link rel="apple-touch-icon"[^>]*>\n', '', page)
     if n != 2 or k != 2 or 'serviceWorker' in page:
@@ -200,6 +213,11 @@ def application(fragment):
     csp = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; '
            'img-src \'self\' data: blob:; connect-src \'self\'; form-action \'none\'; frame-src \'none\'">\n')
     return page.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + csp, 1)
+
+
+def config_application():
+    """app/capacitor.config.json : le nom affiché sous l'icône suit src/manifest.json. appId ne change JAMAIS (c'est l'identité de l'application installée)."""
+    return json.dumps({'appId': 'io.github.jsoudeer.kvb', 'appName': NOM, 'webDir': 'www', 'backgroundColor': '#FFF6F0', 'zoomEnabled': False}, ensure_ascii=False, indent=2) + '\n'
 
 
 def ecrire_application(fragment):
@@ -217,7 +235,7 @@ def ecrire_application(fragment):
 def paquet(nom):
     """Paquet d'une image dans l'artefact : clan et niveau (images-cat-0.js … images-br-2.js)."""
     m = re.match(r'(cat|br)\d+-([12]?)', nom)
-    return 'images-%s-%s.js' % (m.group(1), m.group(2) or '0') if m else 'images-cat-0.js'
+    return 'images-%s-%s.js' % (m.group(1), m.group(2) or '0') if m else 'images-ui.js' if nom.startswith('ui-') else 'images-cat-0.js'
 
 
 def artefact(html):
@@ -255,7 +273,7 @@ def main():
     if '--app' in sys.argv:
         ecrire_application(html)
         return
-    wanted = {out: html}
+    wanted = {out: html, os.path.join(ROOT, 'app', 'capacitor.config.json'): config_application()}
     for name, text in site(html).items():
         wanted[os.path.join(DOCS, name)] = text
     missing = [f for f in font_files() + PRECACHE_ICONS + ['img/' + n for n in images(html)] if not os.path.exists(os.path.join(DOCS, f))]
