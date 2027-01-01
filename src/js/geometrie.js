@@ -1418,8 +1418,9 @@
     drawMiniShape(svg, gridCenterX(col), gridCenterY(row), shapeKey, color || 'var(--accent)');
   }
   function genChasseQuestion(){
-    var pool=['triangle','carre','rectangle','cercle'];
-    var target=pick(pool);
+    var target=pick(['triangle','carre','rectangle','cercle']);
+    // un carré est aussi un rectangle : jamais de carré quand on compte les rectangles
+    var pool = target==='rectangle' ? ['triangle','losange','rectangle','cercle'] : ['triangle','carre','rectangle','cercle'];
     var assignments, tries=0;
     do{
       assignments = CHASSE_SLOTS.map(function(){ return rnd()<0.85 ? pick(pool) : null; });
@@ -1577,7 +1578,7 @@
     { text:'On me trouve souvent sous la forme d\'un chapeau de sorcière. Qui suis-je ?', answer:'cône', pool:['cône','pyramide à base carrée','cylindre','triangle'] },
     { text:'J\'ai 6 côtés et 6 sommets, comme les alvéoles d\'une ruche d\'abeilles. Qui suis-je ?', answer:'hexagone', pool:['hexagone','pentagone','carré','cercle'] },
     { text:'Je n\'ai que des angles droits, et si tous mes côtés étaient égaux, on m\'appellerait un carré. Qui suis-je ?', answer:'rectangle', pool:['rectangle','carré','losange','pentagone'] },
-    { text:'Je n\'ai aucun angle : impossible de me confondre avec un carré ou un triangle. Qui suis-je ?', answer:'cercle', pool:['cercle','losange','triangle','carré'] },
+    { text:'Je suis une forme plate et je n\'ai aucun angle : impossible de me confondre avec un carré ou un triangle. Qui suis-je ?', answer:'cercle', pool:['cercle','losange','triangle','carré'] },
     { text:'J\'ai 8 sommets et 12 arêtes, mais toutes mes faces ne sont pas des carrés. Qui suis-je ?', answer:'pavé droit', pool:['pavé droit','cube','pyramide à base carrée','cylindre'] },
     { text:'Je ressemble à un carré, mais si on me penche un peu, mes angles ne sont plus droits. Qui suis-je devenu ?', answer:'losange', pool:['losange','rectangle','carré','pentagone'] },
     { text:'Mes 3 côtés ont tous la même longueur. Qui suis-je ?', answer:'triangle', pool:['triangle','losange','pentagone','carré'] },

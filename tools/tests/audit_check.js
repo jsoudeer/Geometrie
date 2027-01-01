@@ -22,7 +22,7 @@ withPage({ page: "index_test.html", viewport: { width: 390, height: 900 } }, asy
       if(m=s.match(/^Combien font (\\d+) × (\\d+) \\?$/)) return +m[1]* +m[2];
       if(m=s.match(/^Calcule (\\d+) \\+ (\\d+)\\.$/)) return +m[1]+ +m[2];
       if(m=s.match(/^Calcule (\\d+) - (\\d+)\\.$/)) return +m[1]- +m[2];
-      if(m=s.match(/^Trouve x : (\\d+) \\+ x = (\\d+)$/)) return +m[2]- +m[1];
+      if(m=s.match(/^(\\d+) \\+ \\? = (\\d+)$/)) return +m[2]- +m[1];
       if(m=s.match(/^(\\d+) \\+ \\? = (\\d+)$/)) return +m[2]- +m[1];
       if(m=s.match(/^(\\d+) × \\? = (\\d+)$/)) return +m[2]/ +m[1];
       if(m=s.match(/^Quel est le double de (\\d+) \\?$/)) return 2*m[1];

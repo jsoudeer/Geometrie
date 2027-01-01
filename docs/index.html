@@ -2395,7 +2395,7 @@ window.KVB_READY = new Promise(function(go){
        2) les données d'une ancienne version sont mises à jour (STOCK_MIGRATIONS), une étape à la fois ;
        3) une copie automatique est faite, une par jour (les deux dernières sont gardées : kvb_auto, kvb_auto_avant).
      Changer la forme d'une donnée = STOCK_SCHEMA + 1 et une migration de plus. Format des fichiers : SAUVEGARDE.md. */
-  var APP_VERSION = '0.11.0';     // src/manifest.json
+  var APP_VERSION = '0.11.1';     // src/manifest.json
   var PARCOURS = 'maths-ce1';          // matière + classe : la part de la sauvegarde propre à ce jeu
   var STOCK_SCHEMA = 2;
   // part : 'commun' = récompenses, personnages, réglages (repris par un autre jeu de la série) ; 'parcours' = le travail scolaire.
@@ -3857,13 +3857,13 @@ var OBJETS = [
   {sing:'kiwi',    plur:'kiwis',    genre:'m', icon:'🥝', groupe:'fruit'}
 ];
 
-// Choses qu'on achète (avec un prix).
+// Choses qu'on achète : plausibles entre quelques euros et 35 € (ni gomme, ni stylo).
 var ARTICLES = [
-  {sing:'livre',   plur:'livres',   genre:'m'}, {sing:'stylo',   plur:'stylos',   genre:'m'},
-  {sing:'cahier',  plur:'cahiers',  genre:'m'}, {sing:'jouet',   plur:'jouets',   genre:'m'},
-  {sing:'puzzle',  plur:'puzzles',  genre:'m'}, {sing:'gomme',   plur:'gommes',   genre:'f'},
-  {sing:'règle',   plur:'règles',   genre:'f'}, {sing:'trousse', plur:'trousses', genre:'f'},
-  {sing:'balle',   plur:'balles',   genre:'f'}, {sing:'peluche', plur:'peluches', genre:'f'}
+  {sing:'livre',   plur:'livres',   genre:'m'}, {sing:'ballon',  plur:'ballons',  genre:'m'},
+  {sing:'sac',     plur:'sacs',     genre:'m'}, {sing:'jouet',   plur:'jouets',   genre:'m'},
+  {sing:'puzzle',  plur:'puzzles',  genre:'m'}, {sing:'lampe',   plur:'lampes',   genre:'f'},
+  {sing:'casquette',plur:'casquettes',genre:'f'}, {sing:'trousse', plur:'trousses', genre:'f'},
+  {sing:'raquette',plur:'raquettes',genre:'f'}, {sing:'peluche', plur:'peluches', genre:'f'}
 ];
 
 // Couleurs au singulier, par genre de l'objet décrit (le pluriel s'obtient avec un « s »).
@@ -5932,8 +5932,9 @@ function phrase(tpl, vars){
     drawMiniShape(svg, gridCenterX(col), gridCenterY(row), shapeKey, color || 'var(--accent)');
   }
   function genChasseQuestion(){
-    var pool=['triangle','carre','rectangle','cercle'];
-    var target=pick(pool);
+    var target=pick(['triangle','carre','rectangle','cercle']);
+    // un carré est aussi un rectangle : jamais de carré quand on compte les rectangles
+    var pool = target==='rectangle' ? ['triangle','losange','rectangle','cercle'] : ['triangle','carre','rectangle','cercle'];
     var assignments, tries=0;
     do{
       assignments = CHASSE_SLOTS.map(function(){ return rnd()<0.85 ? pick(pool) : null; });
@@ -6091,7 +6092,7 @@ function phrase(tpl, vars){
     { text:'On me trouve souvent sous la forme d\'un chapeau de sorcière. Qui suis-je ?', answer:'cône', pool:['cône','pyramide à base carrée','cylindre','triangle'] },
     { text:'J\'ai 6 côtés et 6 sommets, comme les alvéoles d\'une ruche d\'abeilles. Qui suis-je ?', answer:'hexagone', pool:['hexagone','pentagone','carré','cercle'] },
     { text:'Je n\'ai que des angles droits, et si tous mes côtés étaient égaux, on m\'appellerait un carré. Qui suis-je ?', answer:'rectangle', pool:['rectangle','carré','losange','pentagone'] },
-    { text:'Je n\'ai aucun angle : impossible de me confondre avec un carré ou un triangle. Qui suis-je ?', answer:'cercle', pool:['cercle','losange','triangle','carré'] },
+    { text:'Je suis une forme plate et je n\'ai aucun angle : impossible de me confondre avec un carré ou un triangle. Qui suis-je ?', answer:'cercle', pool:['cercle','losange','triangle','carré'] },
     { text:'J\'ai 8 sommets et 12 arêtes, mais toutes mes faces ne sont pas des carrés. Qui suis-je ?', answer:'pavé droit', pool:['pavé droit','cube','pyramide à base carrée','cylindre'] },
     { text:'Je ressemble à un carré, mais si on me penche un peu, mes angles ne sont plus droits. Qui suis-je devenu ?', answer:'losange', pool:['losange','rectangle','carré','pentagone'] },
     { text:'Mes 3 côtés ont tous la même longueur. Qui suis-je ?', answer:'triangle', pool:['triangle','losange','pentagone','carré'] },
@@ -6831,7 +6832,7 @@ function phrase(tpl, vars){
     { start:'Le match commence', what:'Le match' },
     { start:'Le gâteau entre au four', what:'La cuisson' },
     { start:'L\'atelier de peinture commence', what:'L\'atelier' },
-    { start:'Le bus part', what:'Le voyage en bus' },
+    { start:'Le voyage en bus commence', what:'Le voyage en bus' },
     { start:'La lecture commence', what:'La lecture' },
     { start:'La séance de piscine commence', what:'La séance' }
   ];
@@ -6959,15 +6960,15 @@ function phrase(tpl, vars){
     return wrong;
   };
   TEMPLATE_FNS.minList = function(a){ return a.map(function(v){ return v + ' minutes'; }); };
-  TEMPLATE_FNS.dureeRetenue = function(s, d, level){ return level >= 1 && s % 60 + d % 60 >= 60 ? " (On passe à l'heure suivante quand on dépasse 60 minutes.)" : ''; };
+  TEMPLATE_FNS.dureeRetenue = function(s, d, level){ return level >= 1 && s % 60 + d % 60 >= 60 ? " (On passe à l'heure suivante quand on arrive à 60 minutes.)" : ''; };
   var DUREE_EXPL_END = "{dureeT(s)} + {dureeFmt(d)} = {dureeT(e)}.{dureeRetenue(s,d,level)}";
   var DUREE_VARS = { i:{int:[0,'DUREE_N-1']}, h:{int:['hMin','hMax']}, m:{pick:'mins'}, d:{pick:'durs'}, s:'h*60+m', e:'s+d' };
   function dureeVars(extra){ var v = {}, k; for(k in DUREE_VARS) v[k] = DUREE_VARS[k]; for(k in extra) v[k] = extra[k]; return v; }
   registerTemplateType({ id:'duree', domain:'temps', label:'Durées', longLabel:'Durées : heure de fin, temps écoulé (QCM)', defaultLevels:[0,1,2], tag:'Durées',
     levels:[
-      { hMin:1, hMax:9,  mins:[0], durs:[60,120,180] },
-      { hMin:6, hMax:19, mins:[0,15,30,45], durs:[30,45,60,90,120] },
-      { hMin:6, hMax:19, mins:[0,5,10,15,20,25,30,35,40,45,50,55], durs:[35,40,50,75,80,95,105,125,140,165] }
+      { hMin:8, hMax:14, mins:[0], durs:[60,120,180] },
+      { hMin:8, hMax:19, mins:[0,15,30,45], durs:[30,45,60,90,120] },
+      { hMin:8, hMax:19, mins:[0,5,10,15,20,25,30,35,40,45,50,55], durs:[35,40,50,75,80,95,105,125,140,165] }
     ],
     forms:[
       { w:'level==0 ? 2 : 1', vars:dureeVars({ ans:'dureeT(e)', cands:'[e-60,e+60,e+120,e-120,e+30,e-30,e+15,e-15,e+10,e-10,s+d*2,s-d]' }), answer:'ans', wrong:"dureeWrong(e, cands, level, 'T')",
@@ -6984,7 +6985,7 @@ function phrase(tpl, vars){
         question:'{hh} h {mm} min, ça fait combien de minutes en tout ?', sub:'1 h = 60 min',
         explain:'1 heure = 60 minutes. {hh} h = {hh*60} min, puis on ajoute {mm} min : {t} minutes.' }
     ],
-    note:"On calcule avec le temps : trouver l'heure de fin, la durée, ou l'heure de début. Facile : heures pleines (ex. 3 h + 2 h). Moyen : demi-heures et quarts d'heure. Difficile : minutes quelconques, passage à l'heure suivante, et conversion heures → minutes." });
+    note:"On calcule avec le temps : trouver l'heure de fin, la durée, ou l'heure de début. Facile : heures pleines (ex. 9 h + 2 h). Moyen : demi-heures et quarts d'heure. Difficile : minutes quelconques, passage à l'heure suivante, et conversion heures → minutes." });
   /* ===================== NOMBRES JUSQU'À 1000 ET CALCUL ÉCRIT =====================
      Types de Quizz de numération (blocs, lettres, ±10/±100, droite graduée, encadrer)
      et de calcul (additions/soustractions posées, multiplier et partager).
@@ -7025,8 +7026,10 @@ function phrase(tpl, vars){
     for(i=0;i<A.length;i++){
       da = +A.charAt(A.length-1-i); db = +(B.charAt(B.length-1-i) || 0);
       var need = db + borrow;
-      if(da<need){ parts.push(COL_NAMES[i] + ' : ' + (da+10) + ' - ' + need + ' = ' + (da+10-need) + ' (on emprunte 1)'); borrow = 1; }
-      else { parts.push(COL_NAMES[i] + ' : ' + da + ' - ' + need + ' = ' + (da-need)); borrow = 0; }
+      // même méthode que la leçon : la dizaine empruntée s'enlève en haut, « 5 - 1 (l'emprunt) - 3 »
+      var moins = (borrow ? ' - 1 (l\'emprunt)' : '') + (borrow && !db ? '' : ' - ' + db), haut = da<need ? da+10 : da;
+      parts.push(COL_NAMES[i] + ' : ' + haut + moins + ' = ' + (haut-need) + (da<need ? ' (on emprunte 1)' : ''));
+      borrow = da<need ? 1 : 0;
     }
     return parts.join(' ; ') + '. Résultat : ' + (a-b) + '.';
   }
@@ -7055,20 +7058,20 @@ function phrase(tpl, vars){
     return x === y ? x + ' est égal à ' + y + ' : =.' : (x > y ? x + ' est plus grand que ' + y : x + ' est plus petit que ' + y) + ' : ' + x + ' ' + (x < y ? '<' : '>') + ' ' + y + '.';
   };
   TEMPLATE_FNS.tableHint = function(t){
-    return t===10 ? 'Multiplier par 10 : on ajoute un zéro.' : t===5 ? 'On compte de 5 en 5 : 5, 10, 15, 20…' : t===2 ? 'Multiplier par 2, c\'est le double.' : 'On compte de ' + t + ' en ' + t + '.';
+    return t===10 ? 'Multiplier par 10 : chaque unité devient une dizaine.' : t===5 ? 'On compte de 5 en 5 : 5, 10, 15, 20…' : t===2 ? 'Multiplier par 2, c\'est le double.' : 'On compte de ' + t + ' en ' + t + '.';
   };
 
-  // -- Calcul : a + b (et, en Difficile, « a + x = c ») --
+  // -- Calcul : a + b (et, en Difficile, « a + ? = c ») --
   registerTemplateType({ id:'calc', domain:'calcul', label:'Calcul', longLabel:'Calcul', defaultLevels:[0,1,2],
     levels:[ { max:10 }, { max:20 }, { max:20 } ],
     forms:[
       { vars:{ a:{int:[0,'max']}, b:{int:[0,'max-a']}, s:'a+b' }, answer:'s',
         question:'Combien font {a} + {b} ?', explain:'{a} + {b} = {s}.' },
       { w:'level==2 ? 1 : 0', vars:{ a:{int:[0,'max']}, x:{int:[0,'max-a']}, c:'a+x' }, answer:'x',
-        question:'Trouve x : {a} + x = {c}',
-        explain:'x = {c} - {a} = {x}, car {a} + {x} = {c}.' }
+        question:'{a} + ? = {c}',
+        explain:'{c} - {a} = {x}, car {a} + {x} = {c}.' }
     ],
-    note:'Les nombres de l\'opération sont tirés au hasard. C\'est le NIVEAU qui fixe la plage : a + b jusqu\'à {max0} en Facile, {max1} en Moyen, {max2} en Difficile, où l\'on trouve aussi parfois x dans « a + x = c ».' });
+    note:'Les nombres de l\'opération sont tirés au hasard. C\'est le NIVEAU qui fixe la plage : a + b jusqu\'à {max0} en Facile, {max1} en Moyen, {max2} en Difficile, où l\'on cherche aussi parfois le nombre qui manque : « a + ? = c ».' });
 
   // -- Soustraction --
   registerTemplateType({ id:'soustraction', domain:'calcul', label:'Soustraction', longLabel:'Soustraction', defaultLevels:[0,1,2],
@@ -7294,7 +7297,7 @@ function phrase(tpl, vars){
     forms:[
       { w:'level==0 ? 0.5 : 0.4', vars:{ t:{int:[0,'tmax']}, num:'at(tnum,t)', den:'at(tden,t)', nom:'at(tnom,t)', figs:'fractionOptions(num,den,level)', on:'at(at(figs,0),0)', ok:'at(at(figs,0),1)' },
         answer:'0', question:'Quelle figure a {nom} de sa surface coloriée ?', 
-        explain:"La bonne figure est partagée en {on} parts égales avec {ok} coloriée{ok>1 ? 's' : ''} : {ok}/{on} = {num}/{den}.",
+        explain:"La bonne figure est partagée en {on} parts égales avec {ok} coloriée{ok>1 ? 's' : ''} : {ok}/{on}{on==den ? '' : ' = '+num+'/'+den}.",
         figures:{ scene:'fraction', items:'figs', label:'Figure' } },
       { w:'level==0 ? 0.5 : 0.6', vars:{ shape:{pick:['pie','bar']}, n:{pick:'dens'}, k:{int:[1,'n-1']} }, answer:"k+'/'+n", wrong:'fractionWrong(k,n)',
         question:'Quelle fraction de la figure est coloriée ?', sub:'En haut : les parts coloriées. En bas : toutes les parts.',
@@ -7458,15 +7461,15 @@ function phrase(tpl, vars){
     forms:[
       { vars:{ a:{int:[1,10]}, b:{int:[1,10]}, s:'a+b', w:{person:true}, o:{thing:'jeu'}, c1:{color:true}, c2:{color:true} }, where:['c1.m != c2.m'], answer:'s', extras:['s-2','s-1','s+1','s+2','s+3'],
         question:'{w.nom} a {nbc(a, o.sing, o.obj, o.genre, c1.m, c1.f)} et {nbc(b, o.sing, o.obj, o.genre, c2.m, c2.f)}. Combien {o.deObj} {w.at} en tout ?', explain:'{a} + {b} = {s} {o.obj}.', icon:'o.icon' },
-      { vars:{ a:{int:[2,15]}, b:{int:[1,'a-1']}, d:'a-b' }, answer:'d', extras:['d-2','d-1','d+1','d+2','d+3'],
+      { vars:{ a:{int:[2,15]}, b:{int:[1,'a-1']}, d:'a-b' }, answer:'d', suffix:' cm', extras:['d-2','d-1','d+1','d+2','d+3'],
         question:'Un crayon mesure {a} cm. Un autre mesure {b} cm. Quelle est la différence de longueur ?', explain:'{a} - {b} = {d} cm.', icon:"'📏'" },
-      { vars:{ p1:{int:[1,10]}, p2:{int:[1,10]}, s:'p1+p2', f1:{thing:'fruit'}, f2:{thing:'fruit'} }, where:['f1.sing != f2.sing'], answer:'s', extras:['s-2','s-1','s+1','s+2','s+3'],
-        question:'Au marché, {f1.un} coûte {p1}€ et {f2.un} coûte {p2}€. Combien coûtent les deux fruits ensemble ?', explain:'{p1}€ + {p2}€ = {s}€.', icon:"'💶'" },
+      { vars:{ p1:{int:[1,10]}, p2:{int:[1,10]}, s:'p1+p2', f1:{thing:'fruit'}, f2:{thing:'fruit'} }, where:['f1.sing != f2.sing'], answer:'s', suffix:'€', extras:['s-2','s-1','s+1','s+2','s+3'],
+        question:'Au marché, un sac {f1.deObj} coûte {p1}€ et un sac {f2.deObj} coûte {p2}€. Combien coûtent les deux sacs ensemble ?', explain:'{p1}€ + {p2}€ = {s}€.', icon:"'💶'" },
       { vars:{ total:{int:[10,20]}, done:{int:[1,'total-1']}, remain:'total-done', w:{person:true} }, answer:'remain', extras:['remain-2','remain-1','remain+1','remain+2','remain+3'],
         question:'Sur le chemin de l\'école, il y a {total} arbres. {w.nom} en a déjà compté {done}. Combien lui en reste-t-il à compter ?', explain:'{total} - {done} = {remain}.', icon:"'🚶'" },
       { vars:{ boxes:{int:[2,6]}, per:{int:[2,5]}, t:'boxes*per', o:{thing:'gourmand'} }, answer:'t', extras:['t-4','t-2','t+2','t+4','t+6'],
         question:'Il y a {boxes} boîtes {o.deObj}. Chaque boîte contient {per} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', explain:'{boxes} × {per} = {t} {o.obj}.', icon:'o.icon' },
-      { vars:{ paid:{pick:[5,10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', extras:['change-2','change-1','change+1','change+2','change+3'],
+      { vars:{ paid:{pick:[5,10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', suffix:'€', extras:['change-2','change-1','change+1','change+2','change+3'],
         question:'{w.nom} paie avec un billet de {paid}€ {x.un} qui coûte {cost}€. Combien de monnaie va-t-on lui rendre ?', explain:'{paid}€ - {cost}€ = {change}€.', icon:"'💶'" }
     ],
     note:'Le modèle de problème est tiré au hasard parmi 6 scénarios fixes (sans répétition tant qu\'on ne les a pas tous vus), puis les nombres de l\'énoncé sont eux aussi tirés au hasard à l\'intérieur de chaque modèle.' });
@@ -7566,11 +7569,11 @@ function phrase(tpl, vars){
     forms:[
       // chercher le tout
       { vars:{ a:{int:[2,'hi-3']}, b:{int:[2,'hi-a']}, s:'a+b' }, answer:'s', extras:['a','b','abs(a-b)','s+10','s-1'],
-        question:'Dans la classe, il y a {a} filles et {b} garçons. Combien d\'élèves y a-t-il en tout ?',
+        question:'Dans la cour de l\'école, il y a {a} filles et {b} garçons. Combien d\'enfants y a-t-il en tout ?',
         explain:'Le tout = les deux parties ensemble : {a} + {b} = {s}.', scene:{ type:'barres', tout:"'?'", parts:'[a, b]', labels:'[a, b]' } },
       // chercher une partie
       { vars:{ T:{int:[6,'hi']}, a:{int:[2,'T-2']}, r:'T-a' }, answer:'r', extras:['T+a','a','r+1','r-1','r+10'],
-        question:'Il y a {T} élèves dans la classe, dont {a} filles. Combien y a-t-il de garçons ?',
+        question:'Il y a {T} enfants dans la cour, dont {a} filles. Combien y a-t-il de garçons ?',
         explain:'Il manque une partie : on enlève la partie connue au tout. {T} - {a} = {r}.', scene:{ type:'barres', tout:'T', parts:'[a, r]', labels:"[a, '?']" } },
       // état final : on gagne
       { vars:{ a:{int:[2,'hi-3']}, b:{int:[2,'hi-a']}, s:'a+b', w:{person:true}, o:{thing:'jeu'} }, answer:'s', extras:['abs(a-b)','s+1','s-1','s+10'],
@@ -7627,6 +7630,11 @@ function phrase(tpl, vars){
     kgg:[['🍍','un ananas',1050,1900],['🍈','un melon',1050,2000],['🐱','un chaton',1050,2200],['🍗','un poulet',1100,2200],['📚','une pile de livres',1200,2500]] };
   function masseTxt(g){ return g >= 1000 && g % 1000 === 0 ? (g/1000) + ' kg' : g >= 1000 ? Math.floor(g/1000) + ' kg ' + (g % 1000) + ' g' : g + ' g'; }
   TEMPLATE_FNS.masseTxt = masseTxt;
+  // « 1 kg = 1000 g. 500 g < 1000 g. » : on ne convertit que ce qui n'est pas déjà dans l'unité
+  TEMPLATE_FNS.comparerUnites = function(ta, a, tb, b, u){
+    var conv = [[ta, a], [tb, b]].filter(function(x){ return x[0] !== x[1] + ' ' + u; }).map(function(x){ return x[0] + ' = ' + x[1] + ' ' + u; });
+    return (conv.length ? conv.join(' et ') + '. ' : '') + a + ' ' + u + ' ' + (a < b ? '<' : a > b ? '>' : '=') + ' ' + b + ' ' + u + '.';
+  };
   TEMPLATE_FNS.masseUnite = function(){ var u = rnd() < .5 ? 'kg' : 'g', o = pick(MASSE_OBJ[u]); return { icon:o[0], nom:o[1], u:u }; };
   // balance en équilibre : l'objet d'un côté, des masses marquées de l'autre ; leur total est une masse possible pour l'objet
   TEMPLATE_FNS.balance = function(level){
@@ -7675,7 +7683,7 @@ function phrase(tpl, vars){
         question:'{k} kg = combien de grammes ?', sub:'{k>1 ? \'1 kg = 1 000 g\' : \'\'}', explain:'{k} kg = {k} × 1 000 g = {g} g.' },
       { levels:[1,2], vars:{ a:{pick:[1000,2000,500,800,1500,3000]}, b:{pick:[1000,2000,500,800,1200,900]}, ta:'masseTxt(a)', tb:'masseTxt(b)' }, where:['a != b || tries > 30'],
         answer:"a > b ? '>' : (a < b ? '<' : '=')", options:['<','=','>'],
-        question:'Compare : {ta} … {tb}', sub:'1 kg = 1 000 g', explain:'{ta} = {a} g et {tb} = {b} g.' }
+        question:'Compare : {ta} … {tb}', sub:'{ta==a+\' g\' && tb==b+\' g\' ? \'\' : \'1 kg = 1 000 g\'}', explain:'{comparerUnites(ta, a, tb, b, \'g\')}' }
     ],
     note:'Facile : choisir l\'unité (g ou kg), lire une balance en équilibre avec des masses de 1, 2 et 5 kg. Moyen : balance avec des masses en grammes (10 g à 500 g), convertir les kg en g, comparer. Difficile : balance avec 1 kg et des grammes (1 kg = 1 000 g), conversions jusqu\'à 9 kg.' });
 
@@ -7715,7 +7723,7 @@ function phrase(tpl, vars){
         question:'Combien de verres de {v} cL faut-il pour remplir une bouteille de 1 L ?', sub:'1 L = 100 cL', explain:'{n} × {v} cL = 100 cL = 1 L.' },
       { levels:[1,2], vars:{ a:{pick:[100,200,50,75,150,300]}, b:{pick:[100,200,80,25,150,90]}, ta:"a % 100 == 0 ? (a/100) + ' L' : a + ' cL'", tb:"b % 100 == 0 ? (b/100) + ' L' : b + ' cL'" },
         where:['a != b || tries > 30'], answer:"a > b ? '>' : (a < b ? '<' : '=')", options:['<','=','>'],
-        question:'Compare : {ta} … {tb}', sub:'1 L = 100 cL', explain:'{ta} = {a} cL et {tb} = {b} cL.' }
+        question:'Compare : {ta} … {tb}', sub:'{ta==a+\' cL\' && tb==b+\' cL\' ? \'\' : \'1 L = 100 cL\'}', explain:'{comparerUnites(ta, a, tb, b, \'cL\')}' }
     ],
     note:'Facile : choisir l\'unité (L ou cL), additionner des bouteilles de 1 L et 2 L. Moyen : + convertir les litres en centilitres (1 L = 100 cL), comparer. Difficile : bouteilles de 50 cL aussi, conversions jusqu\'à 5 L, combien de verres pour remplir 1 L.' });
 
@@ -14655,7 +14663,7 @@ function phrase(tpl, vars){
   function expPhrase(t){ t = t.charAt(0).toUpperCase() + t.slice(1); return /[.!?]$/.test(t) ? t : t + '.'; }
 
   // Sans les choix, ces questions ont plusieurs bonnes réponses, ou ne veulent rien dire : on les donne aussi dans le fichier « libre ».
-  var EXP_CHOIX_UTILES = /\bces nombres|parmi|plus grande longueur|quelle unité|trajet va du|segment rouge est/i;
+  var EXP_CHOIX_UTILES = /\bces nombres|est pair|parmi|plus grande longueur|quelle unité|trajet va du|segment rouge est/i;
   var EXP_NIVEAUX = ['facile', 'moyen', 'difficile'], EXP_MAX = 30;
 
   // n questions différentes d'une activité, réparties entre les niveaux où l'enfant la rencontre
@@ -14701,6 +14709,7 @@ function phrase(tpl, vars){
     ],
     methode:[
       'Traite toutes les questions, dans l\'ordre, sans en sauter. Résous chacune par toi-même, en refaisant les calculs.',
+      'N\'écris pas de programme qui répond à la chaîne : lis chaque énoncé et sa figure. Si le lot est trop long, arrête-toi et rends ce qui est fait.',
       'Ne cherche pas à deviner ce que le jeu attend : si ta réponse est différente, c\'est justement ce qui nous intéresse.',
       'Si l\'énoncé est faux, ambigu, mal écrit, peu vraisemblable, ou a plusieurs bonnes réponses, dis-le dans « commentaire ».'
     ],

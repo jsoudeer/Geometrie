@@ -17,20 +17,20 @@
     return x === y ? x + ' est égal à ' + y + ' : =.' : (x > y ? x + ' est plus grand que ' + y : x + ' est plus petit que ' + y) + ' : ' + x + ' ' + (x < y ? '<' : '>') + ' ' + y + '.';
   };
   TEMPLATE_FNS.tableHint = function(t){
-    return t===10 ? 'Multiplier par 10 : on ajoute un zéro.' : t===5 ? 'On compte de 5 en 5 : 5, 10, 15, 20…' : t===2 ? 'Multiplier par 2, c\'est le double.' : 'On compte de ' + t + ' en ' + t + '.';
+    return t===10 ? 'Multiplier par 10 : chaque unité devient une dizaine.' : t===5 ? 'On compte de 5 en 5 : 5, 10, 15, 20…' : t===2 ? 'Multiplier par 2, c\'est le double.' : 'On compte de ' + t + ' en ' + t + '.';
   };
 
-  // -- Calcul : a + b (et, en Difficile, « a + x = c ») --
+  // -- Calcul : a + b (et, en Difficile, « a + ? = c ») --
   registerTemplateType({ id:'calc', domain:'calcul', label:'Calcul', longLabel:'Calcul', defaultLevels:[0,1,2],
     levels:[ { max:10 }, { max:20 }, { max:20 } ],
     forms:[
       { vars:{ a:{int:[0,'max']}, b:{int:[0,'max-a']}, s:'a+b' }, answer:'s',
         question:'Combien font {a} + {b} ?', explain:'{a} + {b} = {s}.' },
       { w:'level==2 ? 1 : 0', vars:{ a:{int:[0,'max']}, x:{int:[0,'max-a']}, c:'a+x' }, answer:'x',
-        question:'Trouve x : {a} + x = {c}',
-        explain:'x = {c} - {a} = {x}, car {a} + {x} = {c}.' }
+        question:'{a} + ? = {c}',
+        explain:'{c} - {a} = {x}, car {a} + {x} = {c}.' }
     ],
-    note:'Les nombres de l\'opération sont tirés au hasard. C\'est le NIVEAU qui fixe la plage : a + b jusqu\'à {max0} en Facile, {max1} en Moyen, {max2} en Difficile, où l\'on trouve aussi parfois x dans « a + x = c ».' });
+    note:'Les nombres de l\'opération sont tirés au hasard. C\'est le NIVEAU qui fixe la plage : a + b jusqu\'à {max0} en Facile, {max1} en Moyen, {max2} en Difficile, où l\'on cherche aussi parfois le nombre qui manque : « a + ? = c ».' });
 
   // -- Soustraction --
   registerTemplateType({ id:'soustraction', domain:'calcul', label:'Soustraction', longLabel:'Soustraction', defaultLevels:[0,1,2],
@@ -256,7 +256,7 @@
     forms:[
       { w:'level==0 ? 0.5 : 0.4', vars:{ t:{int:[0,'tmax']}, num:'at(tnum,t)', den:'at(tden,t)', nom:'at(tnom,t)', figs:'fractionOptions(num,den,level)', on:'at(at(figs,0),0)', ok:'at(at(figs,0),1)' },
         answer:'0', question:'Quelle figure a {nom} de sa surface coloriée ?', 
-        explain:"La bonne figure est partagée en {on} parts égales avec {ok} coloriée{ok>1 ? 's' : ''} : {ok}/{on} = {num}/{den}.",
+        explain:"La bonne figure est partagée en {on} parts égales avec {ok} coloriée{ok>1 ? 's' : ''} : {ok}/{on}{on==den ? '' : ' = '+num+'/'+den}.",
         figures:{ scene:'fraction', items:'figs', label:'Figure' } },
       { w:'level==0 ? 0.5 : 0.6', vars:{ shape:{pick:['pie','bar']}, n:{pick:'dens'}, k:{int:[1,'n-1']} }, answer:"k+'/'+n", wrong:'fractionWrong(k,n)',
         question:'Quelle fraction de la figure est coloriée ?', sub:'En haut : les parts coloriées. En bas : toutes les parts.',

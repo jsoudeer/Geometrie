@@ -285,7 +285,7 @@
     { start:'Le match commence', what:'Le match' },
     { start:'Le gâteau entre au four', what:'La cuisson' },
     { start:'L\'atelier de peinture commence', what:'L\'atelier' },
-    { start:'Le bus part', what:'Le voyage en bus' },
+    { start:'Le voyage en bus commence', what:'Le voyage en bus' },
     { start:'La lecture commence', what:'La lecture' },
     { start:'La séance de piscine commence', what:'La séance' }
   ];
@@ -413,15 +413,15 @@
     return wrong;
   };
   TEMPLATE_FNS.minList = function(a){ return a.map(function(v){ return v + ' minutes'; }); };
-  TEMPLATE_FNS.dureeRetenue = function(s, d, level){ return level >= 1 && s % 60 + d % 60 >= 60 ? " (On passe à l'heure suivante quand on dépasse 60 minutes.)" : ''; };
+  TEMPLATE_FNS.dureeRetenue = function(s, d, level){ return level >= 1 && s % 60 + d % 60 >= 60 ? " (On passe à l'heure suivante quand on arrive à 60 minutes.)" : ''; };
   var DUREE_EXPL_END = "{dureeT(s)} + {dureeFmt(d)} = {dureeT(e)}.{dureeRetenue(s,d,level)}";
   var DUREE_VARS = { i:{int:[0,'DUREE_N-1']}, h:{int:['hMin','hMax']}, m:{pick:'mins'}, d:{pick:'durs'}, s:'h*60+m', e:'s+d' };
   function dureeVars(extra){ var v = {}, k; for(k in DUREE_VARS) v[k] = DUREE_VARS[k]; for(k in extra) v[k] = extra[k]; return v; }
   registerTemplateType({ id:'duree', domain:'temps', label:'Durées', longLabel:'Durées : heure de fin, temps écoulé (QCM)', defaultLevels:[0,1,2], tag:'Durées',
     levels:[
-      { hMin:1, hMax:9,  mins:[0], durs:[60,120,180] },
-      { hMin:6, hMax:19, mins:[0,15,30,45], durs:[30,45,60,90,120] },
-      { hMin:6, hMax:19, mins:[0,5,10,15,20,25,30,35,40,45,50,55], durs:[35,40,50,75,80,95,105,125,140,165] }
+      { hMin:8, hMax:14, mins:[0], durs:[60,120,180] },
+      { hMin:8, hMax:19, mins:[0,15,30,45], durs:[30,45,60,90,120] },
+      { hMin:8, hMax:19, mins:[0,5,10,15,20,25,30,35,40,45,50,55], durs:[35,40,50,75,80,95,105,125,140,165] }
     ],
     forms:[
       { w:'level==0 ? 2 : 1', vars:dureeVars({ ans:'dureeT(e)', cands:'[e-60,e+60,e+120,e-120,e+30,e-30,e+15,e-15,e+10,e-10,s+d*2,s-d]' }), answer:'ans', wrong:"dureeWrong(e, cands, level, 'T')",
@@ -438,4 +438,4 @@
         question:'{hh} h {mm} min, ça fait combien de minutes en tout ?', sub:'1 h = 60 min',
         explain:'1 heure = 60 minutes. {hh} h = {hh*60} min, puis on ajoute {mm} min : {t} minutes.' }
     ],
-    note:"On calcule avec le temps : trouver l'heure de fin, la durée, ou l'heure de début. Facile : heures pleines (ex. 3 h + 2 h). Moyen : demi-heures et quarts d'heure. Difficile : minutes quelconques, passage à l'heure suivante, et conversion heures → minutes." });
+    note:"On calcule avec le temps : trouver l'heure de fin, la durée, ou l'heure de début. Facile : heures pleines (ex. 9 h + 2 h). Moyen : demi-heures et quarts d'heure. Difficile : minutes quelconques, passage à l'heure suivante, et conversion heures → minutes." });

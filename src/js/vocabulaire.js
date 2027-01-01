@@ -31,13 +31,13 @@ var OBJETS = [
   {sing:'kiwi',    plur:'kiwis',    genre:'m', icon:'🥝', groupe:'fruit'}
 ];
 
-// Choses qu'on achète (avec un prix).
+// Choses qu'on achète : plausibles entre quelques euros et 35 € (ni gomme, ni stylo).
 var ARTICLES = [
-  {sing:'livre',   plur:'livres',   genre:'m'}, {sing:'stylo',   plur:'stylos',   genre:'m'},
-  {sing:'cahier',  plur:'cahiers',  genre:'m'}, {sing:'jouet',   plur:'jouets',   genre:'m'},
-  {sing:'puzzle',  plur:'puzzles',  genre:'m'}, {sing:'gomme',   plur:'gommes',   genre:'f'},
-  {sing:'règle',   plur:'règles',   genre:'f'}, {sing:'trousse', plur:'trousses', genre:'f'},
-  {sing:'balle',   plur:'balles',   genre:'f'}, {sing:'peluche', plur:'peluches', genre:'f'}
+  {sing:'livre',   plur:'livres',   genre:'m'}, {sing:'ballon',  plur:'ballons',  genre:'m'},
+  {sing:'sac',     plur:'sacs',     genre:'m'}, {sing:'jouet',   plur:'jouets',   genre:'m'},
+  {sing:'puzzle',  plur:'puzzles',  genre:'m'}, {sing:'lampe',   plur:'lampes',   genre:'f'},
+  {sing:'casquette',plur:'casquettes',genre:'f'}, {sing:'trousse', plur:'trousses', genre:'f'},
+  {sing:'raquette',plur:'raquettes',genre:'f'}, {sing:'peluche', plur:'peluches', genre:'f'}
 ];
 
 // Couleurs au singulier, par genre de l'objet décrit (le pluriel s'obtient avec un « s »).

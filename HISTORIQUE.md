@@ -646,4 +646,15 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 - `fichierDonner(nom, texte)` (sauvegarde.js) : enregistrer ou partager un fichier, commun à la sauvegarde et à l'export. Version Claude : copie seulement, les téléchargements y sont bloqués.
 - Test : `export_questions_check` (toute scène décrite, réponse retrouvée depuis la description seule, mémoire de l'enfant inchangée, trois fichiers, comparaison).
 - « Qui est-ce ? » : quand plus aucune question ne sépare les derniers personnages, le jeu le dit et propose de deviner (il affichait « Une autre question ? » sans question). `jeux_check` n'est plus instable.
-- **Vu en relisant un lot, non corrigé** : « Chasse aux formes » demande parfois « Combien de rectangles ? » alors que des carrés sont affichés ; or un carré est un rectangle particulier (la leçon le dit).
+- **Vu en relisant un lot, corrigé au § 105** : « Chasse aux formes » demande parfois « Combien de rectangles ? » alors que des carrés sont affichés ; or un carré est un rectangle particulier (la leçon le dit).
+
+## 105. Première double vérification : 848 questions (01/01/2027)
+**Fourni par l'utilisateur** : un lot de 848 questions (graine 35599, version 0.11.0) et les réponses libres de GPT-6 et de Claude Haiku 5.5. Version 0.11.1.
+- **Aucune réponse du jeu n'est fausse** dans ce lot. Chaque désaccord a été refait à la main : Haiku 1 erreur (coordFind-12), GPT-6 37, souvent à la chaîne (nombre de l'énoncé recopié, « 0 c »). Les deux ont répondu sans les choix à « Quel nombre est pair ? » : défaut de l'export, corrigé.
+- Un accord entre IA ne dit rien de l'énoncé : les défauts ci-dessous viennent presque tous de la relecture complète du lot, pas de leurs commentaires.
+- **Corrigé** : chasse aux formes (plus de carré quand on compte les rectangles) ; soustraction posée (l'explication ajoutait l'emprunt en bas, la leçon l'enlève en haut : même méthode partout) ; « Trouve x » devient « ? » ;
+  durées à partir de 8 h (il y avait « le film commence à 2 h »), « Le voyage en bus commence » ; prix plausibles (ni gomme à 7 €, ni règle à 26 €, des sacs de fruits) ; « enfants dans la cour » (il y avait 45 élèves dans une classe) ;
+  unité dans les réponses de Maths de la vie ; explications vides (« 1/2 = 1/2 », « 500 g = 500 g ») ; × 10 : « chaque unité devient une dizaine » et plus « on ajoute un zéro » ; énigme du cercle (« une forme plate »).
+- **Laissé** : partage de 10 objets dessinés en lignes de 6 et 4 (signalé par Haiku) : les ranger par 5 donnerait la réponse.
+- `tools/verifier_questions.js` reconnaît « non », « aucune », « 🐼 » ou « panda », et range « triangle équilatéral » à part. Consigne ajoutée pour l'IA : ne pas répondre avec un programme.
+- Test : `relecture_check`.
