@@ -605,3 +605,17 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
 - « Vérifier » prend sa propre ligne, sur toute la largeur. Chrono (réglage, résultats), Manuel et fin de séance : mascotte à la fin de la carte, en plus grand.
 - Deux réponses seulement (g / kg) : elles occupent toute la largeur. Téléphone couché : inchangé (pas de mascotte en bas).
 - Tests : `mascotte_check` (nouveau : 70 activités, 5 écrans, question et retour) ; `uniform`, `regler`, `deform_reveal` et `voix` adaptés.
+
+## 102. Préparation de la v1 (01/01/2027)
+**Demandé par l'utilisateur** : revue d'ensemble, sauvegarde stable et compatible avec d'autres jeux, préparation d'une application. Version 0.9.0 (`src/manifest.json`).
+- **Horloges** (`horloge.js`) : chiffres de 1 à 12 en Facile et en Moyen sur tous les cadrans, aucun en Difficile (repères plus longs à 12, 3, 6 et 9). Aiguilles raccourcies (36 et 52) : elles ne touchent aucun chiffre.
+- **Sauvegarde, format 2** (`stockage.js` nouveau, `sauvegarde.js` réécrit, `SAUVEGARDE.md`) : une part commune (étoiles, personnages, combats) et une part par parcours (`maths-ce1`).
+  Les parcours d'un autre jeu sont gardés et rendus dans la copie suivante. Anciennes copies converties. Une copie automatique par jour de jeu (les deux dernières sont gardées), réparation d'une donnée abîmée, tout ou rien à la restauration.
+  L'historique désigne le thème par son nom et non plus par son rang : on peut désormais ajouter ou déplacer un thème.
+- **Base de l'application** (`app/`, `appli.js`, `build.py --app`, `.github/workflows/application-android.yml`) : Capacitor, aucune connexion possible, outils de test retirés, bouton retour d'Android,
+  partage de la copie, double des données dans le téléphone. Création du projet Android vérifiée ; **la construction de l'application elle-même n'a pas encore été essayée** (action à lancer à la main sur GitHub).
+- **Réglages** : partie « Pour les parents », animations d'explication repliées, « À propos et confidentialité » (version, ce que le jeu retient).
+- **Boutique** : bouton d'évolution sur deux lignes, « ⭐ à dépenser ».
+- **Retiré** : chargement des images et vidéos depuis `assets/` (jamais utilisé depuis le § 99).
+- **Corrigé** : un paquet d'activités abîmé dans la mémoire empêchait le jeu de démarrer. `cours.md` : nombre de personnages, raretés et réglages remis à jour.
+- Tests : `horloge_check`, `stockage_check`, `appli_check` (nouveaux). `drag_check` n'est plus instable (une figure au hasard pouvait placer un autre coin juste au-dessus de celui qu'on glisse) ; `domaines_check` suit la nouvelle fonction `progDomain`.

@@ -220,12 +220,9 @@
   }
   function spriteSide(sprite){ return CAT_SPRITES.indexOf(sprite) >= 0 ? 'cats' : 'brainrot'; }
 
-  /* ---- Image perso en remplacement du dessin procédural -----------------
-     Si un fichier assets/cats/<id>.png (ou .svg / .jpg) existe, il remplace
-     automatiquement le dessin généré, sans rien à changer dans le code :
-     il suffit de déposer le fichier au bon endroit avec le bon nom (voir
-     assets/MANIFEST.md). Si le fichier n'existe pas (ex : aperçu publié
-     seul, sans le reste du dépôt), le dessin procédural reste affiché. */
+  /* ---- Image d'un personnage ----
+     CUSTOM_IMG (images-data.js, écrit par tools/embed.py) donne l'adresse de ses images ; le dessin fait par le code n'est
+     qu'un secours, montré si l'image ne vient pas (réseau lent à la première ouverture). */
   // Image dédiée d'un niveau d'évolution (embarquée : CUSTOM_IMG[id].e1 / .e2, voir tools/nouveaux.py) :
   // Ultime sans image propre reprend celle d'Évolué. exact = l'image est bien celle de CE niveau
   // (elle remplace alors le cadre, l'aura et les étincelles : seule l'étoile reste).
@@ -236,34 +233,16 @@
     if(emb.e1) return { rec:emb.e1, exact:level === 1 };
     return null;
   }
-  function tryLoadCustomImage(container, svg, sprite, imgLevel){
-    var exts = ['png','svg','jpg'];
-    var side = spriteSide(sprite);
-    var i = 0;
+  function loadSpriteImage(container, svg, sprite, imgLevel){
     var emb = CUSTOM_IMG[sprite.id], ea = evoArt(sprite, imgLevel);
-    if(emb){
-      var im0 = new Image();
-      im0.className = 'sp-custom-img' + (ea ? ' evo-art-img' : ''); im0.alt = sprite.name;
-      // le dessin de secours ne se montre que si l'image ne vient pas ; le conteneur a pu être redessiné entre-temps
-      svg.style.visibility = 'hidden';
-      im0.onload = function(){ if(svg.parentNode !== container) return; svg.style.display = 'none'; container.insertBefore(im0, svg); };
-      im0.onerror = function(){ svg.style.visibility = ''; };
-      im0.src = ea ? ea.rec.f : emb.f;
-      return;
-    }
-    function attempt(){
-      if(i >= exts.length) return;
-      var img = new Image();
-      img.className = 'sp-custom-img';
-      img.alt = sprite.name;
-      img.onload = function(){
-        svg.style.display = 'none';
-        container.insertBefore(img, svg);
-      };
-      img.onerror = function(){ i++; attempt(); };
-      img.src = 'assets/' + side + '/' + sprite.id + '.' + exts[i];
-    }
-    attempt();
+    if(!emb) return;
+    var im0 = new Image();
+    im0.className = 'sp-custom-img' + (ea ? ' evo-art-img' : ''); im0.alt = sprite.name;
+    // le dessin de secours ne se montre que si l'image ne vient pas ; le conteneur a pu être redessiné entre-temps
+    svg.style.visibility = 'hidden';
+    im0.onload = function(){ if(svg.parentNode !== container) return; svg.style.display = 'none'; container.insertBefore(im0, svg); };
+    im0.onerror = function(){ svg.style.visibility = ''; };
+    im0.src = ea ? ea.rec.f : emb.f;
   }
   // Cadre, aura et étoiles d'évolution posés sur le conteneur (CSS : .evo-1 / .evo-2, par clan).
   function applyEvoLook(container, sprite, level){
@@ -300,22 +279,18 @@
     container.appendChild(svg);
     drawSpriteInto(svg, sprite);
     if(imgLevel === undefined) imgLevel = level === undefined ? spriteEvo(sprite) : level;
-    tryLoadCustomImage(container, svg, sprite, imgLevel);
+    loadSpriteImage(container, svg, sprite, imgLevel);
     applyEvoLook(container, sprite, level);
     return svg;
   }
 
-  /* ---- Rendu "tête" (portrait, comme aujourd'hui) ou "plein pied" -------
-     mode==='full' essaie d'abord un asset perso assets/<side>/<id>_full.ext
-     (photo/dessin en pied du personnage) ; s'il n'existe pas, compose le
-     portrait du personnage (tête) au-dessus du buste générique inventé
-     (voir paintMascotBody). mode==='head' (par défaut) garde le rendu
-     portrait habituel, inchangé. */
-  function tryLoadFullBodyImage(sprite, side, onFound, onNotFound, imgLevel){
-    var exts = ['png','svg','jpg'];
-    var i = 0;
+  /* ---- Rendu « tête » (portrait) ou « plein pied » ----
+     mode==='full' : l'image en pied du personnage ; à défaut, son grand visage ; à défaut (image absente), son portrait
+     au-dessus du buste dessiné (paintMascotBody). mode==='head' : le portrait. */
+  function loadFullImage(sprite, onFound, onNotFound, imgLevel){
     var emb = CUSTOM_IMG[sprite.id], ea = evoArt(sprite, imgLevel);
-    if(emb && !emb.u && !ea){
+    if(!emb){ onNotFound(); return; }
+    if(!emb.u && !ea){
       // visage seul (pas encore d'image en pied) : on montre le grand visage, coins arrondis (le corps générique est un chat)
       var imf = new Image();
       imf.className = 'sp-full-img sp-face-as-full'; imf.alt = sprite.name;
@@ -324,24 +299,11 @@
       imf.src = emb.f;
       return;
     }
-    if(emb){
-      var im0 = new Image();
-      im0.className = 'sp-full-img' + (ea && !ea.rec.t ? ' evo-art-img' : ''); im0.alt = sprite.name;
-      im0.onload = function(){ onFound(im0); };
-      im0.onerror = function(){ onNotFound(); };
-      im0.src = ea ? ea.rec.u : emb.u;
-      return;
-    }
-    function attempt(){
-      if(i >= exts.length){ onNotFound(); return; }
-      var img = new Image();
-      img.className = 'sp-full-img';
-      img.alt = sprite.name;
-      img.onload = function(){ onFound(img); };
-      img.onerror = function(){ i++; attempt(); };
-      img.src = 'assets/' + side + '/' + sprite.id + '_full.' + exts[i];
-    }
-    attempt();
+    var im0 = new Image();
+    im0.className = 'sp-full-img' + (ea && !ea.rec.t ? ' evo-art-img' : ''); im0.alt = sprite.name;
+    im0.onload = function(){ onFound(im0); };
+    im0.onerror = function(){ onNotFound(); };
+    im0.src = ea ? ea.rec.u : emb.u;
   }
   function renderCreatureVisual(container, sprite, mode, level, imgLevel){
     container.innerHTML = '';
@@ -353,7 +315,7 @@
     }
     var side = spriteSide(sprite);
     applyEvoLook(container, sprite, level);
-    tryLoadFullBodyImage(sprite, side, function(img){
+    loadFullImage(sprite, function(img){
       if(container.__tour !== tour) return;
       container.insertBefore(img, container.firstChild);
     }, function(){
@@ -375,8 +337,8 @@
   var ownedCats = {}, ownedBrain = {};
   (function loadOwned(){
     try{
-      JSON.parse(localStorage.getItem('geo_owned_cats')||'[]').forEach(function(id){ ownedCats[id]=true; });
-      JSON.parse(localStorage.getItem('geo_owned_brain')||'[]').forEach(function(id){ ownedBrain[id]=true; });
+      JSON.parse(stockLire('geo_owned_cats')||'[]').forEach(function(id){ ownedCats[id]=true; });
+      JSON.parse(stockLire('geo_owned_brain')||'[]').forEach(function(id){ ownedBrain[id]=true; });
     }catch(e){}
     // Le personnage offert de chaque clan est toujours possédé (il peut changer dans equipe.js).
     // Un personnage gagné puis retiré du jeu reste enregistré : il revient si on le remet.
@@ -385,8 +347,8 @@
   })();
   function saveOwned(){
     try{
-      localStorage.setItem('geo_owned_cats', JSON.stringify(Object.keys(ownedCats)));
-      localStorage.setItem('geo_owned_brain', JSON.stringify(Object.keys(ownedBrain)));
+      stockEcrire('geo_owned_cats', JSON.stringify(Object.keys(ownedCats)));
+      stockEcrire('geo_owned_brain', JSON.stringify(Object.keys(ownedBrain)));
     }catch(e){}
   }
   /* ---- Évolutions : 2 montées par personnage (0 = de base, 1 = Évolué, 2 = Ultime).
@@ -399,15 +361,15 @@
   (function loadEvo(){
     try{
       [['geo_evo_cats',evoCats],['geo_evo_brain',evoBrain]].forEach(function(pair){
-        var o = JSON.parse(localStorage.getItem(pair[0])||'{}') || {};
+        var o = JSON.parse(stockLire(pair[0])||'{}') || {};
         Object.keys(o).forEach(function(id){ var v = parseInt(o[id],10); if(v>=1 && v<=EVO_MAX) pair[1][id] = v; });
       });
     }catch(e){}
   })();
   function saveEvo(){
     try{
-      localStorage.setItem('geo_evo_cats', JSON.stringify(evoCats));
-      localStorage.setItem('geo_evo_brain', JSON.stringify(evoBrain));
+      stockEcrire('geo_evo_cats', JSON.stringify(evoCats));
+      stockEcrire('geo_evo_brain', JSON.stringify(evoBrain));
     }catch(e){}
   }
   function evoMapFor(sprite){ return CAT_SPRITES.indexOf(sprite) >= 0 ? evoCats : evoBrain; }
@@ -430,7 +392,7 @@
     if(stars < n) return false;
     stars -= n;
     document.getElementById('starCount').textContent = stars;
-    try{ localStorage.setItem('geo_stars', String(stars)); }catch(e){}
+    stockEcrire('geo_stars', String(stars));
     return true;
   }
 
@@ -708,7 +670,7 @@
         evoBtn.setAttribute('aria-label', evoBtn.textContent + ' : ' + sprite.name + ' est au niveau maximum');
       } else {
         var cost = evoCost(sprite), now = spritePts(sprite, lvl), next = spritePts(sprite, lvl + 1);
-        evoBtn.textContent = '⬆ ' + EVO_NAMES[lvl+1] + ' · ' + cost + ' ⭐ (❤️ ' + now + ' → ' + next + ')';
+        evoBtn.innerHTML = '<span>⬆ ' + EVO_NAMES[lvl+1] + ' · ' + cost + '\u00a0⭐</span> <span>❤️\u00a0' + now + ' → ' + next + '</span>';
         evoBtn.setAttribute('aria-label', evoBtn.textContent + ' : faire évoluer ' + sprite.name + ', ses points passent de ' + now + ' à ' + next);
         if(stars < cost) evoBtn.disabled = true;
         evoBtn.addEventListener('click', function(e){
@@ -765,7 +727,7 @@
     var art = document.createElement('div'); art.className = 'sm-art';
     renderCreatureVisual(art, sprite, 'full', mascotLevel(sprite));
     var txt = document.createElement('div'); txt.className = 'sm-txt';
-    txt.innerHTML = '<span>Mascotte du clan</span><strong></strong><span></span><span class="sm-hint">🔍 Touche pour l\'admirer</span>';
+    txt.innerHTML = '<span>Mascotte du clan</span><strong></strong><span class="sm-role"></span><span class="sm-hint">🔍 Touche pour l\'admirer</span>';
     txt.querySelector('strong').textContent = sprite.name;
     txt.children[2].textContent = roleLine(sprite);
     panel.appendChild(art); panel.appendChild(txt);
@@ -802,22 +764,12 @@
   // Une mascotte PAR CLAN : en changeant de clan, on retrouve celle de l'autre clan.
   var mascotIds = { cats:null, brainrot:null };
   (function loadMascot(){
-    try{
-      ['cats','brainrot'].forEach(function(k){ var m = localStorage.getItem('geo_mascot_'+k); if(m) mascotIds[k] = m; });
-      // ancienne sauvegarde (une seule mascotte pour tout) : rangée dans son clan
-      var old = localStorage.getItem('geo_mascot_id');
-      if(old){
-        var side = findSprite(BRAINROT_SPRITES, old) ? 'brainrot' : 'cats';
-        if(!mascotIds[side]) mascotIds[side] = old;
-        localStorage.removeItem('geo_mascot_id');
-        localStorage.setItem('geo_mascot_'+side, mascotIds[side]);
-      }
-    }catch(e){}
+    ['cats','brainrot'].forEach(function(k){ var m = stockLire('geo_mascot_'+k); if(m) mascotIds[k] = m; });
   })();
   // Niveau d'évolution montré par la mascotte (choisi dans l'écran Admirer) ; null = le plus haut atteint.
   var mascotLvls = { cats:null, brainrot:null };
   (function loadMascotLvl(){
-    try{ ['cats','brainrot'].forEach(function(k){ var v = localStorage.getItem('geo_mascot_lv_'+k); if(v !== null && v !== '') mascotLvls[k] = parseInt(v,10) || 0; }); }catch(e){}
+    ['cats','brainrot'].forEach(function(k){ var v = stockLire('geo_mascot_lv_'+k); if(v !== null) mascotLvls[k] = parseInt(v,10) || 0; });
   })();
   // Mascotte retirée du jeu : le personnage offert du clan la remplace.
   [['cats',CAT_SPRITES],['brainrot',BRAINROT_SPRITES]].forEach(function(p){
@@ -836,10 +788,10 @@
     renderMascotDock(); renderTopMascotIcon();
   }
   function saveMascot(){
-    try{ ['cats','brainrot'].forEach(function(k){
-      localStorage.setItem('geo_mascot_'+k, mascotIds[k] || '');
-      if(mascotLvls[k] === null) localStorage.removeItem('geo_mascot_lv_'+k); else localStorage.setItem('geo_mascot_lv_'+k, String(mascotLvls[k]));
-    }); }catch(e){}
+    ['cats','brainrot'].forEach(function(k){
+      stockEcrire('geo_mascot_'+k, mascotIds[k] || '');
+      if(mascotLvls[k] === null) stockEffacer('geo_mascot_lv_'+k); else stockEcrire('geo_mascot_lv_'+k, String(mascotLvls[k]));
+    });
   }
   function renderTopMascotIcon(){
     var iconEl = document.getElementById('mascotIcon');
@@ -883,6 +835,7 @@
     visualWrap.appendChild(custom);
     renderCreatureVisual(custom, sprite, 'full', mascotLevel(sprite));
   }
+  /* @debug : absent de l'application (tools/build.py, --app) */
   function unlockAllSprites(){
     CAT_SPRITES.forEach(function(s){ ownedCats[s.id] = true; });
     BRAINROT_SPRITES.forEach(function(s){ ownedBrain[s.id] = true; });
@@ -891,7 +844,7 @@
     renderBtSetup();
   }
   /* ---- Mode débogage (Réglages) : tout débloquer, +50 étoiles, choisir le montant, perdre un personnage, derrière un code saisi à chaque
-     session (variable seulement : ni localStorage, ni rechargement). ---- */
+     session (variable seulement : rien n'est enregistré). ---- */
   var DEBUG_CODE = '0303', debugActive = false;
   function debugRender(){
     var open = document.getElementById('debug-open-btn');
@@ -936,7 +889,7 @@
     delete evoMapFor(sprite)[sprite.id];
     saveOwned(); saveEvo();
     BT_ROLE_ORDER.forEach(function(r){ btSel[side][r] = btSel[side][r].filter(function(id){ return id !== sprite.id; }); });
-    try{ localStorage.setItem('geo_bt_team_'+side, JSON.stringify(btSel[side])); }catch(e){}
+    stockEcrire('geo_bt_team_'+side, JSON.stringify(btSel[side]));
     if(mascotIds[side] === sprite.id) setMascot((cats ? CAT_SPRITES : BRAINROT_SPRITES).filter(function(s){ return s.starter; })[0]);
     renderShop();
     renderBtSetup();
@@ -992,13 +945,14 @@
     document.getElementById('debug-panel').hidden = true;
     debugRender();
   });
+  /* @fin-debug */
 
   /* ---- Effacer la progression (réglages) : étoiles, personnages
      débloqués, mascotte, équipes de bataille et série en cours. Les
      réglages (thème, effets, affichage) sont conservés. ---- */
   function resetProgress(){
-    ['geo_stars','geo_owned_cats','geo_owned_brain','geo_evo_cats','geo_evo_brain','geo_mascot_id','geo_mascot_cats','geo_mascot_brainrot','geo_mascot_lv_cats','geo_mascot_lv_brainrot','geo_bt_team_cats','geo_bt_team_brainrot','geo_bought','geo_bt_adv'].forEach(function(k){
-      try{ localStorage.removeItem(k); }catch(e){}
+    ['geo_stars','geo_owned_cats','geo_owned_brain','geo_evo_cats','geo_evo_brain','geo_mascot_cats','geo_mascot_brainrot','geo_mascot_lv_cats','geo_mascot_lv_brainrot','geo_bt_team_cats','geo_bt_team_brainrot','geo_bought','geo_bt_adv'].forEach(function(k){
+      stockEffacer(k);
     });
     stars = 0;
     document.getElementById('starCount').textContent = '0';

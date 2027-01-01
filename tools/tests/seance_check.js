@@ -11,7 +11,7 @@ withPage({ page: 'index_test.html', depart: true }, async (page) => {
   chk(await page.evaluate(() => document.querySelector('#practice-mode .active').textContent) === 'Séance', 'bouton « Séance » actif');
   chk(await page.evaluate(() => document.getElementById('seance-pill').textContent) === '📅 1 / 10', 'compteur 1 / 10');
   // 2. composition, sur un historique d'enfant réaliste
-  await ev(`(function(){ progEvents=[]; var u=levelUnits(); u.slice(0,30).forEach(function(x,i){ for(var k=0;k<6;k++) progEvents.push([Date.now()-86400000*3, 0, x.key, x.type||'', 0, (i%3===0 ? k%3===0 : 1) ? 1 : 0]); });
+  await ev(`(function(){ progEvents=[]; var u=levelUnits(); u.slice(0,30).forEach(function(x,i){ for(var k=0;k<6;k++) progEvents.push([Date.now()-86400000*3, DOMAINS[0].id, x.key, x.type||'', 0, (i%3===0 ? k%3===0 : 1) ? 1 : 0]); });
     memo={}; memo[u[31].id]={due:dayNumber()-1,step:0}; memo[u[32].id]={due:dayNumber(),step:1}; memo[u[33].id]={due:dayNumber()+2,step:1}; seanceInfo.focus=[]; seance=null; nextPracticeQuestion(); })()`);
   let p = await J('seance.plan.map(function(x){ return x.id + "~" + x.why; })');
   const count = w => p.filter(x => x.split('~')[1] === w).length;

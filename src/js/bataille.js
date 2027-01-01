@@ -63,14 +63,14 @@
   (function loadBtSel(){
     ['cats','brainrot'].forEach(function(side){
       try{
-        var raw = JSON.parse(localStorage.getItem('geo_bt_team_'+side) || 'null');
+        var raw = JSON.parse(stockLire('geo_bt_team_'+side) || 'null');
         if(raw) BT_ROLE_ORDER.forEach(function(r){ if(Array.isArray(raw[r])) btSel[side][r] = raw[r].slice(0, 3); });   // recoupé aux places réelles dans renderBtSetup
       }catch(e){}
     });
   })();
   function saveBtSel(){
     try{
-      ['cats','brainrot'].forEach(function(side){ localStorage.setItem('geo_bt_team_'+side, JSON.stringify(btSel[side])); });
+      ['cats','brainrot'].forEach(function(side){ stockEcrire('geo_bt_team_'+side, JSON.stringify(btSel[side])); });
     }catch(e){}
   }
   // Les cartes de choix sont créées UNE fois par personnage puis simplement
@@ -269,7 +269,7 @@
     { label:'Difficile (+20 %)', factor:1.2, name:'Difficile' }
   ];
   var btDiff = 1;
-  try{ var savedDiff = parseInt(localStorage.getItem('geo_bt_diff'),10); if(savedDiff>=0 && savedDiff<BT_DIFFS.length) btDiff = savedDiff; }catch(e){}
+  try{ var savedDiff = parseInt(stockLire('geo_bt_diff'),10); if(savedDiff>=0 && savedDiff<BT_DIFFS.length) btDiff = savedDiff; }catch(e){}
   /* ---- Deux modes : Entraînement (difficulté réglable, ci-dessus) et Aventure : les adversaires valent
      ❤️ 60 points au niveau 1, puis 6 de plus à chaque victoire (une défaite ne fait pas reculer).
      Un niveau par clan ; tous les 10 niveaux, un nouveau palier (nom propre à chaque clan). ---- */
@@ -280,11 +280,11 @@
   };
   var btMode = 'train', btAdv = { cats:1, brainrot:1 };
   try{
-    if(localStorage.getItem('geo_bt_mode') === 'adv') btMode = 'adv';
-    var savedAdv = JSON.parse(localStorage.getItem('geo_bt_adv') || '{}') || {};
+    if(stockLire('geo_bt_mode') === 'adv') btMode = 'adv';
+    var savedAdv = JSON.parse(stockLire('geo_bt_adv') || '{}') || {};
     ['cats','brainrot'].forEach(function(k){ var v = parseInt(savedAdv[k], 10); if(v >= 1) btAdv[k] = v; });
   }catch(e){}
-  function btSaveAdv(){ try{ localStorage.setItem('geo_bt_adv', JSON.stringify(btAdv)); }catch(e){} }
+  function btSaveAdv(){ stockEcrire('geo_bt_adv', JSON.stringify(btAdv)); }
   function btAdvTarget(level){ return BT_ADV_BASE + BT_ADV_STEP * (level - 1); }
   function btTierIndex(level){ return Math.floor((level - 1) / 10); }
   function btTierName(side, level){
@@ -817,7 +817,7 @@
   function onThemeChangedForBattle(){ btBackToSetup(); }
   buildLevelRow(document.getElementById('bt-diff-row'), BT_DIFFS.map(function(d){ return d.label; }), btDiff, function(idx){
     btDiff = idx;
-    try{ localStorage.setItem('geo_bt_diff', String(idx)); }catch(e){}
+    stockEcrire('geo_bt_diff', String(idx));
     renderBtSetup();
   });
   document.getElementById('bt-auto-best').addEventListener('click', function(){ btAutoTeam('best'); });
@@ -838,7 +838,7 @@
   document.getElementById('bt-stop').addEventListener('click', function(){ btBackToSetup(); showTab(lastPracticeTab); });
   buildLevelRow(document.getElementById('bt-mode-row'), ['🎯 Entraînement','🗺️ Aventure'], btMode === 'adv' ? 1 : 0, function(idx){
     btMode = idx === 1 ? 'adv' : 'train';
-    try{ localStorage.setItem('geo_bt_mode', btMode); }catch(e){}
+    stockEcrire('geo_bt_mode', btMode);
     renderBtSetup();
   });
 

@@ -164,7 +164,7 @@
   FAMILIES.forEach(function(f){
     if(!f.config) return;
     f.config.overrides = {};
-    try{ f.config.overrides = JSON.parse(localStorage.getItem(f.config.storageKey) || '{}'); }catch(e){}
+    try{ f.config.overrides = JSON.parse(stockLire(f.config.storageKey) || '{}'); }catch(e){}
     f.config.rebuild(f.config.overrides);
   });
   // Après l'ajout ou le retrait d'activités à l'exécution (paquets) : on reconstruit les tirages et la liste de réglages.
@@ -193,7 +193,7 @@
       current.sort();
     }
     cfg.overrides[def.id] = current;
-    try{ localStorage.setItem(cfg.storageKey, JSON.stringify(cfg.overrides)); }catch(e){}
+    stockEcrire(cfg.storageKey, JSON.stringify(cfg.overrides));
     cfg.rebuild(cfg.overrides);
     renderActivityConfig(currentAconfFamily);
   }

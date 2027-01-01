@@ -54,7 +54,7 @@ withPage({ page: 'index_test.html', depart: true }, async (page) => {
   await ev('showTab("auto"); practiceModeButton("countdown").click(); 0');
   chk(await page.evaluate(() => !!document.querySelector('#countdown-level-row .active')), 'à mon niveau : le chrono propose le niveau du milieu (' + await page.evaluate(() => document.querySelector('#countdown-level-row .active').textContent) + ')');
   // premier passage avec un historique existant
-  const init = await J(`(function(){ progEvents=[]; for(var i=0;i<12;i++){ progEvents.push([1,${'DOMAINS.map(function(d){return d.id;}).indexOf("calcul")'},'qcm','calc',1,i%6?1:0]); progEvents.push([1,DOMAINS.map(function(d){return d.id;}).indexOf("mesures"),'measure','',1,i%2]); } nivReset(); return { c:domLevels.calcul.lv, m:domLevels.mesures.lv, f:domLevels.formes.lv }; })()`);
+  const init = await J(`(function(){ progEvents=[]; for(var i=0;i<12;i++){ progEvents.push([1,"calcul",'qcm','calc',1,i%6?1:0]); progEvents.push([1,"mesures",'measure','',1,i%2]); } nivReset(); return { c:domLevels.calcul.lv, m:domLevels.mesures.lv, f:domLevels.formes.lv }; })()`);
   chk(init.c === 2 && init.m === 0 && init.f === 0, 'premier passage : 83 % en Moyen → Difficile ; 50 % en Moyen → Facile ' + JSON.stringify(init));
   console.log(bad ? 'ÉCHEC' : 'niveau_theme_check OK'); process.exit(bad ? 1 : 0);
 });

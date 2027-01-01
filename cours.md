@@ -181,7 +181,7 @@ Question à choix multiples. **Chaque information n'est écrite qu'une fois** : 
 **Les 12 solides :** cube, pavé droit, pyramide à base carrée, tétraèdre, octaèdre, prismes triangulaire / pentagonal / hexagonal / octogonal, cylindre, cône, boule. (Le comptage des faces, arêtes et sommets ne concerne que les 9 polyèdres.)
 
 ### 🕒 Lire l'heure
-Une horloge, 4 heures proposées.
+Une horloge, 4 heures proposées. **Les chiffres de 1 à 12 sont écrits sur le cadran en Facile et en Moyen**, pour toutes les horloges du jeu ; en Difficile, il ne reste que les traits.
 
 | Niveau | Précision |
 |---|---|
@@ -218,12 +218,12 @@ Trois activités interactives, sans chronomètre. On touche les cases ou les par
 **Accès** : le menu (la mascotte, en haut à gauche) contient « À mon niveau », Facile, Moyen, Difficile et Manuel. La **Boutique** s'ouvre en touchant le **compteur d'étoiles** ⭐ (en haut à droite), la **Bataille** avec l'icône ⚔️ à sa droite ; on ferme en retouchant le bouton ou avec « ↩️ Retour aux exercices ».
 
 ### Boutique
-Chaque clan (Team Kawaii / Brainrot) a ses personnages (**47** Kawaii, **35** Brainrots) : **un seul offert** (Lavandou / Baguetto Montone), les autres à obtenir (à acheter, et 15 par défis). La liste, l'ordre, les rôles et les compétences se règlent dans la page « Réglages de l'équipe ». La boutique affiche le clan actif (bouton à gauche des ⭐).
+Chaque clan (Team Kawaii / Brainrot) a ses personnages (**40** Kawaii, **40** Brainrots) : **un seul offert** (Lavandou / Baguetto Montone), les autres à obtenir (à acheter, et 15 par défis). La liste, l'ordre, les rôles et les compétences se règlent dans la page « Réglages de l'équipe ». La boutique affiche le clan actif (bouton à gauche des ⭐).
 
 | Rareté | Qui ? | Points de base | Prix |
 |---|---|---|---|
-| Commun | Pinceau (Team Kawaii) et les 13 Brainrots de Ranocchio Telefonino à Colibrì Girasole | 10 à 14 ❤️ | 10 ⭐ |
-| Rare | tous les autres personnages à acheter | 18 à 22 ❤️ | 20 ⭐ |
+| Commun | 8 personnages par clan (marqués « Commun » dans la boutique) | 10 à 14 ❤️ | 10 ⭐ |
+| Rare | 16 personnages par clan à acheter | 18 à 22 ❤️ | 20 ⭐ |
 | **Défi** | Ne s'achète pas : se débloque par un défi | 20 à 34 ❤️ | — |
 
 La rareté est fixée personnage par personnage (tous sont maintenant illustrés). Un commun a moins de points qu'un rare et coûte deux fois moins cher : c'est ce qui équilibre le jeu.
@@ -286,10 +286,12 @@ Chaque personnage possédé peut **évoluer deux fois** (bouton « ⬆ Évolué 
 ## 4. Réglages utiles
 - **Effets** : Normal, ou Mode Overload (gros sons et effets).
 - **Lecture à voix haute** : quand on touche 🔊, ou automatique à chaque question.
-- **Affichage des personnages en Bataille** : tête ou plein pied.
+- **👨‍👩‍👧 Pour les parents** : cette partie des Réglages réunit la progression, la sauvegarde, le choix des activités, l'effacement et les animations d'explication.
+- **ℹ️ À propos et confidentialité** : la version du jeu et ce qu'il retient. Rien ne quitte l'appareil.
 - **Configurer les activités** : chaque type de Quizz et chaque patron peut être ajouté ou retiré d'un niveau.
 - **Avancement automatique (mode Manuel)** : après **5 bonnes réponses d'affilée**, on passe au niveau supérieur, à la question suivante. Ailleurs, c'est « À mon niveau » qui règle le niveau, thème par thème.
 - **💾 Sauvegarder ou restaurer** : enregistre dans un fichier (ou copie sous forme de code) les étoiles, les personnages, la progression et les réglages, pour changer d'appareil ou ne rien perdre. Restaurer montre d'abord ce que contient la copie et demande l'accord ; on peut annuler juste après. Dans la version ouverte depuis Claude, seul « Copier le code » est proposé (les téléchargements y sont bloqués).
+- **Copies automatiques** : le jeu garde aussi une copie par jour, les deux dernières, sur l'appareil. « Sauvegarder ou restaurer » propose de les rétablir. Elles ne remplacent pas un fichier : si l'appareil est perdu ou le jeu désinstallé, elles disparaissent avec lui.
 - **Effacer ma progression** : remet les étoiles à zéro et fait perdre tous les personnages débloqués **sauf le premier de chaque clan**, qui redevient la mascotte (en deux étapes). Les niveaux par thème, la séance et la liste « à revoir » repartent aussi de zéro. Il faut ensuite en débloquer d'autres (avec le bouton « +50 ⭐ » par exemple) pour pouvoir lancer une bataille.
 
 ## 5. Un clan = sa propre progression
@@ -332,7 +334,7 @@ Le jeu garde les 3000 dernières réponses (séparées du bouton « Effacer ma p
 - **Angles** : on compare des angles (la longueur des branches ne compte pas ; deux angles peuvent être égaux), on compte les angles droits d'une figure, ou on classe un angle (droit, aigu, obtus).
 
 ## Écran de lancement
-Au démarrage, l'image se coupe en deux : le côté Italian Brainrot et le côté Kawaii Cats se percutent avec éclair et étincelles. Un clic sur l'image rejoue le choc.
+Au démarrage, l'image se coupe en deux : le côté Kawaii et le côté Brainrot se percutent avec éclair et étincelles. Un clic sur l'image rejoue le choc.
 
 ## Guides (tutoriels)
 Quatre guides en surbrillance (un voile sombre éclaire le vrai bouton expliqué) : **Découvrir le jeu** au premier lancement, **Acheter un personnage** dès 10 étoiles (le prix du moins cher) quand on n'a jamais rien acheté, **Combattre** la première fois qu'on ouvre la Bataille, **Série sans faute** au premier 10 d'affilée. Ils se rejouent depuis ⚙️ Réglages → 📖 Guides. « Passer » ou la touche Échap les ferme ; ils ne reviennent pas une fois vus. « Effacer ma progression » rend les guides Boutique et Bataille rejouables automatiquement.

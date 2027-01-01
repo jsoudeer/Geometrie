@@ -13,20 +13,20 @@
   function addStar(n){
     stars += n;
     document.getElementById('starCount').textContent = stars;
-    try{ localStorage.setItem('geo_stars', String(stars)); }catch(e){}
+    stockEcrire('geo_stars', String(stars));
     // la boutique déjà ouverte suit le nouveau total (compteur, boutons « Acheter »)
     var shop = document.getElementById('tab-shop');
     if(shop && !shop.hidden && typeof renderShop === 'function') renderShop();
   }
   try{
-    var saved = localStorage.getItem('geo_stars');
+    var saved = stockLire('geo_stars');
     if(saved){ stars = parseInt(saved,10)||0; document.getElementById('starCount').textContent = stars; }
   }catch(e){}
 
   /* ===================== RÉGLAGES : intensité des effets (SFX) ===================== */
   var sfxMode = 'normal'; // 'normal' | 'overload'
   try{
-    var savedSfx = localStorage.getItem('geo_sfx_mode');
+    var savedSfx = stockLire('geo_sfx_mode');
     if(savedSfx === 'overload') sfxMode = 'overload';
   }catch(e){}
   var SFX_HINTS = {
@@ -38,7 +38,7 @@
   }
   buildLevelRow(document.getElementById('sfx-mode-row'), ['Normal','Mode Overload 🔊'], sfxMode==='overload' ? 1 : 0, function(idx){
     sfxMode = idx===1 ? 'overload' : 'normal';
-    try{ localStorage.setItem('geo_sfx_mode', sfxMode); }catch(e){}
+    stockEcrire('geo_sfx_mode', sfxMode);
     updateSfxHint();
     if(typeof updateHeat === 'function') updateHeat();
   });
@@ -81,7 +81,7 @@
       if(av.id === 'mascot-face' && activeMascotId()) return;
       av.textContent = cfg.mascot;
     });
-    try{ localStorage.setItem('geo_theme', th); }catch(e){}
+    stockEcrire('geo_theme', th);
     renderTopMascotIcon();
     renderMascotDock();
     renderShop(); // la boutique suit le clan actif (voir syncShopThemeToAppTheme)
@@ -92,7 +92,7 @@
   });
   (function initTheme(){
     var th = 'cats';
-    try{ th = localStorage.getItem('geo_theme') || 'cats'; }catch(e){}
+    th = stockLire('geo_theme') || 'cats';
     if(th !== 'cats' && th !== 'brainrot') th = 'cats';
     document.body.setAttribute('data-app-theme', th);
     var cfg = THEMES[th];
@@ -378,64 +378,35 @@
       splashSvgEl.addEventListener('click', playSplashClash);
     }
     if(card) card.classList.remove('sp-wait');
-    if(kind==='video'){ if(card) card.classList.add('sp-shake'); return; }   // la vidéo joue d'elle-même : seulement l'apparition des textes
     playSplashClash();
   }
 
-  /* ---- Splash perso en remplacement du dessin procédural -----------------
-     Même principe que pour les personnages (tryLoadCustomImage) : si un
-     fichier assets/branding/splash.<ext> existe (ou l'image embarquée SPLASH_IMG, qui est celle du jeu publié), il remplace automatiquement
-     le dessin généré, sans rien à changer dans le code. Contrairement aux
-     personnages, une VIDÉO ou un GIF animé sont aussi acceptés ici (ordre de
-     priorité : vidéo mp4/webm d'abord, puis gif/webp/png/jpg/svg) — un écran
-     de démarrage se prête bien à une petite animation en boucle. Si aucun
-     fichier n'est trouvé (ex : aperçu publié seul, sans le reste du dépôt),
-     ou au bout de 2,5 s, c'est le dessin procédural (drawSplashArt) qui joue. */
-  function trySplashCustomMedia(){
-    var svg = document.getElementById('splashSvg');
-    if(!svg) return;
-    var container = svg.parentNode;
-    var VIDEO_EXTS = ['mp4','webm'];
-    var IMAGE_EXTS = ['gif','webp','png','jpg','jpeg','svg'];
-    // i = -1 : image embarquée (SPLASH_IMG, générée par tools/embed.py) ; sinon fichier assets/branding/splash.<ext>
-    function tryImage(i){
-      if(i >= IMAGE_EXTS.length){ splashSettle('svg'); return; } // rien trouvé : dessin procédural
-      var img = new Image();
-      img.onerror = function(){ tryImage(i+1); };
-      img.onload = function(){
-        if(splashSettled) return;
-        // Une image fixe est scindée en deux moitiés (fond CSS) qui s'entrechoquent comme le dessin SVG.
-        var box = document.createElement('div');
-        box.className = 'splash-art splash-custom-media sp-split sp-go';
-        box.setAttribute('role','img'); box.setAttribute('aria-label','Écran de démarrage');
-        ['sp-hl','sp-hr'].forEach(function(c){
-          var h = document.createElement('div'); h.className = 'sp-h ' + c;
-          h.style.backgroundImage = 'url("' + img.src + '")'; box.appendChild(h);
-        });
-        var fx = document.createElementNS(svgNS,'svg');
-        fx.setAttribute('viewBox','0 0 320 180'); fx.setAttribute('class','sp-fx'); fx.setAttribute('aria-hidden','true');
-        var g = el('g',{'class':'sp-impact', transform:'translate(160,92)'});
-        fx.appendChild(g); box.appendChild(fx); splashImpact(box, g);
-        box.addEventListener('click', playSplashClash);
-        svg.style.display = 'none'; container.insertBefore(box, svg); splashArt = box;
-        splashSettle('image');
-      };
-      img.src = i < 0 ? SPLASH_IMG : 'assets/branding/splash.' + IMAGE_EXTS[i];
-    }
-    function tryVideo(i){
-      if(i >= VIDEO_EXTS.length){ tryImage(typeof SPLASH_IMG === 'string' ? -1 : 0); return; }
-      var v = document.createElement('video');
-      v.className = 'splash-art splash-custom-media';
-      v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true;
-      v.setAttribute('aria-label','Écran de démarrage');
-      v.addEventListener('loadeddata', function(){ if(splashSettled) return; svg.style.display = 'none'; container.insertBefore(v, svg); splashSettle('video'); });
-      v.addEventListener('error', function(){ tryVideo(i+1); });
-      v.src = 'assets/branding/splash.' + VIDEO_EXTS[i];
-    }
-    tryVideo(0);
+  /* ---- Image d'accueil (SPLASH_IMG, écrite par tools/embed.py) ----
+     Scindée en deux moitiés (fond CSS) qui s'entrechoquent. Si elle ne vient pas en 2,5 s, le dessin (drawSplashArt) joue. */
+  function loadSplashImage(){
+    var svg = document.getElementById('splashSvg'), container = svg.parentNode, img = new Image();
+    img.onerror = function(){ splashSettle('svg'); };
+    img.onload = function(){
+      if(splashSettled) return;
+      var box = document.createElement('div');
+      box.className = 'splash-art splash-custom-media sp-split sp-go';
+      box.setAttribute('role','img'); box.setAttribute('aria-label','Écran de démarrage');
+      ['sp-hl','sp-hr'].forEach(function(c){
+        var h = document.createElement('div'); h.className = 'sp-h ' + c;
+        h.style.backgroundImage = 'url("' + img.src + '")'; box.appendChild(h);
+      });
+      var fx = document.createElementNS(svgNS,'svg');
+      fx.setAttribute('viewBox','0 0 320 180'); fx.setAttribute('class','sp-fx'); fx.setAttribute('aria-hidden','true');
+      var g = el('g',{'class':'sp-impact', transform:'translate(160,92)'});
+      fx.appendChild(g); box.appendChild(fx); splashImpact(box, g);
+      box.addEventListener('click', playSplashClash);
+      svg.style.display = 'none'; container.insertBefore(box, svg); splashArt = box;
+      splashSettle('image');
+    };
+    img.src = SPLASH_IMG;
   }
-  trySplashCustomMedia();
-  setTimeout(function(){ splashSettle('svg'); }, 2500);   // filet de sécurité : recherche trop longue
+  loadSplashImage();
+  setTimeout(function(){ splashSettle('svg'); }, 2500);   // filet de sécurité : image trop longue à venir
 
   document.getElementById('splash-start-btn').addEventListener('click', function(){
     var overlay = document.getElementById('splash-overlay');

@@ -11,12 +11,12 @@
   var levelMode = 'auto';       // 'auto' : un niveau par thème | 'fixed' : le même partout (menu Facile / Moyen / Difficile)
   var domLevels = null;         // { idThème: { lv:0-2, last:[1,0,…] } }
   var pendingLevelToast = null; // annoncé avec la question suivante (pas par-dessus la correction)
-  function nivSave(){ try{ localStorage.setItem('geo_dom_levels', JSON.stringify(domLevels)); }catch(e){} }
+  function nivSave(){ stockEcrire('geo_dom_levels', JSON.stringify(domLevels)); }
   // Premier passage : on part de ce que l'historique montre déjà (10 dernières réponses du thème à chaque niveau).
-  function nivFromHistory(i){
+  function nivFromHistory(id){
     var best = 0;
     [0,1,2].forEach(function(lv){
-      var l = (progEvents || []).filter(function(e){ return e[1]===i && e[4]===lv; }).slice(-10);
+      var l = (progEvents || []).filter(function(e){ return e[1]===id && e[4]===lv; }).slice(-10);
       if(l.length < 5) return;
       var r = l.reduce(function(s, e){ return s + e[5]; }, 0) / l.length;
       if(r >= 0.8) best = Math.max(best, Math.min(2, lv + 1)); else if(r >= 0.6) best = Math.max(best, lv);
@@ -25,14 +25,14 @@
   }
   function nivLoad(){
     var raw = {};
-    try{ raw = JSON.parse(localStorage.getItem('geo_dom_levels') || '{}') || {}; }catch(e){}
+    try{ raw = JSON.parse(stockLire('geo_dom_levels') || '{}') || {}; }catch(e){}
     domLevels = {};
-    DOMAINS.forEach(function(d, i){
+    DOMAINS.forEach(function(d){
       var o = raw[d.id], ok = o && o.lv >= 0 && o.lv <= 2;
-      domLevels[d.id] = { lv: ok ? Math.floor(o.lv) : nivFromHistory(i), last: ok && Array.isArray(o.last) ? o.last.slice(-NIV_WINDOW) : [] };
+      domLevels[d.id] = { lv: ok ? Math.floor(o.lv) : nivFromHistory(d.id), last: ok && Array.isArray(o.last) ? o.last.slice(-NIV_WINDOW) : [] };
     });
   }
-  function nivReset(){ try{ localStorage.removeItem('geo_dom_levels'); }catch(e){} nivLoad(); }
+  function nivReset(){ stockEffacer('geo_dom_levels'); nivLoad(); }
   function domLevel(id){ if(!domLevels) nivLoad(); return domLevels[id] ? domLevels[id].lv : 0; }
   // Thème d'une activité { key, type }.
   function unitDomain(u){
@@ -58,7 +58,7 @@
   // Appelé à chaque réponse (onPracticeAnswered) : fait monter ou descendre le niveau du thème de la question.
   function nivRecord(correct){
     if(levelMode !== 'auto' || appMode !== 'auto' || practiceMode === 'countdown') return;
-    var id = DOMAINS[progSkillIndex(currentFamily, currentFamily==='qcm' && m4Current ? m4Current.domain : null)].id;
+    var id = progDomain(currentFamily, currentFamily==='qcm' && m4Current ? m4Current.domain : null);
     if(!domLevels) nivLoad();
     var o = domLevels[id];
     if(!o || o.lv !== globalLevel) return;

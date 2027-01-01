@@ -8,18 +8,18 @@
        bataille : la première fois qu'on ouvre la Bataille ;
        serie    : à la première série de 10 bonnes réponses d'affilée.
      Chaque guide se rejoue depuis ⚙️ Réglages → 📖 Guides. L'état « déjà vu » est
-     dans localStorage (geo_guides) ; geo_bought mémorise le premier achat. */
+     sur l'appareil (geo_guides) ; geo_bought mémorise le premier achat. */
   var GUIDE_SHOP_STARS = RARITY_META.commun.cost;   // seuil d'étoiles du guide Boutique (= le prix du moins cher)
   var GUIDE_SERIE_START = 10;      // série sans faute qui lance le guide Série
     var guideSeen = {};
-  try{ guideSeen = JSON.parse(localStorage.getItem('geo_guides') || '{}') || {}; }catch(e){}
-  function guideSave(){ try{ localStorage.setItem('geo_guides', JSON.stringify(guideSeen)); }catch(e){} }
-  function guideBought(){ try{ return localStorage.getItem('geo_bought') === '1'; }catch(e){ return false; } }
-  function guideMarkBought(){ try{ localStorage.setItem('geo_bought', '1'); }catch(e){} }
+  try{ guideSeen = JSON.parse(stockLire('geo_guides') || '{}') || {}; }catch(e){}
+  function guideSave(){ stockEcrire('geo_guides', JSON.stringify(guideSeen)); }
+  function guideBought(){ return stockLire('geo_bought') === '1'; }
+  function guideMarkBought(){ stockEcrire('geo_bought', '1'); }
   // « Effacer ma progression » : nouvelle partie, les guides contextuels pourront revenir (pas l'accueil).
   function guideResetContextual(){
     delete guideSeen.boutique; delete guideSeen.bataille; delete guideSeen.serie; guideSave();
-    try{ localStorage.removeItem('geo_bought'); }catch(e){}
+    stockEffacer('geo_bought');
   }
 
   function guideVisible(e){

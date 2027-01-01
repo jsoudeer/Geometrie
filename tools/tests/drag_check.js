@@ -3,7 +3,8 @@ const { withPage } = require('./lib');
 withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, async (page) => {
   const ev = c => page.evaluate(x => window.__t.__eval(x), c);
   let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘', m); if (!ok) bad++; };
-  await ev("globalLevel=1; showFamily('deform'); m2ShapeIdx=0; pickFresh=pickFresh; newDeformQuestion();");
+  // figure de départ fixe : avec une figure au hasard, un autre coin pouvait se trouver juste au-dessus de celui qu'on glisse
+  await ev("globalLevel=1; showFamily('deform'); m2ShapeIdx=0; newDeformQuestion(); pts=[[60,60],[210,90],[200,210],[70,200]]; drawDeform();");
   await page.evaluate(() => document.getElementById('deformSvg').scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(300);
   const center = () => page.evaluate(() => { const r = document.querySelector('#deformSvg circle.handle').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
@@ -25,7 +26,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   const [x2, y2] = await center();
   chk(x2 === x1 && y2 === y1, 'souris relâchée : la poignée reste en place');
   // glisser très rapide (un seul grand saut)
-  await page.mouse.move(x2, y2); await page.mouse.down(); await page.mouse.move(x2 - sx * 40, y2 - sy * 14, { steps: 2 });  // retour sur le chemin déjà parcouru : jamais contre un bord ni sur une autre poignée await page.mouse.up();
+  await page.mouse.move(x2, y2); await page.mouse.down(); await page.mouse.move(x2 - sx * 40, y2 - sy * 14, { steps: 2 }); await page.mouse.up();  // retour sur le chemin déjà parcouru : jamais contre un bord ni sur une autre poignée
   const [x3] = await center();
   chk(Math.abs(x3 - (x2 - sx * 40)) < 4, 'glisser rapide suivi');
   console.log(bad ? 'ÉCHEC' : 'OK');

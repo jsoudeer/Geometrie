@@ -35,6 +35,7 @@
   .info-art.evo-1, .info-art.evo-2{ padding:8px; }
   .sprite-card .sp-evo-btn{ min-height:32px; border:2px solid var(--control-border, var(--border)); border-radius:10px; background:var(--surface2); color:var(--text);
     font-family:var(--font-body); font-weight:800; font-size:11.5px; line-height:1.15; padding:4px 6px; cursor:pointer; }
+  .sprite-card .sp-evo-btn > span{ display:inline-block; }
   .sprite-card .sp-evo-btn:not([disabled]){ background:var(--accent2); border-color:var(--accent2); color:var(--on-accent); }
   .sprite-card .sp-evo-btn[disabled]{ opacity:.55; cursor:default; }
   .sprite-card .sp-evo-btn.max{ opacity:1; background:transparent; border-style:dashed; color:var(--text-soft); }
