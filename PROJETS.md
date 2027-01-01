@@ -9,7 +9,8 @@ ligne quand elle est faite, puis la reporter dans `HISTORIQUE.md`.
 Version actuelle : 0.9. La 1.0 est la première version que des familles inconnues peuvent installer.
 
 **Essayer pour de vrai**
-- [ ] Construire l'application d'essai (GitHub → Actions → « Application Android (essai) »), l'installer, y jouer une semaine avec une vraie sauvegarde.
+- [x] Construire l'application d'essai (GitHub → Actions → « Application Android (essai) »), 01/01/2027.
+- [ ] L'installer sur un téléphone, y jouer une semaine avec une vraie sauvegarde.
 - [ ] Nom et identifiant définitifs ; renommer « MiaoStation 5 » (évoque une marque).
 - [ ] Personnages retirés : les rendre à ceux qui les avaient gagnés (règle proposée : un personnage gagné ne disparaît jamais).
 

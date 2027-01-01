@@ -613,7 +613,7 @@ Par clan : 40 personnages (1 offert, 8 communs, 16 rares, 15 défis), 18 attaqua
   Les parcours d'un autre jeu sont gardés et rendus dans la copie suivante. Anciennes copies converties. Une copie automatique par jour de jeu (les deux dernières sont gardées), réparation d'une donnée abîmée, tout ou rien à la restauration.
   L'historique désigne le thème par son nom et non plus par son rang : on peut désormais ajouter ou déplacer un thème.
 - **Base de l'application** (`app/`, `appli.js`, `build.py --app`, `.github/workflows/application-android.yml`) : Capacitor, aucune connexion possible, outils de test retirés, bouton retour d'Android,
-  partage de la copie, double des données dans le téléphone. Création du projet Android vérifiée ; **la construction de l'application elle-même n'a pas encore été essayée** (action à lancer à la main sur GitHub).
+  partage de la copie, double des données dans le téléphone. L'application d'essai se construit sur GitHub à chaque nouvelle version (première construction réussie le 01/01/2027) ; **elle n'a pas encore été essayée sur un téléphone**.
 - **Réglages** : partie « Pour les parents », animations d'explication repliées, « À propos et confidentialité » (version, ce que le jeu retient).
 - **Boutique** : bouton d'évolution sur deux lignes, « ⭐ à dépenser ».
 - **Retiré** : chargement des images et vidéos depuis `assets/` (jamais utilisé depuis le § 99).
