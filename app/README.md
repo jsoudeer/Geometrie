@@ -13,7 +13,7 @@ La page est écrite par `python3 tools/build.py --app` : celle du site, **sans**
 
 ## Obtenir une application d'essai (Android)
 
-Sur GitHub : onglet **Actions** → « Application Android (essai) » → **Run workflow**. Au bout de quelques minutes, le fichier `kawaii-vs-brainrot-essai` contient l'application à installer (`.apk`). Elle est signée avec une clé d'essai : utilisable sur ses propres appareils, pas dans un magasin.
+Elle se construit toute seule à chaque nouvelle version (`src/manifest.json`). Sur GitHub : onglet **Actions** → « Application Android (essai) » → la dernière ligne verte → en bas de la page, « Artifacts » (il faut être connecté ; **Run workflow** la reconstruit à la demande). Le fichier `kawaii-vs-brainrot-essai` contient l'application à installer (`.apk`). Elle est signée avec une clé d'essai : utilisable sur ses propres appareils, pas dans un magasin.
 
 Sur un ordinateur (Node 24, Java 21, SDK Android) :
 
