@@ -1,0 +1,74 @@
+// Exporter des questions à faire vérifier par une autre IA (export-questions.js) et comparer les réponses (tools/verifier_questions.js).
+const fs = require('fs');
+const { withPage, SHOTS } = require('./lib');
+const { comparer, verifier, rapport } = require('../verifier_questions');
+withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, async (page) => {
+  let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', m); if (!ok) bad++; };
+  const ev = c => page.evaluate(x => window.__t.__eval(x), c), J = async c => JSON.parse(await ev('JSON.stringify(' + c + ')'));
+  const TOUS = 'DOMAINS.map(function(d){ return d.id; })';
+
+  // 1. toutes les scènes sont décrites (ou déclarées trop visuelles)
+  const sans = await J('Object.keys(SCENES).filter(function(k){ return !(k in EXP_FIGURES); })');
+  chk(!sans.length, 'chaque scène a sa description' + (sans.length ? ' — manquent : ' + sans : ''));
+  // 2. un gros lot : tout sort, sauf les horloges et les activités tactiles
+  const avant = await ev('JSON.stringify(stockTout())');
+  const r = await J(`expQuestions(${TOUS}, 30, 7)`), quiz = await J('QCM_TYPE_DEFS.map(function(d){ return d.id; })');
+  const sortis = new Set(r.qs.map(q => q.id.replace(/-\d+$/, ''))), manque = quiz.filter(t => !sortis.has(t));
+  chk(manque.join() === 'heure,horlogeChoix', 'seules les horloges sont écartées des questions à choix : ' + manque.join(', '));
+  chk(r.exclues.every(x => x.raison === 'figure trop visuelle (clock)' || /doigt/.test(x.raison)), 'raisons des activités écartées');
+  chk(new Set(r.qs.map(q => q.id)).size === r.qs.length, r.qs.length + ' questions, numéros uniques');
+  const faux = r.qs.filter(q => q.choix.filter(c => c === q.reponse).length !== 1 || /undefined|NaN|\[object|\{|null/.test(q.question + q.figure + q.aide + q.reponse));
+  chk(!faux.length, 'réponse présente une fois dans les choix, aucun texte cassé' + (faux[0] ? ' — ' + JSON.stringify(faux[0]) : ''));
+  chk(r.qs.filter(q => /^coord-/.test(q.id)).every(q => !q.figure.includes(q.reponse)) && r.qs.filter(q => /^(name|solideNom)-/.test(q.id)).every(q => !q.figure.toLowerCase().includes(q.reponse)),
+    'la description ne donne pas la réponse (coordonnées, noms des formes et des solides)');
+  // la description suffit : on retrouve la réponse à partir du texte seul
+  const nb = t => (t.match(/\d+/g) || []).map(Number), som = a => a.reduce((x, y) => x + y, 0);
+  const resoudre = { monnaie: q => som(nb(q.figure)) + '€', coord: q => 'ABCDE'[+q.figure.match(/(\d)r?e colonne, /)[1] - 1] + q.figure.match(/, (\d)r?e ligne/)[1],
+    blocs1000: q => { const n = nb(q.figure); return String(n[0] * 100 + n[2] * 10 + n[4]); }, sides: q => String(/ronde/.test(q.figure) ? 0 : q.figure.match(/bords : ([^;]*)/)[1].split(',').length),
+    angle: q => /angles droits/.test(q.question) ? String((q.figure.match(/\b90°/g) || []).length) : null };
+  Object.keys(resoudre).forEach(t => {
+    const l = r.qs.filter(q => q.id.replace(/-\d+$/, '') === t), ko = l.filter(q => { const x = resoudre[t](q); return x !== null && x !== q.reponse; });
+    chk(l.length && !ko.length, t + ' : réponse retrouvée avec la description seule' + (ko[0] ? ' — ' + JSON.stringify(ko[0]) : ''));
+  });
+  chk(await ev('JSON.stringify(stockTout())') === avant, 'rien ne change dans la mémoire de l\'appareil');
+  chk(await ev(`JSON.stringify(expQuestions(${TOUS}, 2, 5)) === JSON.stringify(expQuestions(${TOUS}, 2, 5))`), 'même graine, même lot');
+
+  // 3. les trois fichiers
+  const [lib, qcm, rep] = (await J(`expFichiers('essai', expQuestions(${TOUS}, 30, 7), {})`)).map(f => f.o);
+  chk([qcm.questions, rep.reponses].every(l => l.map(q => q.id).join() === lib.questions.map(q => q.id).join()), 'mêmes numéros dans les trois fichiers');
+  chk(qcm.questions.every(q => q.choix.length > 1) && lib.questions.filter(q => q.choix).length < lib.questions.length / 8, 'choix : partout en QCM, seulement si indispensables en réponse libre (' + lib.questions.filter(q => q.choix).length + ')');
+  chk([lib, qcm].every(f => !/"reponse-jeu|"explication"|"ok":/.test(JSON.stringify(f)) && f.consignes.role && f.modele_de_reponse.lot === 'essai'), 'fichiers de questions : consignes et modèle, aucune réponse du jeu');
+  chk(Object.keys(qcm).indexOf('consignes') < Object.keys(qcm).indexOf('questions'), 'consignes au début');
+
+  // 4. comparer
+  const paires = [['12 cm', '12', 'egal'], ['12 cm', '12 cm', 'egal'], ['3000', '3 000 m', 'proche'], ['entre 80 et 90', '80 et 90', 'egal'], ['2/4', '1/2', 'proche'], ['carré', 'Un carré', 'egal'], ['3€', '3 euros', 'egal'],
+    ['12 cm', '13 cm', 'different'], ['12 cm', '12 m', 'different'], ['carré', 'rectangle', 'different'], ['⬅ ⬆', '⬅⬆', 'egal'], ['<', '>', 'different'], ['1 h 30', '1h30', 'egal'], ['étoile', 'etoile', 'egal'], ['1 € 10 c', '1 € 20 c', 'different']];
+  const ratees = paires.filter(p => comparer(p[0], p[1]) !== p[2]);
+  chk(!ratees.length, 'comparaison de ' + paires.length + ' réponses' + (ratees.length ? ' — ' + ratees.map(p => p.concat(comparer(p[0], p[1])).join(' / ')).join(' ; ') : ''));
+  const ia = { type: 'reponses-ia', lot: 'essai', mode: 'qcm', ia: 'test', reponses: rep.reponses.map(x => ({ id: x.id, reponse: x.reponse, etat: 'ok' })) };
+  chk(verifier([ia, rep, qcm]).egales === rep.reponses.length, 'mêmes réponses : tout est identique');
+  ia.reponses[0].reponse = '99'; ia.reponses[1].etat = 'doute'; ia.reponses[1].commentaire = 'Ambigu.'; ia.reponses[2].reponse = null; ia.reponses.pop();
+  const v = verifier([qcm, rep, ia]);
+  chk(v.differentes.length === 1 && v.signalees.length === 2 && v.sans_reponse.length === 1 && /Ambigu\./.test(rapport(v)), 'différence, doute, question sans réponse et oubli sont signalés');
+  let refus = ''; try { verifier([qcm, rep, { ...ia, lot: 'autre' }]); } catch (e) { refus = e.message; }
+  chk(/même lot/.test(refus), 'lots différents : refusé');
+
+  // 5. l'écran
+  await page.click('#settings-btn'); await page.click('#debug-open-btn'); await page.fill('#debug-code', '0303'); await page.keyboard.press('Enter');
+  await page.click('#export-questions-btn'); await page.waitForTimeout(200);
+  await page.screenshot({ path: SHOTS + 'export_choix.png' });
+  await page.fill('#exp-n', '2');
+  for (const c of await page.$$('.exp-themes input')) if (await c.getAttribute('value') !== 'logique') await c.uncheck();
+  chk(/Environ 8 questions/.test(await page.textContent('#info-body')), 'nombre de questions annoncé');
+  await page.click('#exp-go');
+  chk(await page.locator('.exp-fichier').count() === 3, 'trois fichiers proposés');
+  const noms = [];
+  for (let i = 0; i < 3; i++) {
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.exp-fichier').nth(i).locator('button').first().click()]);
+    const o = JSON.parse(fs.readFileSync(await dl.path(), 'utf8')); noms.push(dl.suggestedFilename());
+    chk((o.questions || o.reponses).length === 8 && dl.suggestedFilename().includes(o.lot), 'téléchargé : ' + dl.suggestedFilename());
+  }
+  await page.locator('.exp-fichier').last().scrollIntoViewIfNeeded(); await page.screenshot({ path: SHOTS + 'export_fichiers.png' });
+  chk(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rien ne dépasse en largeur');
+  console.log(bad ? 'ÉCHEC ' + bad : 'OK'); if (bad) process.exitCode = 1;
+}).then(e => { if (e.length) process.exitCode = 1; });

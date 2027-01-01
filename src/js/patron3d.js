@@ -868,6 +868,7 @@
       tag:'Solides',
       question:'Quel est le nom de ce solide ?',
       explain:'C\'est ' + unMot(meta.label) + ' : ' + (SOLID_FACTS[meta.label] || 'observe bien ses faces.'),
+      figure:{ type:'solide', d:{ key:key, nomme:false } },
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
       choices: labels.map(function(l){ return { label:l, ok:l===meta.label }; })
@@ -890,6 +891,7 @@
       question:'Combien ' + deMot(attrLabel) + ' a ce solide (' + meta.label + ') ?',
       sub:'Compte aussi ce qui est caché derrière.',
       explain: COUNT_DEFS[attr] + ' ' + countTip(key, attr) + ' (' + unMot(meta.label).replace(/^u/, 'U') + ' a ' + meta.faces + ' faces, ' + meta.aretes + ' arêtes et ' + meta.sommets + ' sommets.)',
+      figure:{ type:'solide', d:{ key:key, nomme:true } },
       draw:function(){ var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); drawSolidVaried(svg, meta, flip); },
       cols3:false,
       // Les distracteurs sont pris AUTOUR de la vraie valeur (plutôt qu'un

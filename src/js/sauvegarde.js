@@ -56,6 +56,14 @@
   // Jeu affiché dans le cadre d'un autre site (version Claude) : les téléchargements y sont bloqués SANS erreur. On ne
   // propose alors que le code à copier, pour ne jamais annoncer une copie qui n'existe pas.
   var SAVE_FICHIER = window.self === window.top;
+  // Donne un fichier JSON à l'utilisateur : partage du téléphone dans l'application, téléchargement ailleurs.
+  function fichierDonner(nom, texte){
+    if(NATIF) return natifPartager(nom, texte);
+    var url = URL.createObjectURL(new Blob([texte], { type:'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = nom;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    return Promise.resolve();
+  }
   function saveDialog(){
     document.getElementById('settings-overlay').hidden = true;
     openInfoDialog('💾 Sauvegarder ou restaurer', function(body){
@@ -68,11 +76,8 @@
       p('Dernière copie : ' + (last ? saveDate(last) : 'jamais') + '. À sauvegarder : ' + saveSummary(tout) + '.', 'muted');
       if(SAVE_FICHIER) btn('save-file', NATIF ? '📤 Enregistrer ou envoyer la copie' : '📥 Enregistrer un fichier', 'primary', function(){
         var o = saveBuild(), nom = 'kawaii-vs-brainrot-' + o.date.slice(0, 10) + '.json';
-        if(NATIF){ natifPartager(nom, JSON.stringify(o)).then(function(){ saveMark(); msg.textContent = '✔ Copie envoyée.'; }, function(){ msg.textContent = 'Copie annulée.'; }); return; }
-        var url = URL.createObjectURL(new Blob([JSON.stringify(o)], { type:'application/json' })), a = document.createElement('a');
-        a.href = url; a.download = nom;
-        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-        saveMark(); msg.textContent = '✔ Fichier prêt, dans les téléchargements. S\'il n\'y est pas, utilise « Copier le code ».';
+        fichierDonner(nom, JSON.stringify(o)).then(function(){ saveMark(); msg.textContent = NATIF ? '✔ Copie envoyée.' : '✔ Fichier prêt, dans les téléchargements. S\'il n\'y est pas, utilise « Copier le code ».'; },
+          function(){ msg.textContent = 'Copie annulée.'; });
       });
       btn('save-copy', '📋 Copier le code', SAVE_FICHIER ? 'ghost' : 'primary', function(){
         var code = JSON.stringify(saveBuild());
