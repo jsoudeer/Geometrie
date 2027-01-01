@@ -47,7 +47,7 @@
         jxBouton('btn primary jx-large', 'J\'ai fini ✅', quiVerifier));
     } else {
       if(!QUI.props) QUI.props = jxTirer(quiQuestions().filter(function(q){ var o = reste.filter(q[1]).length; return o > 0 && o < reste.length; }), 4);
-      bas.appendChild(jxEl('p', 'expe-mot', insecables(mot || (QUI.n ? 'Il en reste ' + reste.length + '. Une autre question ?' : 'Un personnage est caché. Pose une question !'))));
+      bas.appendChild(jxEl('p', 'expe-mot', insecables(!QUI.props.length ? 'Il en reste ' + reste.length + ', et aucune question ne les sépare. Devine !' : mot || (QUI.n ? 'Il en reste ' + reste.length + '. Une autre question ?' : 'Un personnage est caché. Pose une question !'))));
       var l = jxEl('div', 'qui-questions');
       QUI.props.forEach(function(q){ l.appendChild(jxBouton('btn ghost', insecables(q[0]), function(){ QUI.n++; var oui = q[1](QUI.secret); QUI.reponse = { q:q[0], f:q[1], oui:oui, txt:oui ? q[2] : q[3] }; QUI.props = null; playSound(QUI.reponse.oui ? 'good' : 'bad'); quiRendre(); })); });
       bas.appendChild(l);

@@ -813,6 +813,7 @@
       explain: withWindow
         ? 'Le corps a 4 angles droits, la porte 4 et la fenêtre 4 : 4 + 4 + 4 = 12.'
         : 'Le corps de la maison a 4 angles droits et la porte en a 4 aussi : 4 + 4 = 8.',
+      figure:{ type:'scene', d:{ texte:'Une maison dessinée avec : un mur (rectangle), un toit en triangle sans angle droit, une porte (rectangle)' + (withWindow ? ', une fenêtre (rectangle).' : '. Pas de fenêtre.') } },
       draw: function(){ drawHouseScene(withWindow); },
       cols3: false,
       choices: numChoiceSet(correct, [4,6,7,9,10,12,16]).map(function(v){ return { label:String(v), ok: v===correct }; })
@@ -840,6 +841,7 @@
       tag: 'Dessin à observer',
       question: 'Combien de planches (rectangles) compte cette clôture ?',
       explain: 'Il y a ' + count + ' planches, donc ' + count + ' rectangles.',
+      figure:{ type:'scene', d:{ texte:'Une clôture : ' + new Array(count + 1).join('▮ ').trim() + ' (chaque ▮ est une planche), posée sur un trait de sol.' } },
       draw: function(){ drawFenceScene(count); },
       cols3: false,
       choices: numChoiceSet(count, [2,3,4,5,6,7,8]).map(function(v){ return { label:String(v), ok: v===count }; })
@@ -867,6 +869,7 @@
       tag: 'Dessin à observer',
       question: 'Combien de fanions triangulaires vois-tu sur ce château ?',
       explain: 'Chaque tour porte un fanion triangulaire, et il y a ' + towers + ' tours : donc ' + towers + ' fanions.',
+      figure:{ type:'scene', d:{ texte:'Un château : un mur, une porte, et ' + towers + ' tours ; chaque tour porte un fanion en triangle.' } },
       draw: function(){ drawCastleScene(towers); },
       cols3: false,
       choices: numChoiceSet(towers, [1,2,3,4]).map(function(v){ return { label:String(v), ok:v===towers }; })
@@ -899,6 +902,7 @@
       tag: 'Dessin à observer',
       question: 'Combien de carrés ou rectangles composent ce robot ?',
       explain: 'Tête (1) + corps (1) + jambes (2) + bras (' + arms + ') = ' + correct + '.',
+      figure:{ type:'scene', d:{ texte:'Un robot fait seulement de carrés et de rectangles : une tête, un corps, 2 jambes, ' + arms + ' bras.' } },
       draw: function(){ drawRobotScene(arms); },
       cols3: false,
       choices: numChoiceSet(correct, [4,5,6,7,8,9,10]).map(function(v){ return { label:String(v), ok: v===correct }; })
@@ -928,6 +932,7 @@
       tag: 'Dessin à observer',
       question: 'Combien de wagons rectangulaires vois-tu derrière la locomotive ?',
       explain: 'Il y a ' + wagons + ' wagons accrochés à la locomotive.',
+      figure:{ type:'scene', d:{ texte:'Un train : une locomotive, puis derrière elle ' + new Array(wagons + 1).join('[wagon] ').trim() } },
       draw: function(){ drawTrainScene(wagons); },
       cols3: false,
       choices: numChoiceSet(correct, [1,2,3,4,5,6]).map(function(v){ return { label:String(v), ok: v===correct }; })
@@ -1035,6 +1040,7 @@
       tag:'Alignement',
       question:'Ces 3 points sont-ils alignés (sur une même droite) ?',
       explain: alignExplain(pts, aligned),
+      figure:{ type:'grille', d:{ points:pts.map(function(p, i){ return ['point ' + (i + 1), p.col, p.row]; }) } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1066,6 +1072,7 @@
       tag:'Alignement',
       question:'Parmi ces 4 points, lesquels sont alignés ?',
       explain: 'Les points ' + lab(right) + ' sont alignés. ' + alignExplain(tr, true).replace(/^Oui : [^ ]+, [^ ]+, [^ ]+ sont /, 'Ils sont '),
+      figure:{ type:'grille', d:{ points:P.map(function(p, i){ return [letters[i], p.col, p.row]; }) } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1099,6 +1106,7 @@
       tag:'Alignement',
       question:'Quel point (1, 2, 3 ou 4) est aligné avec A et B ?',
       explain: 'Le point ' + rightNum + ' est aligné avec A et B : ' + alignExplain([A,B,C], true).replace(/^Oui : [^ ]+, [^ ]+, [^ ]+ sont /, 'ils sont ').replace(/^Oui : /, ''),
+      figure:{ type:'grille', d:{ points:[['A', A.col, A.row], ['B', B.col, B.row]].concat(shown.map(function(p, i){ return ['point ' + (i + 1), p.col, p.row]; })) } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1165,6 +1173,7 @@
       question:'Quelle forme se trouve au milieu du segment ?',
       sub:'Le milieu est à la même distance des deux bouts.',
       explain: explain,
+      figure:{ type:'grille', d:{ segment:horizontal ? [s0, fixedIdx, e0, fixedIdx] : [fixedIdx, s0, fixedIdx, e0], points:pts.map(function(p){ return [MARKER_LABELS[p.shape], p.col, p.row]; }) } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1204,6 +1213,7 @@
       titre:'Où est le milieu du segment [AB] ?',
       sub:'Le milieu est à la même distance de A et de B.',
       explain:'Entre A (' + A + ') et B (' + B + '), le milieu est en ' + correct + ' : il est à ' + k + ' case' + (k>1?'s':'') + ' de chaque bout.',
+      figure:{ type:'grille', d:{ segment:[c0, r0, c1, r1], points:[['A', c0, r0], ['B', c1, r1]] } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1238,6 +1248,7 @@
       tag:'Coordonnées',
       question:'Quelles sont les coordonnées du point marqué ?',
       explain:'Le point est dans la colonne ' + COL_LETTERS[col] + ' et sur la ligne ' + (row+1) + ' : ses coordonnées sont ' + correct + '.',
+      figure:{ type:'grille', d:{ points:[['le point marqué (une étoile)', col, row]] } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1268,6 +1279,7 @@
       tag:'Coordonnées',
       question:'Quelle forme se trouve en ' + targetCoord + ' ?',
       explain:'En ' + targetCoord + ', on trouve ' + unMot(correctName) + '.',
+      figure:{ type:'grille', d:{ points:cells.map(function(p){ return [MARKER_LABELS[p.shape], p.col, p.row]; }) } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1316,6 +1328,7 @@
       tag:'Déplacement',
       question:'Pars de « Départ » et suis les flèches : ' + seqStr + '. Où arrives-tu ?',
       explain:'En suivant les flèches depuis le départ, on arrive en ' + correct + '.',
+      figure:{ type:'grille', d:{ points:[['Départ', startCol, startRow]] } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1359,6 +1372,7 @@
       tag:'Trajet',
       question:'Quel trajet va du départ à l\'arrivée ?',
       explain:'Il faut suivre : ' + correctStr + '.',
+      figure:{ type:'grille', d:{ points:[['Départ', sc, sr], ['Arrivée', ec, er]] } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         drawGridBase(svg);
@@ -1418,6 +1432,7 @@
       tag:'Chasse aux formes',
       question:'Combien de ' + plural + ' vois-tu dans cette image ?',
       explain:'Il y a ' + nb(count, sing) + ' dans l\'image.',
+      figure:{ type:'scene', d:{ texte:'Des formes éparpillées : ' + assignments.filter(Boolean).map(function(t){ return MARKER_LABELS[t] || t; }).join(', ') + '.' } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         CHASSE_SLOTS.forEach(function(pos,i){
@@ -1632,6 +1647,7 @@
       tag: 'Angles',
       question: 'Cet angle est-il droit, aigu ou obtus ?',
       explain: angleExplain[cat],
+      figure:{ type:'scene', d:{ texte:'Un angle qui mesure ' + angleDeg + '°.' } },
       draw: function(){ drawAngle(angleDeg); },
       cols3: true,
       choices: shuffle(['droit','aigu','obtus']).map(function(c){ return { label:c, ok: c===cat }; })
@@ -1679,6 +1695,7 @@
       sub:'La longueur des traits ne compte pas.',
       explain: equalCase ? 'Les deux angles s\'ouvrent exactement pareil : ils sont égaux. Les branches n\'ont pas la même longueur, mais cela ne change pas l\'angle.'
         : 'L\'angle ' + answer + ' est le plus ouvert : c\'est le plus grand. La longueur des branches ne compte pas, seul compte l\'écart entre elles.',
+      figure:{ type:'scene', d:{ texte:degs.map(function(d, i){ return 'Angle ' + letters[i] + ' : ' + d + '°'; }).join(' ; ') + '.' } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         degs.forEach(function(d,i){ drawAngleAt(svg, centers[i][0], centers[i][1], d, k===2 ? 48 : 46, rots[i], cols[i][0], cols[i][1], letters[i], lfs[i]); });
@@ -1722,6 +1739,7 @@
       question:'Combien d\'angles droits y a-t-il dans cette figure ?',
       sub:'Un angle droit ressemble au coin d\'une feuille.',
       explain: f.why,
+      figure:{ type:'polygone', d:{ pts:pts2 } },
       draw:function(){
         var svg=document.getElementById('m4Svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.innerHTML="";
         svg.appendChild(el('polygon',{points:pts2.map(function(q){ return q[0].toFixed(1)+','+q[1].toFixed(1); }).join(' '), fill:'var(--accent2)','fill-opacity':0.5, stroke:'var(--accent)','stroke-width':4,'stroke-linejoin':'round'}));

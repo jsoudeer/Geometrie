@@ -44,6 +44,8 @@ src/
                         `STOCK_CLES` (part `commun` ou `parcours`, forme attendue). Copies automatiques, réparation, mises à jour (`STOCK_MIGRATIONS`) : voir SAUVEGARDE.md
     sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : `saveObjet`, `saveParse` (vérification), `saveApply`, annulation `kvb_avant`, parcours des autres jeux `kvb_autres`
     appli.js            propre à l'application (Capacitor) : double des données dans le téléphone, partage de la copie, bouton retour d'Android ; ne fait rien sur le site
+    export-questions.js (mode débogage) exporter des questions à faire vérifier par une autre IA : tirage, trois fichiers, et `EXP_FIGURES` : toute nouvelle scène
+                        (`SCENES.x`) ou question dessinée (`figure:{ type, d }`) y a sa description en mots, ou `null` si c'est trop visuel (`VERIFICATION_QUESTIONS.md`)
     accueil.js          premier écran : ma classe, ma matière, les jeux, mon espace
     espace.js           Mon espace : collection, grille matières × classes, niveau de chaque thème (`nivChoisir`), 5 questions sur un thème
     jeux.js             les jeux : registre (`registerJeu`), mémoire (`jeuMem`), choix des personnages, questions courtes, fin de partie

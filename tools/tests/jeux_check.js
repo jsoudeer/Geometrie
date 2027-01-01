@@ -55,7 +55,7 @@ withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) 
   await ev(`diplomeFiche(jxParId('${S}'))`); chk(!(await page.$('.jeu-zone .btn.primary')), 'un seul tampon par jour');
   await jour(21101); await serie(4); await jour(21105); const et1 = await ev('stars'); await serie(5);
   chk(/diplômée !/.test((await fin()).titre) && await ev(`diplome('${S}')`) && await ev('stars') === et1 + 5 + 5, 'trois jours différents : diplômée, +5 ⭐');
-  chk(await ev(`aidesRestantes(jxParId('${S}'))`) === 2, 'une diplômée aide deux fois dans l\'équipe du jour');
+  chk(await ev(`(equipeDuJour(), aidesRestantes(jxParId('${S}')))`) === 2, 'une diplômée aide deux fois dans l\'équipe du jour');
   chk(await ev('mission') === null && await ev('ecranCourant()') === 'jeu' && !await page.evaluate(() => document.body.classList.contains('en-mission')), 'la mission est refermée');
 
   console.log('— 3. le professeur');
@@ -121,9 +121,14 @@ withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) 
   await page.click('.qui-bas .btn.primary'); chk(/à retourner/.test(await page.textContent('.qui-bas')), 'en oublier : le jeu dit combien il en reste');
   const juste = () => ev("QUI.tous.forEach(function(s){ if(!QUI.bas[s.id] && QUI.reponse.f(s) !== QUI.reponse.oui) quiToucher(s); })");
   await juste(); await page.click('.qui-bas .btn.primary'); let tours = 1;
-  while (await page.$('.qui-questions') && tours < 12) { await page.click('.qui-questions .btn'); await juste(); await page.click('.qui-bas .btn.primary'); tours++; }
-  chk(await ev('quiRestent().length') === 1 && await ev('QUI.vise'), 'il n\'en reste qu\'un après ' + tours + ' questions');
-  await page.click('.qui-carte:not(.basse)'); chk((await fin()).titre.includes(await ev(`jxParId('${sec}').name`)), 'trouvé !');
+  while (await page.$('.qui-questions .btn') && tours < 12) { await page.click('.qui-questions .btn'); await juste(); await page.click('.qui-bas .btn.primary'); tours++; }
+  // parfois, deux personnages répondent pareil à toutes les questions : le jeu le dit, et on devine
+  chk(await ev('quiRestent().length') === 1 ? await ev('QUI.vise') : /aucune question ne les sépare/.test(await page.textContent('.qui-bas')), 'un seul reste, ou plus rien ne les sépare, après ' + tours + ' questions');
+  if (!await ev('QUI.vise')) await page.click('.qui-bas .btn.primary');
+  await ev('quiToucher(QUI.secret)'); chk((await fin()).titre.includes(await ev(`jxParId('${sec}').name`)), 'trouvé !');
+
+  await ev(`(function(){ quiNouvelle(); var a = BRAINROT_SPRITES[0]; QUI.tous = [a, Object.assign({}, a, { id:'jumeau' })]; QUI.secret = a; QUI.props = null; quiRendre(); })()`);
+  chk(/aucune question ne les sépare/.test(await page.textContent('.qui-bas')) && !await page.$('.qui-questions .btn'), 'deux personnages impossibles à séparer : le jeu propose de deviner');
 
   console.log('— 8. le marché');
   chk(await ev(`(function(){ for(var lv=0;lv<3;lv++){ nivChoisir('calcul', lv); for(var k=0;k<250;k++){ marcheNouveau(); if(!(MA.total > 0 && MA.total < MA.N.billet) || MA.cmd.some(function(c){ return !(c.n >= 1); }) || MA.total !== MA.cmd.reduce(function(s, c){ return s + c.n * MA.etal[c.i].prix; }, 0)) return false; } } return true; })()`), '750 clients : le prix tient toujours dans le billet');

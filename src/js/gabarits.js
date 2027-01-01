@@ -434,7 +434,7 @@
       choices = shuffle(items.map(function(args, i){
         var a = {}; fdef.exprs.forEach(function(k, j){ a[k] = args[j]; });
         var data = fdef.make(a);
-        return { ok:i === 0, viewBox:'0 0 200 200', draw:function(svg){ fdef.draw(svg, data); } };
+        return { ok:i === 0, figure:{ type:fg.scene, d:data }, viewBox:'0 0 200 200', draw:function(svg){ fdef.draw(svg, data); } };
       })).map(function(c, i){ c.label = (fg.label || 'Figure') + ' ' + (i + 1); return c; });
     } else if(form.wrong){
       // réponses de texte : la bonne + la liste calculée de fausses réponses, mélangées
@@ -450,6 +450,7 @@
       titre: form.titre ? compileText(form.titre)(env) : null,
       sub: compileText(form.sub || '')(env),
       visuel: !!sc,                                                   // une figure ? sinon l'énoncé prend la place
+      figure: sc ? { type:sc.type, d:sdata } : null,                  // les données dessinées, lisibles par un autre programme (export-questions.js)
       icon: form.icon ? String(evalExpr(form.icon, env)) : '',
       explain: compileText(form.explain)(env),
       draw: function(){

@@ -637,3 +637,13 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 - Questions à choix : « deuxième chance » commune (`flow.encore`) ; `nivNoter`, `memoNoter`, `progNoter` enregistrent une réponse donnée hors de l'écran d'exercices.
 - Guide d'accueil refait (classe, matière, jeux, Mon espace, puis les exercices). Bouton Retour d'Android : jeu → liste des jeux → accueil → quitter.
 - Tests : `accueil_check` (réécrit), `jeux_check`, `jeux_fit_check` (36 écrans, six tailles), `images_interface_check` (nouveaux) ; `lib.js` entre tout seul dans les maths du CE1 (`withPage({ accueil:true })` pour rester sur l'accueil).
+
+## 104. Faire vérifier les questions par une autre IA (01/01/2027)
+**Demandé par l'utilisateur** : un bouton qui exporte x questions par activité en trois fichiers JSON (réponse libre, avec les choix, réponses du jeu), des consignes pour l'IA en début de fichier, les figures décrites avec des mots. Version 0.11.0.
+- `src/js/export-questions.js` : bouton dans le mode débogage (`exportDialog`), tirage (`expQuestions(themes, n, graine)`), fichiers (`expFichiers`), consignes (`EXPORT_CONSIGNES`). Absent de la version magasin. Marche à suivre et format : `VERIFICATION_QUESTIONS.md`.
+- Une question à figure donne maintenant les données de son dessin (`figure:{ type, d }`, posé par `gabarits.js` pour les fiches) ; `EXP_FIGURES` les décrit. 57 activités sur 59 sortent ; restent à part les deux à horloge, et les activités qui se font avec le doigt.
+- `tools/verifier_questions.js` compare les réponses du jeu à celles de l'autre IA et écrit un rapport.
+- `fichierDonner(nom, texte)` (sauvegarde.js) : enregistrer ou partager un fichier, commun à la sauvegarde et à l'export. Version Claude : copie seulement, les téléchargements y sont bloqués.
+- Test : `export_questions_check` (toute scène décrite, réponse retrouvée depuis la description seule, mémoire de l'enfant inchangée, trois fichiers, comparaison).
+- « Qui est-ce ? » : quand plus aucune question ne sépare les derniers personnages, le jeu le dit et propose de deviner (il affichait « Une autre question ? » sans question). `jeux_check` n'est plus instable.
+- **Vu en relisant un lot, non corrigé** : « Chasse aux formes » demande parfois « Combien de rectangles ? » alors que des carrés sont affichés ; or un carré est un rectangle particulier (la leçon le dit).
