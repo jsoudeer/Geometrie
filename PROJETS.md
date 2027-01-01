@@ -6,7 +6,7 @@ ligne quand elle est faite, puis la reporter dans `HISTORIQUE.md`.
 
 ## 0. Feuille de route (01/01/2027)
 
-Version actuelle : 0.12. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
+Version actuelle : 0.13. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
 
 **Pour clore ce chapitre**
 - [x] Accueil (classe, matière), Mon espace, dix jeux : première version (HISTORIQUE § 103).
@@ -19,18 +19,16 @@ Version actuelle : 0.12. **But** : un jeu familial fini, installé par un fichie
 **Jeux : suites possibles**
 - [ ] Carnet : 56 histoires restantes (24 écrites). Réserver les jeux sans exercice à l'après-Séance. Plus de questions dans Qui est-ce ?
 
-**Questions du CP et du CE1** : écrites pour toutes les matières (HISTORIQUE § 106, `contenu*.js`), pas encore jouables
-- [ ] Les faire relire (fichier « À relire » de l'export) par une autre IA ou un enseignant, matière par matière.
-- [ ] Maths du CE1 : rendre jouables les 21 nouvelles (tableau, diagramme, fractions, rang, prix à virgule, × 25, + 9, 11 à 19 fois, km…). Presque toutes se contentent du choix et du clavier de nombres (`jeuClavier`).
-- [ ] Écrans à construire : écrire un nombre ; toucher plusieurs réponses ; ordonner ; trier ; relier ; écrire un mot (clavier de lettres avec accents) ; écouter.
-- [ ] Anglais : vrais enregistrements d'une personne anglophone. Français : vérifier que la voix du téléphone suffit pour les sons et les dictées.
-- [ ] Des figures seulement décrites sont à dessiner : tableau, diagramme, balance, thermomètre, calendrier, plan de la classe, cartes, circuit électrique.
-- [ ] Allonger les banques de moins de 10 questions avant d'ouvrir une case.
+**CP et CE1, quatre matières** : jouables (HISTORIQUE § 107)
+- [x] Écrans des six formats, dessins, leçons, un rangement par parcours, plusieurs enfants sur un appareil.
+- [ ] Anglais : enregistrer une personne anglophone (`AUDIO.md` : noms des fichiers, liste des textes). En attendant, la voix de l'appareil.
+- [ ] Français : écouter sur un vrai téléphone les sons, les syllabes et les dictées ; enregistrer ce que la voix dit mal.
+- [ ] Relecture complète par un enseignant ou une autre IA : celle du 01/01/2027 était partielle.
+- [ ] Bataille, Tour, Marché, Duel : des calculs du CP (sans ×) quand la classe est le CP.
+- [ ] Allonger les banques de moins de 10 questions (les trois métiers de l'histoire, les dents, l'air…).
 
 **Ouvrir d'autres cases de l'accueil**
-- [ ] Ranger par parcours : `DOMAINS`, manifeste, clés de la part « parcours » (aujourd'hui `PARCOURS = 'maths-ce1'`, une constante de `stockage.js`), `bilanParcours`.
-- [ ] Ordre proposé : mini-parcours de français CE1 (cinq activités, cinq nouveaux formats), maths CE2, français CE1 complet.
-- [ ] Plusieurs enfants sur un même appareil.
+- [ ] CE2, en commençant par les maths : écrire le contenu, puis ajouter le parcours (`src/README.md`, « Ouvrir un parcours »).
 
 **À trancher avant de retirer** : dessins de secours des personnages, mode Révision (proche de la Séance), trois difficultés d'Entraînement, images brutes de `wip/` (423 Mo), version Claude. `paquets.js` (sans écran) est gardé : base d'un atelier pour enseignants.
 

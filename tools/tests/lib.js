@@ -43,9 +43,13 @@ async function withPage(opts, fn) {
   // Les guides (tutoriels) se lancent tout seuls et voilent l'écran : on les marque « déjà vus »,
   // sauf pour un test de guide (opts.guides === true).
   if (!opts.guides) await ctx.addInitScript(() => { try { if (localStorage.getItem('geo_guides') === null) localStorage.setItem('geo_guides', '{"accueil":1,"boutique":1,"bataille":1,"serie":1}'); } catch (e) {} });
+  // Le prénom demandé à la première visite de Mon espace voilerait l'écran : déjà donné, sauf withPage({ profil:null }).
+  if (opts.profil !== null) await ctx.addInitScript(() => { try { if (localStorage.getItem('kvb_profils') === null) localStorage.setItem('kvb_profils', '{"actif":1,"suite":2,"liste":[{"id":1,"nom":"Zoé"}]}'); } catch (e) {} });
   if (opts.init) await ctx.addInitScript(opts.init);
   const page = await ctx.newPage();
   const errors = [];
+  // La Bataille : ouverte depuis l'écran affiché (dans le jeu, on y va par les Jeux) ; refermée si elle est déjà là.
+  page.bataille = async () => { if (await page.$('#tab-battle:not([hidden])')) await page.click('#tab-battle [data-back]'); else await page.evaluate(() => window.__t.__eval("showTab('battle')")); };
   page.on('pageerror', e => { errors.push(e.message); console.log('PAGEERROR:', e.message); });
   await page.goto(`http://localhost:${port}/${opts.page || 'index.html'}${opts.depart ? '?depart' : ''}`);
   await page.waitForTimeout(250);

@@ -22,7 +22,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   console.log('closed with Escape:', await page.evaluate(() => document.getElementById('info-overlay').hidden));
 
   // battle setup
-  await page.click('#battle-btn');
+  await page.bataille();
   await page.waitForTimeout(150);
   // team pick: all starters should be selectable
   const counts = await page.evaluate(() => ['classic','support','archer'].map(r => document.querySelectorAll('#bt-grid-' + r + ' .sprite-card').length));

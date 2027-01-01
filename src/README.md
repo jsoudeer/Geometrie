@@ -29,7 +29,9 @@ src/
                         mascotte, registre des types de Quizz
     pedagogie.js        animations d'explication réglables (`animOn(id)`, `EXPLAIN_ANIMS`, clé geo_anims), pliage de symétrie
                         (`symFoldAnim`, `symMark`, `symVerdict`), bouton « ? » et fenêtre de leçon (`registerLesson`, `openLesson`)
-    parcours.js         classes, matières, parcours prêts (`PARCOURS_PRETS`) ; images d'interface facultatives (`uiPicto`, `uiFond`, `UI_IMG`)
+    audio-data.js       liste des pistes audio (GÉNÉRÉ par tools/audio.py, voir AUDIO.md)
+    profils.js          plusieurs enfants sur un appareil : prénom demandé à la première visite de Mon espace, liste, ajouter, renommer, effacer
+    parcours.js         classes, matières, ouvrir un parcours (`parcoursOuvrir` ; la liste des parcours prêts, `PARCOURS_PRETS`, est dans stockage.js) ; images d'interface facultatives (`uiPicto`, `uiFond`, `UI_IMG`)
     fiches-cahier.js    activités du programme CE1 ajoutées d'après le sommaire du cahier (schéma en barres, masses, contenances,
                         situer, centimes, tableau de multiplication, maisons, tableau des nombres, × 10, dizaines en tout,
                         cercle, compléter une figure) et leurs scènes (SCENES.barres, balance, situer…)
@@ -39,14 +41,16 @@ src/
     niveaux.js          un niveau par thème (« À mon niveau ») : `levelMode`, `domLevel(id)`, `levelFor(u)`, `levelUnits()`, `nivRecord` ; avant orchestrateur.js.
                         `globalLevel` = niveau de la question AFFICHÉE : une activité n'a rien à savoir de ce fichier
     ecran.js            mise en page d'une question à choix selon son contenu (`afficherQuestion`, `cadrer`, `cadrerEnsemble`, `questionHtml`), + css/ecran.css
-    voix.js             lecture à voix haute : bouton 🔊 posé par registerFamily (`addReadButton`), `voixTexte` (ce qui est dit), `voixQuestion`
+    formats.js          les réponses autres que « choisir » (toucher, ordonner, trier, relier, écrire) et ce qui précède la question : texte à lire, mot à écouter, mot éclair
+    voix.js             lecture à voix haute : bouton 🔊 posé par registerFamily (`addReadButton`), `voixTexte` (ce qui est dit), `voixQuestion` ; `voixSuite` : piste enregistrée, sinon voix de l'appareil, en français ou en anglais
     stockage.js         LE SEUL fichier qui touche la mémoire de l'appareil : `stockLire`, `stockEcrire`, `stockEffacer`. Toute nouvelle clé se déclare dans
                         `STOCK_CLES` (part `commun` ou `parcours`, forme attendue). Copies automatiques, réparation, mises à jour (`STOCK_MIGRATIONS`) : voir SAUVEGARDE.md
     sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : `saveObjet`, `saveParse` (vérification), `saveApply`, annulation `kvb_avant`, parcours des autres jeux `kvb_autres`
     appli.js            propre à l'application (Capacitor) : double des données dans le téléphone, partage de la copie, bouton retour d'Android ; ne fait rien sur le site
-    contenu.js          les questions du CP et du CE1 de toutes les matières qui n'ont PAS ENCORE D'ÉCRAN : registre (`registerContenu`, `repriseCP`), six formats, outils `q…`
-                        (section « Écrire du contenu ») ; puis contenu-maths, -francais (sons, lire, écrire), -langue (mots, phrase, accords, verbes), -decouverte, -anglais.
-                        Entre `@debug` et `@fin-debug` : absents de la version magasin tant qu'ils ne sont pas jouables
+    contenu-dessins.js  les scènes de contenu.js : robot, tableau, diagramme, balance, calendrier, circuit… (`dScene`)
+    contenu.js          les activités du CP et du CE1, toutes matières : registre (`registerContenu`, `repriseCP`), outils `q…` (section « Écrire du contenu ») ;
+                        puis contenu-maths, -francais (sons, lire, écrire), -langue (mots, phrase, accords, verbes), -decouverte, -anglais
+    lecons-contenu.js   leurs leçons : quelques lignes de texte par activité ; en anglais, la liste des mots à toucher
     export-questions.js (mode débogage) exporter des questions à faire relire ou vérifier par une autre IA, classe par classe et matière par matière : tirage, fichiers, et `EXP_FIGURES` : toute nouvelle scène
                         (`SCENES.x`) ou question dessinée (`figure:{ type, d }`) y a sa description en mots, ou `null` si c'est trop visuel (`VERIFICATION_QUESTIONS.md`)
     accueil.js          premier écran : ma classe, ma matière, les jeux, mon espace
@@ -233,18 +237,25 @@ registerJeu({ id:'tour', icone:'🗼', nom:'La tour', min:1,          // min : p
 - **Mémoire** : `jeuMem(id)` puis `jeuSauver()` ; jamais de rang, toujours un identifiant. Récompense : `jeuEtoiles(id, n)`, trois fois par jour au plus.
 - **Règles** : une partie courte, rien ne se perd, aucune attente en temps réel, aucun texte coupé (ajouter les vues du jeu à `jeux_fit_check.js`, et son déroulé à `jeux_check.js`).
 
-## Écrire du contenu (sans écran)
-`registerContenu({ id, matiere, theme, nom, cp, ce1 })` : `cp` et `ce1` reçoivent le niveau (0, 1, 2) et rendent une question `{ format, question, reponse, explication… }`.
-Six formats : `choisir`, `toucher`, `ordonner`, `trier`, `relier`, `ecrire` (détail en tête de `contenu.js`). Écrire avec les outils : `qChoisir`, `qToucher`, `qOrdonner`, `qTrier`, `qRelier`, `qEcrire`, et `cBanque` pour une liste
+## Écrire du contenu
+`registerContenu({ id, matiere, theme, nom, cp, ce1 })` : `cp` et `ce1` reçoivent le niveau (0, 1, 2) et rendent une question `{ format, question, reponse, explication… }`. C'est tout : l'activité est jouable, avec son niveau, sa place dans la Séance et sa ligne dans la Progression.
+Six formats : `choisir`, `toucher`, `ordonner`, `trier`, `relier`, `ecrire` (détail en tête de `contenu.js`, écrans dans `formats.js`). Écrire avec les outils : `qChoisir`, `qToucher`, `qOrdonner`, `qTrier`, `qRelier`, `qEcrire`, et `cBanque` pour une liste
 « question | bonne | fausse | fausse # explication ». Une activité de maths du CE1 reprise au CP : `repriseCP(id, niveaux, réglages)`.
-Règles : hasard avec `rnd`, `pick`… seulement ; une seule bonne réponse ; **jamais de réponse à dire à voix haute** ; un mot entendu va dans `entendu` (`langue:'en'` pour l'anglais) ; un dessin est décrit dans `figure`.
-Après : `contenu_check`, puis relire soi-même un tirage (« Exporter des questions », fichier « À relire »).
-Rendre un parcours jouable : écrire l'écran de ses formats, sortir ses fichiers des marques `@debug` (ajuster le compte dans `sans_debug`, `tools/build.py`), puis la section suivante.
+Règles :
+- hasard avec `rnd`, `pick`… seulement ; une seule bonne réponse ; **jamais de réponse à dire à voix haute** ;
+- un mot à entendre va dans `entendu`, des réponses ou des étiquettes à écouter : `ecoute:'choix'` ou `'etiquettes'` (`langue:'en'` pour l'anglais) ;
+- un dessin est une scène, `figure:{ type, d }`, ajoutée avec `dScene` et décrite dans `EXP_FIGURES` (`cachee:true` si les réponses la montrent déjà) ;
+- textes courts : tout tient sur un téléphone de 360 × 640. « Relier » : 40 signes au plus à droite ; « choisir » : deux lignes par réponse ;
+- une leçon dans `lecons-contenu.js`.
+Après : `contenu_check`, `parcours_check` (aussi avec `L=360 H=640`), `lecons_check`, puis regarder les écrans et relire un tirage (« Exporter des questions », fichier « À relire »).
 
 ## Ouvrir un parcours (une matière dans une classe)
 
-L'accueil et Mon espace montrent toute la grille ; une case s'ouvre quand son identifiant (`francais-ce1`) est dans `PARCOURS_PRETS`. **Pas encore fait** : `DOMAINS`, l'historique et les niveaux sont ceux de
-`PARCOURS` (`stockage.js`) ; un deuxième parcours demande d'abord de ranger ces données par parcours (`PROJETS.md` § 0).
+Un parcours = une matière dans une classe (`francais-ce1`). Un seul est ouvert à la fois (`PARCOURS`, fixé au chargement) ; en ouvrir un autre recharge la page (`parcoursOuvrir`). Chacun a ses thèmes (`themesDe`, d'après `MATIERE_THEMES`), ses activités (`TYPES_PAR_PARCOURS`), son historique et ses niveaux ;
+les étoiles, les personnages et les jeux sont communs.
+1. Écrire ses activités (ci-dessus). Un écran propre (`registerFamily`) donne la liste de ses parcours dans `parcours` (d'origine : les maths du CE1).
+2. Ajouter son identifiant à la fin de `PARCOURS_PRETS` (`stockage.js`) ; un thème sans activité dans cette classe va dans `THEMES_ABSENTS` (`noyau.js`).
+3. `contenu_check` et `parcours_check` le prennent en compte tout seuls.
 
 ## Retirer un thème
 

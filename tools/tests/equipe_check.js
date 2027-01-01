@@ -13,7 +13,7 @@ let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', 
     chk(!r.sans.length && !r.trop.length, 'images embarquées = personnages gardés ' + r.sans + r.trop);
     chk(r.ordre.join() === r.on.join(), 'l\'ordre du jeu est celui du fichier');
     await page.evaluate(() => window.__t.__eval("unlockAllSprites(); showTab && 0; 0"));
-    await page.click('#battle-btn'); await page.waitForTimeout(300);
+    await page.bataille(); await page.waitForTimeout(300);
     chk(await page.evaluate(() => ['classic', 'support', 'archer'].every(r => document.querySelectorAll('#bt-grid-' + r + ' .sprite-card').length >= 3)), 'Bataille : au moins 3 cartes par rôle');
   });
   bad += e.length;
@@ -34,7 +34,7 @@ let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', 
     const t = await page.textContent('#shop-grid');
     chk(/Rosette/.test(t) && !/Lavandou|Flocon/.test(t) && t.indexOf('Capyjama') < t.indexOf('Rosette'), 'Boutique : nom modifié, retirés invisibles');
     chk((await page.textContent('#shop-collection-count')).startsWith('3 / 57'), 'compteur : ' + await page.textContent('#shop-collection-count'));
-    await page.click('#battle-btn'); await page.waitForTimeout(300);
+    await page.bataille(); await page.waitForTimeout(300);
     const s = await J('btSel.cats');
     chk(s.classic.join() === 'cat03' && !/Rosette/.test(await page.textContent('#bt-grid-classic')) && /Rosette/.test(await page.textContent('#bt-grid-archer')), 'équipe gardée : ni retiré, ni rôle changé : ' + JSON.stringify(s));
     chk(await ev("skillFor(findAnySprite('cat02'),0).id") === 'monnaie', 'le défi du boost est celui choisi');

@@ -17,7 +17,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   copy = fs.readFileSync(await dl.path(), 'utf8');
   chk(/^kawaii-vs-brainrot-\d{4}-\d\d-\d\d\.json$/.test(dl.suggestedFilename()), 'fichier : ' + dl.suggestedFilename());
   const o = JSON.parse(copy);
-  chk(o.app === 'kawaii-vs-brainrot' && o.v === 2 && o.version && o.commun.geo_stars === '137' && JSON.parse(o.parcours['maths-ce1'].geo_history).length === 50, 'copie complète, en deux parts (' + Object.keys(o.commun).length + ' + ' + Object.keys(o.parcours['maths-ce1']).length + ' éléments, ' + Math.round(copy.length / 1024) + ' Ko)');
+  chk(o.app === 'kawaii-vs-brainrot' && o.v === 3 && o.version && o.commun.geo_stars === '137' && JSON.parse(o.parcours['maths-ce1'].geo_history).length === 50, 'copie complète, en deux parts (' + Object.keys(o.commun).length + ' + ' + Object.keys(o.parcours['maths-ce1']).length + ' éléments, ' + Math.round(copy.length / 1024) + ' Ko)');
   await page.screenshot({ path: '/tmp/geo_tests/sauvegarde.png' });
 }).then(() => withPage({ page: 'index_test.html' }, async (page) => {
   // autre appareil, avec sa propre petite progression
@@ -41,7 +41,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   await Promise.all([page.waitForNavigation(), page.click('#save-yes')]); await page.waitForFunction(() => window.__t); await page.waitForTimeout(300); await ev("domLevel('calcul'); 0");
   chk(await ev('stars') === 3 && await ev('progEvents.length') === 0, 'annuler la restauration : l\'état d\'avant revient');
   // clés étrangères ignorées
-  chk(await ev(`Object.keys(saveParse(JSON.stringify({app:'kawaii-vs-brainrot',v:1,data:{geo_stars:'5',__proto__x:'1',autre:'2',geo_x:3}})).data).join()`) === 'geo_stars', 'seules les données du jeu sont reprises');
+  chk(await ev(`Object.keys(saveParse(JSON.stringify({app:'kawaii-vs-brainrot',v:1,data:{geo_stars:'5',__proto__x:'1',autre:'2',geo_x:3}})).commun).join()`) === 'geo_stars', 'seules les données du jeu sont reprises');
   // jeu affiché dans le cadre d'un autre site (version Claude) : téléchargement bloqué, donc seulement le code à copier
   await page.evaluate(() => new Promise(r => { const f = document.createElement('iframe'); f.id = 'cadre'; f.src = location.pathname; f.style.cssText = 'width:390px;height:700px'; f.onload = r; document.body.appendChild(f); }));
   const fr = page.frames().find(f => f !== page.mainFrame()); await fr.waitForFunction(() => window.__t);

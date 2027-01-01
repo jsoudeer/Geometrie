@@ -42,6 +42,12 @@
   }
   function nivReset(){ stockEffacer('geo_dom_levels'); nivLoad(); }
   function domLevel(id){ if(!domLevels) nivLoad(); return domLevels[id] ? domLevels[id].lv : 0; }
+  // Pour les jeux qui font toujours du calcul : le niveau en maths de la classe ouverte, même quand une autre matière l'est.
+  function domLevelMaths(th){
+    if(/^maths/.test(PARCOURS)) return domLevel(th);
+    var o, n; try{ o = JSON.parse(stockLire('geo_dom_levels', 'maths-' + PARCOURS.split('-')[1]) || '{}'); }catch(e){}
+    n = o && o[th] && o[th].lv; return n === 1 || n === 2 ? n : 0;
+  }
   // Thème d'une activité { key, type }.
   function unitDomain(u){
     if(u.type){ var d = quizTypeById(u.type); return d ? quizDomainId(d) : DOMAINS[DOMAINS.length-1].id; }

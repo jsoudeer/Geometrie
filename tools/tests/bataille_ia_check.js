@@ -18,7 +18,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   await ev(`unlockAllSprites(); 0`); await own('cats', 12);
   const ids = await J(`JSON.stringify({ s: btMyList().filter(function(x){ return x.role==='support' && ownedCats[x.id]; }).map(function(x){ return x.id; }), a: btMyList().filter(function(x){ return x.role==='archer' && ownedCats[x.id]; }).map(function(x){ return x.id; }) })`);
   chk(ids.s.length >= 2 && ids.a.length >= 2, 'données : 2 soutiens et 2 archers possédés (' + ids.s.length + ' / ' + ids.a.length + ')');
-  await page.click('#battle-btn'); await page.waitForTimeout(300);
+  await page.bataille(); await page.waitForTimeout(300);
   const sel = await J(`(function(){ btSel.cats = {classic:[],support:[],archer:[]}; var S = ${JSON.stringify(ids)};
     btToggleSetup(findAnySprite(S.s[0])); btToggleSetup(findAnySprite(S.s[1])); btToggleSetup(findAnySprite(S.a[0]));
     var a = JSON.parse(JSON.stringify(btSel.cats)); btToggleSetup(findAnySprite(S.a[1])); return JSON.stringify([a, btSel.cats]); })()`);

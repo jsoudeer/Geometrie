@@ -24,13 +24,15 @@
   var EXPE_AIDES = { classic:['⚔️','un pas de plus'], support:['💖','+2 provisions'], archer:['🏹','raccourci facile'] };
   function lieuDe(id){ return LIEUX.filter(function(l){ return l.id === id; })[0]; }
   function expeSouvenirs(){ var o = jeuMem('expedition'); return Array.isArray(o.sou) ? o.sou : (o.sou = []); }
-  function expeLieux(){ return LIEUX.filter(function(l){ return domainUnits(l.id).length; }); }
+  // Hors des maths, chaque lieu prend un thème de la matière ouverte (les lieux et les souvenirs, eux, ne changent pas).
+  function lieuTheme(l){ return domainUnits(l.id).length ? l.id : DOMAINS[LIEUX.indexOf(l) % DOMAINS.length].id; }
+  function lieuQuestions(l){ return DOMAINS.filter(function(d){ return d.id === lieuTheme(l); })[0].label; }
   // ---- la carte ----
   function expeCarte(){
     var o = jeuMem('expedition');
     if(o.cours && lieuDe(o.cours.lieu) && o.cours.eq.every(jxParId)){ expeEtape(); return; }
     var z = jeuZone('jeu-expe'), g = jxEl('div', 'expe-carte'), libres = jxPersos().length - jeuRepos('expedition').filter(jxParId).length;
-    expeLieux().forEach(function(l){
+    LIEUX.forEach(function(l){
       var n = l.sou.filter(function(s){ return expeSouvenirs().indexOf(l.id + '-' + s[0]) !== -1; }).length;
       var b = jxBouton('expe-lieu', '', function(){ expeEquipe(l); });
       jxMettre(b, uiPicto('lieu-' + l.id, l.ico), jxEl('b', '', l.nom), jxEl('small', '', '🎒 ' + n + ' / 3 · ' + l.pouvoirs.map(function(p){ return SKILLS[p].icon; }).join(' ')));
@@ -55,7 +57,7 @@
   }
   function expeEquipe(l){
     var z = jeuZone('jeu-expe'), dispo = jxPersos().length - jeuRepos('expedition').filter(jxParId).length;
-    z.appendChild(jxEl('p', 'jx-centre expe-aide', insecables(l.ico + ' ' + l.nom + ' : ' + l.pouvoirs.map(function(p){ return SKILLS[p].icon + ' ' + SKILLS[p].name; }).join(' et ') + ' donnent 1 provision de plus.')));
+    z.appendChild(jxEl('p', 'jx-centre expe-aide', insecables(l.ico + ' ' + l.nom + (lieuTheme(l) === l.id ? ' : ' : '. Questions : « ' + lieuQuestions(l) + ' ». ') + l.pouvoirs.map(function(p){ return SKILLS[p].icon + ' ' + SKILLS[p].name; }).join(' et ') + ' donnent 1 provision de plus.')));
     jeuChoisir(z, { liste:jxPersos(), n:3, mini:Math.min(3, dispo), repos:jeuRepos('expedition'), valider:'En route !',
       bon:function(s){ return l.pouvoirs.indexOf(s.skill) !== -1 ? 1 : 0; }, info:function(s){ return BT_ROLE_META[s.role].icon + ' ' + SKILLS[s.skill].icon; },
       ok:function(eq){
@@ -97,10 +99,10 @@
       jxMettre(jxBouton('btn expe-route dur', '', function(){ expeRoute(true); }), jxEl('b', '', '⛰️ Le raccourci'), jxEl('small', '', (c.doux ? 'facile' : 'difficile') + ', juste : 2 pas · faux : −2 🎒'))));
   }
   function expeRoute(court){
-    var c = jeuMem('expedition').cours, l = lieuDe(c.lieu), lv = domLevel(c.lieu);
+    var c = jeuMem('expedition').cours, l = lieuDe(c.lieu), th = lieuTheme(l), lv = domLevel(th);
     missionLancer({
       texte:function(){ return l.ico + ' ' + (court ? 'Raccourci' : 'Sentier') + ' · 🎒 ' + c.prov; },
-      tirer:function(){ return uniteDuTheme(c.lieu, court && !c.doux ? Math.min(2, lv + 1) : lv); },
+      tirer:function(){ return uniteDuTheme(th, court && !c.doux ? Math.min(2, lv + 1) : lv); },
       fini:function(ok){
         missionFermer();
         if(ok){ var av = (court ? 2 : 1) + c.plus; c.pas = Math.min(EXPE_PAS, c.pas + av); c.plus = 0; c.mot = pick(['Bravo ! ', 'Bien joué ! ', 'En avant ! ']) + 'Tu avances ' + (av > 1 ? 'de ' + av + ' pas.' : 'd\'un pas.'); }

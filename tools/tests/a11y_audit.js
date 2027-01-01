@@ -48,7 +48,7 @@ const FAMS = ['measure', 'estimate', 'deform', 'net', 'qcm', 'clock-lire', 'cloc
       await page.click('#settings-btn'); await page.click('#open-activity-config-btn'); await run('activités & difficulté');
       await page.click('#activity-config-close');
       await page.click('#stars-btn'); await run('boutique');
-      await page.click('#battle-btn'); await run('bataille');
+      await page.bataille(); await run('bataille');
       // accueil, Mon espace et les jeux
       await ev(`CAT_SPRITES.slice(0,14).forEach(function(s){ ownedCats[s.id] = true; }); BRAINROT_SPRITES.slice(0,14).forEach(function(s){ ownedBrain[s.id] = true; }); showTab('home')`); await run('accueil');
       await page.click('#acc-espace'); await run('mon espace'); await page.click('.esp-theme'); await run('mon espace : un thème'); await page.keyboard.press('Escape');

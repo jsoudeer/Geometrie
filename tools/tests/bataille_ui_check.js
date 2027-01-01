@@ -7,7 +7,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await ev('BT_SPEED = 0.05');   // déroulé accéléré (en vrai : lent, pour bien voir les attaques)
   // on possède tout pour tester la rotation
   await ev(`(function(){ CAT_SPRITES.forEach(function(s){ ownedCats[s.id]=true; }); BRAINROT_SPRITES.forEach(function(s){ ownedBrain[s.id]=true; }); btSel.cats={classic:[],support:[],archer:[]}; renderBtSetup(); })()`);
-  await page.click('#battle-btn');
+  await page.bataille();
   const sel = () => ev(`JSON.stringify(btSel[btSide()])`).then(JSON.parse);
   // rotation du plus ancien
   const ids = JSON.parse(await ev(`JSON.stringify(btMyList().filter(function(s){return s.role==='classic';}).slice(0,5).map(function(s){return s.id;}))`));
@@ -20,7 +20,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(s.classic.length === 3, 'équipe mémorisée : les 3 classiques sont relus à la réouverture (' + s.classic.length + ')');
   await ev('BT_SPEED = 0.05'); await ev(`(function(){ CAT_SPRITES.forEach(function(x){ ownedCats[x.id]=true; }); BRAINROT_SPRITES.forEach(function(x){ ownedBrain[x.id]=true; }); renderBtSetup(); })()`);
   await page.evaluate(() => { const b = document.getElementById('btn-commencer') || [...document.querySelectorAll('button')].find(x => /Commencer/.test(x.textContent) && x.offsetParent && x.id !== 'bt-start'); if (b) b.click(); }); await page.waitForTimeout(500);
-  await page.click('#battle-btn');
+  await page.bataille();
   // boutons (tout le clan débloqué : 7 places, 3 classiques, 2 soutiens, 2 archers)
   await page.click('#bt-auto-best'); s = await sel();
   const best = JSON.parse(await ev(`JSON.stringify(['classic','support','archer'].map(function(r){ var m=btMyList().filter(function(x){return x.role===r;}).map(function(x){return x.pts;}).sort(function(a,b){return b-a;}); return m.slice(0,btLimits(btSide())[r]).reduce(function(a,b){return a+b;},0); }))`));
@@ -48,7 +48,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   const after = await page.evaluate((u) => { const c = document.querySelector('#bt-arena [data-uid="' + u + '"]'); return { kept: c ? c.__id === 'X' : 'mort', txt: c && c.querySelector('.bcard-pts').textContent }; }, uid);
   chk(after.kept === true || after.kept === 'mort', 'la carte de l\'attaquant est la même après le combat (' + after.kept + ')');
   // cohérence affichée / interne
-  const ok = await ev(`(function(){ var bad=0; [bt.pl,bt.en].forEach(function(sd){ sd.field.forEach(function(u){ var c=bt.cards[u.uid]; if(!c || c._shown!==Math.max(0,u.pts) || c._pts.textContent.indexOf('❤️ '+Math.max(0,u.pts))!==0) bad++; }); }); return bad; })()`);
+  const ecart = () => ev(`(function(){ var bad=0; [bt.pl,bt.en].forEach(function(sd){ sd.field.forEach(function(u){ var c=bt.cards[u.uid]; if(!c || c._shown!==Math.max(0,u.pts) || c._pts.textContent.indexOf('❤️ '+Math.max(0,u.pts))!==0) bad++; }); }); return bad; })()`);
+  let ok = await ecart(); for (let i = 0; i < 60 && ok; i++) { await page.waitForTimeout(100); ok = await ecart(); }      // le tour adverse peut être en cours : ses chiffres défilent
   chk(ok === 0, 'points affichés = points réels');
   // jouer jusqu'au bout sans erreur
   const t0 = Date.now();

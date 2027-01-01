@@ -7,7 +7,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   const vis = id => page.evaluate(i => { const e = document.getElementById(i); return !!e && !e.hidden && !!e.offsetParent; }, id);
   const txt = id => page.evaluate(i => document.getElementById(i).textContent, id);
   await ev(`BT_SPEED=0.05; ['cat01','cat02','cat03','cat04','cat05'].forEach(function(id){ ownedCats[id]=true; }); btSel.cats={classic:['cat01','cat02','cat03'],support:['cat04'],archer:['cat05']}; renderBtSetup(); 0`);
-  await page.click('#battle-btn'); await page.waitForTimeout(300);
+  await page.bataille(); await page.waitForTimeout(300);
   const modes = await page.evaluate(() => [...document.querySelectorAll('#bt-mode-row .level-btn')].map(b => b.textContent));
   chk(modes.length === 2 && /Entraînement/.test(modes[0]) && /Aventure/.test(modes[1]), 'deux modes : ' + modes.join(' / '));
   chk(await vis('bt-diff-row') && !(await vis('bt-adv-level')), 'Entraînement : la difficulté (Facile / Normal / Difficile) est proposée');

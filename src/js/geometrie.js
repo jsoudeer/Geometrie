@@ -943,12 +943,10 @@
 
   // ===================== Quadrillage / repérage =====================
   var GRID_N = 5, GRID_CELL = 30, GRID_MARGIN = 25;
-  var COL_LETTERS = ['A','B','C','D','E'];
   function gridX(col){ return GRID_MARGIN + col*GRID_CELL; }
   function gridY(row){ return GRID_MARGIN + row*GRID_CELL; }
   function gridCenterX(col){ return gridX(col) + GRID_CELL/2; }
   function gridCenterY(row){ return gridY(row) + GRID_CELL/2; }
-  function coordLabel(col,row){ return COL_LETTERS[col] + (row+1); }
 
   function drawGridBase(svg){
     for(var i=0;i<=GRID_N;i++){
@@ -1505,13 +1503,11 @@
   }
 
   // ===================== Suites logiques de formes =====================
-  var SUITE_SYMBOLS = ['🔴','🟦','🔺','⭐','🟩','🔶'];
   var SUITE_UNITS = [
     ['AB'],                              // Facile
     ['AAB','ABB','ABC'],                 // Moyen
     ['ABC','AABB','ABAC','ABCD']         // Difficile
   ];
-  function unique(a){ return a.filter(function(v,i){ return a.indexOf(v)===i; }); }
 
   // ===================== Mesures : unités de longueur =====================
   var UNITE_SCENES = [

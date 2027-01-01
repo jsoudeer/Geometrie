@@ -90,19 +90,19 @@
   /* ===================== JEU 2 : LES DIPLÔMES =====================
      Chaque personnage parraine une activité. 5 questions avec lui, 4 justes ou plus : un tampon. Un tampon par jour et par
      personnage ; trois tampons (donc trois jours différents) : il est diplômé, pour toujours.
-     Les 70 activités sont réparties entre les 10 compétences (ECOLES), 7 chacune : toute la collection couvre tout le
-     programme. L'activité est notée au premier tampon : elle ne change plus ensuite, même si la liste change. */
+     Chaque compétence a 8 activités de maths du CE1 (ECOLES), une par personnage : 80 personnages, 80 activités différentes. Les
+     autres ressemblent à une de celles-là. Dans une autre matière : les activités de cette matière. L'activité est notée au premier tampon : elle ne change plus ensuite, même si la liste change. */
   var ECOLES = {
-    heure:['clock-lire','clock-regler','qcm|heure','qcm|horlogeChoix','qcm|calendrier','qcm|duree','qcm|droite'],
-    monnaie:['qcm|monnaie','qcm|centimes','qcm|vie','qcm|probleme2','qcm|soustraction','qcm|soustractionPosee','qcm|masses'],
-    table:['qcm|tables','qcm|tableMul','qcm|fois10','qcm|tableau100','qcm|coord','qcm|coordFind','qcm|comptage'],
-    partage:['atelier-fraction','qcm|fraction','qcm|contenances','qcm|dizainesTout','atelier-axe','qcm|cercle','qcm|multiplier'],
-    suite:['qcm|suiteNombres','qcm|suiteFormes','qcm|ordre','qcm|codage','qcm|decodage','qcm|lettres','atelier-copie'],
-    complement:['qcm|complement','qcm|maisons','qcm|completerForme','atelier-sym','qcm|calc','qcm|plusMoins','qcm|addition'],
-    double:['qcm|doubleMoitie','qcm|symVrai','qcm|symVisuel','qcm|numeration','qcm|sides','qcm|vertices','qcm|name'],
-    moitie:['net','qcm|solideNom','qcm|solideCompte','qcm|angle','qcm|align','qcm|milieu','atelier-erreur'],
-    plusgrand:['qcm|compare','qcm|encadrer','measure','estimate','qcm|mesures','qcm|perimetre','qcm|image'],
-    boost:['qcm|enigme','qcm|chasse','deform','qcm|intrus','qcm|blocs1000','qcm|barres','qcm|situer']
+    heure:['clock-lire','clock-regler','qcm|heure','qcm|horlogeChoix','qcm|calendrier','qcm|duree','qcm|droite','qcm|diagramme'],
+    monnaie:['qcm|monnaie','qcm|centimes','qcm|vie','qcm|probleme2','qcm|soustraction','qcm|soustractionPosee','qcm|masses','qcm|prixVirgule'],
+    table:['qcm|tables','qcm|tableMul','qcm|fois10','qcm|tableau100','qcm|coord','qcm|coordFind','qcm|comptage','qcm|tableau'],
+    partage:['atelier-fraction','qcm|fraction','qcm|contenances','qcm|dizainesTout','atelier-axe','qcm|cercle','qcm|multiplier','qcm|fracAjouter'],
+    suite:['qcm|suiteNombres','qcm|suiteFormes','qcm|ordre','qcm|codage','qcm|decodage','qcm|lettres','atelier-copie','qcm|motifs'],
+    complement:['qcm|complement','qcm|maisons','qcm|completerForme','atelier-sym','qcm|calc','qcm|plusMoins','qcm|addition','qcm|ajouter9'],
+    double:['qcm|doubleMoitie','qcm|symVrai','qcm|symVisuel','qcm|numeration','qcm|sides','qcm|vertices','qcm|name','qcm|mult25'],
+    moitie:['net','qcm|solideNom','qcm|solideCompte','qcm|angle','qcm|align','qcm|milieu','atelier-erreur','qcm|mult11a19'],
+    plusgrand:['qcm|compare','qcm|encadrer','measure','estimate','qcm|mesures','qcm|perimetre','qcm|image','qcm|rang'],
+    boost:['qcm|enigme','qcm|chasse','deform','qcm|intrus','qcm|blocs1000','qcm|barres','qcm|situer','qcm|mystere']
   };
   var DIPLOME_TAMPONS = 3, DIPLOME_N = 5, DIPLOME_JUSTES = 4;
   function tampons(id){ var o = jeuMem('diplomes')[id]; return o && Array.isArray(o.j) ? o.j : []; }
@@ -111,8 +111,10 @@
   function diplomeActivite(s){
     var o = jeuMem('diplomes')[s.id], u = o && o.a && uniteParId(o.a); if(u) return Object.assign({ id:o.a }, u);
     var clan = spriteSide(s) === 'cats' ? 0 : 1, l = ECOLES[s.skill].filter(function(id){ return uniteParId(id); });
+    // une autre matière est ouverte : ses activités à elle
+    if(PARCOURS !== 'maths-ce1') l = [].concat.apply([], DOMAINS.map(function(d){ return domainUnits(d.id).map(function(u){ return u.type ? 'qcm|' + u.type : u.key; }); }));
     var pairs = (clan ? BRAINROT_SPRITES : CAT_SPRITES).filter(function(x){ return x.skill === s.skill; }).map(function(x){ return x.id; }).sort();
-    var id = l[(pairs.indexOf(s.id) * 2 + clan) % l.length];
+    var id = l[(pairs.indexOf(s.id) * 2 + clan + (PARCOURS === 'maths-ce1' ? 0 : Object.keys(ECOLES).indexOf(s.skill) * 7)) % l.length];
     return Object.assign({ id:id }, uniteParId(id));
   }
   function diplomeFiche(s){

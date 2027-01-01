@@ -23,7 +23,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 },
   // on gagne des étoiles en répondant juste au quiz (vraies réponses)
   await ev(`appMode='manual'; manualFamily='qcm';`);
   for (let i = 0; i < cheapest; i++) {
-    await ev(`generateFamilyQuestion('qcm'); [].slice.call(document.querySelectorAll('#m4-choices .choice-btn')).filter(function(b){ return b._ok; })[0].click();`);
+    await ev(`forcedQcmType = 'calc'; generateFamilyQuestion('qcm'); forcedQcmType = null; [].slice.call(document.querySelectorAll('#m4-choices .choice-btn')).filter(function(b){ return b._ok; })[0].click();`);
   }
   const top = await page.evaluate(() => document.getElementById('starCount').textContent);
   chk(top === String(cheapest), 'compteur du haut : ' + top + ' ⭐');

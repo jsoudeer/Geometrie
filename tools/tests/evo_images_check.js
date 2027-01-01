@@ -22,9 +22,9 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 780 } }, asy
   chk(c3.src === want.b3 && !c3.evoImg && !c3.fx, 'boutique : Pétale de base = image de base');
   chk(c12.src === want.e12 && c12.fx && c12.sparks > 0 && c12.badge === '★★', 'boutique : Flammèche Ultime (pas d\'image propre) = image Évolué + effet Ultime');
   // Bataille : la carte (gardée en mémoire) change d'image quand le chat évolue
-  await page.click('#battle-btn'); await page.waitForTimeout(400);
+  await page.bataille(); await page.waitForTimeout(400);
   await ev("evoCats['cat01']=1; saveEvo(); 0");
-  await page.click('#stars-btn'); await page.waitForTimeout(200); await page.click('#battle-btn'); await page.waitForTimeout(500);
+  await page.click('#stars-btn'); await page.waitForTimeout(200); await page.bataille(); await page.waitForTimeout(500);
   const bt = await page.evaluate(() => { const c = [...document.querySelectorAll('#bt-grid-classic .sprite-card')].find(x => x.textContent.includes('Lavandou')); const i = c.querySelector('img'); return { src: i.src.split('/').pop(), n: c.querySelectorAll(':scope > img').length }; });
   chk(bt.src === await ev(`CUSTOM_IMG.cat01.e1.f.split('/').pop()`) && bt.n === 1, 'bataille : Lavandou devenu Évolué montre sa nouvelle image (une seule)');
   await page.click('#stars-btn'); await page.waitForTimeout(300);

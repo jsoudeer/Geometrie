@@ -10,7 +10,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   // équipe de 3 classiques (pas de soutien : les points ne bougent que par les attaques)
   async function newBattle(speed) {
     await ev(`BT_SPEED=${speed}; ['cat01','cat02','cat03'].forEach(function(id){ ownedCats[id]=true; findAnySprite(id).role='classic'; }); btSel.cats={classic:['cat01','cat02','cat03'],support:[],archer:[]}; renderBtSetup();`);
-    await page.evaluate(() => { if (document.getElementById('arena-battle-wrap').offsetParent === null) document.getElementById('battle-btn').click(); });
+    if (await page.evaluate(() => document.getElementById('arena-battle-wrap').offsetParent === null)) await page.bataille();
     await wait(200);
     await page.evaluate(() => document.getElementById('bt-start').click());
     await wait(250);

@@ -5,17 +5,17 @@ withPage({ page: 'index_test.html' }, async (page) => {
   const J = async c => JSON.parse(await page.evaluate(x => window.__t.__eval(x), 'JSON.stringify(' + c + ')'));
 
   // 1. la liste des activités
-  const acts = await J('CONTENUS.map(function(c){ return { id:c.id, matiere:c.matiere, theme:c.theme, nom:c.nom, cp:!!c.cp, ce1:!!c.ce1, themes:expThemes(c.matiere).map(function(t){ return t.id; }) }; })');
+  const acts = await J('CONTENUS.map(function(c){ return { id:c.id, matiere:c.matiere, theme:c.theme, nom:c.nom, cp:!!c.cp, ce1:!!c.ce1, themes:MATIERE_THEMES[c.matiere].map(function(t){ return t.id; }) }; })');
   const doubles = acts.filter((a, i) => acts.findIndex(b => b.id === a.id) !== i).map(a => a.id);
   chk(!doubles.length, acts.length + ' activités, identifiants uniques' + (doubles.length ? ' — ' + doubles : ''));
   chk(acts.every(a => a.nom && a.themes.includes(a.theme) && (a.cp || a.ce1)), 'un nom, un thème connu et au moins une classe');
-  const vides = await J('expParcours().map(function(p){ return [p, expThemes(p.split("-")[0]).filter(function(t){ return !expActivites(p).some(function(a){ return a.theme === t.id; }); }).map(function(t){ return t.id; })]; })');
-  chk(vides.length === 8, 'huit parcours ; thèmes sans activité : ' + vides.filter(v => v[1].length).map(v => v[0] + ' (' + v[1] + ')').join(', '));
+  const vides = await J('expParcours().map(function(p){ return [p, themesDe(p).filter(function(t){ return !expActivites(p).some(function(a){ return a.theme === t.id; }); }).map(function(t){ return t.id; })]; })');
+  chk(vides.length === 8 && vides.every(v => !v[1].length), 'huit parcours, aucun thème vide ' + vides.filter(v => v[1].length).map(v => v[0] + ' (' + v[1] + ')').join(', '));
 
   // 2. beaucoup de questions : bien formées, une seule bonne réponse
   const tout = await J(`withSeed(41, function(){ var l = []; expParcours().forEach(function(p){ expActivites(p).forEach(function(a){ if(!/^(cp|ce1)-/.test(a.id)) return; a.niveaux.forEach(function(lv){ for(var i=0;i<40;i++){ var q; try{ q = a.gen(lv); }catch(e){ if(/trop visuelle/.test(e.message)) return; q = { erreur:e.message }; } q.id = a.id; q.lv = lv; q.p = p; l.push(q); } }); }); }); return l; })`);
   const meme = (a, b) => [...a].sort().join('|') === [...b].sort().join('|'), unique = l => new Set(l).size === l.length;
-  const CHAMPS = ['format', 'question', 'choix', 'reponse', 'explication', 'aide', 'texte', 'entendu', 'langue', 'figure', 'eclair', 'etiquettes', 'colonnes', 'gauche', 'droite', 'id', 'lv', 'p'];
+  const CHAMPS = ['format', 'question', 'choix', 'reponse', 'explication', 'aide', 'texte', 'entendu', 'ecoute', 'masque', 'langue', 'figure', 'eclair', 'etiquettes', 'colonnes', 'gauche', 'droite', 'id', 'lv', 'p'];
   const net = m => m.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function defaut(q) {
     if (q.erreur) return q.erreur;
@@ -27,7 +27,8 @@ withPage({ page: 'index_test.html' }, async (page) => {
     if (/ {2}|(^|[^.])\.\.($|[^.])|\.\s?\.\s|^ | ,| \.(?!\.)/.test(t)) return 'espaces ou ponctuation';
     const el = t.replace(/«[^»]*»/g, '').match(/(?<!\p{L})(de|que|je|ne|se|me|te|le|la|jusque) (?!onz|oui)[aeéèêiouAEÉI]\p{L}/u); if (el) return 'élision : ' + el[0];
     if (/à voix haute|répète (après|le|la)|prononce /i.test(t)) return 'réponse à dire à voix haute';
-    if (q.p.startsWith('anglais') && q.entendu && q.langue !== 'en') return 'langue de la voix';
+    if (q.p.startsWith('anglais') && (q.entendu || q.ecoute) && q.langue !== 'en') return 'langue de la voix';
+    if (q.ecoute && !/^(choix|etiquettes)$/.test(q.ecoute)) return 'ecoute';
     switch (q.format) {
       case 'choisir': return q.choix.length < 2 || !unique(q.choix) || !q.choix.includes(q.reponse) ? 'choix' : '';
       case 'toucher': return !q.reponse.length || q.reponse.length >= q.choix.length || q.reponse.some(x => !q.choix.includes(x)) ? 'choix à toucher' : '';
@@ -49,7 +50,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   chk(calc.length > 300 && calc.every(juste), calc.length + ' calculs refaits' + (calc.find(q => !juste(q)) ? ' — ' + JSON.stringify(calc.find(q => !juste(q))) : ''));
   tous('payer', q => { const v = q.choix.map(x => parseInt(x, 10)), s = +q.question.match(/(\d+) €/)[1], f = new Set(); for (let m = 1; m < 1 << v.length; m++) { const l = v.filter((x, i) => m >> i & 1); if (l.reduce((a, b) => a + b) === s) f.add(l.sort().join()); } return f.size === 1; }, 'payer : une seule façon');
   const robot = q => { const [, c, l, s] = q.figure.match(/en ([A-E])(\d) et regarde vers (le haut|la droite|le bas|la gauche)/); return { x: 'ABCDE'.indexOf(c), y: l - 1, s: ['le haut', 'la droite', 'le bas', 'la gauche'].indexOf(s) }; };
-  const suit = (r, p) => { let { x, y, s } = r; p.split(', ').forEach(o => { if (/droite/.test(o)) s = (s + 1) % 4; else if (/gauche/.test(o)) s = (s + 3) % 4; else { x += [0, 1, 0, -1][s]; y += [-1, 0, 1, 0][s]; } }); return 'ABCDE'[x] + (y + 1); };
+  const suit = (r, p) => { let { x, y, s } = r; p.replace(/avance de (\d)/g, (m, n) => Array(+n).fill('avance').join(', ')).split(', ').forEach(o => { if (/droite/.test(o)) s = (s + 1) % 4; else if (/gauche/.test(o)) s = (s + 3) % 4; else { x += [0, 1, 0, -1][s]; y += [-1, 0, 1, 0][s]; } }); return 'ABCDE'[x] + (y + 1); };
   tous('robot', q => suit(robot(q), q.question.match(/ordres : (.*)\. Où/)[1]) === q.reponse, 'robot : arrivée refaite');
   tous('programmer', q => { const but = q.question.match(/en ([A-E]\d)/)[1]; return q.choix.filter(c => suit(robot(q), c) === but).join('|') === q.reponse; }, 'robot : un seul programme arrive au but');
   tous('lireCalendrier', q => { const J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']; if (q.format === 'ecrire') return +q.reponse <= +q.figure.match(/: (\d+) jours/)[1]; return J[(J.indexOf(q.figure.match(/un (\w+)\.$/)[1]) + +q.question.match(/le (\d+)/)[1] - 1) % 7] === q.reponse; }, 'calendrier : jour refait');

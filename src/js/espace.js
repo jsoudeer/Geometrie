@@ -1,8 +1,9 @@
   /* ===================== MON ESPACE : le niveau de l'enfant dans toutes les matières et toutes les classes =====================
      Commun à tout le jeu :
+       0) qui joue (profils.js) ;
        1) la collection : étoiles, personnages, diplômes, souvenirs, étage de la tour ;
        2) la grille matières × classes : une case par parcours, avec son avancement (🚧 : pas encore écrit) ;
-       3) les thèmes du parcours touché : niveau de chacun (●○○), à changer ou à garder.
+       3) les thèmes du parcours ouvert (toucher une autre case l'ouvre) : niveau de chacun (●○○), à changer ou à garder.
      Avancement d'un thème : (niveau + part des activités acquises à ce niveau) / 3, donc 100 % = tout est acquis en Difficile.
      « Acquise » : 4 bonnes réponses sur les 5 dernières, comme dans la Séance (focusMastered). Parcours : la moyenne des thèmes. */
   function bilanThemes(){
@@ -13,12 +14,20 @@
       return { d:d, lv:lv, n:tous.length, taux:taux, fixe:!!domLevels[d.id].fixe, acquis:acquis, sur:mes.length, part:(lv + (mes.length ? acquis / mes.length : 0)) / 3 };
     });
   }
-  // null : ce parcours n'existe pas encore.
+  // { n (réponses), part (avancement, de 0 à 1) } ; null : ce parcours n'existe pas encore. Seul le parcours ouvert se calcule : le
+  // bilan des autres est celui gardé quand on les a quittés (geo_bilan).
   function bilanParcours(id){
     if(!parcoursPret(id)) return null;
+    if(id !== PARCOURS) return bilansGardes()[id] || { n:0, part:0 };
     var t = bilanThemes();
-    return { themes:t, n:t.reduce(function(s, x){ return s + x.n; }, 0), part:t.reduce(function(s, x){ return s + x.part; }, 0) / t.length };
+    return { n:t.reduce(function(s, x){ return s + x.n; }, 0), part:t.reduce(function(s, x){ return s + x.part; }, 0) / t.length };
   }
+  function bilansGardes(){
+    var o = {}, r = {}; try{ o = JSON.parse(stockLire('geo_bilan') || '{}') || {}; }catch(e){}
+    PARCOURS_PRETS.forEach(function(p){ if(o[p] && o[p].n >= 0 && o[p].part >= 0) r[p] = { n:+o[p].n, part:Math.min(1, +o[p].part) }; });
+    return r;
+  }
+  function bilanGarder(){ var b = bilanParcours(PARCOURS), o = bilansGardes(); if(!b.n && !o[PARCOURS]) return; o[PARCOURS] = { n:b.n, part:Math.round(b.part*1000)/1000 }; stockEcrire('geo_bilan', JSON.stringify(o)); }
   function espaceResume(){
     var tous = CAT_SPRITES.length + BRAINROT_SPRITES.length;
     return [
@@ -30,6 +39,10 @@
     ];
   }
   function espaceRendre(){
+    bilanGarder();
+    var p = document.getElementById('esp-profil'); p.innerHTML = '';
+    jxMettre(p, profilPastille(profilActif()), jxEl('b', '', profilNom() || 'Qui joue ?'), jxEl('small', '', profilNom() ? 'Changer ▾' : 'Écrire mon prénom'));
+    p.setAttribute('aria-label', profilNom() ? 'Profil de ' + profilNom() + ' : changer de joueur' : 'Écrire mon prénom');
     var r = document.getElementById('esp-resume'); r.innerHTML = '';
     espaceResume().forEach(function(x){
       var b = jxBouton('esp-carte', '', x[3]);
@@ -46,8 +59,9 @@
       CLASSES.forEach(function(c){
         var id = m.id + '-' + c.id, b = bilanParcours(id), k = jxEl('td');
         if(b){
-          var pc = Math.round(b.part * 100), x = jxBouton('esp-case', pc + '\u00a0%', function(){ document.querySelector('#esp-themes button').focus(); });
+          var pc = Math.round(b.part * 100), x = jxBouton('esp-case', pc + '\u00a0%', function(){ if(id === PARCOURS) document.querySelector('#esp-themes button').focus(); else parcoursOuvrir(id, 'espace'); });
           x.style.setProperty('--p', pc + '%'); x.setAttribute('aria-label', m.nom + ' ' + c.nom + ' : avancement ' + pc + ' %, voir les thèmes');
+          x.setAttribute('data-parcours', id); if(id === PARCOURS) x.setAttribute('aria-current', 'true');
           k.appendChild(x);
         } else { var n = jxEl('span', 'esp-vide', '·'); n.setAttribute('role', 'img'); n.setAttribute('aria-label', 'bientôt'); k.appendChild(n); }
         l.appendChild(k);
@@ -57,7 +71,7 @@
   }
   function espaceThemes(){
     var z = document.getElementById('esp-themes'); z.innerHTML = '';
-    document.getElementById('esp-titre').textContent = 'Maths CE1 · mes niveaux';
+    document.getElementById('esp-titre').textContent = parcoursNom(PARCOURS) + ' · mes niveaux';
     bilanThemes().forEach(function(x){
       var b = jxBouton('esp-theme', '', function(){ espaceTheme(x.d); });
       b.appendChild(jxEl('span', 'esp-ico', x.d.icon)); b.appendChild(jxEl('b', '', x.d.short));
@@ -93,3 +107,4 @@
     missionSerie({ ecran:'espace', texte:d.icon + ' ' + d.short, n:5, tirer:function(){ return uniteDuTheme(d.id, domLevel(d.id)); },
       fin:function(res){ var bon = res.filter(Boolean).length; showTab('espace'); showSmallToast(d.icon + ' ' + bon + ' sur ' + res.length + (bon >= 4 ? ' : bravo !' : ' : continue comme ça !')); } });
   }
+  document.getElementById('esp-profil').addEventListener('click', profilsDialogue);

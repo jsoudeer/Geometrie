@@ -101,7 +101,32 @@
     completer:function(d){
       function c(q){ return '(' + q[0] + ' ; ' + q[1] + ')'; }
       return 'Un quadrillage' + EXP_REPERE + '. Trois sommets déjà reliés, dans l\'ordre : ' + d.p.given.map(c).join(', ') + '. Points proposés : ' + d.p.cands.map(function(q){ return q[2] + ' ' + c(q); }).join(', ') + '.';
-    }
+    },
+    // ---- contenu-dessins.js ----
+    emoji:function(d){ return 'Un dessin : ' + d.e + (d.mot ? ' (' + d.mot + ')' : '') + '.'; },
+    file:function(d){ return 'Une file ; le premier est à gauche : ' + d.l.join(' ') + '.'; },
+    rangee:function(d){ return 'Une rangée de dessins : ' + d.l.join(' ') + '.'; },
+    robot:function(d){
+      return 'Un quadrillage de 5 colonnes (A à E, de gauche à droite) et 5 lignes (1 à 5, de haut en bas). ' + (d.lieux.length ? 'Départ en ' : 'Le robot est en ') + coordLabel(d.x, d.y) + (d.lieux.length ? ', en regardant ' : ' et regarde ') + C_SENS[d.s][0] + '.' +
+        (d.lieux.length ? ' Lieux : ' + d.lieux.map(function(l){ return l[0] + ' en ' + l[1]; }).join(' ; ') + '.' : '');
+    },
+    cubes:function(d){ return 'Des cubes empilés, vus de dessus en biais. Hauteur des piles, de la rangée du fond à celle de devant : ' + d.g.map(function(l){ return l.join(', '); }).join(' / ') + '.'; },
+    tableau:function(d){ return 'Un tableau. ' + d.rows.map(function(r){ return r[0] + ' : ' + d.cols.map(function(c, j){ return nb(r[1][j], c[0].slice(0, -1)); }).join(', '); }).join(' ; ') + '.'; },
+    diagramme:function(d){ return 'Un diagramme en barres, « ' + d.titre + ' ». Hauteur des barres : ' + d.noms.map(function(c, i){ return c + ' ' + d.v[i]; }).join(', ') + '.'; },
+    plateaux:function(d){ return 'Une balance à deux plateaux. Le plateau avec ' + d.bas[0] + ' est en bas ; celui avec ' + d.haut[0] + ' est en haut.'; },
+    pesees:function(d){ return 'Deux pesées. ' + d.l.map(function(p, i){ return 'Pesée ' + (i + 1) + ' : la boîte ' + p.lourd + ' descend, la boîte ' + p.leger + ' monte'; }).join('. ') + '.'; },
+    thermometre:function(d){ var b = Math.floor(d.t/10)*10; return 'Un thermomètre gradué de 0 à 40 ; une petite graduation = 1 °C. Le liquide rouge s\'arrête ' + (d.t === b ? 'juste à la graduation ' + b : nb(d.t - b, 'petite graduation', 'petites graduations') + ' au-dessus de ' + b) + '.'; },
+    mois:function(d){ return 'La page du mois ' + deMot(d.mois) + ' : ' + d.n + ' jours ; le 1er est un ' + BANKS.JOURS[d.d] + '.'; },
+    planclasse:function(d){ return 'Le plan d\'une classe vue d\'en haut, rangée par rangée : ' + d.g.map(function(x){ return x.join(', '); }).join(' / ') + '.'; },
+    enfants:function(d){ return (d.file ? 'Une file d\'enfants qui attendent. Du premier au dernier : ' : 'Une photo d\'enfants côte à côte. De gauche à droite pour celui qui regarde : ') + d.noms.join(', ') + '.'; },
+    carte:function(d){ return 'Une carte avec le nord en haut. Au centre : ' + d.centre + ' ; ' + ['en haut', 'à droite', 'en bas', 'à gauche'][d.ou] + ' : ' + d.autre + '.'; },
+    circuit:function(d){
+      if(d.pile === 0) return 'Une ampoule et deux fils, mais pas de pile.';
+      if(d.fil === 'un') return 'Une pile et une ampoule, loin l\'une de l\'autre, reliées par un seul fil.';
+      if(d.fil === 'meme') return 'Une pile, une ampoule, deux fils branchés sur la même borne de la pile.';
+      return 'Une pile, une ampoule' + (d.grillee ? ' grillée' : '') + ', deux fils. Un fil part de chaque borne de la pile et rejoint l\'ampoule.' + (d.inter ? ' Sur le chemin, un interrupteur ' + (d.inter === 'ouvert' ? 'ouvert.' : 'fermé.') : d.objet ? ' Sur le chemin, ' + (d.objet === 'regle' ? 'une règle en plastique' : 'un trombone en métal') + ' entre deux bouts de fil.' : '');
+    },
+    meuble:function(d){ return 'Un dessin : ' + d.m + ' ; ' + { sur:'posé dessus', sous:'dessous', devant:'devant, entre nous et le meuble', 'derrière':'derrière, à moitié caché par le meuble' }[d.ou] + ', on voit ' + new Array(d.n + 1).join(d.e + ' ').trim() + '.'; }
   };
   function expFigure(f){ var fn = EXP_FIGURES[f.type]; if(!fn) throw new Error('figure trop visuelle (' + f.type + ')'); return fn(f.d); }
 
@@ -120,28 +145,22 @@
     return { format:'choisir', question:q.question, aide:q.sub.replace(/\u2003+/g, ' ; '), figure:figure, choix:q.choices.map(function(c){ return String(c.label); }),
       reponse:String(q.choices.filter(function(c){ return c.ok; })[0].label), explication:q.explain };
   }
-  // Ce qui distingue deux questions de la même activité (l'ordre des choix et des étiquettes ne compte pas)
-  function expCle(q){ var r = q.reponse; return [q.question, q.figure, q.texte, q.entendu, q.choix && q.format !== 'choisir' ? q.choix.slice().sort() : '', typeof r !== 'object' ? r : JSON.stringify(Array.isArray(r) ? r : Object.keys(r).sort().map(function(k){ return [k, r[k]]; }))].join('|'); }
-
-  // Les thèmes d'une matière, et toutes les activités d'un parcours (« maths-cp », « francais-ce1 »…) : { id, nom, theme, niveaux, gen(niveau) }
-  function expThemes(matiere){ return matiere === 'maths' ? DOMAINS : CONTENU_THEMES[matiere]; }
+  // Toutes les activités d'un parcours (« maths-cp », « francais-ce1 »…) : { id, nom, theme, niveaux, gen(niveau) }
   function expActivites(parcours){
-    var m = parcours.split('-')[0], cl = parcours.split('-')[1], l = [];
-    if(parcours === PARCOURS) QCM_TYPE_DEFS.forEach(function(d){ l.push({ id:d.id, nom:d.longLabel, theme:quizDomainId(d), niveaux:d.defaultLevels, gen:function(lv){ return expQuiz(d.generate(lv)); } }); });
-    CONTENUS.forEach(function(c){
-      if(c.matiere !== m || !c[cl]) return;
-      var nv = c[cl + 'Niveaux'] || [0, 1, 2];
-      l.push({ id:c.quiz ? c.id : cl + '-' + c.id, nom:c.nom, theme:c.theme, niveaux:nv, rang:!!c.quiz, gen:function(lv){ var q = c[cl](lv); return c.quiz ? expQuiz(q) : q; } });
+    return TYPES_PAR_PARCOURS[parcours].map(function(d){
+      return { id:d.contenu || d.reprise ? parcours.split('-')[1] + '-' + d.id : d.id, nom:d.longLabel, theme:d.domain, niveaux:d.defaultLevels, gen:function(lv){
+        var q = d.generate(lv); if(!q.contenu) return expQuiz(q);
+        var c = Object.assign({}, q.contenu); c.figure = c.figure ? expPhrase(expFigure(c.figure)) : ''; return c;
+      } };
     });
-    return l;
   }
   // n questions différentes d'une activité, réparties entre les niveaux où l'enfant la rencontre
   function expActivite(act, n){
     var vus = {}, out = [], lvs = act.niveaux, rates = 0, i = 0;
     while(out.length < n && rates < 40){
-      var k = i++ % lvs.length, q = act.gen(lvs[k]), cle = expCle(q);
+      var k = i++ % lvs.length, q = act.gen(lvs[k]), cle = contenuCle(q);
       if(vus[cle]){ rates++; continue; }
-      vus[cle] = 1; q.lv = act.rang ? k : lvs[k]; out.push(q);   // une activité du CE1 reprise au CP : son premier niveau devient « facile »
+      vus[cle] = 1; q.lv = lvs[k]; out.push(q);
     }
     return out;
   }
@@ -149,9 +168,9 @@
   function expQuestions(choix, n, graine){
     return withSeed(graine, function(){
       var qs = [], exclues = [];
-      expParcours().forEach(function(p){ var acts = expActivites(p); expThemes(p.split('-')[0]).forEach(function(th){
+      expParcours().forEach(function(p){ var acts = expActivites(p); themesDe(p).forEach(function(th){
         if(choix.indexOf(p) === -1 && choix.indexOf(p + '/' + th.id) === -1) return;
-        if(p === PARCOURS) FAMILIES.forEach(function(f){ if(f.key !== 'qcm' && f.domain === th.id) exclues.push({ activite:f.tag, raison:'se fait avec le doigt sur l\'écran' }); });
+        if(p === 'maths-ce1' && p === PARCOURS) FAMILIES.forEach(function(f){ if(f.key !== 'qcm' && f.domain === th.id) exclues.push({ activite:f.tag, raison:'se fait avec le doigt sur l\'écran' }); });
         acts.forEach(function(act){
           if(act.theme !== th.id) return;
           var l; try{ l = expActivite(act, n); }catch(e){ exclues.push({ activite:act.nom, raison:e.message }); return; }
@@ -161,12 +180,8 @@
       return { qs:qs, exclues:exclues };
     });
   }
-  // Les parcours qui ont des questions, classe par classe
-  function expParcours(){
-    var l = []; CLASSES.forEach(function(c){ MATIERES.forEach(function(m){ var p = m.id + '-' + c.id; if(p === PARCOURS || CONTENUS.some(function(x){ return x.matiere === m.id && x[c.id]; })) l.push(p); }); });
-    return l;
-  }
-  function expNom(p){ var t = p.split('-'); function nom(l, id){ return l.filter(function(x){ return x.id === id; })[0].nom; } return nom(MATIERES, t[0]) + ' ' + nom(CLASSES, t[1]); }
+  // Les parcours jouables, classe par classe
+  function expParcours(){ var l = []; CLASSES.forEach(function(c){ MATIERES.forEach(function(m){ if(parcoursPret(m.id + '-' + c.id)) l.push(m.id + '-' + c.id); }); }); return l; }
 
   var EXPORT_CONSIGNES = {
     role:'Tu relis les questions d\'un jeu éducatif. Le but est de trouver les erreurs du jeu : réponds par toi-même, puis tes réponses seront comparées à celles du jeu.',
@@ -264,15 +279,15 @@
     document.getElementById('settings-overlay').hidden = true;
     openInfoDialog('🧾 Exporter des questions', function(body){
       function ajout(tag, cls, txt, dans){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt) e.textContent = txt; (dans || body).appendChild(e); return e; }
-      ajout('p', 'lesson-p', 'Pour faire relire ou vérifier les questions par une autre IA. La progression de l\'enfant ne change pas. Les questions du CP, du français, de la découverte et de l\'anglais ne sont pas encore dans le jeu.');
+      ajout('p', 'lesson-p', 'Pour faire relire ou vérifier les questions par une autre IA. La progression de l\'enfant ne change pas.');
       function coche(txt, valeur, oui, dans){ var l = ajout('label', '', '', dans), c = document.createElement('input'); c.type = 'checkbox'; c.checked = oui; c.value = valeur; l.appendChild(c); l.appendChild(document.createTextNode(' ' + txt)); c.addEventListener('change', total); return c; }
       var fs = ajout('fieldset', 'exp-themes exp-parcours'), tousP = expParcours(); ajout('legend', '', 'Classes et matières', fs);
       // deux colonnes : CP et CE1 côte à côte, une matière par ligne
-      var casesP = []; MATIERES.forEach(function(m){ tousP.forEach(function(p){ if(p.split('-')[0] === m.id) casesP.push(coche(m.icone + ' ' + expNom(p), p, p === PARCOURS, fs)); }); });
+      var casesP = []; MATIERES.forEach(function(m){ tousP.forEach(function(p){ if(p.split('-')[0] === m.id) casesP.push(coche(m.icone + ' ' + parcoursNom(p), p, p === PARCOURS, fs)); }); });
       var det = ajout('details', 'exp-details'), casesT = []; ajout('summary', '', 'Choisir des thèmes', det);
       var groupes = MATIERES.map(function(m){
         var f = ajout('fieldset', 'exp-themes', '', det); ajout('legend', '', m.nom, f);
-        expThemes(m.id).forEach(function(t){ casesT.push(coche(t.icon + ' ' + t.short, m.id + '/' + t.id, true, f)); }); return { f:f, m:m.id };
+        MATIERE_THEMES[m.id].forEach(function(t){ casesT.push(coche(t.icon + ' ' + t.short, m.id + '/' + t.id, true, f)); }); return { f:f, m:m.id };
       });
       var ln = ajout('label', 'exp-n', 'Questions par activité : '), inp = document.createElement('input');
       inp.type = 'number'; inp.id = 'exp-n'; inp.min = 1; inp.max = EXP_MAX; inp.value = 3; inp.inputMode = 'numeric'; ln.appendChild(inp); inp.addEventListener('input', total);

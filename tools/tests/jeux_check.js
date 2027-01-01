@@ -45,7 +45,7 @@ withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) 
   console.log('— 2. diplômes');
   const actes = await ev(`(function(){ CAT_SPRITES.forEach(function(s){ ownedCats[s.id] = true; }); BRAINROT_SPRITES.forEach(function(s){ ownedBrain[s.id] = true; }); return CAT_SPRITES.concat(BRAINROT_SPRITES).map(function(s){ return diplomeActivite(s).id; }); })()`);
   const toutes = await ev("(function(){ var l = []; DOMAINS.forEach(function(d){ domainUnits(d.id).forEach(function(u){ l.push(u.type ? 'qcm|' + u.type : u.key); }); }); return l; })()");
-  chk(toutes.every(a => actes.includes(a)) && actes.every(a => toutes.includes(a)), 'les ' + toutes.length + ' activités ont toutes un parrain parmi les 80 personnages ' + toutes.filter(a => !actes.includes(a)).join());
+  chk(new Set(actes).size === actes.length && actes.length === 80 && actes.every(a => toutes.includes(a)), '80 personnages, 80 activités différentes ; sans parrain : ' + toutes.filter(a => !actes.includes(a)).join());
   await jour(21100);
   const S = await ev("CAT_SPRITES.filter(function(s){ return diplomeActivite(s).id === 'qcm|complement' || diplomeActivite(s).id === 'qcm|calc'; })[0].id");
   const serie = async (bonnes) => { await ev(`diplomeFiche(jxParId('${S}'))`); await page.click('.jeu-zone .btn.primary'); for (let i = 0; i < 5; i++) { await repondre(i < bonnes); await suite(); } await page.waitForTimeout(50); };

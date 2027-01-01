@@ -670,3 +670,20 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 - Absent de la version magasin (`@debug`). Accueil : l'anglais dit « Écouter et comprendre ».
 - Test : `contenu_check` (30 000 questions bien formées, calculs, robot, calendrier, alphabet et paiements refaits autrement, citations retrouvées dans leur texte).
 - **Reste à faire** : une relecture par une autre IA ou un enseignant, puis les écrans (PROJETS § 0).
+
+## 107. Le CP et le CE1 jouables dans les quatre matières, et les profils (01/01/2027)
+**Demandé par l'utilisateur** : retirer la Bataille de l'écran des exercices (elle est dans les Jeux) ; choisir son profil dans Mon espace, avec le prénom demandé à la première visite ; tenir compte de la relecture de Claude Haiku 5.5 ; intégrer les questions, avec la synthèse vocale tant qu'il n'y a pas de piste audio. Version 0.13.0.
+- **Huit parcours ouverts** (`PARCOURS_PRETS`, stockage.js). Un seul à la fois ; en ouvrir un autre recharge la page (`parcoursOuvrir`, `stockOuvrir`) : tout repart des bonnes données. Chaque activité de `contenu.js` est un type de Quizz de son parcours (`registerQuizType(def, parcours)`) :
+  Séance, niveaux, Progression, Mon espace et jeux marchent sans rien ajouter. Maths du CE1 : 21 activités de plus (91 en tout).
+- **Six façons de répondre** (`formats.js`) : choisir, toucher, ordonner, trier, relier, écrire (pavé de chiffres, ou clavier de lettres avec accents : pas celui du téléphone, qui corrigerait). Deux essais, sauf pour « choisir » ; le conseil prend la place des boutons et s'efface dès qu'on corrige.
+- **Dessins** (`contenu-dessins.js`) : file, robot, cubes, tableau, diagramme, balances, thermomètre, calendrier, plan de la classe, carte, circuit électrique (l'ampoule s'allume), animal et meuble. Plus aucune figure seulement décrite.
+- **Écouter** (`voix.js`, `AUDIO.md`) : piste enregistrée si elle existe, sinon voix de l'appareil dans la bonne langue, sinon le mot s'écrit (anglais) ou se montre un instant (dictée). Jamais d'anglais lu par une voix française. Au CP, lecture automatique d'origine.
+  Application Android : la page n'a pas de synthèse vocale, on passe par celle du téléphone (`@capacitor-community/text-to-speech`).
+- **Profils** (`profils.js`) : six au plus ; ajouter, changer, renommer, effacer. La partie d'avant devient celle du premier prénom. Mémoire : `STOCK_SCHEMA` 3, clés par profil et par parcours (`SAUVEGARDE.md`).
+- **Leçons** : une par activité (`lecons-contenu.js`) ; en anglais, la liste des mots, qu'on touche pour les entendre.
+- **Jeux** : l'Expédition, les Diplômes et Le professeur posent des questions de la matière ouverte ; Bataille, Tour, Marché et Duel restent du calcul.
+- **Relecture de Haiku** (4 fichiers, 6 remarques ; il précise que sa relecture est incomplète) : question de la famille réécrite, « surface de la Terre », étapes du gardien de phare présentes mot pour mot dans le texte, explication des jours anglais qui traduit ceux qu'on range, tables d'addition et de multiplication vraiment différentes selon le niveau.
+  « Chaussure » a bien le son [s] : remarque fausse, mais le mot est remplacé, il prêtait à confusion.
+- **Vu en jouant toutes les questions** : majuscules ajoutées aux lettres et aux mots à choisir (elles faussaient les questions de français) ; années coupées (« 1 976 ») ; fractions coupées en deux ; « Série : 0 / 20 » devient « 🔥 0 / 20 » sur téléphone, toutes les étiquettes tiennent sur une ligne.
+- Tests : `parcours_check` (chaque activité jouée juste et faux, à chaque niveau, rien ne dépasse), `profils_check`, `ecoute_check` (nouveaux) ; `contenu_check`, `stockage_check` et une quinzaine d'autres adaptés. `page.bataille()` ouvre la Bataille dans un test.
+- **Reste** : voir `PROJETS.md` § 0 (vraies voix anglaises, relecture complète, calcul du CP dans les jeux de combat).

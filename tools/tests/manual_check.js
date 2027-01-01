@@ -38,8 +38,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await pickDomain('Mesures'); await pickUnit('Un peu');
   chk(!(await vis('practice-exercise')), 'un peu de tout : niveau à choisir');
   await page.evaluate(() => [...document.querySelectorAll('#manual-level-row .level-btn')].find(x => x.textContent.includes('Moyen')).click());
-  const got = JSON.parse(await page.evaluate(() => window.__t.__eval(`JSON.stringify((function(){ var s={}; for(var i=0;i<40;i++){ nextPracticeQuestion(); s[currentFamily + (currentFamily==='qcm' ? ':' + m4Current.typeId : '')]=1; } return Object.keys(s).sort(); })())`)));
-  chk(got.join() === 'measure,estimate,qcm:mesures,qcm:perimetre,qcm:masses,qcm:contenances'.split(',').sort().join(), 'un peu de tout (Mesures, Moyen) : ' + got.join(', '));
+  const got = JSON.parse(await page.evaluate(() => window.__t.__eval(`JSON.stringify((function(){ var s={}; for(var i=0;i<60;i++){ nextPracticeQuestion(); s[currentFamily + (currentFamily==='qcm' ? ':' + m4Current.typeId : '')]=1; } return Object.keys(s).sort(); })())`)));
+  chk(got.join() === 'measure,estimate,qcm:mesures,qcm:perimetre,qcm:masses,qcm:contenances,qcm:balance2,qcm:convertir'.split(',').sort().join(), 'un peu de tout (Mesures, Moyen) : ' + got.join(', '));
   // un atelier (sans niveaux) démarre tout de suite
   await page.click('#manual-show-activities-btn');
   await pickDomain('Heure');   // niveau non choisi : c'est l'état testé au retour

@@ -12,7 +12,7 @@ withPage({ page: 'index_test.html', equipe: null, viewport: { width: 390, height
   const shop = await page.evaluate(() => { const c = [...document.querySelectorAll('#shop-grid .sprite-card')]; return { tag: document.getElementById('shop-clan-tag').textContent, n: c.length, imgs: c.filter(x => x.querySelector('img.sp-custom-img')).length }; });
   chk(/Team Kawaii/.test(shop.tag), 'boutique : clan « ' + shop.tag + ' »');
   chk(shop.n > 0 && shop.imgs === shop.n, 'boutique : les ' + shop.n + ' cartes ont leur image');
-  await page.click('#battle-btn'); await page.waitForTimeout(300);
+  await page.bataille(); await page.waitForTimeout(300);
   chk(/Team Kawaii/.test(await page.evaluate(() => document.getElementById('bt-intro').textContent)), 'bataille : « Tu joues avec la Team Kawaii »');
   chk(!/Chats kawaii|Chats Kawaii/.test(await page.evaluate(() => document.body.innerText)), 'plus de « Chats kawaii » à l\'écran');
   // Repli : sans image en pied, l'écran Admirer montre le grand visage (pas le corps de chat générique)

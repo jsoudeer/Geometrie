@@ -8,7 +8,7 @@ const { withPage } = require('./lib');
       const ev = c => page.evaluate(x => window.__t.__eval(x), c), T = w + 'x' + h + ' : ';
       await ev("BT_SPEED = 0.05; unlockAllSprites(); evoCats.cat36 = 2; evoCats.cat01 = 1; 0");
       if (brainrot) await page.click('#theme-toggle');
-      await page.click('#battle-btn'); await page.click('#bt-auto-random'); await page.click('#bt-start'); await page.waitForTimeout(700);
+      await page.bataille(); await page.click('#bt-auto-random'); await page.click('#bt-start'); await page.waitForTimeout(700);
       const vu = () => page.evaluate(() => {
         const hors = []; const dans = (e, n) => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) hors.push(n); };
         document.querySelectorAll('#bt-arena .bcard').forEach(c => { dans(c, c.getAttribute('aria-label')); dans(c.querySelector('.bcard-plate'), 'points'); });

@@ -1,51 +1,71 @@
-  /* @debug : questions pas encore jouables, absentes de la version magasin (tools/build.py) */
   /* ===================== CONTENU : LES QUESTIONS DU CP ET DU CE1, TOUTES MATIÈRES =====================
-     Les activités qui ne sont PAS ENCORE JOUABLES : elles attendent leurs écrans (trier, relier, ordonner, écrire, écouter).
-     Elles sortent déjà dans « Exporter des questions » (export-questions.js), pour être relues avant d'être mises en jeu.
      Une activité = registerContenu({ id, matiere, theme, nom, cp, ce1 }) ; cp et ce1 : une fonction (niveau 0, 1, 2) → question,
      ou rien si la classe ne la fait pas ; cpNiveaux / ce1Niveaux : les niveaux qui existent ([0,1,2] par défaut).
-     Une activité de maths du CE1 reprise au CP avec d'autres nombres : repriseCP(id, niveaux, réglages).
-     Une question = { format, question, reponse, explication } et, selon le format :
+     Elle devient un type de Quizz (registerQuizType) dans le parcours « matière-classe » : Séance, niveaux, Progression, leçons et
+     jeux marchent donc comme pour les autres. Une activité de maths du CE1 reprise au CP avec d'autres nombres :
+     repriseCP(id, niveaux, réglages).
+     Une question = { format, question, reponse, explication } et, selon le format (écrans : formats.js) :
        choisir    choix (une bonne réponse)                       reponse : le texte du choix
        toucher    choix (plusieurs bonnes réponses)               reponse : la liste, sans ordre
        ordonner   etiquettes mélangées (parfois une de trop)      reponse : la liste dans l'ordre
        trier      etiquettes, colonnes                            reponse : { étiquette: colonne }
        relier     gauche, droite                                  reponse : { gauche: droite }
-       ecrire     l'enfant tape un nombre ou un mot               reponse : le texte
-     En plus, si besoin : aide, texte (à lire), entendu (dit par l'appareil ; langue:'en' pour l'anglais), figure (dessin décrit avec
-     des mots), eclair (mot montré une seconde). JAMAIS de réponse à dire à voix haute (choix de l'utilisateur, 01/01/2027).
-     Au CP, l'enfant ne lit pas encore bien : les consignes seront dites par l'appareil. */
+       ecrire     l'enfant tape un nombre, un mot, une phrase     reponse : le texte
+     En plus, si besoin :
+       aide       la petite phrase sous la question
+       texte      à lire ; eclair : mot montré une seconde
+       entendu    dit par l'appareil (piste audio si elle existe, sinon synthèse vocale : voix.js) ; langue:'en' pour l'anglais
+       ecoute     'choix' : l'appareil dit les réponses une par une ; 'etiquettes' : il dit celle qu'on touche (jamais quand il faut les LIRE)
+       masque     relier : à gauche, des mots à écouter, pas encore écrits (anglais au CP)
+       figure     { type, d } : un dessin de SCENES (contenu-dessins.js), décrit dans EXP_FIGURES ; cachee : déjà visible dans les réponses
+     JAMAIS de réponse à dire à voix haute (choix de l'utilisateur, 01/01/2027). */
   var CONTENUS = [];
-  var CONTENU_THEMES = {
-    francais:[
-      { id:'sons', icon:'👂', short:'Sons', label:'Sons et lettres' }, { id:'lire', icon:'📖', short:'Lire', label:'Lire et comprendre' },
-      { id:'ecrire', icon:'✏️', short:'Écrire', label:'Écrire sans erreur' }, { id:'mots', icon:'💬', short:'Mots', label:'Vocabulaire' },
-      { id:'phrase', icon:'🧱', short:'Phrase', label:'Grammaire' }, { id:'accords', icon:'🤝', short:'Accords', label:'Accords' },
-      { id:'verbes', icon:'⏳', short:'Verbes', label:'Conjugaison' } ],
-    decouverte:[
-      { id:'vivant', icon:'🌱', short:'Vivant', label:'Êtres vivants' }, { id:'corps', icon:'🦷', short:'Corps', label:'Mon corps' },
-      { id:'matiere', icon:'🧊', short:'Matière', label:'Matière et énergie' }, { id:'objets', icon:'🔧', short:'Objets', label:'Objets et robots' },
-      { id:'planete', icon:'♻️', short:'Planète', label:'Prendre soin de la Terre' }, { id:'duree', icon:'📅', short:'Temps', label:'Le temps qui passe' },
-      { id:'histoire', icon:'🏰', short:'Histoire', label:'Histoire' }, { id:'espace', icon:'🗺️', short:'Espace', label:'Géographie' },
-      { id:'vivre', icon:'🫶', short:'Ensemble', label:'Vivre ensemble, sécurité' }, { id:'arts', icon:'🎨', short:'Arts', label:'Arts et musique' } ],
-    anglais:[
-      { id:'vocabulaire', icon:'🔤', short:'Mots', label:'Les mots' }, { id:'themes', icon:'🧺', short:'Thèmes', label:'Par thème' },
-      { id:'parler', icon:'👋', short:'Échanger', label:'Comprendre et répondre' } ]
-  };
-  function registerContenu(c){ CONTENUS.push(c); }
+  function registerContenu(c){
+    CONTENUS.push(c);
+    ['cp', 'ce1'].forEach(function(cl){
+      if(!c[cl]) return;
+      registerQuizType({ id:c.id, domain:c.theme, label:c.nom, longLabel:c.nom, defaultLevels:c[cl + 'Niveaux'] || [0, 1, 2], contenu:true, randomNote:contenuNote(c),
+        generate:function(lv){ return contenuJeu(c[cl](lv), c); } }, c.matiere + '-' + cl);
+    });
+  }
+  // En Chronométré : seulement ce qui se répond vite (pas de texte à lire, ni à trier, relier, ordonner, pas de phrase à écrire).
+  function contenuRapide(d){
+    if(d.rapide === undefined) d.rapide = withSeed(1, function(){ return d.defaultLevels.every(function(lv){ var q = d.generate(lv).contenu; return !q.texte && (q.format === 'choisir' || (q.format === 'ecrire' && !/ /.test(q.reponse))); }); });
+    return d.rapide;
+  }
+  // Ce que dit le panneau « Activités & difficulté ».
+  function contenuNote(c){ return 'Les questions changent à chaque fois ; les plus simples en Facile, les plus longues ou les plus rares en Difficile.'; }
+  // Ce qui distingue deux questions de la même activité (l'ordre des choix et des étiquettes ne compte pas).
+  function contenuCle(q){
+    var r = q.reponse;
+    return [q.question, typeof q.figure === 'object' && q.figure ? JSON.stringify(q.figure.d) : q.figure, q.texte, q.entendu, q.choix && q.format !== 'choisir' ? q.choix.slice().sort() : '',
+      typeof r !== 'object' ? r : JSON.stringify(Array.isArray(r) ? r : Object.keys(r).sort().map(function(k){ return [k, r[k]]; }))].join('|');
+  }
+  // La question au format du Quizz (orchestrateur.js, ecran.js) ; q.contenu garde l'original pour formats.js et l'export.
+  function contenuJeu(q, c){
+    var f = q.figure && !q.figure.cachee ? q.figure : null;
+    return { tag:c.nom, question:q.question, sub:q.aide || '', explain:q.explication, visuel:!!f, figure:f, cle:contenuCle(q), contenu:q, format:q.format,
+      muet:!!(q.eclair || q.texte || q.ecoute) || (c.matiere === 'francais' && /^(sons|lire|ecrire)$/.test(c.theme)),      // les réponses ne sont pas lues à voix haute
+      exact:c.matiere === 'francais' || c.matiere === 'anglais',      // l'écriture des réponses compte : pas de majuscule ajoutée
+      draw:function(){ var svg = document.getElementById('m4Svg'); svg.setAttribute('viewBox', '0 0 200 200'); svg.innerHTML = ''; if(f) SCENES[f.type].draw(svg, f.d); },
+      reveal:f && SCENES[f.type].reveal ? function(){ SCENES[f.type].reveal(document.getElementById('m4Svg'), f.d); } : null,
+      choices:q.format === 'choisir' ? q.choix.map(function(l){ return { label:String(l), ok:String(l) === q.reponse }; }) : [] };
+  }
   // Reprend une activité de maths du CE1 au CP. niveaux : ceux du CE1 qu'on garde ; reglages : les nombres du CP (fiches seulement).
+  // Le premier niveau gardé devient « Facile », le suivant « Moyen »…
   function repriseCP(id, niveaux, reglages){
-    var d = quizTypeById(id), def = d;
+    var d = quizTypeById(id, 'maths-ce1'), def = d;
     if(!d) return;   // thème retiré (src/README.md, « Retirer un thème »)
     if(reglages){
       var f = {}, k; for(k in TEMPLATE_FICHES[id]) f[k] = TEMPLATE_FICHES[id][k];
       f.levels = f.levels.map(function(l, i){ return Object.assign({}, l, reglages[i] || {}); });
       def = makeTemplateDef(f);
     }
-    registerContenu({ id:'cp-' + id, matiere:'maths', theme:d.domain, nom:d.longLabel, cpNiveaux:niveaux, quiz:def, cp:function(lv){
-      for(var g=0;g<60;g++){ var q = def.generate(lv); if(!/ × /.test(q.question + q.sub)) break; }   // le signe × s'apprend au CE1
-      q.explain = q.explain.replace(/ × /g, ' fois '); return q;
-    } });
+    registerQuizType({ id:id, domain:d.domain, label:d.label, longLabel:d.longLabel, defaultLevels:niveaux.map(function(n, i){ return i; }), reprise:true,
+      randomNote:'Comme au CE1, avec les nombres du CP.', generate:function(lv, svgId){
+        for(var g=0;g<60;g++){ var q = def.generate(niveaux[lv], svgId); if(!/ × /.test(q.question + q.sub)) break; }   // le signe × s'apprend au CE1
+        q.explain = q.explain.replace(/ × /g, ' fois '); return q;
+      } }, 'maths-cp');
   }
 
   /* ---- Outils pour écrire une question ---- */
@@ -92,4 +112,3 @@
   }
   function cDe(nom){ return (/^[AEIOUÉ]/.test(nom) ? 'd\'' : 'de ') + nom; }
   function cRang(n){ return n === 1 ? '1er' : n + 'e'; }
-  /* @fin-debug */

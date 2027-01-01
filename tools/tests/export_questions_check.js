@@ -12,7 +12,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   chk(!sans.length, 'chaque scène a sa description' + (sans.length ? ' — manquent : ' + sans : ''));
   // 2. un gros lot : tout sort, sauf les horloges et les activités tactiles
   const avant = await ev('JSON.stringify(stockTout())');
-  const r = await J(`expQuestions(${TOUS}, 30, 7)`), quiz = await J('QCM_TYPE_DEFS.map(function(d){ return d.id; })');
+  const r = await J(`expQuestions(${TOUS}, 30, 7)`), quiz = await J('QCM_TYPE_DEFS.map(function(d){ return (d.contenu ? "ce1-" : "") + d.id; })');
   const sortis = new Set(r.qs.map(q => q.id.replace(/-\d+$/, ''))), manque = quiz.filter(t => !sortis.has(t));
   chk(manque.join() === 'heure,horlogeChoix', 'seules les horloges sont écartées des questions à choix : ' + manque.join(', '));
   chk(r.exclues.every(x => x.raison === 'figure trop visuelle (clock)' || /doigt/.test(x.raison)), 'raisons des activités écartées');

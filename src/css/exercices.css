@@ -94,5 +94,7 @@
   .lesson-body .lesson-tip{ background:var(--surface2); border-radius:10px; padding:8px 10px; }
   .lesson-body .lesson-list{ margin:6px 0 6px 18px; padding:0; line-height:1.45; }
   .lesson-body .lesson-list li{ margin:3px 0; }
+  .lecon-mots{ display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:6px; }
+  .lecon-mot{ min-height:52px; padding:5px 6px; border:2px solid var(--control-border); border-radius:12px; background:var(--surface); color:var(--text); font-family:var(--font-body); font-weight:800; font-size:15px; line-height:1.2; cursor:pointer; } .lecon-mot small{ display:block; font-weight:600; font-size:12.5px; color:var(--text-soft); } .lecon-mot.voix-dit{ outline:4px solid var(--accent2); outline-offset:1px; }
   .lesson-body .lesson-svg{ display:block; width:100%; max-width:240px; max-height:200px; margin:6px auto; }
   .lesson-body strong{ font-weight:800; }

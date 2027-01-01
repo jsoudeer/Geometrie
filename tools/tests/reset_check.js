@@ -16,7 +16,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 800 } }, asy
   const url = page.url(); await page.reload(); await page.waitForTimeout(400);
   s = await state();
   chk(s.c.length === 1 && s.b.length === 1 && s.m.cats === s.fc, 'après rechargement : toujours un seul personnage par clan');
-  await page.evaluate(() => document.getElementById('battle-btn').click());
+  await page.bataille();
   chk(await page.evaluate(() => !document.getElementById('bt-missing').hidden && document.getElementById('bt-start').disabled), 'bataille : « il te manque… », combat impossible');
   console.log(bad ? 'ÉCHEC' : 'OK');
 });

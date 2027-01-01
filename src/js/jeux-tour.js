@@ -11,7 +11,7 @@
   function tourPvRestants(){ var o = jeuMem('tour'), e = tourEtage(); return o.g && o.g.e === e && o.g.pv > 0 && o.g.pv <= tourPv(e) ? o.g.pv : tourPv(e); }
   // Niveaux des deux attaques, d'après le niveau de l'enfant dans le thème de la compétence.
   var SKILL_THEME = { heure:'temps', suite:'logique', plusgrand:'nombres' };
-  function tourNiveaux(s){ var lv = Math.min(1, domLevel(SKILL_THEME[s.skill] || 'calcul')); return [lv, lv + 1]; }
+  function tourNiveaux(s){ var lv = Math.min(1, domLevelMaths(SKILL_THEME[s.skill] || 'calcul')); return [lv, lv + 1]; }
   function skillQuestion(skill, lv){
     var sk = SKILLS[skill].ask ? SKILLS[skill] : SKILLS[pick(Object.keys(SKILLS).filter(function(k){ return SKILLS[k].ask; }))];      // « Doubler ou fixe » n'a pas de question : une surprise
     return sk.ask(lv);

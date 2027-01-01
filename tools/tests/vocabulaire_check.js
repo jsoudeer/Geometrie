@@ -76,7 +76,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   const dir = path.join(__dirname, '..', '..', 'src', 'js');
   const hard = [];
   for (const f of fs.readdirSync(dir)) {
-    if (!f.endsWith('.js') || f === 'vocabulaire.js' || f === 'images-data.js' || /^contenu-(francais|langue|decouverte|anglais)\.js$/.test(f)) continue;  // textes et phrases de français : les prénoms font partie du texte
+    if (!f.endsWith('.js') || f === 'vocabulaire.js' || f === 'images-data.js' || f === 'lecons-contenu.js' || /^contenu-(francais|langue|decouverte|anglais)\.js$/.test(f)) continue;  // textes et phrases de français : les prénoms font partie du texte
     const src = fs.readFileSync(path.join(dir, f), 'utf8').split('\n');
     src.forEach((l, i) => { for (const n of names) if (new RegExp("['\"> ]" + n + "[ ,.'\"<]").test(l) && /question|q:|explain|ex:/.test(l)) hard.push(f + ':' + (i + 1) + ' ' + n); });
   }
