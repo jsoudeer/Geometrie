@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Régénère src/js/images-data.js à partir des illustrations de assets/.
+"""Régénère src/js/socle/images-data.js à partir des illustrations de assets/.
 
 Pour chaque personnage qui a DEUX fichiers dans assets/cats/ ou assets/brainrot/ :
     <id>.png        le visage (carré)
@@ -7,7 +7,7 @@ Pour chaque personnage qui a DEUX fichiers dans assets/cats/ ou assets/brainrot/
 (+ facultatif : <id>_evo1.png / <id>_evo1_full.png, <id>_evo2… : images des évolutions, voir tools/nouveaux.py)
 le script écrit les images du jeu en WebP dans docs/img/ (un fichier par image, avec une empreinte du contenu
 dans le nom : une image inchangée garde son nom et n'est pas retéléchargée), efface celles qui ne servent plus,
-écrit leur liste dans src/js/images-data.js, puis relance tools/build.py.
+écrit leur liste dans src/js/socle/images-data.js, puis relance tools/build.py.
 
     python3 tools/embed.py
 
@@ -23,7 +23,7 @@ import equipe
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'src', 'js', 'images-data.js')
+OUT = os.path.join(ROOT, 'src', 'js', 'socle', 'images-data.js')
 IMG = os.path.join(ROOT, 'docs', 'img')
 
 

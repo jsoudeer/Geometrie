@@ -22,10 +22,10 @@ function buildWithout(file) {
 
 // thème retiré → activités qui doivent disparaître avec lui
 const THEMES = {
-  'js/horloge.js':  ['clock-lire', 'clock-regler'],
-  'js/patron3d.js': ['net'],
-  'js/atelier.js':  ['atelier-sym', 'atelier-fraction', 'atelier-copie'],
-  'js/geometrie.js':['measure', 'deform']
+  'js/maths/horloge.js':  ['clock-lire', 'clock-regler'],
+  'js/maths/patron3d.js': ['net'],
+  'js/maths/atelier.js':  ['atelier-sym', 'atelier-fraction', 'atelier-copie'],
+  'js/maths/geometrie.js':['measure', 'deform']
 };
 
 withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, async (page, port) => {

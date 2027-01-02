@@ -3,7 +3,7 @@
   //  (bouton « ? » à droite de « Nouvelle activité »).
   //  - animOn(id) : l'animation d'explication `id` est-elle activée ? (Réglages → Animations)
   //  - symFoldAnim(svg, build, axe, done) : pliage animé le long d'un axe (symétrie)
-  //  - registerLesson(lecon, unités) / openLesson() : une leçon par activité (contenu : lecons.js)
+  //  - registerLesson(lecon, unités) / openLesson() : une leçon par activité (contenu : contenu/lecons-*.js)
   // =====================================================================
 
   // ---- Animations d'explication : oui / non pour chacune (clé geo_anims) ----

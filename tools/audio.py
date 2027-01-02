@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pistes audio enregistrées : écrit src/js/audio-data.js d'après les fichiers de docs/audio/.
+"""Pistes audio enregistrées : écrit src/js/socle/audio-data.js d'après les fichiers de docs/audio/.
 
     python3 tools/audio.py          à lancer après avoir ajouté ou retiré une piste, puis tools/build.py
 
@@ -24,7 +24,7 @@ def pistes():
 
 
 if __name__ == '__main__':
-    p = os.path.join(ROOT, 'src', 'js', 'audio-data.js')
+    p = os.path.join(ROOT, 'src', 'js', 'socle', 'audio-data.js')
     with open(p, encoding='utf-8') as f:
         s = f.read()
     l = pistes()

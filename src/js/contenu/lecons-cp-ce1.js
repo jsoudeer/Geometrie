@@ -1,4 +1,4 @@
-  /* ===================== LEÇONS DES ACTIVITÉS DE CONTENU (bouton « ? », voir lecons.js) =====================
+  /* ===================== LEÇONS DES ACTIVITÉS DE CONTENU (bouton « ? », voir lecons-maths-ce1.js) =====================
      Une leçon = quelques lignes séparées par « | » ; **gras** ; une ligne qui commence par « ! » est l'astuce.
      { cp:…, ce1:…, ce2:…, cm1:…, cm2:… } quand les classes n'apprennent pas la même chose. Le titre est le nom de l'activité.
      Une activité reprise du CE1 au CP (reprise) garde la leçon du CE1. lecons_check vérifie que chacune a la sienne. */

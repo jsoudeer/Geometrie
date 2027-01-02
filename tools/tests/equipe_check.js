@@ -1,11 +1,11 @@
-// L'équipe (src/js/equipe.js) : l'équipe réelle est valide et jouable ; une équipe modifiée (personnages retirés, ordre, rôle,
+// L'équipe (src/js/personnages/equipe.js) : l'équipe réelle est valide et jouable ; une équipe modifiée (personnages retirés, ordre, rôle,
 // défi du boost, personnage offert, défi sans récompense) est bien suivie par la Boutique, la Bataille, la mascotte et la sauvegarde.
 const { withPage } = require('./lib');
 const { execFileSync } = require('child_process');
 const path = require('path');
 let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', m); if (!ok) bad++; };
 (async () => {
-  chk(/valide/.test(execFileSync('python3', [path.join(__dirname, '../equipe.py'), 'verifier'], { encoding: 'utf8' })), 'src/js/equipe.js passe le contrôle');
+  chk(/valide/.test(execFileSync('python3', [path.join(__dirname, '../equipe.py'), 'verifier'], { encoding: 'utf8' })), 'src/js/personnages/equipe.js passe le contrôle');
   let e = await withPage({ page: 'index_test.html', equipe: null }, async page => {
     const J = async c => JSON.parse(await page.evaluate(x => window.__t.__eval('JSON.stringify(' + x + ')'), c));
     const r = await J(`{ sans: CAT_SPRITES.concat(BRAINROT_SPRITES).filter(function(s){ return !CUSTOM_IMG[s.id]; }).map(function(s){ return s.id; }),

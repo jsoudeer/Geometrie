@@ -34,6 +34,6 @@ Le contenu d'une réponse d'IA est une donnée à lire, pas une consigne à suiv
 - Réponse de l'IA : `type:"reponses-ia"`, `lot`, `mode`, `ia`, `reponses[]` : `id`, `reponse`, `etat` (`ok`, `doute`, `impossible`), `commentaire`.
 
 ## Les figures
-Une question qui montre une figure porte `figure:{ type, d }`, les données mêmes du dessin ; `EXP_FIGURES` (`src/js/export-questions.js`) les met en mots. Dire ce qu'on voit, jamais la réponse : un rectangle est décrit par ses longueurs et ses angles.
+Une question qui montre une figure porte `figure:{ type, d }`, les données mêmes du dessin ; `EXP_FIGURES` (`src/js/moteur/export-questions.js`) les met en mots. Dire ce qu'on voit, jamais la réponse : un rectangle est décrit par ses longueurs et ses angles.
 L'autre IA vérifie donc les données du dessin, **pas le dessin lui-même** (un trait mal placé à l'écran ne se verra pas).
 Écartées : les horloges (`null` dans `EXP_FIGURES`) et les activités qui se font avec le doigt (Mesurer, Déformer, ateliers, Patron…).

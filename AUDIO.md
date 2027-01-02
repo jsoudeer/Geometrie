@@ -23,4 +23,4 @@ Liste des textes à enregistrer, avec le nom de chaque fichier : `cd tools/tests
 - Poids : environ 10 ko par mot. Les pistes partent dans le site et dans l'application, pas dans la version Claude (elle garde la voix de l'appareil).
 - Une voix de synthèse achetée convient aussi si sa licence permet de la diffuser dans un jeu. Ne jamais enregistrer la voix d'un enfant.
 - Droits : garder hors du dépôt l'accord écrit de la personne enregistrée.
-- Code : `PISTES` (`src/js/audio-data.js`, écrit par `tools/audio.py`), `pisteDe` et `voixSuite` (`src/js/voix.js`). Test : `ecoute_check`.
+- Code : `PISTES` (`src/js/socle/audio-data.js`, écrit par `tools/audio.py`), `pisteDe` et `voixSuite` (`src/js/socle/voix.js`). Test : `ecoute_check`.

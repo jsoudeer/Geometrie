@@ -1,4 +1,4 @@
-  /* ===================== CONTENU : LA LANGUE AU CE2, AU CM1 ET AU CM2 (voir contenu.js ; conjugaison calculée : contenu-langue.js) ===================== */
+  /* ===================== CONTENU : LA LANGUE AU CE2, AU CM1 ET AU CM2 (voir contenu.js ; conjugaison calculée : francais-langue-cp-ce1.js) ===================== */
   function f2(id, theme, nom, par){ registerContenu(Object.assign({ id:id, matiere:'francais', theme:theme, nom:nom }, par)); }
   // « phrase à trou | bonne | fausses… # pourquoi » : le trou est « … »
   function fTrous(cle, lignes, debut){ return cBanque(cle, lignes.map(function(t){ var i = t.indexOf('|'); return (debut || 'Complète : « ') + t.slice(0, i).trim() + ' » ' + t.slice(i); })); }

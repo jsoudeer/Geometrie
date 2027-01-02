@@ -1,4 +1,4 @@
-// Les dix jeux (src/js/jeux*.js) : chacun est joué jusqu'au bout, avec ses règles, ses récompenses et sa mémoire.
+// Les dix jeux (src/js/jeux/jeux*.js) : chacun est joué jusqu'au bout, avec ses règles, ses récompenses et sa mémoire.
 const { withPage } = require('./lib');
 withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) => {
   let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', m); if (!ok) bad++; };

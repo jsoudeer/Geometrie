@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""L'équipe du jeu : src/js/equipe.js (qui est dans le jeu, ordre, rôle, défi du boost, obtention, points).
+"""L'équipe du jeu : src/js/personnages/equipe.js (qui est dans le jeu, ordre, rôle, défi du boost, obtention, points).
 
     python3 tools/equipe.py appliquer <reglages.json>   reporte les choix de la page de réglages, vérifie, refait le jeu
     python3 tools/equipe.py page <dossier>              fabrique la page de réglages (index.html, equipe.json, 3 planches d'images) à publier
-    python3 tools/equipe.py verifier                    vérifie seulement src/js/equipe.js
+    python3 tools/equipe.py verifier                    vérifie seulement src/js/personnages/equipe.js
 
 reglages.json : { "cats": [ {id, on, name, role, skill, rarity, challenge, pts, depart}… ], "brainrot": […] } ; l'ordre de la
 liste est l'ordre dans le jeu ; un champ absent garde sa valeur ; un personnage absent garde sa place à la fin."""
 import json, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FICHIER = os.path.join(ROOT, 'src', 'js', 'equipe.js')
+FICHIER = os.path.join(ROOT, 'src', 'js', 'personnages', 'equipe.js')
 CHAMPS = ['id', 'on', 'name', 'role', 'skill', 'rarity', 'challenge', 'pts', 'depart', 'colorIdx', 'accessory']
 MODIFIABLES = CHAMPS[1:9]
 ROLES = {'classic': 'attaquant', 'support': 'soutien', 'archer': 'archer'}
@@ -38,7 +38,7 @@ def ecrire(eq):
 
 
 def competences():
-    s = open(os.path.join(ROOT, 'src', 'js', 'competences.js'), encoding='utf-8').read()
+    s = open(os.path.join(ROOT, 'src', 'js', 'personnages', 'competences.js'), encoding='utf-8').read()
     return [dict(zip(('id', 'icon', 'name', 'theme', 'desc'), (v.replace("\\'", "'") for v in m))) for m in re.findall(
         r"id:'(\w+)', icon:'([^']+)', name:'([^']+)', theme:'((?:[^'\\]|\\.)+)',\s*desc:'((?:[^'\\]|\\.)+)'", s)]
 

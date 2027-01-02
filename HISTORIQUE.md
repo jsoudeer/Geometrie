@@ -742,3 +742,9 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 - **Erreurs trouvées en relisant** : un « 29 février » en année courte (calendrier du CE1) ; deux droits de l'enfant qui allaient avec le même exemple ; « fleuve » proposé comme faux alors qu'il était juste.
 - Tests : `variete_check` (nouveau : douze ouvertures du jeu de suite, 2 262 couples activité × niveau mesurés) ; `stockage_check` (schéma 4) ; une dizaine d'autres adaptés.
 - **Reste** : suivre l'ordre de l'année de la classe (sommaires des cahiers à photographier) ; `PROGRAMMES.md` § 3, « reste ».
+
+## 111. Les sources rangées par rôle (02/01/2027)
+**Demandé par l'utilisateur** : des noms qui se trient, et une séparation entre le contenu, le carcan des exercices et les jeux. Rien ne change dans le jeu : la page produite était identique à l'octet près après le déplacement (seuls quelques commentaires ont changé ensuite).
+- `src/js/` a sept dossiers : `socle`, `moteur`, `maths`, `contenu`, `personnages`, `jeux`, `ecrans` (`src/README.md`). L'ordre de chargement reste celui de `src/manifest.json`.
+- Noms anciens, cités dans les sections précédentes : `contenu-X.js` → `contenu/X-cp-ce1.js`, `contenu-X2.js` → `contenu/X-ce2-cm2.js` (`francais` → `francais-lire-ecrire`, `langue` → `francais-langue`) ; `lecons.js` → `contenu/lecons-maths-ce1.js` ; `lecons-contenu.js`, `lecons-contenu2.js` → `contenu/lecons-cp-ce1.js`, `lecons-ce2-cm2.js`. `contenu.js` et `contenu-dessins.js`, qui sont des outils, sont dans `moteur/`. Les autres gardent leur nom.
+- **Proposé, à décider** : sortir les phrases et les banques de questions du JavaScript (`PROJETS.md` § 0).
