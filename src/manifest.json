@@ -1,6 +1,6 @@
 {
   "nom": "Kawaii|Brain",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "template": "index.template.html",
   "output": "../index.html",
   "css": [

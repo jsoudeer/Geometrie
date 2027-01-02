@@ -808,8 +808,7 @@
     var correct = withWindow ? 12 : 8;
     return {
       tag: 'Dessin à observer',
-      question: 'Combien d\'angles droits vois-tu sur cette maison ?',
-      sub: 'Sur les murs' + (withWindow ? ', la porte et la fenêtre' : ' et la porte') + ', pas sur le toit.',
+      question: 'Cette maison est faite de ' + (withWindow ? '3' : '2') + ' rectangles et d\'un triangle. Combien d\'angles droits ont les rectangles en tout ?',
       explain: withWindow
         ? 'Le corps a 4 angles droits, la porte 4 et la fenêtre 4 : 4 + 4 + 4 = 12.'
         : 'Le corps de la maison a 4 angles droits et la porte en a 4 aussi : 4 + 4 = 8.',
@@ -1168,7 +1167,7 @@
     else explain = 'Le segment passe par ' + cells + ' cases : celle du milieu (la ' + (mid-s0+1) + 'e) est vide. Il y a ' + positions.length + ' formes, une de chaque côté du milieu : aucune n\'est au milieu.';
     return {
       tag:'Milieu',
-      question:'Quelle forme se trouve au milieu du segment ?',
+      question:level===0 ? 'Quelle forme se trouve au milieu du segment ?' : 'Quelle forme se trouve au milieu du segment ? Il n\'y en a peut-être aucune.',
       sub:'Le milieu est à la même distance des deux bouts.',
       explain: explain,
       figure:{ type:'grille', d:{ segment:horizontal ? [s0, fixedIdx, e0, fixedIdx] : [fixedIdx, s0, fixedIdx, e0], points:pts.map(function(p){ return [MARKER_LABELS[p.shape], p.col, p.row]; }) } },
@@ -1511,7 +1510,7 @@
 
   // ===================== Mesures : unités de longueur =====================
   var UNITE_SCENES = [
-    ['la longueur d\'un crayon','cm','✏️'],['la longueur d\'une gomme','cm'],['la largeur de ton cahier','cm','📓'],['la taille d\'un timbre-poste','cm'],
+    ['la longueur d\'un crayon','cm','✏️'],['la longueur d\'une gomme','cm'],['la largeur de ton cahier','cm','📓'],['la longueur d\'une cuillère','cm','🥄'],
     ['la hauteur d\'une maison','m','🏠'],['la longueur d\'une cour d\'école','m','🏫'],['la longueur d\'un terrain de football','m','⚽'],['la hauteur d\'un arbre','m','🌳'],
     ['la distance entre deux villes','km','🏙️'],['la longueur d\'une route de campagne','km','🛣️'],['un trajet en train jusqu\'à une autre ville','km','🚆'],
     ['l\'épaisseur d\'une pièce de monnaie','mm','🪙'],['l\'épaisseur d\'une feuille de papier','mm','📄'],['la longueur d\'une fourmi','mm','🐜']
@@ -1562,7 +1561,7 @@
     { text:'J\'ai 6 faces carrées, 8 sommets et 12 arêtes. Qui suis-je ?', answer:'cube', pool:['cube','pavé droit','pyramide à base carrée','cylindre'] },
     { text:'J\'ai une pointe et une base carrée, avec 4 faces triangulaires. Qui suis-je ?', answer:'pyramide à base carrée', pool:['pyramide à base carrée','cube','cône','pavé droit'] },
     { text:'Je suis tout plat, tout rond, et je n\'ai ni côté ni sommet. Qui suis-je ?', answer:'cercle', pool:['cercle','carré','losange','triangle'] },
-    { text:'J\'ai 4 côtés égaux, mais mes angles ne sont pas droits : je suis un peu penché. Qui suis-je ?', answer:'losange', pool:['losange','carré','rectangle','pentagone'] },
+    { text:'J\'ai 4 côtés égaux, mais mes angles ne sont pas droits. Qui suis-je ?', answer:'losange', pool:['losange','carré','rectangle','pentagone'] },
     { text:'J\'ai 4 angles droits, mais mes côtés ne sont pas tous égaux. Qui suis-je ?', answer:'rectangle', pool:['rectangle','carré','losange','triangle'] },
     { text:'J\'ai 5 côtés, ni plus ni moins. Qui suis-je ?', answer:'pentagone', pool:['pentagone','hexagone','carré','triangle'] },
     { text:'J\'ai deux cercles identiques reliés par une surface qui s\'enroule. Qui suis-je ?', answer:'cylindre', pool:['cylindre','cône','cube','boule'] },
@@ -1576,7 +1575,7 @@
     { text:'Je n\'ai que des angles droits, et si tous mes côtés étaient égaux, on m\'appellerait un carré. Qui suis-je ?', answer:'rectangle', pool:['rectangle','carré','losange','pentagone'] },
     { text:'Je suis une forme plate et je n\'ai aucun angle : impossible de me confondre avec un carré ou un triangle. Qui suis-je ?', answer:'cercle', pool:['cercle','losange','triangle','carré'] },
     { text:'J\'ai 8 sommets et 12 arêtes, mais toutes mes faces ne sont pas des carrés. Qui suis-je ?', answer:'pavé droit', pool:['pavé droit','cube','pyramide à base carrée','cylindre'] },
-    { text:'Je ressemble à un carré, mais si on me penche un peu, mes angles ne sont plus droits. Qui suis-je devenu ?', answer:'losange', pool:['losange','rectangle','carré','pentagone'] },
+    { text:'Je ressemble à un carré, mais si on appuie sur un de mes coins, mes angles ne sont plus droits. Qui suis-je devenu ?', answer:'losange', pool:['losange','rectangle','carré','pentagone'] },
     { text:'Mes 3 côtés ont tous la même longueur. Qui suis-je ?', answer:'triangle', pool:['triangle','losange','pentagone','carré'] },
     { text:'J\'ai seulement 4 faces, toutes triangulaires, et 4 sommets : je suis la plus simple des pyramides. Qui suis-je ?', answer:'tétraèdre', pool:['tétraèdre','pyramide à base carrée','cube','octaèdre'] },
     { text:'Je suis formé de deux pyramides à base carrée collées par leur base : j\'ai 8 faces triangulaires. Qui suis-je ?', answer:'octaèdre', pool:['octaèdre','tétraèdre','cube','pyramide à base carrée'] },
@@ -1585,11 +1584,11 @@
     { text:'J\'ai 2 faces hexagonales et 6 faces rectangulaires : ma base a la même forme qu\'une alvéole d\'abeille. Qui suis-je ?', answer:'prisme hexagonal', pool:['prisme hexagonal','prisme pentagonal','prisme octogonal','cylindre'] },
     { text:'J\'ai 2 faces à 8 côtés et 8 faces rectangulaires : ma base ressemble à un panneau "stop". Qui suis-je ?', answer:'prisme octogonal', pool:['prisme octogonal','prisme hexagonal','cylindre','prisme pentagonal'] },
     { text:"Je suis un quadrilatère : j'ai 4 côtés. Mes côtés opposés sont égaux deux par deux et j'ai 4 angles droits, mais je ne suis pas un carré. Qui suis-je ?", answer:"rectangle", pool:["rectangle", "carré", "losange", "triangle"] },
-    { text:"J'ai 6 sommets et 6 côtés. Si on me coupe en deux, on obtient deux trapèzes. Qui suis-je ?", answer:"hexagone", pool:["hexagone", "pentagone", "carré", "triangle"] },
-    { text:"Une pièce de monnaie a la forme de mon contour : je suis tout rond et plat. Qui suis-je ?", answer:"cercle", pool:["cercle", "boule", "cylindre", "losange"] },
+    { text:"J'ai 6 sommets et 6 côtés : j'ai deux fois plus de côtés qu'un triangle. Qui suis-je ?", answer:"hexagone", pool:["hexagone", "pentagone", "carré", "triangle"] },
+    { text:"On me trace avec un compas, ou en faisant le tour d'une pièce de monnaie. Qui suis-je ?", answer:"cercle", pool:["cercle", "boule", "cylindre", "losange"] },
     { text:"On me trouve souvent sous la forme d'une boîte de chaussures. Qui suis-je ?", answer:"pavé droit", pool:["pavé droit", "cube", "cylindre", "cône"] },
     { text:"On me trouve souvent sous la forme d'un cornet de glace. Qui suis-je ?", answer:"cône", pool:["cône", "cylindre", "pyramide à base carrée", "boule"] },
-    { text:"On me trouve souvent sous la forme d'un toit de pyramide en Égypte. Qui suis-je ?", answer:"pyramide à base carrée", pool:["pyramide à base carrée", "cube", "cône", "pavé droit"] },
+    { text:"En Égypte, les tombeaux des pharaons ont ma forme : une base carrée et une pointe. Qui suis-je ?", answer:"pyramide à base carrée", pool:["pyramide à base carrée", "cube", "cône", "pavé droit"] },
     { text:"On me trouve souvent sous la forme d'une bille. Qui suis-je ?", answer:"boule", pool:["boule", "cercle", "cylindre", "cône"] },
     { text:"On me trouve souvent sous la forme d'un rouleau de papier toilette. Qui suis-je ?", answer:"cylindre", pool:["cylindre", "cône", "boule", "cube"] },
     { text:"J'ai 3 sommets et 3 côtés, et un de mes angles est droit. Qui suis-je ?", answer:"triangle", pool:["triangle", "rectangle", "carré", "pentagone"] },
@@ -1877,11 +1876,11 @@
   SCENES.suite = { exprs:['items'], texts:[],
     make:function(a){ return { items:a.items.slice() }; },
     draw:function(svg, d){
-      var n = d.items.length, w = 26, gap = 2, x0 = (200 - (n*w + (n-1)*gap))/2;
+      var n = d.items.length, par = n > 7 ? Math.ceil(n/2) : n, w = 26, gap = 2, x0 = (200 - (par*w + (par-1)*gap))/2, y0 = n > par ? 64 : 88;
       d.items.forEach(function(sym, i){
-        var x = x0 + i*(w+gap);
-        svg.appendChild(el('rect',{x:x,y:88,width:w,height:w+8,rx:6,fill:'var(--surface)',stroke:'var(--accent)','stroke-width':2}));
-        svg.appendChild(svgText(x+w/2,113,19,sym));
+        var x = x0 + (i % par)*(w+gap), y = y0 + Math.floor(i/par)*(w+14);
+        svg.appendChild(el('rect',{x:x,y:y,width:w,height:w+8,rx:6,fill:'var(--surface)',stroke:'var(--accent)','stroke-width':2}));
+        svg.appendChild(svgText(x+w/2,y+25,19,sym));
       });
     } };
   // règle d'1 m graduée tous les 10 cm : le repère « 1 m = 100 cm » reste sous les yeux
@@ -1949,10 +1948,12 @@
   BANKS.UNITE_U = UNITE_SCENES.map(function(s){ return s[1]; });
   BANKS.UNITE_ICON = UNITE_SCENES.map(function(s){ return s[2] || ''; });
   BANKS.UNITE_N = UNITE_SCENES.length;
-  TEMPLATE_FNS.suiteSeq = function(unit){
+  // Nombre de formes montrées : au moins deux motifs, et un arrêt n'importe où dedans (sinon la réponse serait toujours la première forme)
+  TEMPLATE_FNS.suiteLong = function(unit){ var k = unit.length; return (k === 2 ? 4 : 2*k) + randInt(k === 2 ? 1 : 0, k === 2 ? 2 : k - 1); };
+  TEMPLATE_FNS.suiteSeq = function(unit, n){
     var kinds = unique(unit.split('')), syms = shuffle(SUITE_SYMBOLS.slice()).slice(0, kinds.length), map = {}, seq = [], i;
     kinds.forEach(function(k, j){ map[k] = syms[j]; });
-    for(i=0;i<7;i++) seq.push(map[unit.charAt(i % unit.length)]);
+    for(i=0;i<=n;i++) seq.push(map[unit.charAt(i % unit.length)]);
     return seq;
   };
   TEMPLATE_FNS.suiteSymbols = function(){ return SUITE_SYMBOLS.slice(); };
@@ -1978,9 +1979,9 @@
 
   registerTemplateType({ id:'suiteFormes', domain:'logique', label:'Suite de formes', longLabel:'Suite logique de formes', defaultLevels:[0,1,2], tag:'Suite logique',
     levels:[ { units:['AB'] }, { units:['AAB','ABB','ABC'] }, { units:['ABC','AABB','ABAC','ABCD'] } ],
-    forms:[ { vars:{ unit:{pick:'units'}, seq:'suiteSeq(unit)', ans:'at(seq,6)', motif:'suiteMotif(unit,seq)' }, answer:'ans', wrong:'others(suiteSymbols(), ans, 3)',
+    forms:[ { vars:{ unit:{pick:'units'}, n:'suiteLong(unit)', seq:'suiteSeq(unit,n)', ans:'at(seq,n)', motif:'suiteMotif(unit,seq)' }, answer:'ans', wrong:'others(suiteSymbols(), ans, 3)',
       question:'Quelle forme vient ensuite ?',
-      explain:'Le motif qui se répète est : {motif}. La suite continue avec {ans}.', scene:{ type:'suite', items:'masque(seq,6)' } } ],
+      explain:'Le motif qui se répète est : {motif}. La suite continue avec {ans}.', scene:{ type:'suite', items:'masque(seq,n)' } } ],
     note:'Un motif de formes/couleurs se répète (ex. rond, carré, rond, carré…) : on trouve la suivante. Facile : motif à 2 éléments (AB). Moyen : AAB, ABB ou ABC. Difficile : ABC, AABB, ABAC ou ABCD. Les symboles sont tirés au hasard.' });
 
   registerTemplateType({ id:'mesures', domain:'mesures', label:'Unités de longueur', longLabel:'Mesures : unités et conversions', defaultLevels:[0,1,2], tag:'Mesures',

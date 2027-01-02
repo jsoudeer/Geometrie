@@ -144,8 +144,8 @@
   registerTemplateType({ id:'monnaie', domain:'calcul', label:'Monnaie', longLabel:'Monnaie', defaultLevels:[0,1,2], tag:'Monnaie',
     levels:[ { pool:[1,2,5], cmin:2, cmax:2 }, { pool:[1,2,5,10], cmin:2, cmax:3 }, { pool:[1,2,5,10,20], cmin:3, cmax:4 } ],
     forms:[
-      { vars:{ k:{int:['cmin','cmax']}, items:'tirages(pool, k)', s:'total(items)' }, answer:'s', suffix:'€', extras:['s-5','s-2','s-1','s+1','s+2','s+5'],
-        question:"Combien d'argent y a-t-il en tout ?", explain:"{joindre(items, '€ + ')}€ = {s}€.", scene:{ type:'money', items:'items' } }
+      { vars:{ k:{int:['cmin','cmax']}, items:'tirages(pool, k)', s:'total(items)' }, answer:'s', suffix:' €', extras:['s-5','s-2','s-1','s+1','s+2','s+5'],
+        question:"Combien d'argent y a-t-il en tout ?", explain:"{joindre(items, ' € + ')} € = {s} €.", scene:{ type:'money', items:'items' } }
     ],
     note:'Le nombre de pièces/billets et leurs valeurs sont tirés au hasard. Facile : {cmin0} pièces ou billets de {liste(pool0)} € ; Moyen : {cmin1} à {cmax1}, de {liste(pool1)} € ; Difficile : {cmin2} à {cmax2}, de {liste(pool2)} €.' });
 
@@ -157,14 +157,14 @@
         question:'{w.nom} a {nbc(a, o.sing, o.obj, o.genre, c1.m, c1.f)} et {nbc(b, o.sing, o.obj, o.genre, c2.m, c2.f)}. Combien {o.deObj} {w.at} en tout ?', explain:'{a} + {b} = {s} {o.obj}.', icon:'o.icon' },
       { vars:{ a:{int:[2,15]}, b:{int:[1,'a-1']}, d:'a-b' }, answer:'d', suffix:' cm', extras:['d-2','d-1','d+1','d+2','d+3'],
         question:'Un crayon mesure {a} cm. Un autre mesure {b} cm. Quelle est la différence de longueur ?', explain:'{a} - {b} = {d} cm.', icon:"'📏'" },
-      { vars:{ p1:{int:[1,10]}, p2:{int:[1,10]}, s:'p1+p2', f1:{thing:'fruit'}, f2:{thing:'fruit'} }, where:['f1.sing != f2.sing'], answer:'s', suffix:'€', extras:['s-2','s-1','s+1','s+2','s+3'],
-        question:'Au marché, un sac {f1.deObj} coûte {p1}€ et un sac {f2.deObj} coûte {p2}€. Combien coûtent les deux sacs ensemble ?', explain:'{p1}€ + {p2}€ = {s}€.', icon:"'💶'" },
+      { vars:{ p1:{int:[1,10]}, p2:{int:[1,10]}, s:'p1+p2', f1:{thing:'fruit'}, f2:{thing:'fruit'} }, where:['f1.sing != f2.sing'], answer:'s', suffix:' €', extras:['s-2','s-1','s+1','s+2','s+3'],
+        question:'Au marché, un sac {f1.deObj} coûte {p1} € et un sac {f2.deObj} coûte {p2} €. Combien coûtent les deux sacs ensemble ?', explain:'{p1} € + {p2} € = {s} €.', icon:"'💶'" },
       { vars:{ total:{int:[10,20]}, done:{int:[1,'total-1']}, remain:'total-done', w:{person:true} }, answer:'remain', extras:['remain-2','remain-1','remain+1','remain+2','remain+3'],
         question:'Sur le chemin de l\'école, il y a {total} arbres. {w.nom} en a déjà compté {done}. Combien lui en reste-t-il à compter ?', explain:'{total} - {done} = {remain}.', icon:"'🚶'" },
       { vars:{ boxes:{int:[2,6]}, per:{int:[2,5]}, t:'boxes*per', o:{thing:'gourmand'} }, answer:'t', extras:['t-4','t-2','t+2','t+4','t+6'],
         question:'Il y a {boxes} boîtes {o.deObj}. Chaque boîte contient {per} {o.obj}. Combien {o.deObj} y a-t-il en tout ?', explain:'{boxes} × {per} = {t} {o.obj}.', icon:'o.icon' },
-      { vars:{ paid:{pick:[5,10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', suffix:'€', extras:['change-2','change-1','change+1','change+2','change+3'],
-        question:'{w.nom} paie avec un billet de {paid}€ {x.un} qui coûte {cost}€. Combien de monnaie va-t-on lui rendre ?', explain:'{paid}€ - {cost}€ = {change}€.', icon:"'💶'" }
+      { vars:{ paid:{pick:[5,10,20]}, cost:{int:[1,'paid-1']}, change:'paid-cost', w:{person:true}, x:{thing:'article'} }, answer:'change', suffix:' €', extras:['change-2','change-1','change+1','change+2','change+3'],
+        question:'{w.nom} paie avec un billet de {paid} € {x.un} qui coûte {cost} €. Combien de monnaie va-t-on lui rendre ?', explain:'{paid} € - {cost} € = {change} €.', icon:"'💶'" }
     ],
     note:'Le modèle de problème est tiré au hasard parmi 6 scénarios fixes (sans répétition tant qu\'on ne les a pas tous vus), puis les nombres de l\'énoncé sont eux aussi tirés au hasard à l\'intérieur de chaque modèle.' });
 
@@ -178,16 +178,16 @@
         question:'Dans un bus, il y a {A} personnes. À l\'arrêt, {B} personnes descendent et {C} montent. Combien y a-t-il de personnes dans le bus ?', explain:'{A} - {B} = {A-B}, puis {A-B} + {C} = {r}.', icon:"'🚌'" },
       { vars:{ B:{int:['L ? 12 : 2','L ? 35 : 8']}, C:{int:['L ? 10 : 2','L ? 30 : 8']}, e:{int:[1,'L ? 30 : 8']}, A:'B+C+e', r:'A-B-C', w:{person:true}, x1:{thing:'article'}, x2:{thing:'article'} }, where:['x1.sing != x2.sing'],
         answer:'r', extras:['A-B','A-C','B+C','A+B+C'],
-        question:'{w.nom} a {A}€. {w.Il} achète {x1.un} à {B}€ et {x2.un} à {C}€. Combien d\'euros lui reste-t-il ?', explain:'{B} + {C} = {B+C}, puis {A} - {B+C} = {r}.', icon:"'💶'" },
+        question:'{w.nom} a {A} €. {w.Il} achète {x1.un} à {B} € et {x2.un} à {C} €. Combien d\'euros lui reste-t-il ?', explain:'{B} + {C} = {B+C}, puis {A} - {B+C} = {r}.', icon:"'💶'" },
       { vars:{ B:{int:['L ? 20 : 3','L ? 60 : 9']}, C:{int:['L ? 15 : 3','L ? 50 : 9']}, e:{int:[2,'L ? 40 : 9']}, T:'B+C+e', r:'T-B-C', w:{person:true} }, answer:'r', extras:['T-B','T-C','B+C','T+B+C'],
         question:'{w.nom} lit {B} pages lundi et {C} pages mardi. Son livre a {T} pages. Combien de pages lui reste-t-il à lire ?', explain:'{B} + {C} = {B+C}, puis {T} - {B+C} = {r}.', icon:"'📖'" },
       { levels:[0,2], vars:{ b:{int:[3,6]}, p:{int:[3,6]}, e:{int:[2,'b*p-2']}, r:'b*p-e', o:{thing:'gourmand'} }, answer:'r', extras:['b*p','b*p+e','p-e > 0 ? p-e : r+2','b+p-e > 0 ? b+p-e : r+3'],
         question:'Il y a {b} boîtes de {p} {o.obj}. On mange {e} {o.obj}. Combien {o.deObj} reste-t-il ?', explain:'{b} × {p} = {b*p}, puis {b*p} - {e} = {r}.', icon:'o.icon' },
       { levels:[0,2], vars:{ n:{int:[2,5]}, c:{int:[2,5]}, e:{int:[1,15]}, A:'n*c+e', r:'A-n*c', w:{person:true}, x:{thing:'article'} }, answer:'r', extras:['n*c','A-c','A-n','A+n*c'],
-        question:'{w.nom} a {A}€. {w.Il} achète {n} {x.obj} à {c}€ {x.chacun}. Combien d\'euros lui reste-t-il ?', explain:'{n} × {c} = {n*c}, puis {A} - {n*c} = {r}.', icon:"'📒'" },
+        question:'{w.nom} a {A} €. {w.Il} achète {n} {x.obj} à {c} € {x.chacun}. Combien d\'euros lui reste-t-il ?', explain:'{n} × {c} = {n*c}, puis {A} - {n*c} = {r}.', icon:"'📒'" },
       { levels:[0,2], vars:{ b:{int:[3,6]}, p:{int:[3,6]}, x:{int:[2,9]}, r:'b*p+x', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['b*p','b+p+x','r-x*2 > 0 ? r-x*2 : r+4','r+p'],
         question:'{w.nom} a {b} paquets de {p} {o.obj} et {x} {o.obj} {o.seuls}. Combien {o.deObj} {w.at} en tout ?', explain:'{b} × {p} = {b*p}, puis {b*p} + {x} = {r}.', icon:'o.icon' },
       { levels:[0,2], vars:{ p:{int:[2,5]}, k:{int:[2,5]}, u:{int:[2,5]}, r:'p*(k+u)', o:{thing:'fruit'} }, answer:'r', extras:['k+u','p*k','p*u','r+p'],
-        question:'Un panier contient {k} {o.obj}. Un autre en contient {u}. On remplit {p} fois chaque panier. Combien {o.deObj} cela fait-il en tout ?', explain:'{k} + {u} = {k+u}, puis {p} × {k+u} = {r}.', icon:'o.icon' }
+        question:'{p} enfants ont chacun {k} {o.obj} dans une main et {u} dans l\'autre. Combien {o.deObj} ont-ils en tout ?', explain:'Chaque enfant : {k} + {u} = {k+u}. En tout : {p} × {k+u} = {r}.', icon:'o.icon' }
     ],
     note:'Un énoncé qui demande deux calculs à la suite (perdre puis gagner, deux achats, boîtes de gâteaux…). Moyen : additions et soustractions, nombres jusqu\'à environ 30 ; Difficile : nombres jusqu\'à environ 100 et énoncés avec une multiplication. Les modèles sont tirés sans répétition.' });

@@ -142,7 +142,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
       else if((m = /avant (\S+) \?/.exec(e))) { want = MO[(MO.indexOf(m[1]) + 11) % 12]; kind = 'moisAvant'; }
       else if(/semaine/.test(e)) { want = '7 jours'; kind = 'semaine'; }
       else if(/année/.test(e)) { want = '12 mois'; kind = 'annee'; }
-      else if((m = /de (\S+) à (\S+) \?/.exec(e))) { want = (((JO.indexOf(m[2]) - JO.indexOf(m[1])) % 7 + 7) % 7) + ' jours'; kind = 'entre'; }
+      else if((m = /c'est (\S+)\. Dans combien de jours sera-t-on (\S+) \?/.exec(e))) { want = (((JO.indexOf(m[2]) - JO.indexOf(m[1])) % 7 + 7) % 7) + ' jours'; kind = 'entre'; }
       else if((m = /c'est (\S+)\. Quel jour (sera-t-on dans|était-on il y a) (\d+) jours/.exec(e))) { var n = +m[3]; want = JO[((JO.indexOf(m[1]) + (m[2][0] === 's' ? n : -n)) % 7 + 7) % 7]; kind = 'decalage'; }
       var g = ok(q); o.cal.kinds[lv][kind] = 1;
       if(!want || g.length !== 1 || g[0].label !== want) o.cal.bad++;

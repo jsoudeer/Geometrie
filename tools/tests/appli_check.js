@@ -26,13 +26,15 @@ const TYPES = { html: 'text/html; charset=utf-8', webp: 'image/webp', woff2: 'fo
       App: { addListener: (n, f) => { if (n === 'backButton') window.__app.retour = f; }, minimizeApp: () => { window.__app.reduit++; } } } };
     try { localStorage.getItem('geo_guides') === null && localStorage.setItem('geo_guides', '{"accueil":1,"boutique":1,"bataille":1,"serie":1}'); } catch (e) {}
   });
+  // hasard fixé : sinon, plusieurs questions sans choix de suite, et l'attente entre deux « Nouvelle activité » épuisait les essais
+  await ctx.addInitScript(() => { let g = 11; Math.random = () => (g = g*16807 % 2147483647)/2147483647; });
   const page = await ctx.newPage(), errs = [], dehors = [];
   page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
   page.on('request', q => { if (!q.url().startsWith(url) && !/^(data|blob):/.test(q.url())) dehors.push(q.url()); });
   await page.goto(url); await page.waitForTimeout(500); await page.click('#splash-start-btn'); await page.waitForTimeout(400); await page.click('.monde-maths'); await page.waitForTimeout(150);
   // répondre jusqu'à gagner une étoile
-  for (let i = 0; i < 200 && await page.textContent('#starCount') === '0'; i++) {
+  for (let i = 0; i < 400 && await page.textContent('#starCount') === '0'; i++) {
     await page.evaluate(() => { const f = [...document.querySelectorAll('#practice-exercise > [id^=fam-]')].find(x => !x.hidden), c = [...f.querySelectorAll('.choice-btn')]; const g = c.find(x => x._ok) || c[0]; if (g) g.click(); const fb = f.querySelector('.feedback.tappable'); if (fb) fb.click(); else { const n = f.querySelector('[id$="-next"],[id$="-new"]'); if (n) { n.disabled = false; n.click(); } } });
     await page.waitForTimeout(150);
   }

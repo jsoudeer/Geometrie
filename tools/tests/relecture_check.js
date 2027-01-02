@@ -22,6 +22,6 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   await aucun('duree', / (commence|part) à [0-7] h|cela dure.*bus part|dépasse 60/, 'durées : rien ne commence avant 8 h');
   await aucun('probleme2', /gomme|règle|stylo|cahier/, 'problèmes : pas de gomme à 20 €');
   const vie = await tirer('vie', 300);
-  chk(vie.filter(x => /coûte/.test(x.q)).every(x => /^\d+€$/.test(x.ok)) && vie.filter(x => /crayon/.test(x.q)).every(x => /^\d+ cm$/.test(x.ok)), 'maths de la vie : les réponses ont leur unité');
+  chk(vie.filter(x => /coûte/.test(x.q)).every(x => /^\d+ €$/.test(x.ok)) && vie.filter(x => /crayon/.test(x.q)).every(x => /^\d+ cm$/.test(x.ok)), 'maths de la vie : les réponses ont leur unité');
   console.log(bad ? 'ÉCHEC ' + bad : 'OK'); if (bad) process.exitCode = 1;
 }).then(e => { if (e.length) process.exitCode = 1; });

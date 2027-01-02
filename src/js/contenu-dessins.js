@@ -31,8 +31,8 @@
     }
     var cx = x0 + d.x*c + c/2, cy = y0 + d.y*c + c/2, g = el('g', { transform:'translate(' + cx + ' ' + cy + ') rotate(' + d.s*90 + ')' });
     svg.appendChild(el('rect', { x:cx - c/2 + 1, y:cy - c/2 + 1, width:c - 2, height:c - 2, fill:'color-mix(in srgb, var(--accent) 30%, var(--surface))' }));
-    // une flèche bien visible : le sens du regard
-    g.appendChild(el('path', { d:'M0 -13 L10 2 H4 V12 H-4 V2 H-10 Z', fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':1.5, 'stroke-linejoin':'round' })); svg.appendChild(g);
+    // une flèche bien visible : le sens du regard (sans sens : une étoile)
+    if(d.s === null) svg.appendChild(svgText(cx, cy + 8, 21, '⭐')); else g.appendChild(el('path', { d:'M0 -13 L10 2 H4 V12 H-4 V2 H-10 Z', fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':1.5, 'stroke-linejoin':'round' })); svg.appendChild(g);
     d.lieux.forEach(function(l, k){
       var px = 'ABCDE'.indexOf(l[1].charAt(0)), py = +l[1].charAt(1) - 1;
       svg.appendChild(svgText(x0 + px*c + c/2, y0 + py*c + c/2 + 8, 21, D_LIEUX[l[0]]));
@@ -271,12 +271,26 @@
   });
   // Courbe : noms (sous l'axe), v (0 à max), unite
   dScene('courbe', function(svg, d){
+    var longs = Math.max.apply(null, d.noms.map(function(t){ return t.length; })) > 6;      // un nom sur deux un peu plus bas
     var x0 = 30, y0 = 156, W = 156, H = 116, n = d.v.length, px = function(i){ return x0 + 12 + i*(W - 20)/(n - 1); }, py = function(v){ return y0 - v*H/d.max; }, i;
     for(i=0;i<=d.max;i+=d.pas){ svg.appendChild(dLigne(x0, py(i), x0 + W, py(i), { stroke:'var(--text-soft)', 'stroke-width':.6 })); svg.appendChild(dTexte(x0 - 5, py(i) + 3.5, 10, String(i), { 'text-anchor':'end' })); }
     svg.appendChild(dLigne(x0, y0, x0 + W, y0)); svg.appendChild(dLigne(x0, y0, x0, y0 - H - 6));
     svg.appendChild(el('polyline', { points:d.v.map(function(v, k){ return px(k) + ',' + py(v); }).join(' '), fill:'none', stroke:'var(--accent)', 'stroke-width':3, 'stroke-linejoin':'round' }));
-    d.v.forEach(function(v, k){ svg.appendChild(dLigne(px(k), y0, px(k), py(v), { 'stroke-width':.8, 'stroke-dasharray':'2,3' })); svg.appendChild(el('circle', { cx:px(k), cy:py(v), r:3.6, fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':1.2 })); svg.appendChild(svgText(px(k), y0 + 14, 10, d.noms[k])); });
+    d.v.forEach(function(v, k){ svg.appendChild(dLigne(px(k), y0, px(k), py(v), { 'stroke-width':.8, 'stroke-dasharray':'2,3' })); svg.appendChild(el('circle', { cx:px(k), cy:py(v), r:3.6, fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':1.2 })); svg.appendChild(svgText(px(k), y0 + (k % 2 && longs ? 25 : 14), 10, d.noms[k])); });
     svg.appendChild(svgText(100, 24, 12, d.titre));
+  });
+  // Un repère gradué de 0 à n ; pts : [x, y, nom]
+  dScene('repere', function(svg, d){
+    var c = 156/d.n, x0 = 26, y0 = 176, i; function px(v){ return x0 + v*c; } function py(v){ return y0 - v*c; }
+    for(i=0;i<=d.n;i++){
+      svg.appendChild(dLigne(px(i), y0, px(i), py(d.n), { stroke:'var(--text-soft)', 'stroke-width':i ? .7 : 0 })); svg.appendChild(dLigne(x0, py(i), px(d.n), py(i), { stroke:'var(--text-soft)', 'stroke-width':i ? .7 : 0 }));
+      svg.appendChild(svgText(px(i), y0 + 15, 12, String(i))); if(i) svg.appendChild(svgText(x0 - 11, py(i) + 4, 12, String(i)));
+    }
+    svg.appendChild(dLigne(x0, y0, px(d.n) + 8, y0, { 'stroke-width':2.2 })); svg.appendChild(dLigne(x0, y0, x0, py(d.n) - 8, { 'stroke-width':2.2 }));
+    d.pts.forEach(function(p){
+      svg.appendChild(el('circle', { cx:px(p[0]), cy:py(p[1]), r:5, fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':1.3 }));
+      var g = p[0] === d.n ? -11 : 11, t = svgText(px(p[0]) + g, py(p[1]) + (p[1] === d.n ? 15 : -5), 15, p[2]); t.setAttribute('font-weight', '800'); t.setAttribute('stroke', 'var(--surface)'); t.setAttribute('stroke-width', '3'); t.setAttribute('paint-order', 'stroke'); svg.appendChild(t);
+    });
   });
   // Un motif qui grandit : les trois premières étapes, en carreaux [[x, y]…]
   dScene('etapes', function(svg, d){

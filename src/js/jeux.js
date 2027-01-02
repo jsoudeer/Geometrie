@@ -148,7 +148,7 @@
       var u = pickFresh('qcourte|' + us.length, us), d = quizTypeById(u.type), q = d.generate(u.lv), x = q.contenu ? questionDeContenu(q, d) : q.visuel === false ? { text:q.titre || q.question, options:q.choices } : null;
       if(!x || x.text.length > max || /\bces\b|parmi|lequel|laquelle/i.test(x.text) ||      // « de ces nombres » : ne veut rien dire sans les réponses
         x.options.some(function(c){ return c.draw || c.label.length > 16; })) continue;
-      return { text:x.text, options:x.options.map(function(c){ return { label:c.label, ok:!!c.ok }; }), explain:x.explain || q.explain, type:u.type, dom:quizDomainId(d), lv:u.lv };
+      return { text:x.text, options:x.options.map(function(c){ return { label:c.label, ok:!!c.ok }; }), explain:x.explain || q.explain || (q.contenu && q.contenu.explication), type:u.type, dom:quizDomainId(d), lv:u.lv };
     }
     if(!/^anglais/.test(PARCOURS)) return SKILLS.double.ask(0);
     // en anglais, presque tout s'écoute : une question toute simple, avec les mêmes mots

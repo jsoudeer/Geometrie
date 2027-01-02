@@ -44,9 +44,10 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     for(var lv=0; lv<3; lv++) for(var i=0;i<300;i++){
       var q = def('suiteFormes').generate(lv); q.draw();
       var cells = Array.prototype.map.call(svg.querySelectorAll('text'), function(t){ return t.textContent; });
-      if(cells.length !== 7 || cells[6] !== '?'){ S.bad++; continue; }
-      var seq = cells.slice(0,6), g = okOf(q), found = false;
-      for(var per=1; per<=4; per++){ var okp = true; for(var j=per;j<6;j++) if(seq[j] !== seq[j-per]) okp = false; if(okp){ found = (g[0].label === seq[6-per]); break; } }
+      var N = cells.length - 1; if(N < 5 || cells.indexOf('?') !== N){ S.bad++; continue; }
+      var seq = cells.slice(0,N), g = okOf(q), found = false;
+      for(var per=1; per<=4; per++){ var okp = true; for(var j=per;j<N;j++) if(seq[j] !== seq[j-per]) okp = false; if(okp){ found = (g[0].label === seq[N-per]) && N >= 2*per; break; } }
+      if(g[0].label === seq[0]) S.premiere = (S.premiere || 0) + 1;
       // le plus court motif qui colle ; sinon c'est l'unité complète
       if(!found) S.bad++; if(g.length !== 1 || new Set(q.choices.map(function(c){return c.label;})).size !== 4) S.dist++;
       S.units[lv][q.explain.split(' : ')[1].split('.')[0].replace(/ /g,'').length] = 1;
@@ -162,6 +163,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(o.quote === 0, 'aucun guillemet / undefined parasite');
   chk(o.reg2, 'suiteFormes, mesures, perimetre, intrus sont des fiches');
   chk(o.suite.bad === 0 && o.suite.dist === 0, 'suite : la case ? prolonge le motif (' + o.suite.bad + ' écarts)');
+  chk(o.suite.premiere < 900*0.65, 'suite : la réponse n\'est pas toujours la première forme (' + o.suite.premiere + ' fois sur 900)');
   chk(o.mes.bad === 0 && o.mes.dist === 0, 'mesures : réponse recalculée (' + o.mes.bad + ' écarts)');
   chk(o.mes.kinds.join('|') === 'unite|plusLong,unite|conv,conv2,plusLong', 'mesures : sortes par niveau ' + o.mes.kinds.join('|'));
   chk(o.per.bad === 0 && o.per.dist === 0, 'périmètre : réponse recalculée (' + o.per.bad + ' écarts)');

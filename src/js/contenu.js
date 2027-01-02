@@ -27,8 +27,9 @@
   function contenuClasses(c, par){
     ['cp', 'ce1', 'ce2', 'cm1', 'cm2'].forEach(function(cl){
       if(!par[cl]) return;
-      registerQuizType({ id:c.id, domain:c.theme, label:c.nom, longLabel:c.nom, defaultLevels:par[cl + 'Niveaux'] || [0, 1, 2], contenu:true, randomNote:contenuNote(c),
-        generate:function(lv){ return contenuJeu(par[cl](lv), c); } }, c.matiere + '-' + cl);
+      var k = par.noms && par.noms[cl] ? Object.assign({}, c, { nom:par.noms[cl] }) : c;      // « noms » : un nom propre à une classe
+      registerQuizType({ id:c.id, domain:c.theme, label:k.nom, longLabel:k.nom, defaultLevels:par[cl + 'Niveaux'] || [0, 1, 2], contenu:true, randomNote:contenuNote(c),
+        generate:function(lv){ return contenuJeu(par[cl](lv), k); } }, c.matiere + '-' + cl);
     });
   }
   // En Chronométré : seulement ce qui se répond vite (pas de texte à lire, ni à trier, relier, ordonner, pas de phrase à écrire).
@@ -47,7 +48,7 @@
   // La question au format du Quizz (orchestrateur.js, ecran.js) ; q.contenu garde l'original pour formats.js et l'export.
   function contenuJeu(q, c){
     var f = q.figure && !q.figure.cachee ? q.figure : null;
-    return { tag:c.nom, question:q.question, sub:q.aide || '', explain:q.explication, visuel:!!f, figure:f, cle:contenuCle(q), contenu:q, format:q.format,
+    return { tag:c.nom, question:q.question, sub:q.aide || '', explain:q.resume === undefined ? q.explication : q.resume, visuel:!!f, figure:f, cle:contenuCle(q), contenu:q, format:q.format,
       muet:!!(q.eclair || q.texte || q.ecoute) || (c.matiere === 'francais' && /^(sons|lire|ecrire)$/.test(c.theme)),      // les réponses ne sont pas lues à voix haute
       exact:c.matiere === 'francais' || c.matiere === 'anglais',      // l'écriture des réponses compte : pas de majuscule ajoutée
       draw:function(){ var svg = document.getElementById('m4Svg'); svg.setAttribute('viewBox', '0 0 200 200'); svg.innerHTML = ''; if(f) SCENES[f.type].draw(svg, f.d); },
@@ -100,14 +101,14 @@
     noms.forEach(function(c){ var l = shuffle(colonnes[c].slice()); pris.push([l[0], c]); l.slice(1).forEach(function(x){ reste.push([x, c]); }); });
     pris = pris.concat(shuffle(reste).slice(0, Math.max(0, n - pris.length)));
     shuffle(pris).forEach(function(x){ rep[x[0]] = x[1]; });
-    var phrases = pris.some(function(x){ return /[.!?]$/.test(x[0]); });   // des phrases à ranger : entre guillemets
-    var bilan = noms.map(function(c){ return cMaj(c) + ' : ' + Object.keys(rep).filter(function(x){ return rep[x] === c; }).map(function(x){ return phrases ? '« ' + x + ' »' : x; }).join(', '); }).join(phrases ? ' ' : '. ') + (phrases ? '' : '.');
-    return cPlus({ format:'trier', question:question, etiquettes:Object.keys(rep), colonnes:noms, reponse:rep, explication:(explication ? explication + ' ' : '') + bilan }, plus);
+    var phrases = pris.some(function(x){ return /[.!?]$|^[A-ZÀ-Ý].* .* /.test(x[0]); });   // des phrases (même sans leur point) à ranger : entre guillemets
+    var bilan = noms.map(function(c){ return cMaj(c) + ' : ' + Object.keys(rep).filter(function(x){ return rep[x] === c; }).map(function(x){ return phrases ? '« ' + x + ' »' : x; }).join(', ').replace(/([^.!?] »|[^»])$/, '$1.'); }).join(' ');
+    return cPlus({ format:'trier', question:question, etiquettes:Object.keys(rep), colonnes:noms, reponse:rep, resume:explication || '', explication:(explication ? explication + ' ' : '') + bilan }, plus);      // « resume » : à l'écran, le rangement corrigé se voit déjà
   }
   function qRelier(question, paires, explication, plus){
     var rep = {}; paires.forEach(function(p){ rep[p[0]] = p[1]; });
     return cPlus({ format:'relier', question:question, gauche:paires.map(function(p){ return p[0]; }), droite:shuffle(paires.map(function(p){ return p[1]; })), reponse:rep,
-      explication:(explication ? explication + ' ' : '') + cMaj(paires.map(function(p){ return p[0] + ' → ' + p[1]; }).join(', ')) + '.' }, plus);
+      resume:explication || '', explication:(explication ? explication + ' ' : '') + cMaj(paires.map(function(p){ return p[0] + ' → ' + p[1]; }).join(', ')) + '.' }, plus);
   }
   // Une banque de lignes « question | bonne réponse | fausse | fausse | explication » (explication en dernier, précédée de « # »).
   function cBanque(cle, lignes){

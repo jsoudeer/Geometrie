@@ -702,3 +702,23 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 - **Export des questions** : une ligne par matière, une colonne par classe.
 - Tests : `calculs_check` (30 000 égalités refaites par un autre chemin, chaque famille résolue depuis son énoncé ou sa figure), `parcours_ce2_check`, `parcours_cm1_check`, `parcours_cm2_check` ; `contenu_check` couvre les vingt parcours.
 - **Reste** : `PROJETS.md` § 0. Les jeux de combat gardent des calculs du CE1.
+
+## 109. Deuxième double vérification : 14 128 questions, et des classes vraiment différentes (02/01/2027)
+**Fourni par l'utilisateur** : un lot de 14 128 questions (894 activités × 20, graine 2701) avec les réponses d'une autre session de Claude, ses 245 doutes et son avis sur 887 activités ; une relecture du français CP-CE1 (une remarque). **Demandé** : un bouton « Tout sélectionner », et l'explication de l'écart entre les 17 880 questions annoncées et les 14 128 du fichier. Version 0.15.0.
+- **L'écart** : 3 752 questions. 3 612 viennent de 352 activités qui n'ont pas 20 questions différentes (une question n'est jamais donnée deux fois) ; 140, de 7 activités qu'on ne sait pas décrire avec des mots. Le dialogue disait « 17 880 questions » sans prévenir : il dit « Jusqu'à … », puis « Il en manque X : … ».
+  Défaut corrigé au passage : dès qu'un niveau d'une activité était épuisé, les deux autres s'arrêtaient aussi.
+- **Export** : « Tout sélectionner / Tout désélectionner », et le nom d'une matière coche ou décoche sa ligne ; grands nombres écrits par tranches ; un fichier « à relire » et les réponses d'une IA suffisent à `tools/verifier_questions.js` pour comparer.
+- **Réponses** : 13 308 identiques, 665 écrites autrement, 133 différentes, aucune réponse du jeu fausse parmi elles (93 programmes de robot sans les choix, le reste est une autre façon de dire). Une question impossible : le collier au prix négatif, corrigé.
+- **Ambiguïtés corrigées** : milieu (« peut-être aucune »), angles droits de la maison, « ses » ou « ces » dans les dictées, « Dans combien de jours sera-t-on… », deux mots anglais possibles (la première lettre est donnée), consigne de « Ça rime ? », registres de langue, adjectifs qui ne vont pas avec leur nom, prix et courbes peu vraisemblables…
+- **Critique principale : les classes se répétaient.** Questions présentes dans plusieurs classes, dans un lot de 20 par activité : 867 avant, 603 après. Ce qui reste est voulu (tables, accords, conjugaison) ou propre au CP-CE1.
+  - Activités nouvelles : « De case en case » (CE2), « Coordonnées » (CM1, CM2 : points d'un repère).
+  - Versions propres au CM : proportionnalité (vitesse, échelle, consommation), angles en degrés (90°), fractions égales dans les deux sens, prismes et pyramides, hasard, courbes, parenthèses ; propres au CE2 : sons, lettres muettes, ordre alphabétique, jours anglais, « Jacques a dit ».
+  - Retirées, car identiques à la classe d'avant : numération, suites, maisons, monnaie, codage, deux activités de repérage, contenances et image au CE2 ; coordonnées du CE1 au CM. 882 activités au lieu de 894.
+  - Banques agrandies : énigmes (+ 30), expressions (+ 24), indices (+ 24), mots croisés, tris de sciences et d'histoire, personnages, mots et phrases d'anglais (`EN3`, une liste par classe).
+  - Vérifié dans le programme de cycle 3 de 2025, en vigueur au CM2 depuis la rentrée 2026 : le degré entre par l'angle droit, sans rapporteur ; les pourcentages et la simplification des fractions sont pour la 6e, donc absents.
+- `contenu.js` : `noms:{ cm1:'…' }` donne à une activité un nom propre à une classe. Scène `repere` (`contenu-dessins.js`).
+- **Écrans, vu en relisant les captures** (surtout sur petit téléphone) : après « trier » et « relier », l'explication répétait tout le rangement et cachait les réponses corrigées : il ne reste que la règle (`resume`, l'explication complète part dans l'export) ;
+  un mot n'est plus jamais coupé en deux dans une case (« Interrogati-ve »), l'écriture rapetisse (`foAjuste`, `formats.js`) ; une phrase à trier ne recouvre plus la consigne ; les trois étiquettes du haut tiennent sur une ligne à 360 px ; « 2/3 = 10/? » ne se coupe plus.
+- Suites de formes : l'arrêt tombe n'importe où dans le motif (la réponse était souvent la première forme).
+- Tests : `export_questions_check` § 6, `contenu_check` (moins de 5 % de copies entre les classes, au moins 5 questions par activité), `calculs_check`, `formes_check`, `relecture_check`, `parcours_check` (mot coupé, réponses sur la question, étiquette sur la consigne).
+- **Laissé** (avis relevés, pas encore traités) : `PROJETS.md` § 0, « Avis de la relecture du 02/01/2027 ».

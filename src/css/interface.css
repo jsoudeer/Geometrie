@@ -302,8 +302,9 @@
 .exp-themes{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border:1px solid var(--border);border-radius:12px;margin:0 0 10px;padding:4px 10px 8px;}
 .exp-parcours{grid-template-columns:repeat(5,1fr);gap:0 2px;}
 .exp-parcours label{font-size:13.5px;position:relative;}
-.exp-parcours label[data-matiere]{margin-top:22px;} .exp-parcours label[data-matiere] ~ label{align-self:end;}
-.exp-parcours label[data-matiere]::before{content:attr(data-matiere);position:absolute;left:0;top:-18px;font-weight:700;white-space:nowrap;}
+.exp-tout{grid-column:1/-1;margin:4px 0 2px;}
+.exp-matiere{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0;margin-top:4px;border:0;border-top:1px solid var(--border);background:none;color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer;}
+.exp-matiere small{font-weight:600;color:var(--accent-text,var(--text-soft));text-decoration:underline;}
 .exp-themes label{display:flex;align-items:center;gap:4px;min-height:44px;}
 .exp-themes input{width:20px;height:20px;flex:none;}
 .exp-details{margin:0 0 10px;}

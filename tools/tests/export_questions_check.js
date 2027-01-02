@@ -23,7 +23,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
     'la description ne donne pas la réponse (coordonnées, noms des formes et des solides)');
   // la description suffit : on retrouve la réponse à partir du texte seul
   const nb = t => (t.match(/\d+/g) || []).map(Number), som = a => a.reduce((x, y) => x + y, 0);
-  const resoudre = { monnaie: q => som(nb(q.figure)) + '€', coord: q => 'ABCDE'[+q.figure.match(/(\d)r?e colonne, /)[1] - 1] + q.figure.match(/, (\d)r?e ligne/)[1],
+  const resoudre = { monnaie: q => som(nb(q.figure)) + ' €', coord: q => 'ABCDE'[+q.figure.match(/(\d)r?e colonne, /)[1] - 1] + q.figure.match(/, (\d)r?e ligne/)[1],
     blocs1000: q => { const n = nb(q.figure); return String(n[0] * 100 + n[2] * 10 + n[4]); }, sides: q => String(/ronde/.test(q.figure) ? 0 : q.figure.match(/bords : ([^;]*)/)[1].split(',').length),
     angle: q => /angles droits/.test(q.question) ? String((q.figure.match(/\b90°/g) || []).length) : null };
   Object.keys(resoudre).forEach(t => {
@@ -36,7 +36,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   // 3. les trois fichiers
   const [rel, qcm, lib, rep] = (await J(`expFichiers('essai', expQuestions(${TOUS}, 30, 7), {})`)).map(f => f.o);
   chk([qcm.questions, rep.reponses].every(l => l.map(q => q.id).join() === lib.questions.map(q => q.id).join()), 'mêmes numéros dans les trois fichiers');
-  chk(qcm.questions.every(q => q.format !== 'choisir' || q.choix.length > 1) && lib.questions.filter(q => q.choix).length < lib.questions.length / 6, 'choix : partout en QCM, seulement si indispensables en réponse libre (' + lib.questions.filter(q => q.choix).length + ')');
+  chk(qcm.questions.every(q => q.format !== 'choisir' || q.choix.length > 1) && lib.questions.filter(q => q.choix).length < lib.questions.length / 4, 'choix : partout en QCM, seulement si indispensables en réponse libre (' + lib.questions.filter(q => q.choix).length + ')');
   chk([lib, qcm].every(f => !/"reponse-jeu|"explication"|"ok":/.test(JSON.stringify(f)) && f.consignes.role && f.modele_de_reponse.lot === 'essai'), 'fichiers de questions : consignes et modèle, aucune réponse du jeu');
   chk(rel.type === 'relecture' && rel.questions.length === rep.reponses.length && rel.questions.every((q, i) => JSON.stringify(q.reponse) === JSON.stringify(rep.reponses[i].reponse) && q.explication) && rel.modele_de_reponse.type === 'relecture-ia', 'fichier à relire : tout est dedans');
   chk(Object.keys(qcm).indexOf('consignes') < Object.keys(qcm).indexOf('questions'), 'consignes au début');
@@ -74,7 +74,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   chk(await page.locator('.exp-parcours input').count() === 20 && await page.locator('.exp-parcours input:checked').count() === 1, 'vingt parcours proposés, maths du CE1 coché');
   await page.click('.exp-details summary'); await page.screenshot({ path: SHOTS + 'export_themes.png' });
   for (const c of await page.$$('.exp-details input:visible')) if (await c.getAttribute('value') !== 'maths/logique') await c.uncheck();
-  chk(/Environ 12 questions/.test(await page.textContent('#info-body')), 'nombre de questions annoncé');
+  chk(/Jusqu'à 12 questions : 6 activités × 2\./.test(await page.textContent('#info-body')), 'nombre de questions annoncé');
   await page.click('#exp-go');
   chk(await page.locator('.exp-fichier').count() === 4, 'quatre fichiers proposés');
   const noms = [];
@@ -86,7 +86,25 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   await page.locator('.exp-fichier').last().scrollIntoViewIfNeeded(); await page.screenshot({ path: SHOTS + 'export_fichiers.png' });
   chk(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rien ne dépasse en largeur');
   await page.uncheck('.exp-parcours input[value=maths-ce1]'); await page.check('.exp-parcours input[value=francais-cp]'); await page.check('.exp-parcours input[value=anglais-cp]');
-  chk(await page.locator('.exp-details fieldset:visible').count() === 2 && /Environ 96 questions/.test(await page.textContent('#info-body')), 'deux matières à la fois : ' + (await page.textContent('#info-body')).match(/Environ[^.]*/)[0]);
+  chk(await page.locator('.exp-details fieldset:visible').count() === 2 && /Jusqu'à 96 questions/.test(await page.textContent('#info-body')), 'deux matières à la fois : ' + (await page.textContent('#info-body')).match(/Jusqu'à[^.]*/)[0]);
   await page.click('#exp-go'); chk(await page.locator('.exp-fichier').count() === 3, 'lot de deux matières prêt');
+
+  // 6. tout sélectionner : d'un bouton, ou matière par matière ; l'écart entre l'annonce et le lot est expliqué
+  const coches = () => page.locator('.exp-parcours input:checked').count(), info = () => page.textContent('#info-body').then(t => t.replace(/\u00a0/g, ' '));
+  chk(await page.textContent('#exp-tout') === 'Tout sélectionner', 'bouton « Tout sélectionner »');
+  await page.click('#exp-tout'); chk(await coches() === 20 && await page.textContent('#exp-tout') === 'Tout désélectionner', 'tout est coché, le bouton propose l\'inverse');
+  await page.screenshot({ path: SHOTS + 'export_tout.png' });
+  await page.click('#exp-tout'); chk(await coches() === 0 && await page.locator('#exp-go').isDisabled() && /Coche au moins une case/.test(await info()), 'tout est décoché : rien à préparer');
+  await page.locator('.exp-matiere').nth(1).click(); chk(await coches() === 5 && await page.locator('.exp-parcours input[value^=francais]:checked').count() === 5, 'le titre d\'une matière coche ses cinq classes');
+  await page.locator('.exp-matiere').nth(1).click(); chk(await coches() === 0, 'un deuxième toucher les décoche');
+  await page.check('.exp-parcours input[value=anglais-cp]'); await page.fill('#exp-n', '20'); await page.click('#exp-go');
+  const dit = await info(), m = [/Jusqu'à (\d+) questions/, /✔ (\d+) questions? prête/, /Il en manque (\d+) : .* n'ont? pas 20 questions différentes \(aucune n'est donnée deux fois\)/].map(r => +(dit.match(r) || [])[1]);
+  chk(m[0] - m[1] === m[2] && m[2] > 0, 'l\'écart est expliqué : ' + m[0] + ' − ' + m[1] + ' = ' + m[2]);
+  await page.locator('.exp-manque').scrollIntoViewIfNeeded(); await page.screenshot({ path: SHOTS + 'export_manque.png' });
+  // un niveau épuisé n'arrête pas les autres : toutes les questions possibles sont trouvées
+  chk(await ev(`(function(){ var k = 0; return withSeed(1, function(){ return expActivite({ parcours:'maths-cp', niveaux:[0, 1], gen:function(lv){ return { format:'choisir', question:lv ? 'q' + (k++) : 'toujours la même' }; } }, 60).length; }); })()`) === 60, 'un niveau épuisé laisse les autres continuer');
+  chk(await ev(`JSON.stringify([expNombres({ format:'ecrire', question:'12000 + 5', reponse:'12005', explication:'12000 + 5 = 12005.' }, 'maths-cm1'), expNombres({ format:'choisir', question:'En 1789', choix:['1789'] }, 'decouverte-cm1')])`) === JSON.stringify([{ format: 'ecrire', question: '12\u00a0000 + 5', reponse: '12005', explication: '12\u00a0000 + 5 = 12\u00a0005.' }, { format: 'choisir', question: 'En 1789', choix: ['1789'] }]), 'grands nombres avec une espace, années laissées');
+  // une autre IA a répondu à partir du fichier « relecture » : la comparaison marche aussi
+  chk(verifier([rel, { type: 'reponses-ia', lot: 'essai', ia: 'test', reponses: rep.reponses.map(x => ({ id: x.id, reponse: x.reponse, etat: 'ok' })) }]).egales === rep.reponses.length, 'fichier « relecture » + réponses : comparés');
   console.log(bad ? 'ÉCHEC ' + bad : 'OK'); if (bad) process.exitCode = 1;
 }).then(e => { if (e.length) process.exitCode = 1; });

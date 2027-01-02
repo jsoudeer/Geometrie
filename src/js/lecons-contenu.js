@@ -194,7 +194,7 @@
     registerLesson({ title:CONTENUS.filter(function(x){ return x.id === id; })[0].nom, build:function(body, U){
       U.p(body, sonPossible('a', 'en') ? 'Touche un mot pour l\'entendre, puis répète-le.' : 'Lis les mots avec un adulte.');
       var d = foDiv('lecon-mots', body);
-      listes[/-cp$/.test(PARCOURS) ? 0 : listes.length - 1].forEach(function(x){
+      ((EN_LISTES[id] || {})[PARCOURS.split('-')[1]] || listes[/-cp$/.test(PARCOURS) ? 0 : listes.length - 1]).forEach(function(x){
         var b = document.createElement('button'); b.type = 'button'; b.className = 'lecon-mot'; b.lang = 'en'; b.textContent = (x.ico !== x.fr ? x.ico + ' ' : '') + x.en;
         var s = document.createElement('small'); s.lang = 'fr'; s.textContent = x.fr; b.appendChild(s);
         b.addEventListener('click', function(){ voixSuite([{ texte:x.en, lang:'en', elem:b }], null); }); d.appendChild(b);

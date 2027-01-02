@@ -103,6 +103,12 @@
   }
   // Dès qu'on recommence à répondre, le rouge et le conseil s'effacent.
   function foChange(){ if(m4Flow.tries && !m4Flow.closed){ m4Flow.clearHint(); document.querySelectorAll('#m4-choices .faux').forEach(function(e){ e.classList.remove('faux'); }); } FO.maj(); }
+  // Un mot trop long pour sa case n'est pas coupé en deux : l'écriture rapetisse (10 px au plus petit)
+  function foCoupe(b){
+    var n = b.firstChild; if(!n || n.nodeType !== 3) return false;
+    return (n.data.match(/[a-zà-ÿœ]{5,}/gi) || []).some(function(m){ var r = document.createRange(), k = n.data.indexOf(m); r.setStart(n, k); r.setEnd(n, k + m.length); return r.getClientRects().length > 1; });
+  }
+  function foAjuste(l){ l.forEach(function(b){ b.style.fontSize = ''; for(var t = parseFloat(getComputedStyle(b).fontSize); t > 10 && foCoupe(b);) b.style.fontSize = (t -= 0.5) + 'px'; }); }
   function foFige(zone){ zone.querySelectorAll('button').forEach(function(b){ b.disabled = true; }); }
 
   // ---- toucher ----
@@ -167,7 +173,7 @@
   function foTrier(zone, c){
     var file = c.etiquettes.slice(), ou = {}, long = c.colonnes.length > 3 || c.etiquettes.concat(c.colonnes).some(function(t){ return t.length > 17; });
     var lettres = m4Current.exact && c.colonnes.every(function(t){ return t.length < 4; });      // « f », « ph » : pas de majuscule
-    zone.classList.toggle('rangs', long); zone.classList.toggle('serre', !long && c.colonnes.length > 2 && c.colonnes.some(function(t){ return t.split(/[ -]/).some(function(m){ return m.length > 10; }); }));      // « Préposition » en entier
+    zone.classList.toggle('rangs', long); zone.classList.toggle('serre', (long || c.colonnes.length > 2) && c.colonnes.some(function(t){ return t.split(/[ -]/).some(function(m){ return m.length > 10; }); }));      // « Préposition » en entier
     var cour = foDiv('fo-courant', zone), cols = foDiv('fo-colonnes', zone), listes = [];
     cour.setAttribute('aria-live', 'polite'); cols.style.setProperty('--n', c.colonnes.length);
     c.colonnes.forEach(function(nom, i){
@@ -179,16 +185,17 @@
     });
     function rendre(faux){
       cour.innerHTML = '';
-      var t = document.createElement('p'); t.className = file.length ? 'fo-mot' + (foEmoji(file[0]) ? ' emoji' : '') : 'fo-fini'; t.textContent = file.length ? file[0] : m4Flow.closed ? '' : 'Tout est rangé. Vérifie !'; cour.appendChild(t);
+      var tuiles = [].slice.call(cols.querySelectorAll('.fo-col-titre')), t = document.createElement('p'); t.className = file.length ? 'fo-mot' + (foEmoji(file[0]) ? ' emoji' : file[0].length > 24 ? ' phrase' : '') : 'fo-fini'; t.textContent = file.length ? file[0] : m4Flow.closed ? '' : 'Tout est rangé. Vérifie !'; cour.appendChild(t);
       if(file.length){ var s = document.createElement('small'); s.textContent = file.length > 1 ? 'encore ' + file.length : 'le dernier'; cour.appendChild(s); }
       listes.forEach(function(l, i){
         l.innerHTML = '';
         c.etiquettes.filter(function(x){ return ou[x] === c.colonnes[i]; }).forEach(function(x){
           var b = foBouton('fo-tuile', x, function(){ delete ou[x]; file.unshift(x); rendre(); foChange(); foDire(x, cour.firstChild); });
           b.setAttribute('aria-label', x + ' : reprendre'); if(faux && ou[x] !== c.reponse[x]) b.classList.add('faux');
-          l.appendChild(b);
+          l.appendChild(b); tuiles.push(b);
         });
       });
+      foAjuste(tuiles);
     }
     rendre();
     return {
@@ -243,8 +250,8 @@
         if(etat && i !== -1) b.classList.add(c.reponse[c.gauche[i]] === c.droite[k] ? 'juste' : 'faux');
       });
     }
-    rendre();
-    if(window.ResizeObserver){ if(foRelier.obs) foRelier.obs.disconnect(); foRelier.obs = new ResizeObserver(function(){ if(zone.contains(g)) rendre(etatVu); }); foRelier.obs.observe(g); foRelier.obs.observe(d); }
+    foAjuste(gs.concat(ds)); rendre();
+    if(window.ResizeObserver){ if(foRelier.obs) foRelier.obs.disconnect(); foRelier.obs = new ResizeObserver(function(){ if(zone.contains(g)){ foAjuste(gs.concat(ds)); rendre(etatVu); } }); foRelier.obs.observe(g); foRelier.obs.observe(d); }
     return {
       pret:function(){ return Object.keys(lien).length === n; }, reponse:function(){ return lien; },
       conseil:function(){ sel = null; c.gauche.some(function(x, i){ if(lien[x] !== c.reponse[x]){ sel = i; return true; } return false; }); return 'Les traits en rouge ne sont pas justes. Touche un mot à gauche, puis sa réponse.'; },

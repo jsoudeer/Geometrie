@@ -1,12 +1,12 @@
 # Projets d'avenir
 
-Ce qui reste à faire ou à envisager pour Kawaii vs Brainrot. Le travail déjà fait
+Ce qui reste à faire ou à envisager pour KawaiiBrain. Le travail déjà fait
 est dans `HISTORIQUE.md` ; ce fichier-ci ne liste que l'avenir. Cocher (`[x]`) et dater une
 ligne quand elle est faite, puis la reporter dans `HISTORIQUE.md`.
 
 ## 0. Feuille de route (01/01/2027)
 
-Version actuelle : 0.14. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
+Version actuelle : 0.15. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
 
 **Pour clore ce chapitre**
 - [x] Accueil (classe, matière), Mon espace, dix jeux : première version (HISTORIQUE § 103).
@@ -21,13 +21,23 @@ Version actuelle : 0.14. **But** : un jeu familial fini, installé par un fichie
 - [ ] Carnet : 56 histoires restantes (24 écrites). Réserver les jeux sans exercice à l'après-Séance. Plus de questions dans Qui est-ce ?
 
 **Du CP au CM2, quatre matières** : jouables (HISTORIQUE § 107 et 108)
-- [ ] Retours de l'utilisateur sur les cinq classes et sur l'interface ; réponses des autres IA aux lots de questions.
+- [ ] Retours de l'utilisateur sur les cinq classes et sur l'interface.
+- [x] Première double vérification des cinq classes : 14 128 questions (02/01/2027, HISTORIQUE § 109).
 - [x] Écrans des six formats, dessins, leçons, un rangement par parcours, plusieurs enfants sur un appareil.
 - [ ] Anglais : enregistrer une personne anglophone (`AUDIO.md` : noms des fichiers, liste des textes). En attendant, la voix de l'appareil.
 - [ ] Français : écouter sur un vrai téléphone les sons, les syllabes et les dictées ; enregistrer ce que la voix dit mal.
-- [ ] Relecture complète par un enseignant ou une autre IA : celle du 01/01/2027 était partielle.
+- [ ] Relecture par un enseignant (les IA ont relu les réponses et donné un avis, activité par activité).
 - [ ] Bataille, Tour, Marché, Duel : des calculs à la mesure de la classe (sans × au CP, plus grands à partir du CE2). Aujourd'hui : ceux du CE1.
 - [ ] Allonger les banques de moins de 10 questions (les trois métiers de l'histoire, les dents, l'air…).
+
+**Avis de la relecture du 02/01/2027, pas encore traités**
+- [ ] De vraies images (animaux, paysages, tableaux) et de vrais extraits de musique : aujourd'hui des mots et des emojis.
+- [ ] Symétrie : vrai ou faux avec la diagonale du rectangle ; quadrillages plus grands au CE2.
+- [ ] Comparer avec une balance : des masses plus vraisemblables. Contenances au CE1 : la réponse est trop souvent « > ».
+- [ ] Formes du CP : plus de triangles et de cercles, moins de rectangles. Cercle au CE2 : parler aussi du rayon.
+- [ ] Quelques notions du CE1 sont au-dessus du niveau (à revoir avec les cahiers) ; au CP, « additionner » et « poser » se ressemblent.
+- [ ] Plan de la classe plus réaliste ; déplacements codés sans aller-retour inutile.
+- [ ] Remettre une phrase dans l'ordre : la majuscule et le point donnent le premier et le dernier mot.
 
 **CE2, CM1, CM2 : ce qui manque encore**
 - [ ] Géométrie à faire au doigt pour le CM (tracer, mesurer un angle, reproduire) ; patrons du pavé et du prisme ; diagramme circulaire.

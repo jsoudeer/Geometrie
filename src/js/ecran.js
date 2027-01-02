@@ -11,7 +11,7 @@
   function echappe(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   // Un calcul dans la phrase (« 8 + 2 ? », « 7 + ? = 10 », « 3 kg … 500 g », « ⬆ ⬅ ») : mis en valeur, jamais coupé.
   var CALC_RE = (function(){
-    var nb = '\\(?\\d[\\d\\u00a0]*(?:,\\d+)?(?:/\\d+)?\\)?', un = '(?:\\s(?:cm²|dm²|m²|mm|cm|dm|dam|hm|km|mg|kg|cL|mL|dL|hL|min|m|g|t|L|€|c|h|s)(?![\\wÀ-ÿ²]))?\\)?', terme = '(?:(?:' + nb + un + '(?:\\s\\d+' + un + ')?)|\\(?\\?' + un + '|x(?![\\wÀ-ÿ]))';
+    var nb = '\\(?\\d[\\d\\u00a0]*(?:,\\d+)?(?:/[\\d?]+)?\\)?', un = '(?:\\s(?:cm²|dm²|m²|mm|cm|dm|dam|hm|km|mg|kg|cL|mL|dL|hL|min|m|g|t|L|€|c|h|s)(?![\\wÀ-ÿ²]))?\\)?', terme = '(?:(?:' + nb + un + '(?:\\s\\d+' + un + ')?)|\\(?\\?(?:/\\d+)?' + un + '|x(?![\\wÀ-ÿ]))';
     return new RegExp(terme + '(?:\\s*[+\\-×÷=<>…]\\s*' + terme + ')+(?:\\s\\?|\\.)?|[⬆⬇⬅➡](?:[\\s\\uFE0F]*[⬆⬇⬅➡])*\\.?', 'g');
   })();
   // Pas de coupure au milieu de « 7 h 45 », « 9 cm », « mesure-t-on », ni avant « ? » ou « : ».
