@@ -41,7 +41,6 @@
     bilanGarder();
     var p = document.getElementById('esp-profil'); p.innerHTML = '';
     jxMettre(p, profilPastille(profilActif()), jxEl('b', '', profilNom() || 'Qui joue ?'), jxEl('small', '', profilNom() ? 'Changer ▾' : 'Écrire mon prénom'));
-    p.setAttribute('aria-label', profilNom() ? profilNom() + ' : changer de joueur' : 'Écrire mon prénom');
     var r = document.getElementById('esp-resume'); r.innerHTML = '';
     espaceResume().forEach(function(x){
       var b = jxBouton('esp-carte', '', x[3]);

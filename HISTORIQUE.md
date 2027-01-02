@@ -747,4 +747,20 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 **Demandé par l'utilisateur** : des noms qui se trient, et une séparation entre le contenu, le carcan des exercices et les jeux. Rien ne change dans le jeu : la page produite était identique à l'octet près après le déplacement (seuls quelques commentaires ont changé ensuite).
 - `src/js/` a sept dossiers : `socle`, `moteur`, `maths`, `contenu`, `personnages`, `jeux`, `ecrans` (`src/README.md`). L'ordre de chargement reste celui de `src/manifest.json`.
 - Noms anciens, cités dans les sections précédentes : `contenu-X.js` → `contenu/X-cp-ce1.js`, `contenu-X2.js` → `contenu/X-ce2-cm2.js` (`francais` → `francais-lire-ecrire`, `langue` → `francais-langue`) ; `lecons.js` → `contenu/lecons-maths-ce1.js` ; `lecons-contenu.js`, `lecons-contenu2.js` → `contenu/lecons-cp-ce1.js`, `lecons-ce2-cm2.js`. `contenu.js` et `contenu-dessins.js`, qui sont des outils, sont dans `moteur/`. Les autres gardent leur nom.
-- **Proposé, à décider** : sortir les phrases et les banques de questions du JavaScript (`PROJETS.md` § 0).
+- Les phrases sont sorties du JavaScript juste après : § 112 (et les deux fichiers par matière n'en font plus qu'un, sauf en maths).
+
+## 112. Les textes dans des fichiers texte, et deux documents pour les parents (02/01/2027, version 0.17.0)
+**Demandé par l'utilisateur** : sortir les textes des trois matières du JavaScript ; « générer un explicatif pour les parents des objectifs de chaque activité par niveau, ainsi qu'un compte rendu de l'avancement d'un enfant ainsi que des efforts à continuer » ; l'ovale du « ? » n'était pas homogène avec le reste.
+
+**Les textes** (`src/contenu/`, mode d'emploi dans son `README.md`)
+- Français, découverte et anglais : environ 8 200 lignes, un fichier par classe, une question par ligne. `tools/build.py` (`textes()`) les lit, les contrôle (réponse en double, explication oubliée, section absente ou jamais utilisée : message avec fichier et ligne) et les range dans `TXT`, à la place de `@textes` dans le manifeste.
+- Le code les prend avec `txt`, `cBanque`, `cTri`, `cRelier`, `cOrdre`, `fTrous`, `aTrou` (`moteur/contenu.js`). Un seul fichier de règles par matière : `decouverte.js`, `anglais.js`, `francais-lire-ecrire.js`, `francais-langue.js`. En maths, `maths-cp-ce1.js` et `maths-ce2-cm2.js` restent : ce sont des calculs.
+- Vérifié : 100 080 questions tirées avant et après avec les mêmes graines, aucune différence. `textes_check.js`.
+
+**Pour les parents** (Réglages → Pour les parents ; `ecrans/parents.js`, `css/parents.css`, phrases dans `src/contenu/parents/`)
+- **Compte rendu** (`rapportDonnees`, `rapportEcrire`) : 7 jours, 30 jours ou depuis le début, toutes matières et toutes classes. En bref, ce que l'enfant sait faire (acquis = 4 bonnes réponses sur les 5 dernières, comme dans la Séance), ce qui progresse (au moins 25 points de mieux), trois efforts au plus en détail (moins de 70 %, au moins 3 réponses ; quoi apprendre, quoi faire dans le jeu, une idée à la maison), le rythme, une phrase à dire à l'enfant (elle parle du travail, pas du talent), puis le détail par matière. Moins de 10 réponses : on le dit, sans chiffres.
+- **Objectifs** (`guideEcrire`) : par classe et matière, l'objectif de chaque activité en une phrase et, pour chaque niveau, ce qui change et une vraie question du jeu (graine fixée : toujours la même, et la mémoire des contenus vus n'est pas touchée).
+- Imprimer ou PDF, partager (un fichier HTML qui se lit seul ; feuille de partage du téléphone) ; dans la version Claude, copier le texte. Rien n'est envoyé ni écrit dans la mémoire.
+- `TOUTES_FAMILLES` (noyau.js) : tous les écrans propres, même ceux d'un autre parcours. `parents_check.js` : une activité sans objectif fait échouer le test.
+
+**Bouton « ? »** : même hauteur, même arrondi et même contour que « Nouvelle activité ».

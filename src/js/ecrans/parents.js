@@ -177,7 +177,7 @@
 
   /* ---- La fenêtre, l'impression et le partage ---- */
   var PA = { onglet:0, jours:30, parcours:PARCOURS };
-  function paEntete(titre, sous){ var h = paMk('header', 'pa-entete'); h.appendChild(paMk('h2', '', titre)); h.appendChild(paMk('p', '', sous)); return h; }
+  function paEntete(titre, sous){ var h = paMk('div', 'pa-entete'); h.appendChild(paMk('h2', '', titre)); h.appendChild(paMk('p', '', sous)); return h; }
   function paRendre(){
     var body = document.getElementById('parents-body'), choix = document.getElementById('parents-choix'), bas = document.getElementById('parents-bas'); body.innerHTML = choix.innerHTML = bas.innerHTML = '';
     var tabs = document.getElementById('parents-tabs'); tabs.innerHTML = ''; buildLevelRow(tabs, ['📝 Compte rendu', '📘 Objectifs'], PA.onglet, function(i){ PA.onglet = i; paRendre(); });

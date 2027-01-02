@@ -23,6 +23,8 @@ l'application. Ce qui se trouve entre `@debug` et `@fin-debug` est retiré de l'
 src/
   index.template.html   structure de la page (les lignes @@CSS@@ et @@JS@@ sont remplacées)
   manifest.json         liste ordonnée des fichiers CSS et JS
+  contenu/              LES TEXTES : phrases, mots et questions de français, découverte et anglais, un fichier .txt par classe ; objectifs et conseils pour les parents.
+                        Mode d'emploi : src/contenu/README.md. Contrôlés et assemblés par build.py (`@textes` dans le manifeste → `TXT`)
   css/                  base, exercices, interface (mascotte, effets…), boutique-bataille, evolution (cadres, halo et particules d'évolution), admiration (admirer, cérémonie), bataille-fx (effets sonores, boost), guide, chaleur, accueil (logo, accueil, Mon espace), jeux, paysage (téléphone couché : barre à gauche, deux colonnes ; `.q-top` / `.q-bottom`)
   js/
     socle/              — les fondations : mémoire, sons, voix, mots, sauvegarde
@@ -69,8 +71,8 @@ src/
       fiches-calcul.js    les fiches des 12 activités migrées : Calcul, Soustraction, Doubles/moitiés, Compléments, Tables, Additions et Soustractions posées, Dénombrement visuel, Compter jusqu'à 1000, Multiplier/partager, Droite graduée, Comparer
       atelier.js          activités interactives (on touche) : symétrie, fractions, modèle à copier, trouver l'erreur, axes de symétrie
       patron3d.js         Patron → Solide (3D) + questions sur les solides
-    contenu/            — CE QUI EST DEMANDÉ : questions, phrases et leçons, un fichier par matière et par groupe de classes
-      <matière>-cp-ce1.js, <matière>-ce2-cm2.js   maths, francais-lire-ecrire, francais-langue (mots, phrase, accords, verbes), decouverte, anglais ; écrits avec les outils de moteur/contenu.js
+    contenu/            — CE QUI EST DEMANDÉ : les règles des activités et les leçons (les phrases et les banques sont dans src/contenu/)
+      decouverte.js, anglais.js, francais-lire-ecrire.js, francais-langue.js (mots, phrase, accords, verbes), maths-cp-ce1.js, maths-ce2-cm2.js ; écrits avec les outils de moteur/contenu.js
       lecons-maths-ce1.js   leçons des exercices du dossier maths/ ; lecons-cp-ce1.js, lecons-ce2-cm2.js : celles du contenu (une version par classe si besoin) ; en anglais, la liste des mots à toucher
     personnages/        — équipe, boutique, évolutions, Bataille
       equipe.js           L'ÉQUIPE : une ligne par personnage (gardé ou non, ordre, nom, rôle, compétence, rareté ou défi, points, offert). Écrit par tools/equipe.py
@@ -85,6 +87,7 @@ src/
       profils.js          plusieurs enfants sur un appareil : prénom demandé à la première visite de Mon espace, liste, ajouter, renommer, effacer
       accueil.js          premier écran : ma classe, ma matière, les jeux, mon espace
       espace.js           Mon espace : collection, grille matières × classes, niveau de chaque thème (`nivChoisir`), 5 questions sur un thème
+      parents.js          Réglages → Pour les parents : compte rendu (`rapportDonnees`, `rapportEcrire`), objectifs (`guideEcrire`, `activitesDe(parcours)`), impression et partage ; phrases dans src/contenu/parents/, + css/parents.css
       guide.js            tutoriels en surbrillance (accueil, boutique, bataille, série) + Réglages → Guides
 ```
 
@@ -247,8 +250,8 @@ registerJeu({ id:'tour', icone:'🗼', nom:'La tour', min:1,          // min : p
 
 ## Écrire du contenu
 `registerContenu({ id, matiere, theme, nom, cp, ce1 })` : `cp` et `ce1` reçoivent le niveau (0, 1, 2) et rendent une question `{ format, question, reponse, explication… }`. C'est tout : l'activité est jouable, avec son niveau, sa place dans la Séance et sa ligne dans la Progression.
-Six formats : `choisir`, `toucher`, `ordonner`, `trier`, `relier`, `ecrire` (détail en tête de `contenu.js`, écrans dans `formats.js`). Écrire avec les outils : `qChoisir`, `qToucher`, `qOrdonner`, `qTrier`, `qRelier`, `qEcrire`, et `cBanque` pour une liste
-« question | bonne | fausse | fausse # explication ». Ajouter une classe à une activité existante : `contenuPlus(id, { ce2:…, cm1:… })` ; un nom propre à une classe : `noms:{ cm1:'…' }`. Reprendre une activité de maths du CE1 : `reprise(classe, id, niveaux, réglages)`. Nombre à virgule à taper : `virgule:true` (automatique si la réponse en a une) ; les calculs se font en entiers (`dv(n, chiffres après la virgule)`). Conjugaison : `conjugue(verbe, temps, personne)` (verbes irréguliers dans `F_IRR`).
+Six formats : `choisir`, `toucher`, `ordonner`, `trier`, `relier`, `ecrire` (détail en tête de `contenu.js`, écrans dans `formats.js`). Écrire avec les outils : `qChoisir`, `qToucher`, `qOrdonner`, `qTrier`, `qRelier`, `qEcrire`, et pour les textes de `src/contenu/` : `cBanque('decouverte/ce1/dents')` (questions à choix), `cTri(chemin, n)`, `cRelier(chemin, n)`, `cOrdre(chemin)`, `fTrous(chemin)`, `aTrou(chemin)`, ou `txt(chemin)` (les lignes, ou `{ colonne:[…] }`).
+**Une phrase ou une banque ne s'écrit jamais dans le JavaScript** : elle va dans `src/contenu/<matière>/<classe>.txt`. Ajouter une classe à une activité existante : `contenuPlus(id, { ce2:…, cm1:… })` ; un nom propre à une classe : `noms:{ cm1:'…' }`. Reprendre une activité de maths du CE1 : `reprise(classe, id, niveaux, réglages)`. Nombre à virgule à taper : `virgule:true` (automatique si la réponse en a une) ; les calculs se font en entiers (`dv(n, chiffres après la virgule)`). Conjugaison : `conjugue(verbe, temps, personne)` (verbes irréguliers dans `F_IRR`).
 Règles :
 - hasard avec `rnd`, `pick`… seulement ; une seule bonne réponse ; **jamais de réponse à dire à voix haute** ;
 - un mot à entendre va dans `entendu`, des réponses ou des étiquettes à écouter : `ecoute:'choix'` ou `'etiquettes'` (`langue:'en'` pour l'anglais) ;
@@ -259,8 +262,9 @@ Règles :
 - **de quoi varier** : au moins 12 lignes dans une banque (`cNiveau` en garde 12 par niveau), 20 paires pour « relier », 10 étiquettes par colonne pour « trier ». Tirer une ligne avec `cUn`, plusieurs avec `moinsVus(clé, liste, k)` : ce qui n'a pas été vu passe d'abord.
   `cMelange(clé, [f, g…])` alterne plusieurs formes de question dans une activité. Deux activités qui parlent de la même chose vont dans `SUJETS` (variete.js). `variete_check` mesure le tout ;
 - le programme de la classe : `PROGRAMMES.md` ;
-- une leçon dans `contenu/lecons-ce2-cm2.js` (`lecons-cp-ce1.js` pour le CP et le CE1).
-Après : `contenu_check`, `calculs_check` (maths), le `parcours…_check` de la classe (aussi avec `L=360 H=640`), `lecons_check`, puis regarder les écrans et relire un tirage (« Exporter des questions », fichier « À relire »).
+- une leçon dans `contenu/lecons-ce2-cm2.js` (`lecons-cp-ce1.js` pour le CP et le CE1) ;
+- son objectif pour les parents dans `src/contenu/parents/<matière>.txt` : `activité | à l'infinitif, sans point | classe : précision` (`parents_check`).
+Après : `textes_check`, `parents_check`, `contenu_check`, `calculs_check` (maths), le `parcours…_check` de la classe (aussi avec `L=360 H=640`), `lecons_check`, puis regarder les écrans et relire un tirage (« Exporter des questions », fichier « À relire »).
 
 ## Ouvrir un parcours (une matière dans une classe)
 

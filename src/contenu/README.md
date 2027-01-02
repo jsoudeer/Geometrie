@@ -5,6 +5,9 @@ d'**anglais**, un fichier par classe (`decouverte/ce1.txt`, `francais/cm2.txt`�
 éditeur, ou directement sur GitHub (ouvrir le fichier, crayon ✏️, « Commit changes »). Il faut ensuite reconstruire le jeu :
 `python3 tools/build.py`. Si une ligne est mal écrite, la construction s'arrête et dit le fichier et le numéro de la ligne.
 
+`parents/` : ce que lisent les parents (Réglages → Pour les parents) : l'objectif de chaque activité, `activité | objectif | classe : précision`,
+une idée à la maison par thème, la démarche et les conseils de rythme.
+
 `commun.txt` : ce que plusieurs classes partagent. `ce1-textes.txt`, `ce1-documents.txt` : ce qu'on donne à lire.
 
 ## Les règles

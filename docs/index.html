@@ -1697,7 +1697,7 @@ window.KVB_READY = new Promise(function(go){
   .logo span{ paint-order:stroke fill; }
   .logo{ display:inline-flex; align-items:baseline; white-space:nowrap; line-height:1; font-weight:800; }
   .logo-a{ font-family:'Baloo 2', ui-rounded, sans-serif; color:#E2447C; -webkit-text-stroke:.02em #7A2C4A; letter-spacing:-.02em; }
-  .logo-b{ font-family:'Bungee', 'Baloo 2', sans-serif; font-size:.86em; color:#4B8B12; -webkit-text-stroke:.02em #23400A; transform:rotate(-5deg) translateY(-.04em); margin-left:.03em; }
+  .logo-b{ font-family:'Bungee', 'Baloo 2', sans-serif; font-size:.86em; color:#427C10; -webkit-text-stroke:.02em #23400A; transform:rotate(-5deg) translateY(-.04em); margin-left:.03em; }
   body[data-app-theme="brainrot"] .topbar .logo-a{ color:#FF8FB6; } body[data-app-theme="brainrot"] .topbar .logo-b{ color:#C6FF3D; }
   .splash-title .logo{ font-size:min(41px, 11vw); } .splash-title .cerveau{ width:min(128px, 17dvh); margin:-4px auto -2px; }
 
@@ -19938,7 +19938,7 @@ var SUITE_SYMBOLS = ['🔴','🟦','🔺','⭐','🟩','🔶'];
 
   /* ---- La fenêtre, l'impression et le partage ---- */
   var PA = { onglet:0, jours:30, parcours:PARCOURS };
-  function paEntete(titre, sous){ var h = paMk('header', 'pa-entete'); h.appendChild(paMk('h2', '', titre)); h.appendChild(paMk('p', '', sous)); return h; }
+  function paEntete(titre, sous){ var h = paMk('div', 'pa-entete'); h.appendChild(paMk('h2', '', titre)); h.appendChild(paMk('p', '', sous)); return h; }
   function paRendre(){
     var body = document.getElementById('parents-body'), choix = document.getElementById('parents-choix'), bas = document.getElementById('parents-bas'); body.innerHTML = choix.innerHTML = bas.innerHTML = '';
     var tabs = document.getElementById('parents-tabs'); tabs.innerHTML = ''; buildLevelRow(tabs, ['📝 Compte rendu', '📘 Objectifs'], PA.onglet, function(i){ PA.onglet = i; paRendre(); });
@@ -20029,7 +20029,6 @@ var SUITE_SYMBOLS = ['🔴','🟦','🔺','⭐','🟩','🔶'];
     bilanGarder();
     var p = document.getElementById('esp-profil'); p.innerHTML = '';
     jxMettre(p, profilPastille(profilActif()), jxEl('b', '', profilNom() || 'Qui joue ?'), jxEl('small', '', profilNom() ? 'Changer ▾' : 'Écrire mon prénom'));
-    p.setAttribute('aria-label', profilNom() ? profilNom() + ' : changer de joueur' : 'Écrire mon prénom');
     var r = document.getElementById('esp-resume'); r.innerHTML = '';
     espaceResume().forEach(function(x){
       var b = jxBouton('esp-carte', '', x[3]);
