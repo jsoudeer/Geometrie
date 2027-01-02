@@ -25,62 +25,67 @@ src/
   manifest.json         liste ordonnée des fichiers CSS et JS
   css/                  base, exercices, interface (mascotte, effets…), boutique-bataille, evolution (cadres, halo et particules d'évolution), admiration (admirer, cérémonie), bataille-fx (effets sonores, boost), guide, chaleur, accueil (logo, accueil, Mon espace), jeux, paysage (téléphone couché : barre à gauche, deux colonnes ; `.q-top` / `.q-bottom`)
   js/
-    noyau.js            outils partagés (el, shuffle, pick, rand…), thème, sons, effets,
-                        mascotte, registre des types de Quizz
-    pedagogie.js        animations d'explication réglables (`animOn(id)`, `EXPLAIN_ANIMS`, clé geo_anims), pliage de symétrie
-                        (`symFoldAnim`, `symMark`, `symVerdict`), bouton « ? » et fenêtre de leçon (`registerLesson`, `openLesson`)
-    audio-data.js       liste des pistes audio (GÉNÉRÉ par tools/audio.py, voir AUDIO.md)
-    profils.js          plusieurs enfants sur un appareil : prénom demandé à la première visite de Mon espace, liste, ajouter, renommer, effacer
-    parcours.js         classes, matières, ouvrir un parcours (`parcoursOuvrir` ; la liste des parcours prêts, `PARCOURS_PRETS`, est dans stockage.js) ; images d'interface facultatives (`uiPicto`, `uiFond`, `UI_IMG`)
-    variete.js          la variété : contenus déjà vus (`moinsVus`, mémoire `geo_vus`), activités tirées de la plus ancienne à la plus récente (`activiteSuivante`,
-                        `parAnciennete`), sujets à ne pas rapprocher (`SUJETS`)
-    fiches-cahier.js    activités du programme CE1 ajoutées d'après le sommaire du cahier (schéma en barres, masses, contenances,
-                        situer, centimes, tableau de multiplication, maisons, tableau des nombres, × 10, dizaines en tout,
-                        cercle, compléter une figure) et leurs scènes (SCENES.barres, balance, situer…)
-    lecons.js           le contenu des leçons : une par activité (écran ou type de Quizz), adaptée au niveau
-    geometrie.js        Mesurer, Déformer + questions de Quizz de géométrie
-    horloge.js          Lire l'heure, Régler l'heure, la question « Durées » et les fiches Lire l'heure, Choisir l'horloge, Calendrier (en bas du fichier)
-    niveaux.js          un niveau par thème (« À mon niveau ») : `levelMode`, `domLevel(id)`, `levelFor(u)`, `levelUnits()`, `nivRecord` ; avant orchestrateur.js.
-                        `globalLevel` = niveau de la question AFFICHÉE : une activité n'a rien à savoir de ce fichier
-    ecran.js            mise en page d'une question à choix selon son contenu (`afficherQuestion`, `cadrer`, `cadrerEnsemble`, `questionHtml`), + css/ecran.css
-    formats.js          les réponses autres que « choisir » (toucher, ordonner, trier, relier, écrire) et ce qui précède la question : texte à lire, mot à écouter, mot éclair
-    voix.js             lecture à voix haute : bouton 🔊 posé par registerFamily (`addReadButton`), `voixTexte` (ce qui est dit), `voixQuestion` ; `voixSuite` : piste enregistrée, sinon voix de l'appareil, en français ou en anglais
-    stockage.js         LE SEUL fichier qui touche la mémoire de l'appareil : `stockLire`, `stockEcrire`, `stockEffacer`. Toute nouvelle clé se déclare dans
-                        `STOCK_CLES` (part `commun` ou `parcours`, forme attendue). Copies automatiques, réparation, mises à jour (`STOCK_MIGRATIONS`) : voir SAUVEGARDE.md
-    sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : `saveObjet`, `saveParse` (vérification), `saveApply`, annulation `kvb_avant`, parcours des autres jeux `kvb_autres`
-    appli.js            propre à l'application (Capacitor) : double des données dans le téléphone, partage de la copie, bouton retour d'Android ; ne fait rien sur le site
-    contenu-dessins.js  les scènes de contenu.js : robot, tableau, diagramme, balance, calendrier, circuit… (`dScene`)
-    contenu.js          les activités des cinq classes, toutes matières : registre (`registerContenu`, `contenuPlus`, `reprise`), outils `q…` (section « Écrire du contenu ») ;
-                        puis contenu-maths, -francais (sons, lire, écrire), -langue (mots, phrase, accords, verbes), -decouverte, -anglais pour le CP et le CE1,
-                        et les mêmes suivis de « 2 » pour le CE2, le CM1 et le CM2
-    lecons-contenu.js, lecons-contenu2.js   leurs leçons : quelques lignes par activité, une version par classe si besoin (sinon celle de la classe d'avant) ; en anglais, la liste des mots à toucher
-    export-questions.js (mode débogage) exporter des questions à faire relire ou vérifier par une autre IA, classe par classe et matière par matière : tirage (`expQuestions`, qui dit aussi ce qui manque et pourquoi), fichiers, et `EXP_FIGURES` : toute nouvelle scène
-                        (`SCENES.x`) ou question dessinée (`figure:{ type, d }`) y a sa description en mots, ou `null` si c'est trop visuel (`VERIFICATION_QUESTIONS.md`)
-    accueil.js          premier écran : ma classe, ma matière, les jeux, mon espace
-    espace.js           Mon espace : collection, grille matières × classes, niveau de chaque thème (`nivChoisir`), 5 questions sur un thème
-    jeux.js             les jeux : registre (`registerJeu`), mémoire (`jeuMem`), choix des personnages, questions courtes, fin de partie
-    jeux-*.js           un fichier par jeu (equipe : Équipe du jour et Diplômes) ; histoires.js : les textes du Carnet
-    seance.js           mémoire des erreurs (`memo`, `memoRecord`, 1/3/7/15 jours), reprise d'une question ratée (`retryQueue`), séance du jour
-                        (`seanceBuild`, `seancePick`, `seanceRecord`, `seanceFinish`) et démarrage du jeu ; DERNIER fichier chargé
-    vocabulaire.js      bibliothèques PRENOMS / mascottes / OBJETS / ARTICLES / COULEURS et accords (`phrase`, `accords`, `nb(n, singulier, pluriel)`, `deMot`, `unMot`, `leMot`, `milliers`) : à utiliser pour tout problème à histoire
-    nombres.js          nombres jusqu'à 1000 (blocs, lettres, ±10/100, encadrer, droite graduée) et calcul écrit (additions/soustractions posées, multiplier)
-    gabarits.js         moteur de FICHES d'activités arithmétiques : évaluateur d'expressions sûr (pas d'eval), variables, contraintes, fausses réponses, textes, note de réglage générée ; `registerTemplateType(fiche)`
-    fiches-nombres.js   les fiches de nombres et problèmes : numération, ordre, ± 10 / 100, encadrer, nombres en lettres, suites, monnaie, Maths de la vie, Problèmes à 2 étapes (variables « personne » / « chose » / « couleur » de vocabulaire.js) ; chargé après fiches-temps.js
-    fiches-calcul.js    les fiches des 12 activités migrées : Calcul, Soustraction, Doubles/moitiés, Compléments, Tables, Additions et Soustractions posées, Dénombrement visuel, Compter jusqu'à 1000, Multiplier/partager, Droite graduée, Comparer
-    paquets.js          paquets d'activités (`kvb-pack`) : validation complète, fournisseur `appareil` (localStorage), installation / activation / mise à jour / retrait par code ; AUCUN écran (retiré des Réglages) ; chargé juste avant orchestrateur.js
-    atelier.js          activités interactives (on touche) : symétrie, fractions, modèle à copier, trouver l'erreur, axes de symétrie
-    patron3d.js         Patron → Solide (3D) + questions sur les solides
-    orchestrateur.js    moteur du Quizz, niveaux, chrono, séries, configuration des activités
-    images-data.js      ADRESSES des images des personnages, rangées dans docs/img (GÉNÉRÉ par tools/embed.py ; e1 / e2 = images d'évolution, voir tools/nouveaux.py)
-                        (chargé EN PREMIER : définit IMG_BASE, CUSTOM_IMG et SPLASH_IMG, lus par noyau.js)
-    equipe.js           L'ÉQUIPE : une ligne par personnage (gardé ou non, ordre, nom, rôle, compétence, rareté ou défi, points, offert). Écrit par tools/equipe.py
-    boutique.js         catalogue construit depuis equipe.js, évolutions (spritePts, tryEvolve, applyEvoLook), défis, boutique, mascotte
-    competences.js      compétences des personnages (SKILLS, skillFor, skillLine) : 10 questions de maths, niveaux, compétence d'un commun à l'Ultime
-    admiration.js       showAdmire (portrait en grand, inclinaison, particules), showEvolution (cérémonie), sons et particules partagés (fxBurst, fxAmbient)
-    bataille.js         combat de cartes (effets sonores btSfx, compétences btMakeProc/btSkillResult, vitesse BT_SPEED)
-    progression.js      historique des réponses, radar, détail, sujets à travailler, tirage du mode Révision (`progReviewPick`)
-    guide.js            tutoriels en surbrillance (accueil, boutique, bataille, série) + Réglages → Guides
-    chaleur.js          effet « heat » Overload (15/20/25 d'affilée) par clan, + css/chaleur.css
+    socle/              — les fondations : mémoire, sons, voix, mots, sauvegarde
+      noyau.js            outils partagés (el, shuffle, pick, rand…), thème, sons, effets,
+                          mascotte, registre des types de Quizz
+      audio-data.js       liste des pistes audio (GÉNÉRÉ par tools/audio.py, voir AUDIO.md)
+      parcours.js         classes, matières, ouvrir un parcours (`parcoursOuvrir` ; la liste des parcours prêts, `PARCOURS_PRETS`, est dans stockage.js) ; images d'interface facultatives (`uiPicto`, `uiFond`, `UI_IMG`)
+      ecran.js            mise en page d'une question à choix selon son contenu (`afficherQuestion`, `cadrer`, `cadrerEnsemble`, `questionHtml`), + css/ecran.css
+      voix.js             lecture à voix haute : bouton 🔊 posé par registerFamily (`addReadButton`), `voixTexte` (ce qui est dit), `voixQuestion` ; `voixSuite` : piste enregistrée, sinon voix de l'appareil, en français ou en anglais
+      stockage.js         LE SEUL fichier qui touche la mémoire de l'appareil : `stockLire`, `stockEcrire`, `stockEffacer`. Toute nouvelle clé se déclare dans
+                          `STOCK_CLES` (part `commun` ou `parcours`, forme attendue). Copies automatiques, réparation, mises à jour (`STOCK_MIGRATIONS`) : voir SAUVEGARDE.md
+      sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : `saveObjet`, `saveParse` (vérification), `saveApply`, annulation `kvb_avant`, parcours des autres jeux `kvb_autres`
+      appli.js            propre à l'application (Capacitor) : double des données dans le téléphone, partage de la copie, bouton retour d'Android ; ne fait rien sur le site
+      vocabulaire.js      bibliothèques PRENOMS / mascottes / OBJETS / ARTICLES / COULEURS et accords (`phrase`, `accords`, `nb(n, singulier, pluriel)`, `deMot`, `unMot`, `leMot`, `milliers`) : à utiliser pour tout problème à histoire
+      images-data.js      ADRESSES des images des personnages, rangées dans docs/img (GÉNÉRÉ par tools/embed.py ; e1 / e2 = images d'évolution, voir tools/nouveaux.py)
+                          (chargé EN PREMIER : définit IMG_BASE, CUSTOM_IMG et SPLASH_IMG, lus par noyau.js)
+    moteur/             — le carcan des exercices : poser une question, corriger, niveaux, séance, progression, variété
+      pedagogie.js        animations d'explication réglables (`animOn(id)`, `EXPLAIN_ANIMS`, clé geo_anims), pliage de symétrie
+                          (`symFoldAnim`, `symMark`, `symVerdict`), bouton « ? » et fenêtre de leçon (`registerLesson`, `openLesson`)
+      variete.js          la variété : contenus déjà vus (`moinsVus`, mémoire `geo_vus`), activités tirées de la plus ancienne à la plus récente (`activiteSuivante`,
+                          `parAnciennete`), sujets à ne pas rapprocher (`SUJETS`)
+      niveaux.js          un niveau par thème (« À mon niveau ») : `levelMode`, `domLevel(id)`, `levelFor(u)`, `levelUnits()`, `nivRecord` ; avant orchestrateur.js.
+                          `globalLevel` = niveau de la question AFFICHÉE : une activité n'a rien à savoir de ce fichier
+      formats.js          les réponses autres que « choisir » (toucher, ordonner, trier, relier, écrire) et ce qui précède la question : texte à lire, mot à écouter, mot éclair
+      contenu-dessins.js  les scènes de contenu.js : robot, tableau, diagramme, balance, calendrier, circuit… (`dScene`)
+      contenu.js          les activités des cinq classes, toutes matières : registre (`registerContenu`, `contenuPlus`, `reprise`), outils `q…` (section « Écrire du contenu »)
+      export-questions.js (mode débogage) exporter des questions à faire relire ou vérifier par une autre IA, classe par classe et matière par matière : tirage (`expQuestions`, qui dit aussi ce qui manque et pourquoi), fichiers, et `EXP_FIGURES` : toute nouvelle scène
+                          (`SCENES.x`) ou question dessinée (`figure:{ type, d }`) y a sa description en mots, ou `null` si c'est trop visuel (`VERIFICATION_QUESTIONS.md`)
+      seance.js           mémoire des erreurs (`memo`, `memoRecord`, 1/3/7/15 jours), reprise d'une question ratée (`retryQueue`), séance du jour
+                          (`seanceBuild`, `seancePick`, `seanceRecord`, `seanceFinish`) et démarrage du jeu ; DERNIER fichier chargé
+      gabarits.js         moteur de FICHES d'activités arithmétiques : évaluateur d'expressions sûr (pas d'eval), variables, contraintes, fausses réponses, textes, note de réglage générée ; `registerTemplateType(fiche)`
+      paquets.js          paquets d'activités (`kvb-pack`) : validation complète, fournisseur `appareil` (localStorage), installation / activation / mise à jour / retrait par code ; AUCUN écran (retiré des Réglages) ; chargé juste avant orchestrateur.js
+      orchestrateur.js    moteur du Quizz, niveaux, chrono, séries, configuration des activités
+      progression.js      historique des réponses, radar, détail, sujets à travailler, tirage du mode Révision (`progReviewPick`)
+      chaleur.js          effet « heat » Overload (15/20/25 d'affilée) par clan, + css/chaleur.css
+    maths/              — exercices de maths dessinés ou calculés (surtout CE1) : une fiche ou un écran par activité
+      fiches-cahier.js    activités du programme CE1 ajoutées d'après le sommaire du cahier (schéma en barres, masses, contenances,
+                          situer, centimes, tableau de multiplication, maisons, tableau des nombres, × 10, dizaines en tout,
+                          cercle, compléter une figure) et leurs scènes (SCENES.barres, balance, situer…)
+      geometrie.js        Mesurer, Déformer + questions de Quizz de géométrie
+      horloge.js          Lire l'heure, Régler l'heure, la question « Durées » et les fiches Lire l'heure, Choisir l'horloge, Calendrier (en bas du fichier)
+      nombres.js          nombres jusqu'à 1000 (blocs, lettres, ±10/100, encadrer, droite graduée) et calcul écrit (additions/soustractions posées, multiplier)
+      fiches-nombres.js   les fiches de nombres et problèmes : numération, ordre, ± 10 / 100, encadrer, nombres en lettres, suites, monnaie, Maths de la vie, Problèmes à 2 étapes (variables « personne » / « chose » / « couleur » de vocabulaire.js) ; chargé après fiches-temps.js
+      fiches-calcul.js    les fiches des 12 activités migrées : Calcul, Soustraction, Doubles/moitiés, Compléments, Tables, Additions et Soustractions posées, Dénombrement visuel, Compter jusqu'à 1000, Multiplier/partager, Droite graduée, Comparer
+      atelier.js          activités interactives (on touche) : symétrie, fractions, modèle à copier, trouver l'erreur, axes de symétrie
+      patron3d.js         Patron → Solide (3D) + questions sur les solides
+    contenu/            — CE QUI EST DEMANDÉ : questions, phrases et leçons, un fichier par matière et par groupe de classes
+      <matière>-cp-ce1.js, <matière>-ce2-cm2.js   maths, francais-lire-ecrire, francais-langue (mots, phrase, accords, verbes), decouverte, anglais ; écrits avec les outils de moteur/contenu.js
+      lecons-maths-ce1.js   leçons des exercices du dossier maths/ ; lecons-cp-ce1.js, lecons-ce2-cm2.js : celles du contenu (une version par classe si besoin) ; en anglais, la liste des mots à toucher
+    personnages/        — équipe, boutique, évolutions, Bataille
+      equipe.js           L'ÉQUIPE : une ligne par personnage (gardé ou non, ordre, nom, rôle, compétence, rareté ou défi, points, offert). Écrit par tools/equipe.py
+      boutique.js         catalogue construit depuis equipe.js, évolutions (spritePts, tryEvolve, applyEvoLook), défis, boutique, mascotte
+      competences.js      compétences des personnages (SKILLS, skillFor, skillLine) : 10 questions de maths, niveaux, compétence d'un commun à l'Ultime
+      admiration.js       showAdmire (portrait en grand, inclinaison, particules), showEvolution (cérémonie), sons et particules partagés (fxBurst, fxAmbient)
+      bataille.js         combat de cartes (effets sonores btSfx, compétences btMakeProc/btSkillResult, vitesse BT_SPEED)
+    jeux/               — les jeux
+      jeux.js             les jeux : registre (`registerJeu`), mémoire (`jeuMem`), choix des personnages, questions courtes, fin de partie
+      jeux-*.js           un fichier par jeu (equipe : Équipe du jour et Diplômes) ; histoires.js : les textes du Carnet
+    ecrans/             — accueil, Mon espace, profils, guides
+      profils.js          plusieurs enfants sur un appareil : prénom demandé à la première visite de Mon espace, liste, ajouter, renommer, effacer
+      accueil.js          premier écran : ma classe, ma matière, les jeux, mon espace
+      espace.js           Mon espace : collection, grille matières × classes, niveau de chaque thème (`nivChoisir`), 5 questions sur un thème
+      guide.js            tutoriels en surbrillance (accueil, boutique, bataille, série) + Réglages → Guides
 ```
 
 Les fichiers de thèmes (`geometrie`, `horloge`, `calcul`, `patron3d`) sont chargés **avant**
@@ -138,8 +143,8 @@ activités ». Les paramètres propres à un niveau vivent dans le thème (`GEO_
 
 ## Ajouter un nouveau thème (arithmétique, géographie…)
 
-1. Créer `src/js/mon-theme.js` avec ses questions et ses `registerQuizType(...)`.
-2. L'ajouter dans `src/manifest.json`, **avant** `js/orchestrateur.js`.
+1. Créer `src/js/maths/mon-theme.js` avec ses questions et ses `registerQuizType(...)`.
+2. L'ajouter dans `src/manifest.json`, **avant** `js/moteur/orchestrateur.js`.
 3. `python3 tools/build.py`, puis vérifier avec les tests (`tools/tests/`).
 
 Un type déjà connu n'a pas besoin d'être ajouté à `QCM_DISPLAY_ORDER` : les nouveaux
@@ -223,7 +228,7 @@ niveau de son écran. Dans la rangée, « Nouvelle activité » (id en `-next` o
 
 ## Ajouter un jeu
 
-Créer `src/js/jeux-<nom>.js`, l'ajouter au manifeste avant `espace.js`, puis :
+Créer `src/js/jeux/jeux-<nom>.js`, l'ajouter au manifeste avant `espace.js`, puis :
 
 ```js
 registerJeu({ id:'tour', icone:'🗼', nom:'La tour', min:1,          // min : personnages débloqués nécessaires
@@ -254,7 +259,7 @@ Règles :
 - **de quoi varier** : au moins 12 lignes dans une banque (`cNiveau` en garde 12 par niveau), 20 paires pour « relier », 10 étiquettes par colonne pour « trier ». Tirer une ligne avec `cUn`, plusieurs avec `moinsVus(clé, liste, k)` : ce qui n'a pas été vu passe d'abord.
   `cMelange(clé, [f, g…])` alterne plusieurs formes de question dans une activité. Deux activités qui parlent de la même chose vont dans `SUJETS` (variete.js). `variete_check` mesure le tout ;
 - le programme de la classe : `PROGRAMMES.md` ;
-- une leçon dans `lecons-contenu2.js` (`lecons-contenu.js` pour le CP et le CE1).
+- une leçon dans `contenu/lecons-ce2-cm2.js` (`lecons-cp-ce1.js` pour le CP et le CE1).
 Après : `contenu_check`, `calculs_check` (maths), le `parcours…_check` de la classe (aussi avec `L=360 H=640`), `lecons_check`, puis regarder les écrans et relire un tirage (« Exporter des questions », fichier « À relire »).
 
 ## Ouvrir un parcours (une matière dans une classe)
@@ -275,7 +280,7 @@ et ses questions de Quizz. Les outils de dessin utilisés par plusieurs thèmes 
 
 ## Ajouter un patron (Patron → Solide)
 
-Dans `src/js/patron3d.js`, ajouter une ligne à `NET_DEFS` avec `netDef(id, groupe, nom, niveaux, polygones, { solid })`.
+Dans `src/js/maths/patron3d.js`, ajouter une ligne à `NET_DEFS` avec `netDef(id, groupe, nom, niveaux, polygones, { solid })`.
 Les polygones se fabriquent avec `gridPolys('.X../XXXX/.X..')` (carrés ou rectangles, `/` = ligne suivante),
 `pyramidPolys`, `prismPolys` ou `tetraPolys`. Les charnières, l'ordre de pliage, les angles et la
 bonne réponse (solide ou « Aucun solide ») sont calculés : `node tools/tests/net_check.js` vérifie que
@@ -313,7 +318,7 @@ L'écran de question doit tenir sans défilement à 360×640 : toute nouvelle ac
 
 ## Ajouter une leçon (bouton « ? »)
 
-Dans `src/js/lecons.js` : `registerLesson({ title, build:function(body, U, niveau, unité){ … } }, ['clé-écran', 'qcm|type'])`.
+Dans `src/js/contenu/lecons-maths-ce1.js` : `registerLesson({ title, build:function(body, U, niveau, unité){ … } }, ['clé-écran', 'qcm|type'])`.
 `U.p(body, texte)`, `U.list(body, [textes])`, `U.tip(body, texte)` (astuce), `U.svg(body, viewBox, description, dessin)` ;
 `**gras**` dans les textes. Toute nouvelle activité doit avoir sa leçon : `lecons_check.js` le vérifie.
 

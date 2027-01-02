@@ -1,4 +1,4 @@
-  /* ===================== LEÇONS DU CE2, DU CM1 ET DU CM2 (voir lecons-contenu.js) =====================
+  /* ===================== LEÇONS DU CE2, DU CM1 ET DU CM2 (voir lecons-cp-ce1.js) =====================
      Une activité qui existe déjà dans une classe plus petite garde sa leçon, sauf si une leçon plus adaptée est écrite ici. */
   (function(l){ for(var id in l) leconContenu(id, l[id]); })({
     // ---- maths : nombres ----

@@ -75,8 +75,8 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   const names = await J('PRENOMS.map(function(p){return p.nom;})');  // les noms d\'enfants ; les mascottes viennent du catalogue de la boutique
   const dir = path.join(__dirname, '..', '..', 'src', 'js');
   const hard = [];
-  for (const f of fs.readdirSync(dir)) {
-    if (!f.endsWith('.js') || f === 'vocabulaire.js' || f === 'images-data.js' || /^lecons-contenu2?\.js$/.test(f) || /^contenu-(francais|langue|decouverte|anglais)2?\.js$/.test(f)) continue;  // textes et phrases de français : les prénoms font partie du texte
+  for (const f of fs.readdirSync(dir, { recursive: true })) {
+    if (!f.endsWith('.js') || /vocabulaire\.js$|images-data\.js$/.test(f) || /^contenu\/(?!maths-|lecons-maths-)/.test(f)) continue;  // textes et phrases de français : les prénoms font partie du texte
     const src = fs.readFileSync(path.join(dir, f), 'utf8').split('\n');
     src.forEach((l, i) => { for (const n of names) if (new RegExp("['\"> ]" + n + "[ ,.'\"<]").test(l) && /question|q:|explain|ex:/.test(l)) hard.push(f + ':' + (i + 1) + ' ' + n); });
   }

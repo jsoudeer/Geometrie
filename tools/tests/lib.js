@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
-// Équipe des tests : fixe (equipe_reference.json), pour que les réglages de l'équipe (src/js/equipe.js) ne cassent pas les
+// Équipe des tests : fixe (equipe_reference.json), pour que les réglages de l'équipe (src/js/personnages/equipe.js) ne cassent pas les
 // tests des autres sujets. withPage({ equipe:null }) = la vraie équipe ; withPage({ equipe:{…} }) = une équipe d'essai.
 let EQUIPE = JSON.parse(fs.readFileSync(path.join(__dirname, 'equipe_reference.json'), 'utf8'));
 const TYPES = { '.html':'text/html; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.js':'text/javascript', '.css':'text/css' };

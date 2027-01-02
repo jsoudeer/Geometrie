@@ -1,6 +1,6 @@
 # Sauvegarde : format et règles
 
-Code : `src/js/stockage.js` (mémoire de l'appareil), `src/js/sauvegarde.js` (copies : fichier ou code). Tests : `stockage_check`, `sauvegarde_check`.
+Code : `src/js/socle/stockage.js` (mémoire de l'appareil), `src/js/socle/sauvegarde.js` (copies : fichier ou code). Tests : `stockage_check`, `sauvegarde_check`.
 
 ## Une copie (version 4)
 

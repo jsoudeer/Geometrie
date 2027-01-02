@@ -45,6 +45,9 @@ Version actuelle : 0.16. **But** : un jeu familial fini, installé par un fichie
 - [ ] Rentrée 2027 : nouveaux programmes de sciences, d'histoire-géo et de langues au CE1, au CE2 et au CM2. Le jeu les suit déjà presque partout ; ce qui reste est dans `PROGRAMMES.md` § 3.
 - [ ] Évaluations nationales : s'en inspirer pour des questions types (`PROGRAMMES.md` § 2) ; suivre l'ordre de l'année d'après les sommaires des cahiers, si l'utilisateur les photographie.
 
+**Sources** (proposé le 02/01/2027, à décider)
+- [ ] Textes et banques de questions dans des fichiers texte, un par matière et par classe, une question par ligne ; `build.py` les contrôle et les assemble. Le JavaScript ne garde que les règles (conjugaison, calculs, tirages).
+
 **À trancher avant de retirer** : dessins de secours des personnages, mode Révision (proche de la Séance), trois difficultés d'Entraînement, images brutes de `wip/` (423 Mo), version Claude. `paquets.js` (sans écran) est gardé : base d'un atelier pour enseignants.
 
 ## 1. Référentiels et règles à suivre (en plus du RGAA)

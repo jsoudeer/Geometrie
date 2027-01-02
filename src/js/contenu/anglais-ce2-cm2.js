@@ -1,5 +1,5 @@
   /* ===================== CONTENU : ANGLAIS AU CE2, AU CM1 ET AU CM2 (voir contenu.js ; niveau A1 ; anglais britannique) =====================
-     On écoute toujours, et on lit et on écrit peu à peu. Mêmes règles que contenu-anglais.js : rien à dire à voix haute. */
+     On écoute toujours, et on lit et on écrit peu à peu. Mêmes règles que anglais-cp-ce1.js : rien à dire à voix haute. */
   var EN2 = {
     maison:['a house|une maison|🏠', 'a bed|un lit|🛏️', 'a door|une porte|🚪', 'a window|une fenêtre|🪟', 'a table|une table', 'a key|une clé|🔑', 'a lamp|une lampe|💡', 'a shower|une douche|🚿', 'a sofa|un canapé|🛋️', 'a clock|une horloge|🕰️', 'a garden|un jardin|🏡', 'a mirror|un miroir|🪞'],
     pieces:['the kitchen|la cuisine|🍳', 'the bedroom|la chambre|🛏️', 'the bathroom|la salle de bains|🛁', 'the living room|le salon|🛋️', 'the garden|le jardin|🌳', 'the garage|le garage|🚗', 'the toilet|les toilettes|🚽', 'the dining room|la salle à manger|🍽️', 'the office|le bureau|💻', 'the laundry room|la buanderie|🧺'],

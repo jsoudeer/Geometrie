@@ -96,7 +96,7 @@ Produits du marché (icônes transparentes) : `produit-pomme`, `produit-banane`,
 
 ## 7. Plus tard : une image par histoire (24 images, environ 1,30 $)
 `histoire-<personnage>` (4:3), par exemple `histoire-cat01`, `histoire-cat03`, `histoire-br55`. Elle remplace le personnage en haut de la page. Joindre l'image en pied du personnage,
-décrire **le début** de l'histoire (`src/js/histoires.js`), jamais la fin ni la réponse à une question.
+décrire **le début** de l'histoire (`src/js/jeux/histoires.js`), jamais la fin ni la réponse à une question.
 
 ## 8. À faire en dernier, quand le nom sera choisi
 - **Logo** : fait (`src/logo.svg`, un cerveau rose, à côté du nom en deux couleurs). Les icônes de l'application en viennent : `cd tools/tests && node ../icones.js`.
