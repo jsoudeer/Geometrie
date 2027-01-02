@@ -3,16 +3,18 @@
         3 jours, puis 7, puis 15 jours plus tard ; réussie à chaque fois, elle est acquise et sort de la liste. Ratée à
         nouveau : on recommence au lendemain. Toutes les réponses comptent (séance, Aléatoire, Révision, Manuel, chrono).
      2) SÉANCE DU JOUR (mode « Séance », clé geo_seance) : 10 questions choisies pour apprendre, pas pour faire le tour :
-          - 2 « notions suivies » (🎯), les mêmes d'un jour à l'autre jusqu'à ce qu'elles soient acquises, 2 fois chacune ;
+          - jusqu'à 2 « notions suivies » (🎯), parmi celles qui sont vraiment ratées (moins de 80 %), 2 fois chacune, les mêmes
+            d'un jour à l'autre jusqu'à ce qu'elles soient acquises (3 séances au plus, puis elles se reposent) ;
           - jusqu'à 3 activités à revoir (🔁), prévues par la mémoire ;
           - 1 activité jamais faite (✨) ;
-          - des activités bien réussies pour commencer et finir en confiance.
+          - des activités bien réussies pour commencer et finir en confiance ;
+          - le reste : ce qui n'a pas été fait depuis le plus longtemps, jamais deux activités du même sujet (variete.js).
         Une question ratée est reposée 4 questions plus loin (3 au minimum), une seule fois, et 2 reprises par séance au
         plus : on ne l'enferme pas dans ce qu'elle rate. Première séance du jour finie : +5 ⭐.
      3) DÉMARRAGE : la séance si elle n'est pas faite aujourd'hui, sinon Aléatoire.
      Aléatoire utilise la même mémoire : voir progNudgePick (progression.js). */
   var MEMO_DAYS = [1, 3, 7, 15];
-  var SEANCE_N = 10, SEANCE_BONUS = 5, SEANCE_RETRY_GAP = 4, SEANCE_RETRY_MIN = 3, SEANCE_RETRY_MAX = 2, FOCUS_N = 2, FOCUS_MAX_SEANCES = 5;
+  var SEANCE_N = 10, SEANCE_BONUS = 5, SEANCE_RETRY_GAP = 4, SEANCE_RETRY_MIN = 3, SEANCE_RETRY_MAX = 2, FOCUS_N = 2, FOCUS_MAX_SEANCES = 3, FOCUS_SOUS = 0.8, LIBRE_RETRY_GAP = 8;
   function dayNumber(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
 
   // ---- 1) mémoire ----
@@ -33,8 +35,9 @@
   function memoRecord(correct){
     var id = lessonUnitNow(); if(!id) return;
     memoNoter(id, correct);
-    if(!correct && appMode === 'auto' && practiceMode === 'free' && retryShown !== id && retryQueue.length < 2 && !retryQueue.some(function(q){ return q.id === id; }))
-      retryQueue.push({ id:id, key:currentFamily, type:currentFamily === 'qcm' ? m4Current.typeId : null, wait:SEANCE_RETRY_GAP });
+    retryQueue = retryQueue.filter(function(q){ return q.id !== id; });      // revenue d'elle-même entre-temps : on repart de là
+    if(!correct && appMode === 'auto' && practiceMode === 'free' && retryShown !== id && retryQueue.length < 3)
+      retryQueue.push({ id:id, key:currentFamily, type:currentFamily === 'qcm' ? m4Current.typeId : null, wait:LIBRE_RETRY_GAP });
     retryShown = null;
   }
   function memoNoter(id, correct){
@@ -75,9 +78,9 @@
       var keep = byId[f.id] && !focusMastered(byId[f.id]) && f.n < FOCUS_MAX_SEANCES; if(!keep) put.push(f.id); return keep; });
     var used = seanceInfo.focus.map(function(f){ return f.id; }), doms = seanceInfo.focus.map(function(f){ return unitDomain(byId[f.id]); });
     var cand = units.filter(function(u){ return used.indexOf(u.id) === -1 && put.indexOf(u.id) === -1; }).map(function(u){
-      var l = progUnitEvents(u).slice(-REVIEW_RECENT); return { u:u, n:l.length, r:l.length ? progRate(l) : 0.75, x:rnd() };
-    }).filter(function(c){ return !focusMastered(c.u); });
-    // d'abord les moins réussies parmi celles déjà essayées 3 fois, puis les peu faites
+      var l = progUnitEvents(u).slice(-REVIEW_RECENT); return { u:u, n:l.length, r:l.length ? progRate(l) : 1, x:rnd() };
+    }).filter(function(c){ return c.n >= 2 && c.r < FOCUS_SOUS && !focusMastered(c.u) && actDepuis(c.u.id) > units.length; });      // une notion suivie se repose ensuite
+    // d'abord les moins réussies parmi celles déjà essayées 3 fois
     cand.sort(function(a, b){ return ((b.n >= 3) - (a.n >= 3)) || (a.r - b.r) || (a.x - b.x); });
     while(seanceInfo.focus.length < FOCUS_N && cand.length){
       var k = 0; while(k < cand.length && doms.indexOf(unitDomain(cand[k].u)) !== -1) k++;     // deux thèmes différents
@@ -88,16 +91,20 @@
     return seanceInfo.focus.map(function(f){ return byId[f.id]; });
   }
   function seanceBuild(){
-    var units = levelUnits(), used = {};
-    function item(u, why){ used[u.id] = 1; return { id:u.id, key:u.key, type:u.type, why:why }; }
-    function free(list){ return shuffle(list.filter(function(u){ return !used[u.id]; })); }
+    var units = levelUnits(), used = {}, suj = {};
+    function item(u, why){ used[u.id] = suj[sujetDe(u)] = 1; return { id:u.id, key:u.key, type:u.type, why:why }; }
+    // k activités de la liste, les plus anciennes d'abord, sans deux fois le même sujet (sauf s'il n'y a plus que ça)
+    function prendre(list, k, why){
+      var l = parAnciennete(list.filter(function(u){ return !used[u.id]; })), o = [];
+      [0, 1].forEach(function(tour){ l.forEach(function(u){ if(o.length < k && !used[u.id] && (tour || !suj[sujetDe(u)])) o.push(item(u, why)); }); });
+      return o;
+    }
     var focus = seanceFocus(units).map(function(u){ return item(u, 'suivi'); });
     var due = memoDueList(units).filter(function(u){ return !used[u.id]; }).slice(0, 3).map(function(u){ return item(u, 'raté'); });
-    var neuf = free(units.filter(function(u){ return !progUnitEvents(u, null).length; })).slice(0, 1).map(function(u){ return item(u, 'nouveau'); });
-    var easyPool = free(units.filter(function(u){ var l = progUnitEvents(u).slice(-REVIEW_RECENT); return l.length >= 2 && progRate(l) >= 0.8; }));
+    var neuf = prendre(units.filter(function(u){ return !progUnitEvents(u, null).length; }), 1, 'nouveau');
+    var easyPool = units.filter(function(u){ var l = progUnitEvents(u).slice(-REVIEW_RECENT); return l.length >= 2 && progRate(l) >= 0.8; });
     var need = SEANCE_N - 2 * focus.length - due.length - neuf.length;
-    var easy = easyPool.slice(0, need).map(function(u){ return item(u, 'réussi'); });
-    var rest = free(units).slice(0, need - easy.length).map(function(u){ return item(u, ''); });
+    var easy = prendre(easyPool, need, 'réussi'), rest = prendre(units, need - easy.length, '');
     var fill = easy.concat(rest), plan = new Array(SEANCE_N);
     // on commence et on finit en confiance ; les notions suivies sont espacées (2e et 6e, 4e et 8e questions)
     plan[0] = fill.shift(); plan[SEANCE_N - 1] = fill.shift();

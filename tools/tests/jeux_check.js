@@ -97,7 +97,7 @@ withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) 
   const et2 = await ev('stars'); while (await page.$('.expe-route')) await bonneRoute(false, true);
   chk(/Souvenir/.test((await fin()).titre) && await ev('expeSouvenirs().length') === 1 && await ev("jeuMem('expedition').cours") === null, 'arrivée : un souvenir, ' + (await ev('stars') - et2) + ' ⭐ avec les réponses');
   await ev("jeuOuvrir('expedition')"); await voyage('nombres'); await ev("jeuMem('expedition').cours.prov = 1"); await bonneRoute(false, false); chk(/Plus de provisions/.test((await fin()).titre) && await ev('expeSouvenirs().length') === 1, 'plus de provisions : on rentre, on garde tout');
-  chk(await ev("LIEUX.every(function(l){ return DOMAINS.some(function(d){ return d.id === l.id; }) && l.pouvoirs.every(function(p){ return SKILLS[p]; }); }) && LIEUX.length === DOMAINS.length"), 'un lieu par thème, des compétences qui existent');
+  chk(await ev("LIEUX.every(function(l){ return DOMAINS.some(function(d){ return d.id === l.id; }) && l.pouvoirs.every(function(p){ return SKILLS[p]; }); }) && DOMAINS.every(function(d){ return LIEUX.filter(function(l){ return (LIEU_THEMES[l.id] || [l.id]).indexOf(d.id) !== -1; }).length === 1; }) && [0,1,2,3].map(function(n){ return lieuTheme(lieuDe('calcul'), n); }).join() === 'calcul,tables,problemes,calcul'"), 'chaque thème a son lieu (le Volcan du Calcul en réunit trois, tour à tour), des compétences qui existent');
 
   console.log('— 5. la tour');
   const H = async ok => { await page.click('.expe-route'); await page.evaluate(o => [...document.querySelectorAll('.jx-reponses button')].find(b => !!b._ok === o).click(), ok); await page.click('.jx-retour .btn'); };
@@ -138,8 +138,8 @@ withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) 
   chk(/aucune question ne les sépare/.test(await page.textContent('.qui-bas')) && !await page.$('.qui-questions .btn'), 'deux personnages impossibles à séparer : le jeu propose de deviner');
 
   console.log('— 8. le marché');
-  chk(await ev(`(function(){ for(var lv=0;lv<3;lv++){ nivChoisir('calcul', lv); for(var k=0;k<250;k++){ marcheNouveau(); if(!(MA.total > 0 && MA.total < MA.N.billet) || MA.cmd.some(function(c){ return !(c.n >= 1); }) || MA.total !== MA.cmd.reduce(function(s, c){ return s + c.n * MA.etal[c.i].prix; }, 0)) return false; } } return true; })()`), '750 clients : le prix tient toujours dans le billet');
-  await ev("nivChoisir('calcul', 1); jeuOuvrir('marche')");
+  chk(await ev(`(function(){ for(var lv=0;lv<3;lv++){ nivChoisir('problemes', lv); for(var k=0;k<250;k++){ marcheNouveau(); if(!(MA.total > 0 && MA.total < MA.N.billet) || MA.cmd.some(function(c){ return !(c.n >= 1); }) || MA.total !== MA.cmd.reduce(function(s, c){ return s + c.n * MA.etal[c.i].prix; }, 0)) return false; } } return true; })()`), '750 clients : le prix tient toujours dans le billet');
+  await ev("nivChoisir('problemes', 1); jeuOuvrir('marche')");
   const taper = async n => { for (const c of String(n)) await page.click(`.pave-t >> text="${c}"`); await page.click('.pave-t.ok'); };
   for (let c = 0; c < 3; c++) {
     if (c === 1) { await page.click('.ma-bas .primary'); chk(/Il me faut/.test(await page.textContent('.expe-mot')), 'commande incomplète : le client le dit'); }

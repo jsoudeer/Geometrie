@@ -1,6 +1,6 @@
 {
   "nom": "Kawaii|Brain",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "template": "index.template.html",
   "output": "../index.html",
   "css": [
@@ -24,6 +24,7 @@
     "js/audio-data.js",
     "js/stockage.js",
     "js/noyau.js",
+    "js/variete.js",
     "js/parcours.js",
     "js/pedagogie.js",
     "js/voix.js",

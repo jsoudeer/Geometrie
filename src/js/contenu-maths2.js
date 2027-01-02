@@ -70,7 +70,7 @@
     return (v ? qVirgule : qEcrire)('Quel nombre vient ensuite ? ' + mSuite(l.slice(0, 4).map(function(x){ return dv(x, v); }).join(' ; ') + ' ; …'), dv(l[4], v), e + ' ' + dv(l[3], v) + ' donne ' + dv(l[4], v) + '.');
   }));
   function mSuite(t){ return t.length > 26 ? t : t.replace(/ /g, '\u00a0'); }      // sur une seule ligne si elle tient
-  m2('multiples', 'nombres', 'Multiples et diviseurs', { ce2:function(lv){ var t = pick([[2, 5, 10], [3, 4, 5], [6, 7, 8, 9]][lv]); return mMultiples('Touche tous les nombres de la table de ' + t + '.', t, 10, 't'); },
+  m2('multiples', 'tables', 'Multiples et diviseurs', { ce2:function(lv){ var t = pick([[2, 5, 10], [3, 4, 5], [6, 7, 8, 9]][lv]); return mMultiples('Touche tous les nombres de la table de ' + t + '.', t, 10, 't'); },
     cm1:function(lv){ var t = pick([[2, 5, 10], [3, 4, 5], [6, 7, 8, 9]][lv]); return mMultiples('Touche tous les multiples de ' + t + '.', t, lv ? 20 : 60, 'm'); },
     cm2:function(lv){
       if(!lv){ var t = pick([6, 7, 8, 9, 12, 15]); return mMultiples('Touche tous les multiples de ' + t + '.', t, 25, 'm'); }
@@ -89,7 +89,7 @@
   // Choix entre des fractions : jamais une « fausse » réponse qui vaut autant que la bonne (1/2 et 2/4)
   function mValeur(t){ return String(t).split(' + ').reduce(function(s, x){ var p = x.split('/'); return s + p[0]/(p[1] || 1); }, 0); }
   function qFrac(q, b, f, e, plus){ var v = mValeur(b), p = b.split('/'); return qChoisir(q, b, f.concat([(+p[0] + 2) + '/' + p[1], (+p[0] + 3) + '/' + p[1]]).filter(function(x){ return Math.abs(mValeur(x) - v) > 1e-9 && !/NaN|undefined/.test(x); }), e, plus); }
-  m2('fracLire', 'nombres', 'Lire une fraction', parClasse(function(cl, lv){
+  m2('fracLire', 'fractions', 'Lire une fraction', parClasse(function(cl, lv){
     var n = pick([[2, 3, 4], [3, 4, 5, 6], [5, 6, 8, 10]][lv]), a = cl === 'ce2' || (cl === 'cm1' && !lv) ? randInt(1, n - 1) : randInt(n + 1, 3*n - 1), fig = { figure:{ type:'parts', d:{ n:n, a:a } } };
     if(a % n === 0) a++, fig.figure.d.a = a;
     var e = 'Chaque bande est partagée en ' + n + ' parts égales : ce sont des ' + mParts(n) + '. Il y en a ' + a + ' de coloriées : ' + mFrac(a, n) + '.';
@@ -119,51 +119,52 @@
     return qFrac('Combien font ' + mFrac(a, m) + op + mFrac(b, n) + ' ?', mFrac(r, n), [moins && k === 1 ? mFrac(r, n + n) : mFrac(a + b, m + n), mFrac(r + 1, n), r > 1 ? mFrac(r - 1, n) : mFrac(r + 2, n), k > 1 ? mFrac(moins ? Math.abs(a - b) || 1 : a + b, n) : mFrac(n, r)], (k > 1 ? mFrac(a, m) + ' = ' + mFrac(a*k, n) + '. ' : 'Les parts ont la même taille. ') + mFrac(a*k, n) + op + mFrac(b, n) + ' = ' + mFrac(r, n) + '.');
   }
   contenuPlus('fracAjouter', parClasse(function(cl, lv){ return mFracOp(cl, lv, false); }));
-  m2('fracSoustraire', 'nombres', 'Soustraire des fractions', parClasse(function(cl, lv){ return mFracOp(cl, lv, true); }));
-  m2('fracEntier', 'nombres', 'Fraction et entier', { cm1:mFracEntier, cm2:function(lv){ return mFracEntier(lv, true); }, ce2:function(lv){ var n = pick([[2, 3, 4], [5, 6, 8], [6, 8, 10]][lv]), a = randInt(1, n - 1); return lv < 2 && rnd() < 0.5 ? qChoisir('Combien de ' + mParts(n) + ' faut-il pour faire 1 ?', String(n), [n - 1, n + 1, 2*n], '1 = ' + mFrac(n, n) + ' : il faut ' + n + ' ' + mParts(n) + '.') : qFrac('Que manque-t-il à ' + mFrac(a, n) + ' pour faire 1 ?', mFrac(n - a, n), [mFrac(a, n), mFrac(1, n), mFrac(n, a), mFrac(n - a + 1, n)], mFrac(a, n) + ' + ' + mFrac(n - a, n) + ' = ' + mFrac(n, n) + ' = 1.'); } });
+  m2('fracSoustraire', 'fractions', 'Soustraire des fractions', parClasse(function(cl, lv){ return mFracOp(cl, lv, true); }));
+  m2('fracEntier', 'fractions', 'Fraction et entier', { cm1:mFracEntier, cm2:function(lv){ return mFracEntier(lv, true); }, ce2:function(lv){ var n = pick([[2, 3, 4], [5, 6, 8], [6, 8, 10]][lv]), a = randInt(1, n - 1); return lv < 2 && rnd() < 0.5 ? qChoisir('Combien de ' + mParts(n) + ' faut-il pour faire 1 ?', String(n), [n - 1, n + 1, 2*n], '1 = ' + mFrac(n, n) + ' : il faut ' + n + ' ' + mParts(n) + '.') : qFrac('Que manque-t-il à ' + mFrac(a, n) + ' pour faire 1 ?', mFrac(n - a, n), [mFrac(a, n), mFrac(1, n), mFrac(n, a), mFrac(n - a + 1, n)], mFrac(a, n) + ' + ' + mFrac(n - a, n) + ' = ' + mFrac(n, n) + ' = 1.'); } });
   function mFracEntier(lv, cm2){
     var n = pick((cm2 ? [[5, 6, 8, 10], [7, 8, 9, 12], [12, 15, 20, 25, 100]] : [[2, 3, 4], [3, 4, 5, 6], [5, 6, 7, 8, 9, 10]])[lv]), u = randInt(cm2 ? 2 : 1, cm2 ? 9 : lv === 2 ? 5 : 3), r = randInt(1, n - 1), a = u*n + r;
     if(rnd() < 0.5) return qEcrire(mFrac(a, n) + ' = ' + u + ' + ?/' + n, r, u + ' = ' + mFrac(u*n, n) + '. ' + a + ' - ' + u*n + ' = ' + r + ', donc ' + mFrac(a, n) + ' = ' + u + ' + ' + mFrac(r, n) + '.');
     return qChoisir('Entre quels nombres entiers se trouve ' + mFrac(a, n) + ' ?', u + ' et ' + (u + 1), [(u - 1) + ' et ' + u, (u + 1) + ' et ' + (u + 2), n + ' et ' + a], mFrac(u*n, n) + ' = ' + u + ' et ' + mFrac((u + 1)*n, n) + ' = ' + (u + 1) + '.');
   }
-  m2('fracQuantite', 'nombres', 'Fraction d\'une quantité', parClasse(function(cl, lv){
+  m2('fracQuantite', 'fractions', 'Fraction d\'une quantité', parClasse(function(cl, lv){
     var n = pick(cl === 'ce2' ? [[2, 4], [2, 3, 4], [3, 4, 5, 10]][lv] : [[2, 3, 4], [4, 5, 10], [6, 8, 9]][lv]), q = randInt(2, 10)*(cl === 'cm2' && lv ? pick([1, 10]) : 1), t = n*q, a = cl === 'cm2' || (cl === 'cm1' && lv === 2) ? randInt(1, n - 1) : 1, o = pick(['billes', 'bonbons', 'cartes', 'œufs', 'timbres']);
     var p = a === 1 ? { 2:'la moitié', 3:'un tiers', 4:'un quart', 5:'un cinquième', 6:'un sixième', 8:'un huitième', 9:'un neuvième', 10:'un dixième' }[n] : 'les ' + mFrac(a, n);
     return qEcrire('C\'est combien, ' + p + ' de ' + t + ' ' + o + ' ?', a*q, 'On partage ' + t + ' en ' + n + ' : ' + t + ' ÷ ' + n + ' = ' + q + '.' + (a > 1 ? ' On en prend ' + a + ' : ' + a + ' × ' + q + ' = ' + a*q + '.' : ''));
   }));
-  m2('fracEgales', 'nombres', 'Fractions égales', parClasse(function(cl, lv){
-    var c = pick(cl === 'ce2' ? [[[1, 2], [1, 4]], [[1, 2], [1, 4], [1, 3], [1, 5]], [[1, 3], [2, 3], [3, 4], [1, 5]]][lv] : [[1, 2], [1, 3], [2, 3], [3, 4], [2, 5], [1, 5], [3, 2], [5, 4]]), k = pick(cl === 'ce2' ? [[2], [2, 3], [2, 3, 4, 5]][lv] : [[2, 3], [3, 4, 5], [5, 6, 10]][lv]), a = c[0]*k, n = c[1]*k;
+  m2('fracEgales', 'fractions', 'Fractions égales', parClasse(function(cl, lv){
+    var c = pick(cl === 'ce2' ? [[[1, 2], [1, 4], [1, 3]], [[1, 2], [1, 4], [1, 3], [1, 5], [2, 3], [3, 4]], [[1, 3], [2, 3], [3, 4], [1, 5], [2, 5], [3, 5]]][lv] : [[1, 2], [1, 3], [2, 3], [3, 4], [2, 5], [1, 5], [3, 2], [5, 4]]), k = pick(cl === 'ce2' ? [2, 3, 4, 5].filter(function(x){ return x*c[1] <= [8, 10, 12][lv]; }) : [[2, 3], [3, 4, 5], [5, 6, 10]][lv]), a = c[0]*k, n = c[1]*k;
     if(cl === 'cm2' && lv === 2){ c = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8]]); k = randInt(3, 9); a = c[0]*k; n = c[1]*k; return rnd() < 0.5 ? qEcrire(mFrac(c[0], c[1]) + ' = ' + a + '/?', n, 'En haut, on a multiplié par ' + k + ' : en bas aussi. ' + c[1] + ' × ' + k + ' = ' + n + '.') : qEcrire(mFrac(a, n) + ' = ?/' + c[1], c[0], 'En bas, on a divisé par ' + k + ' : en haut aussi. ' + a + ' ÷ ' + k + ' = ' + c[0] + '.'); }
     if((lv === 2 && cl === 'cm1') || (lv === 1 && cl === 'cm2')) return qEcrire(mFrac(c[0], c[1]) + ' = ?/' + n, a, 'On multiplie le haut et le bas par ' + k + ' : ' + mFrac(c[0], c[1]) + ' = ' + mFrac(a, n) + '.');
+    if(rnd() < 0.5) return qFrac('Quelle fraction est égale à ' + mFrac(a, n) + ' ?', mFrac(c[0], c[1]), [mFrac(c[0], n), mFrac(c[0] + 1, c[1] + 2), mFrac(a, n + 1), mFrac(c[0], c[1] + 1)], 'On regroupe les parts par ' + k + ' : ' + mFrac(a, n) + ' = ' + mFrac(c[0], c[1]) + '.');
     return qFrac('Quelle fraction est égale à ' + mFrac(c[0], c[1]) + ' ?', mFrac(a, n), [mFrac(c[0] + k, c[1] + k), mFrac(a + 1, n), mFrac(c[0], n), mFrac(a, n + 1)], 'On coupe chaque part en ' + k + ' : ' + mFrac(c[0], c[1]) + ' = ' + mFrac(a, n) + '.');
   }));
-  m2('fracFois', 'nombres', 'Nombre fois fraction', { cm2:function(lv){ var n = pick([3, 4, 5, 7, 8, 9, 10]), a = randInt(1, lv ? n - 1 : 2), k = randInt(2, [3, 5, 9][lv]), r = a*k; return qFrac('Combien font ' + k + ' × ' + mFrac(a, n) + ' ?', mFrac(r, n), [mFrac(r, n*k), mFrac(a + k, n), mFrac(a, n*k), mFrac(r + 1, n)], k + ' fois ' + nb(a, mParts(n) ? mParts(n).replace(/s$/, '') : n + 'e', mParts(n)) + ', cela fait ' + r + ' parts : ' + mFrac(r, n) + '. Le nombre du bas ne change pas.'); } });
+  m2('fracFois', 'fractions', 'Nombre fois fraction', { cm2:function(lv){ var n = pick([3, 4, 5, 7, 8, 9, 10]), a = randInt(1, lv ? n - 1 : 2), k = randInt(2, [3, 5, 9][lv]), r = a*k; return qFrac('Combien font ' + k + ' × ' + mFrac(a, n) + ' ?', mFrac(r, n), [mFrac(r, n*k), mFrac(a + k, n), mFrac(a, n*k), mFrac(r + 1, n)], k + ' fois ' + nb(a, mParts(n) ? mParts(n).replace(/s$/, '') : n + 'e', mParts(n)) + ', cela fait ' + r + ' parts : ' + mFrac(r, n) + '. Le nombre du bas ne change pas.'); } });
 
   // ---- Nombres décimaux (CM1, CM2) ----
   var DEC = { cm1:[1, 2, 2], cm2:[2, 2, 3] };      // chiffres après la virgule, selon le niveau
   function mDec(cl, lv){ var k = DEC[cl][lv], n; do { n = randInt(Math.pow(10, k) + 1, (lv === 2 ? 60 : 12)*Math.pow(10, k)); } while(n % 10 === 0); if(k > 1 && rnd() < 0.35){ var s = String(n).split(''); s[s.length - k] = '0'; n = +s.join(''); } return { n:n, k:k, t:dv(n, k) }; }
   function deci(f, niv){ var o = parClasse(f, niv); delete o.ce2; delete o.ce2Niveaux; return o; }
-  m2('decFraction', 'nombres', 'Fraction et virgule', deci(function(cl, lv){
+  m2('decFraction', 'fractions', 'Fraction et virgule', deci(function(cl, lv){
     var x = mDec(cl, lv), d = Math.pow(10, x.k), N = { 10:'dixièmes', 100:'centièmes', 1000:'millièmes' }[d];
     if(rnd() < 0.5) return qVirgule('Écris avec une virgule : ' + mFrac(x.n, d), x.t, mFrac(x.n, d) + ', ce sont des ' + N + ' : ' + x.k + ' chiffre' + (x.k > 1 ? 's' : '') + ' après la virgule. ' + x.t);
     return qFrac('Quelle fraction est égale à ' + x.t + ' ?', mFrac(x.n, d), [mFrac(x.n, d*10), mFrac(x.n, d/10 || 1), mFrac(x.n + d, d), mFrac(Math.floor(x.n/d), x.n % d || 1)], x.t + ' se lit aussi « ' + x.n + ' ' + N + ' ».');
   }));
-  m2('decChiffre', 'nombres', 'Dixièmes, centièmes', deci(function(cl, lv){
+  m2('decChiffre', 'fractions', 'Dixièmes, centièmes', deci(function(cl, lv){
     var k = cl === 'cm1' ? (lv ? 2 : 1) : (lv ? 3 : 2), n = '', c = cPlusieurs([1,2,3,4,5,6,7,8,9], k + 2), ent = c.slice(0, 2).join(''), d = c.slice(2).join(''), R = [['dizaines', c[0]], ['unités', c[1]]].concat(c.slice(2).map(function(x, i){ return [['dixièmes', 'centièmes', 'millièmes'][i], x]; })), r = pick(lv === 2 ? R.slice(2) : R); n = ent + ',' + d;
     return qEcrire('Dans ' + n + ', quel est le chiffre des ' + r[0] + ' ?', r[1], 'Juste après la virgule : les dixièmes, puis les centièmes' + (k > 2 ? ', puis les millièmes' : '') + '. Juste avant : les unités. C\'est le ' + r[1] + '.');
   }));
-  m2('decComparer', 'nombres', 'Comparer des décimaux', deci(function(cl, lv){
+  m2('decComparer', 'fractions', 'Comparer des décimaux', deci(function(cl, lv){
     var k = DEC[cl][lv], u = randInt(0, 30), p = Math.pow(10, k), a = u*p + randInt(1, p - 1), b, kb = k, g = 0;
     // le piège : « 3,12 est plus grand que 3,5 parce que 12 > 5 »
     if(lv && rnd() < 0.6){ kb = k - 1; b = (u*p/10 + randInt(1, p/10 - 1)); } else do { b = u*p + randInt(1, p - 1); } while(b === a && ++g < 50);
     var A = a, B = b*Math.pow(10, k - kb); if(A === B){ B += 1; b = B; kb = k; } var ta = dv(a, k), tb = dv(b, kb), s = mSigne(A, B); if(rnd() < 0.5){ var t = ta; ta = tb; tb = t; s = mSigne(B, A); }
     return qChoisir('Quel signe faut-il mettre : ' + ta + ' … ' + tb + ' ?', s, [], 'On compare d\'abord les unités, puis les dixièmes, puis les centièmes. ' + ta + ' ' + s + ' ' + tb + '.', { choix:['<', '=', '>'] });
   }));
-  m2('decRanger', 'nombres', 'Ranger des décimaux', deci(function(cl, lv){
+  m2('decRanger', 'fractions', 'Ranger des décimaux', deci(function(cl, lv){
     var k = DEC[cl][lv], u = randInt(1, 20), p = Math.pow(10, k), l = [], t = []; while(l.length < 3 + (lv ? 1 : 0)){ var x = (u + (rnd() < 0.3 ? 1 : 0))*p + randInt(0, p - 1); if(k > 1 && rnd() < 0.4) x = Math.round(x/10)*10; if(l.indexOf(x) === -1) l.push(x); }
     l.sort(function(a, b){ return a - b; }); return qOrdonner('Range du plus petit au plus grand.', l.map(function(x){ return dv(x, k); }), 'On compare les unités, puis les dixièmes, puis les centièmes. On peut ajouter des zéros : 2,5 = 2,50.');
   }));
-  m2('decArrondir', 'nombres', 'Encadrer un décimal', deci(function(cl, lv){
+  m2('decArrondir', 'fractions', 'Encadrer un décimal', deci(function(cl, lv){
     var x = mDec(cl, lv), p = Math.pow(10, x.k), u = Math.floor(x.n/p), r; if(x.n % p === p/2) { x.n++; x.t = dv(x.n, x.k); } r = x.n % p < p/2 ? u : u + 1;
     if(rnd() < 0.5) return qChoisir('Entre quels nombres entiers se trouve ' + x.t + ' ?', u + ' et ' + (u + 1), [(u + 1) + ' et ' + (u + 2), (u ? u - 1 : 2) + ' et ' + (u || 3), u*10 + ' et ' + (u*10 + 10)], u + ' < ' + x.t + ' < ' + (u + 1) + '.');
     return qEcrire('Arrondis ' + x.t + ' à l\'unité.', r, x.t + ' est entre ' + u + ' et ' + (u + 1) + ', plus près de ' + r + '.');
@@ -176,11 +177,11 @@
     var k = lv === 2 ? 2 : 1, p = Math.pow(10, k), a = randInt(3*p, 12*p), b = lv === 0 ? (cl === 'cm1' ? randInt(1, 2)*p : randInt(11, 29)) : randInt(1, a - 1); if(a % 10 === 0) a++; if(lv === 1 && rnd() < 0.4) a = Math.ceil(a/p)*p; if(b % 10 === 0 && lv) b++;
     return qVirgule(dv(a, k) + ' - ' + dv(b, k) + ' = ?', dv(a - b, k), 'On aligne les virgules. On vérifie : ' + dv(a - b, k) + ' + ' + dv(b, k) + ' = ' + dv(a, k) + '.');
   }));
-  m2('decFois10', 'calcul', 'Fois 10, divisé par 10', { ce2:function(lv){ var p = pick([[10], [10, 100], [100, 1000]][lv]), a = randInt(2, p === 1000 ? 9 : 99); return rnd() < 0.5 || !lv ? qEcrire(a + ' × ' + p + ' = ?', a*p, 'Chaque chiffre devient ' + p + ' fois plus grand : ' + a + ' × ' + p + ' = ' + a*p + '.') : qEcrire(a*p + ' ÷ ' + p + ' = ?', a, p + ' × ' + a + ' = ' + a*p + ', donc ' + a*p + ' ÷ ' + p + ' = ' + a + '.'); },
+  m2('decFois10', 'tables', 'Fois 10, divisé par 10', { ce2:function(lv){ var p = pick([[10], [10, 100], [100, 1000]][lv]), a = randInt(2, p === 1000 ? 9 : 99); return rnd() < 0.5 || !lv ? qEcrire(a + ' × ' + p + ' = ?', a*p, 'Chaque chiffre devient ' + p + ' fois plus grand : ' + a + ' × ' + p + ' = ' + a*p + '.') : qEcrire(a*p + ' ÷ ' + p + ' = ?', a, p + ' × ' + a + ' = ' + a*p + ', donc ' + a*p + ' ÷ ' + p + ' = ' + a + '.'); },
     cm1:function(lv){ var p = pick([[10, 100], [100, 1000], [10, 100]][lv]), a = randInt(12, 480); if(lv === 2){ var v = randInt(11, 999); return qVirgule(dv(v, 2) + ' × ' + p + ' = ?', dv(v*p, 2), 'Chaque chiffre devient ' + p + ' fois plus grand : les centièmes deviennent des ' + (p === 10 ? 'dixièmes' : 'unités') + '. ' + dv(v*p, 2) + '.'); } return rnd() < 0.5 ? qEcrire(a + ' × ' + p + ' = ?', a*p, a + ' × ' + p + ' = ' + a*p + '.') : qEcrire(a*p + ' ÷ ' + p + ' = ?', a, 'Chaque chiffre devient ' + p + ' fois plus petit : ' + a + '.'); },
     cm2:function(lv){ var p = pick([[10, 100], [10, 100], [10, 100, 1000]][lv]), e = Math.log(p)/Math.LN10 + 0.5 | 0, v = randInt(11, 9999), k = lv ? 2 : 1;
       return lv === 0 || rnd() < 0.5 ? qVirgule(dv(v, k) + ' × ' + p + ' = ?', dv(v*p, k), 'Chaque chiffre devient ' + p + ' fois plus grand : ' + dv(v*p, k) + '.') : qVirgule(dv(v, e > 2 ? 0 : 1) + ' ÷ ' + p + ' = ?', dv(v, e > 2 ? e : 1 + e), 'Chaque chiffre devient ' + p + ' fois plus petit : ' + dv(v, e > 2 ? e : 1 + e) + '.'); } });
-  m2('decFois', 'calcul', 'Décimal fois entier', deci(function(cl, lv){
+  m2('decFois', 'tables', 'Décimal fois entier', deci(function(cl, lv){
     var k = cl === 'cm2' && lv === 2 ? 2 : 1, a = lv === 0 ? pick([5, 15, 25, 12, 11, 21]) : randInt(11, cl === 'cm1' ? 59 : 99*(k > 1 ? 4 : 1)), b = randInt(2, lv === 0 ? 4 : 9); if(a % 10 === 0) a++;
     return qVirgule(dv(a, k) + ' × ' + b + ' = ?', dv(a*b, k), a + ' ' + (k > 1 ? 'centièmes' : 'dixièmes') + ' × ' + b + ' = ' + a*b + ' ' + (k > 1 ? 'centièmes' : 'dixièmes') + ' = ' + dv(a*b, k) + '.');
   }));
@@ -190,7 +191,7 @@
     var t = pick(cl === 'ce2' ? [[2, 3, 4, 5, 10], [3, 4, 6, 7, 8, 9], [6, 7, 8, 9]][lv] : [[3, 4, 5, 6], [6, 7, 8, 9], [7, 8, 9, 11, 12]][lv]), n = randInt(2, 10), r = t*n, k = rnd();
     return k < (lv ? 0.35 : 0.15) ? qEcrire(t + ' × ? = ' + r, n, t + ' × ' + n + ' = ' + r + '.') : qEcrire(t + ' × ' + n + ' = ?', r, t + ' × ' + n + ' = ' + r + '.');
   }));
-  m2('diviser', 'calcul', 'Diviser de tête', parClasse(function(cl, lv){
+  m2('diviser', 'tables', 'Diviser de tête', parClasse(function(cl, lv){
     var d = pick(cl === 'ce2' ? [[2, 5, 10], [3, 4, 5], [6, 7, 8, 9]][lv] : [[3, 4, 6], [6, 7, 8, 9], [4, 5, 8]][lv]), q = lv === 2 && cl !== 'ce2' ? randInt(11, 25)*(cl === 'cm2' ? pick([1, 10]) : 1) : randInt(cl === 'ce2' ? 2 : 4, 10)*(cl === 'cm2' ? pick([10, 100]) : 1);
     return qEcrire(d*q + ' ÷ ' + d + ' = ?', q, 'En ' + d*q + ', combien de fois ' + d + ' ? ' + d + ' × ' + q + ' = ' + d*q + '.');
   }));
@@ -199,11 +200,11 @@
     var d = p % 100 === 1 ? p - 1 : Math.ceil(p/10)*10, x = d - p, moins = rnd() < 0.5 && a > p; if(p > 90 && p % 100 !== 1) { d = Math.ceil(p/100)*100; x = d - p; }
     return moins ? qEcrire(a + ' - ' + p + ' = ?', a - p, 'On enlève ' + d + ', puis on ' + (x > 0 ? 'rajoute ' + x : 'enlève encore ' + -x) + ' : ' + (a - d) + ' ' + (x > 0 ? '+ ' + x : '- ' + -x) + ' = ' + (a - p) + '.') : qEcrire(a + ' + ' + p + ' = ?', a + p, 'On ajoute ' + d + ', puis on ' + (x > 0 ? 'enlève ' + x : 'ajoute encore ' + -x) + ' : ' + (a + d) + ' ' + (x > 0 ? '- ' + x : '+ ' + -x) + ' = ' + (a + p) + '.');
   }
-  m2('foisDizaines', 'calcul', 'Multiplier des dizaines', parClasse(function(cl, lv){
+  m2('foisDizaines', 'tables', 'Multiplier des dizaines', parClasse(function(cl, lv){
     var a = randInt(2, 9), b = randInt(2, 9), p = cl === 'ce2' ? [1, 1, 1][lv] : cl === 'cm1' ? [1, 10, 10][lv] : [10, 10, 100][lv], q = cl === 'ce2' ? [10, 10, 100][lv] : cl === 'cm1' ? [100, 10, 100][lv] : [10, 100, 100][lv];
     return qEcrire(a*p + ' × ' + b*q + ' = ?', a*p*b*q, a + ' × ' + b + ' = ' + a*b + (p > 1 ? '. Puis × ' + p + ' et × ' + q : '. Puis × ' + q) + ' : ' + a*b*p*q + '.');
   }));
-  m2('foisMalin', 'calcul', 'Multiplier malin', parClasse(function(cl, lv){
+  m2('foisMalin', 'tables', 'Multiplier malin', parClasse(function(cl, lv){
     var a, b, e;
     if(cl === 'ce2'){ a = randInt([11, 12, 21][lv], [19, 35, 49][lv]); b = pick([[2, 3, 4], [4, 5, 6], [6, 7, 8]][lv]); }
     else if(lv === 0){ a = randInt(12, 60); b = pick([4, 5, 8]); return qEcrire(a + ' × ' + b + ' = ?', a*b, b === 5 ? '× 5, c\'est × 10 puis la moitié : ' + a*10 + ' ÷ 2 = ' + a*5 + '.' : b === 4 ? '× 4, c\'est le double du double : ' + a*2 + ', puis ' + a*4 + '.' : '× 8, c\'est doubler trois fois : ' + a*2 + ', ' + a*4 + ', ' + a*8 + '.'); }
@@ -268,7 +269,7 @@
       if(lv === 0){ var a = randInt(1200, 9800), ka = 2, b = randInt(110, 990), kb = 1; if(a % 10 === 0) a++; if(b % 10 === 0) b++; var r = rnd() < 0.5; return r ? qColonnes(dv(a, ka), '+', dv(b, kb), dv(a + b*10, 2), dv(b, kb) + ' = ' + dv(b, kb) + '0 : on aligne les virgules. ' + dv(a + b*10, 2) + '.', true) : qColonnes(dv(a + b*10, 2), '-', dv(b, kb), dv(a, 2), 'On vérifie : ' + dv(a, 2) + ' + ' + dv(b, kb) + ' = ' + dv(a + b*10, 2) + '.', true); }
       var k = lv === 1 ? 1 : 2, x = randInt(112, 989), y = lv === 1 ? randInt(3, 9) : randInt(12, 39); if(x % 10 === 0) x++; if(y % 10 === 0) y++; return cPlus(qColonnes(dv(x, k), '×', String(y), dv(x*y, k), 'Sans la virgule : ' + x + ' × ' + y + ' = ' + x*y + '. Puis on la remet, ' + nb(k, 'chiffre') + ' après : ' + dv(x*y, k) + '.', true), { aide:'Calcule d\'abord sans la virgule.' }); } });
   function mFoisExplique(a, b){ var c = Math.floor(a/100)*100, d = Math.floor(a % 100/10)*10, u = a % 10; return [c, d, u].filter(Boolean).map(function(x){ return b + ' × ' + x + ' = ' + b*x; }).join(', ') + '. En tout : ' + a*b + '.'; }
-  m2('division', 'calcul', 'Division avec reste', { ce2:function(lv){ var d = pick([[2, 5, 10], [3, 4, 5], [6, 7, 8, 9]][lv]), q = randInt(2, 9), r = randInt(1, d - 1), n = d*q + r, o = pick([['œufs', 'boîtes complètes'], ['billes', 'sachets complets'], ['fleurs', 'bouquets complets'], ['livres', 'piles complètes'], ['gâteaux', 'plateaux complets'], ['photos', 'pages complètes']]);
+  m2('division', 'tables', 'Division avec reste', { ce2:function(lv){ var d = pick([[2, 5, 10], [3, 4, 5], [6, 7, 8, 9]][lv]), q = randInt(2, 9), r = randInt(1, d - 1), n = d*q + r, o = pick([['œufs', 'boîtes complètes'], ['billes', 'sachets complets'], ['fleurs', 'bouquets complets'], ['livres', 'piles complètes'], ['gâteaux', 'plateaux complets'], ['photos', 'pages complètes']]);
       return rnd() < 0.5 ? qEcrire('On range ' + n + ' ' + o[0] + ' par ' + d + '. Combien de ' + o[1] + ' fait-on ?', q, d + ' × ' + q + ' = ' + d*q + ', et il reste ' + r + '.') : qEcrire('On range ' + n + ' ' + o[0] + ' par ' + d + '. Combien en reste-t-il à la fin ?', r, d + ' × ' + q + ' = ' + d*q + '. ' + n + ' - ' + d*q + ' = ' + r + '.'); },
     cm1:function(lv){ var d = randInt(3, 9), q = randInt([12, 21, 112][lv], [30, 99, 480][lv]), r = randInt(lv ? 1 : 0, d - 1), n = d*q + r, f = { aide:'Cherche combien de fois ' + d + ' va dans chaque partie.', figure:{ type:'potence', d:{ a:milliersTxt(n), b:String(d) } } }; return rnd() < 0.6 ? qEcrire('Divise ' + n + ' par ' + d + '. Quel est le quotient ?', q, n + ' = (' + d + ' × ' + q + ') + ' + r + ' : le quotient est ' + q + ', le reste est ' + r + '.', f) : qEcrire('Divise ' + n + ' par ' + d + '. Quel est le reste ?', r, n + ' = (' + d + ' × ' + q + ') + ' + r + ' : le reste est toujours plus petit que ' + d + '.', f); },
     cm2:function(lv){ var d = pick(lv ? [2, 4, 5, 8] : [3, 4, 6, 7, 8, 9]), k = lv, q = lv ? randInt(101, lv === 1 ? 499 : 2999) : randInt(112, 990); if(lv === 1) d = pick([2, 5, 4, 6, 3]); if(k && q % 10 === 0) q++; var n = q*d, t = dv(n, k), f = { aide:k ? 'Après la virgule, on continue avec les dixièmes.' : 'Cherche combien de fois ' + d + ' va dans chaque partie.', figure:{ type:'potence', d:{ a:k ? t : milliersTxt(n), b:String(d) } } };
@@ -279,7 +280,7 @@
   function qProbleme(l){ return function(lv){ var x = pickFresh('pb|' + l.cle + lv, l[lv])(); return (/,/.test(String(x[1])) ? qVirgule : qEcrire)(x[0], x[1], x[2]); }; }
   function mListe(cle, l){ l.cle = cle; return l; }
   function R(a, b){ return randInt(a, b); }
-  m2('problemeUn', 'calcul', 'Problèmes à une étape', { ce2:qProbleme(mListe('ce2a', [
+  m2('problemeUn', 'problemes', 'Problèmes à une étape', { ce2:qProbleme(mListe('ce2a', [
       [function(){ var q = mQui(), a = R(120, 480), b = R(35, 190); return [q.n + ' a ' + a + ' timbres. On lui en donne ' + b + '. Combien en a-t-' + q.il + ' maintenant ?', a + b, a + ' + ' + b + ' = ' + (a + b) + '.']; },
        function(){ var a = R(210, 560), b = R(45, 190); return ['Un livre a ' + a + ' pages. J\'en ai lu ' + b + '. Combien de pages reste-t-il à lire ?', a - b, a + ' - ' + b + ' = ' + (a - b) + '.']; },
        function(){ var a = R(3, 9), b = R(3, 9); return ['Il y a ' + a + ' tables de ' + b + ' enfants à la cantine. Combien d\'enfants en tout ?', a*b, a + ' × ' + b + ' = ' + a*b + '.']; },
@@ -313,7 +314,7 @@
        function(){ var n = pick([5, 8, 12]), a = R(11, 49)*5; return [n + ' stylos identiques coûtent ' + mEuro(a*n) + '. Combien coûte un stylo, en euros ?', dv(a, 2), mEuro(a*n) + ' ÷ ' + n + ' = ' + mEuro(a) + '.']; },
        function(){ var a = R(1250, 8900), b = R(230, 980); return ['Un camion vide pèse ' + dv(a, 3) + ' t. Chargé, il pèse ' + dv(a + b, 3) + ' t. Combien pèse son chargement, en kg ?', b, dv(a + b, 3) + ' t - ' + dv(a, 3) + ' t = ' + dv(b, 3) + ' t, soit ' + b + ' kg.']; }]])) });
   function mEuro(c){ var s = String(c); while(s.length < 3) s = '0' + s; return s.slice(0, -2) + (c % 100 ? ',' + s.slice(-2) : '') + ' €'; }
-  m2('problemeDeux', 'calcul', 'Problèmes en étapes', { ce2:qProbleme(mListe('ce2b', [
+  m2('problemeDeux', 'problemes', 'Problèmes en étapes', { ce2:qProbleme(mListe('ce2b', [
       [function(){ var q = mQui(), a = R(75, 120), b = R(15, 40), c = R(10, 30); return [q.n + ' a ' + a + ' €. ' + q.Il + ' achète un jeu à ' + b + ' € et un livre à ' + c + ' €. Combien lui reste-t-il, en euros ?', a - b - c, b + ' + ' + c + ' = ' + (b + c) + ', puis ' + a + ' - ' + (b + c) + ' = ' + (a - b - c) + ' €.']; },
        function(){ var a = R(3, 6), b = R(4, 9), c = R(5, 20); return ['Il y a ' + a + ' boîtes de ' + b + ' crayons et ' + c + ' crayons dans un pot. Combien de crayons en tout ?', a*b + c, a + ' × ' + b + ' = ' + a*b + ', puis ' + a*b + ' + ' + c + ' = ' + (a*b + c) + '.']; }],
       [function(){ var a = R(3, 8), b = R(6, 9), c = R(5, 15); return ['J\'achète ' + a + ' livres à ' + b + ' € et une trousse à ' + c + ' €. Combien dois-je payer, en euros ?', a*b + c, a + ' × ' + b + ' = ' + a*b + ', puis ' + a*b + ' + ' + c + ' = ' + (a*b + c) + ' €.']; },
@@ -341,7 +342,7 @@
        function(){ var x = R(20, 90), d = R(5, 30); return ['À elles deux, Nina et Lou ont ' + (2*x + d) + ' perles. Lou en a ' + d + ' de plus que Nina. Combien Nina en a-t-elle ?', x, (2*x + d) + ' - ' + d + ' = ' + 2*x + ', puis ' + 2*x + ' ÷ 2 = ' + x + '.']; },
        function(){ var L = R(8, 25), l = R(4, 7), p = R(6, 15); return ['On clôture un jardin rectangulaire de ' + L + ' m sur ' + l + ' m. Un mètre de clôture coûte ' + p + ' €. Combien coûte la clôture, en euros ?', 2*(L + l)*p, 'Périmètre : 2 × (' + L + ' + ' + l + ') = ' + 2*(L + l) + ' m. ' + 2*(L + l) + ' × ' + p + ' = ' + 2*(L + l)*p + ' €.']; }]])) });
   function mQue(n){ return (/^[AEIOUÉ]/.test(n) ? 'qu\'' : 'que ') + n; }
-  m2('foisPlus', 'calcul', 'Fois plus, fois moins', parClasse(function(cl, lv){
+  m2('foisPlus', 'problemes', 'Fois plus, fois moins', parClasse(function(cl, lv){
     var k = randInt(2, [3, 5, 9][lv]), n = randInt(3, cl === 'ce2' ? [10, 12, 15][lv] : [25, 60, 150][lv]), a = pick(C_ENFANTS), b; do { b = pick(C_ENFANTS); } while(b === a); var o = pick([['billes', 'de billes'], ['images', 'd\'images'], ['cartes', 'de cartes'], ['euros', 'd\'euros']]), t = lv ? randInt(0, 2) : 0;
     if(cl === 'cm2' && rnd() < 0.6){ var c, p = randInt(2, 15), m = rnd() < 0.5; do { c = pick(C_ENFANTS); } while(c === a || c === b); n = Math.min(n, 60);
       return m ? qEcrire(a[0] + ' a ' + n + ' ' + o[0] + '. ' + b[0] + ' en a ' + k + ' fois plus, et ' + c[0] + ' en a ' + p + ' de plus ' + mQue(b[0]) + '. Combien ' + o[1] + ' a ' + c[0] + ' ?', n*k + p, b[0] + ' : ' + k + ' × ' + n + ' = ' + n*k + '. ' + c[0] + ' : ' + n*k + ' + ' + p + ' = ' + (n*k + p) + '.')
@@ -355,7 +356,7 @@
     if(cl !== 'ce2' && lv === 2) return qEcrire('Un menu, c\'est une entrée, un plat et un dessert. Il y a ' + a + ' entrées, ' + b + ' plats et ' + c + ' desserts. Combien de menus différents ?', a*b*c, 'Pour chaque entrée, ' + b + ' plats ; pour chaque plat, ' + c + ' desserts : ' + a + ' × ' + b + ' × ' + c + ' = ' + a*b*c + '.');
     return qEcrire(s[4] + ' ' + s[5] + ' ' + s[0] + ' et ' + s[6] + ' ' + s[2] + '. Il y a ' + a + ' ' + s[1] + ' et ' + b + ' ' + s[3] + '. Combien de ' + s[7] + ' différent' + (/^(tenues|glaces)$/.test(s[7]) ? 'e' : '') + 's peut-on faire ?', a*b, 'Avec chaque ' + s[0] + ', ' + b + ' choix : ' + a + ' × ' + b + ' = ' + a*b + '.');
   }));
-  m2('proportion', 'calcul', 'Proportionnalité', { cm1:mProportion, cm2:mProportion2, ce2:function(lv){
+  m2('proportion', 'problemes', 'Proportionnalité', { cm1:mProportion, cm2:mProportion2, ce2:function(lv){
     var o = pick([['sachets', 'bonbons'], ['boîtes', 'œufs'], ['paquets', 'images'], ['bouquets', 'fleurs'], ['filets', 'oranges']]), a = randInt(2, 4), k = randInt(2, lv ? 5 : 3), p = randInt(3, 9);
     if(lv === 0) return qEcrire(a + ' ' + o[0] + ' contiennent ' + a*p + ' ' + o[1] + '. Combien ' + deMot(o[1]) + ' y a-t-il dans ' + a*k + ' ' + o[0] + ' ?', a*p*k, a*k + ', c\'est ' + k + ' fois ' + a + ' : ' + k + ' × ' + a*p + ' = ' + a*p*k + '.');
     if(lv === 1 && rnd() < 0.5) return qEcrire(a*2 + ' ' + o[0] + ' contiennent ' + a*2*p + ' ' + o[1] + '. Combien ' + deMot(o[1]) + ' y a-t-il dans ' + a + ' ' + o[0] + ' ?', a*p, a + ', c\'est la moitié de ' + a*2 + ' : ' + a*2*p + ' ÷ 2 = ' + a*p + '.');
@@ -395,7 +396,7 @@
   }));
   // un objet qui peut coûter c centimes
   function mAchat(c){ return pick(c < 300 ? ['une gomme', 'un croissant', 'une carte postale'] : c < 900 ? ['un livre de poche', 'une place de cinéma', 'un jeu de cartes'] : c < 2000 ? ['un ballon', 'une bande dessinée', 'une casquette'] : ['un jeu de société', 'un pull', 'un sac à dos']); }
-  m2('prixRendre', 'calcul', 'Rendre la monnaie', parClasse(function(cl, lv){
+  m2('prixRendre', 'problemes', 'Rendre la monnaie', parClasse(function(cl, lv){
     var b = pick([[5, 10], [10, 20], [20, 50]][lv])*100, d = cl === 'cm2' && lv, pas = cl === 'ce2' && lv < 2 || !lv ? 50 : cl !== 'ce2' && lv === 2 ? 1 : 5, c = randInt(Math.ceil(b*0.2/pas), Math.floor((b - 20)*(d ? 0.55 : 1)/pas))*pas, c2, o = mAchat(c), o2;
     if(!d) return qVirgule(cMaj(o) + ' coûte ' + mEuro(c) + '. Je donne un billet de ' + b/100 + ' €. Combien me rend-on, en euros ?', dv(b - c, 2), mEuro(c) + ' + ' + mEuro(b - c) + ' = ' + b/100 + ' €.');
     c2 = randInt(Math.ceil(b*0.08/5), Math.floor(b*0.4/5))*5; do { o2 = mAchat(c2); } while(o2 === o);
@@ -405,7 +406,7 @@
   // ---- Lire des données ----
   contenuPlus('tableau', { ce2:mTableau(60, true), ce2Niveaux:[1, 2], cm1:mTableau(250, true), cm1Niveaux:[1, 2], cm2:mTableau(990, true), cm2Niveaux:[1, 2] });
   contenuPlus('diagramme', { ce2:mBarres(18, true), ce2Niveaux:[1, 2], cm1:mBarres(20, true), cm1Niveaux:[1, 2] });
-  m2('courbe', 'calcul', 'Lire une courbe', { cm1:function(lv){ return mCourbe('cm1', lv); }, cm2:function(lv){ return mCourbe('cm2', lv); } });
+  m2('courbe', 'problemes', 'Lire une courbe', { cm1:function(lv){ return mCourbe('cm1', lv); }, cm2:function(lv){ return mCourbe('cm2', lv); } });
   // Des valeurs qu'on peut rencontrer en vrai : f donne l'ordre des cinq valeurs (de la plus petite, 0, à la plus grande, 4)
   var M_COURBES = [
     { t:'Température (°C)', n:['avril', 'mai', 'juin', 'juillet', 'août'], p:'en', q:'Quelle température fait-il', f:[[0, 1, 2, 4, 3], [0, 1, 2, 3, 4], [1, 0, 2, 4, 3]] },

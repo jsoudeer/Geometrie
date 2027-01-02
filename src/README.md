@@ -32,6 +32,8 @@ src/
     audio-data.js       liste des pistes audio (GÉNÉRÉ par tools/audio.py, voir AUDIO.md)
     profils.js          plusieurs enfants sur un appareil : prénom demandé à la première visite de Mon espace, liste, ajouter, renommer, effacer
     parcours.js         classes, matières, ouvrir un parcours (`parcoursOuvrir` ; la liste des parcours prêts, `PARCOURS_PRETS`, est dans stockage.js) ; images d'interface facultatives (`uiPicto`, `uiFond`, `UI_IMG`)
+    variete.js          la variété : contenus déjà vus (`moinsVus`, mémoire `geo_vus`), activités tirées de la plus ancienne à la plus récente (`activiteSuivante`,
+                        `parAnciennete`), sujets à ne pas rapprocher (`SUJETS`)
     fiches-cahier.js    activités du programme CE1 ajoutées d'après le sommaire du cahier (schéma en barres, masses, contenances,
                         situer, centimes, tableau de multiplication, maisons, tableau des nombres, × 10, dizaines en tout,
                         cercle, compléter une figure) et leurs scènes (SCENES.barres, balance, situer…)
@@ -103,7 +105,7 @@ function genMaQuestion(level){          // level : 0 Facile, 1 Moyen, 2 Difficil
 }
 registerQuizType({
   id: 'maQuestion',                      // identifiant unique
-  domain: 'calcul',                      // thème (voir DOMAINS dans noyau.js : formes, symetrie, repere, solides, temps, mesures, nombres, calcul, logique)
+  domain: 'calcul',                      // thème (voir DOMAINS dans noyau.js : formes, symetrie, repere, solides, temps, mesures, nombres, fractions, calcul, tables, problemes, logique)
   label: 'Ma question',                  // nom court (panneau de configuration)
   longLabel: 'Ma question, en détail',   // nom dans la liste du mode Manuel
   defaultLevels: [0,1,2],                // niveaux où elle apparaît par défaut
@@ -249,6 +251,9 @@ Règles :
 - textes courts : tout tient sur un téléphone de 360 × 640. « Relier » : 40 signes au plus à droite ; « choisir » : deux lignes par réponse ;
 - `qTrier` et `qRelier` ajoutent le rangement à l'explication pour l'export ; à l'écran (`resume`), seulement la règle donnée, car la correction se voit déjà ;
 - **pas deux fois la même chose d'une classe à l'autre** : une reprise (`reprise`, ou la fonction de la classe d'avant) seulement si les nombres, les mots ou la question changent vraiment ; `contenu_check` refuse plus de 5 % de copies et moins de 5 questions différentes ;
+- **de quoi varier** : au moins 12 lignes dans une banque (`cNiveau` en garde 12 par niveau), 20 paires pour « relier », 10 étiquettes par colonne pour « trier ». Tirer une ligne avec `cUn`, plusieurs avec `moinsVus(clé, liste, k)` : ce qui n'a pas été vu passe d'abord.
+  `cMelange(clé, [f, g…])` alterne plusieurs formes de question dans une activité. Deux activités qui parlent de la même chose vont dans `SUJETS` (variete.js). `variete_check` mesure le tout ;
+- le programme de la classe : `PROGRAMMES.md` ;
 - une leçon dans `lecons-contenu2.js` (`lecons-contenu.js` pour le CP et le CE1).
 Après : `contenu_check`, `calculs_check` (maths), le `parcours…_check` de la classe (aussi avec `L=360 H=640`), `lecons_check`, puis regarder les écrans et relire un tirage (« Exporter des questions », fichier « À relire »).
 

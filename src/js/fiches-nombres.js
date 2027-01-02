@@ -141,7 +141,7 @@
     note:'Une suite où l\'on avance (ou recule) du même nombre à chaque fois ; on trouve le nombre manquant. Facile : de {liste(steps0)} ; Moyen : de {liste(steps1)}, parfois en descendant ; Difficile : de {liste(steps2)}.' });
 
   // -- Monnaie : combien d'argent en tout ? --
-  registerTemplateType({ id:'monnaie', domain:'calcul', label:'Monnaie', longLabel:'Monnaie', defaultLevels:[0,1,2], tag:'Monnaie',
+  registerTemplateType({ id:'monnaie', domain:'problemes', label:'Monnaie', longLabel:'Monnaie', defaultLevels:[0,1,2], tag:'Monnaie',
     levels:[ { pool:[1,2,5], cmin:2, cmax:2 }, { pool:[1,2,5,10], cmin:2, cmax:3 }, { pool:[1,2,5,10,20], cmin:3, cmax:4 } ],
     forms:[
       { vars:{ k:{int:['cmin','cmax']}, items:'tirages(pool, k)', s:'total(items)' }, answer:'s', suffix:' €', extras:['s-5','s-2','s-1','s+1','s+2','s+5'],
@@ -150,7 +150,7 @@
     note:'Le nombre de pièces/billets et leurs valeurs sont tirés au hasard. Facile : {cmin0} pièces ou billets de {liste(pool0)} € ; Moyen : {cmin1} à {cmax1}, de {liste(pool1)} € ; Difficile : {cmin2} à {cmax2}, de {liste(pool2)} €.' });
 
   // -- Problèmes écrits : prénoms (enfants et mascottes), objets et accords viennent de vocabulaire.js --
-  registerTemplateType({ id:'vie', domain:'calcul', label:'Maths de la vie', longLabel:'Maths de la vie', defaultLevels:[1,2], tag:'Maths de la vie', freshForms:true,
+  registerTemplateType({ id:'vie', domain:'problemes', label:'Maths de la vie', longLabel:'Maths de la vie', defaultLevels:[1,2], tag:'Maths de la vie', freshForms:true,
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ a:{int:[1,10]}, b:{int:[1,10]}, s:'a+b', w:{person:true}, o:{thing:'jeu'}, c1:{color:true}, c2:{color:true} }, where:['c1.m != c2.m'], answer:'s', extras:['s-2','s-1','s+1','s+2','s+3'],
@@ -169,7 +169,7 @@
     note:'Le modèle de problème est tiré au hasard parmi 6 scénarios fixes (sans répétition tant qu\'on ne les a pas tous vus), puis les nombres de l\'énoncé sont eux aussi tirés au hasard à l\'intérieur de chaque modèle.' });
 
   // -- Problèmes à deux étapes --
-  registerTemplateType({ id:'probleme2', domain:'calcul', label:'Problèmes à 2 étapes', longLabel:'Problèmes à deux étapes', defaultLevels:[1,2], tag:'Problèmes', freshForms:true,
+  registerTemplateType({ id:'probleme2', domain:'problemes', label:'Problèmes à 2 étapes', longLabel:'Problèmes à deux étapes', defaultLevels:[1,2], tag:'Problèmes', freshForms:true,
     levels:[ { L:0 }, { L:0 }, { L:1 } ],
     forms:[
       { vars:{ A:{int:['L ? 40 : 10','L ? 90 : 20']}, B:{int:[3,'floor(A/2)']}, C:{int:[3,'L ? 30 : 9']}, r:'A-B+C', w:{person:true}, o:{thing:'jeu'} }, answer:'r', extras:['A-B','A+C','A+B+C','A-B-C'],

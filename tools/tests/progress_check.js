@@ -56,11 +56,11 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   // avec données
   await ev(`progEvents=[]; var t=Date.now(); var fk=function(s){ var f=FAMILIES.filter(function(f){ return f.key!=='qcm' && f.domain===s.id; })[0]; return f ? f.key : 'qcm'; }; DOMAINS.forEach(function(s,i){ for(var k=0;k<45;k++) progEvents.push([t-k*3600000*5, s.id, fk(s), fk(s)==='qcm'?'calc':'', k%3, (k%(i+2)===0)?0:1]); }); renderProgress();`);
   const radar = await page.evaluate(() => ({ svg: !!document.querySelector('#progress-body svg.prog-radar'), labels: document.querySelectorAll('#progress-body svg.prog-radar text').length, polys: document.querySelectorAll('#progress-body svg.prog-radar polygon').length }));
-  chk(radar.svg && radar.labels === 18 && radar.polys >= 6, 'radar : 9 axes (18 textes), ' + radar.polys + ' polygones');
+  chk(radar.svg && radar.labels === 24 && radar.polys >= 6, 'radar : 12 axes (24 textes), ' + radar.polys + ' polygones');
   await page.screenshot({ path: SHOTS + 'prog_radar.png', fullPage: false });
   await page.evaluate(() => [...document.querySelectorAll('#progress-tabs .level-btn')][1].click());
   const det = await page.evaluate(() => ({ skills: document.querySelectorAll('#progress-body .prog-skill').length, rows: document.querySelectorAll('#progress-body .prog-acts li').length }));
-  chk(det.skills === 9 && det.rows > 0, 'détail : 9 compétences avec leurs activités (' + det.rows + ' lignes)');
+  chk(det.skills === 12 && det.rows > 0, 'détail : 12 compétences avec leurs activités (' + det.rows + ' lignes)');
   await page.evaluate(() => document.querySelector('#progress-body .prog-skill').open = true);
   await page.screenshot({ path: SHOTS + 'prog_detail.png' });
   await page.evaluate(() => [...document.querySelectorAll('#progress-tabs .level-btn')][2].click());

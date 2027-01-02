@@ -445,9 +445,9 @@
     };
   }
   function withSeed(seed, fn){
-    var savedRng = RNG, savedBags = FRESH_BAGS;
-    RNG = mulberry32(seed); FRESH_BAGS = {};
-    try { return fn(); } finally { RNG = savedRng; FRESH_BAGS = savedBags; }
+    var savedRng = RNG, savedBags = FRESH_BAGS, savedVus = VUS;      // VUS : variete.js
+    RNG = mulberry32(seed); FRESH_BAGS = {}; VUS = vusNeuf();
+    try { return fn(); } finally { RNG = savedRng; FRESH_BAGS = savedBags; VUS = savedVus; }
   }
 
   function shuffle(arr){
@@ -913,7 +913,7 @@
   PARCOURS_PRETS.forEach(function(p){ TYPES_PAR_PARCOURS[p] = []; });
   var QCM_TYPE_DEFS = TYPES_PAR_PARCOURS[PARCOURS];
   // THÈMES (domaines) : UN seul découpage par matière (MATIERE_THEMES) ; DOMAINS = celui du parcours ouvert. Il sert au mode Manuel (thème puis
-  // activité), au panneau « Activités & difficulté », à la Progression (radar de 9 compétences)
+  // activité), au panneau « Activités & difficulté », à la Progression (radar des compétences)
   // et au ciblage des sujets faibles. Chaque activité y est rangée : une famille d'écran par son
   // champ `domain` (registerFamily), un type de Quizz par son champ `domain` (registerQuizType).
   // Un domaine inconnu tombe dans le dernier (« Logique & énigmes »).
@@ -925,8 +925,11 @@
       { id:'solides',  icon:'🧊', label:'Solides & patrons',   short:'Solides' },
       { id:'temps',    icon:'🕒', label:'Heure & calendrier',  short:'Heure' },
       { id:'mesures',  icon:'📏', label:'Mesures',             short:'Mesures' },
-      { id:'nombres',  icon:'🔢', label:'Nombres & fractions', short:'Nombres' },
-      { id:'calcul',   icon:'➕', label:'Calcul & problèmes',  short:'Calcul' },
+      { id:'nombres',  icon:'🔢', label:'Nombres',             short:'Nombres' },
+      { id:'fractions', icon:'🍕', label:'Fractions & décimaux', short:'Fractions' },
+      { id:'calcul',   icon:'➕', label:'Calcul & opérations posées', short:'Calcul' },
+      { id:'tables',   icon:'✖️', label:'Tables : multiplier & diviser', short:'Tables' },
+      { id:'problemes', icon:'🛒', label:'Problèmes & données', short:'Problèmes' },
       { id:'logique',  icon:'🧩', label:'Logique & énigmes',   short:'Logique' }
     ],
     francais:[
@@ -945,7 +948,7 @@
       { id:'parler', icon:'👋', short:'Échanger', label:'Comprendre et répondre' } ]
   };
   // un thème sans activité dans une classe n'y apparaît pas
-  var THEMES_ABSENTS = { 'maths-cp':['symetrie'], 'decouverte-cp':['histoire'], 'francais-cm1':['sons'], 'francais-cm2':['sons'] };
+  var THEMES_ABSENTS = { 'maths-cp':['symetrie', 'fractions', 'tables'], 'decouverte-cp':['histoire'], 'francais-cm1':['sons'], 'francais-cm2':['sons'] };
   function themesDe(parcours){ var sans = THEMES_ABSENTS[parcours] || []; return MATIERE_THEMES[parcours.split('-')[0]].filter(function(d){ return sans.indexOf(d.id) === -1; }); }
   var DOMAINS = themesDe(PARCOURS);
   /* ---- Écran de démarrage : lettres, chiffres et signes qui flottent en fond ---- */

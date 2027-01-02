@@ -1,7 +1,7 @@
   /* ===================== JEU 8 : LE MARCHÉ =====================
      Trois clients (des personnages). Pour chacun, trois gestes : préparer la commande en touchant l'étal, TAPER le prix
      total, puis rendre la monnaie pièce par pièce. Deux essais par étape, puis la solution est montrée.
-     Niveau : celui du thème Calcul. Facile : un produit, billet de 10 € ; Moyen : deux produits, 20 € ; Difficile : deux ou
+     Niveau : celui du thème Problèmes. Facile : un produit, billet de 10 € ; Moyen : deux produits, 20 € ; Difficile : deux ou
      trois produits, 50 €. Un client servi sans erreur laisse un pourboire. */
   var MARCHE_CLIENTS = 3;
   var MARCHE_PRODUITS = [['🍎','pomme','f'],['🍌','banane','f'],['🍓','fraise','f'],['🥕','carotte','f'],['🍄','champignon','m'],['🧀','fromage','m'],['🥐','croissant','m'],['🍋','citron','m'],['🥔','patate','f'],['🍍','ananas','m'],['🌽','maïs','m'],['🍉','melon','m']]
@@ -9,7 +9,7 @@
   var MARCHE_NIVEAUX = [{ sortes:[1,1], q:[2,4], prix:[1,3], billet:10 }, { sortes:[2,2], q:[1,3], prix:[2,4], billet:20 }, { sortes:[2,3], q:[2,4], prix:[3,7], billet:50 }];
   var MA = null;      // { lv, etal:[{p, prix}], clients:[perso], c, cmd:[{i, n}], panier:[…], etape, essais, total, main:[…], parfait, pour }
   function marcheNouveau(){
-    var lv = domLevelMaths('calcul'), N = MARCHE_NIVEAUX[lv];
+    var lv = domLevelMaths('problemes'), N = MARCHE_NIVEAUX[lv];
     MA = { lv:lv, N:N, clients:jxTirer(jxPersos(), MARCHE_CLIENTS), c:0, pour:0, etal:jxTirer(MARCHE_PRODUITS, 6).map(function(p){ return { p:p, prix:randInt(N.prix[0], N.prix[1]) }; }) };
     marcheClient();
   }

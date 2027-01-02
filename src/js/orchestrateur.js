@@ -378,23 +378,9 @@
     showFamily(key);
     familyDef(key).generate(globalLevel);
   }
-  // Choix de l'activité « sans remise » : chaque activité sort une fois avant qu'aucune ne revienne (donc une
-  // répartition égale entre TOUTES les activités) ; jamais deux fois de suite la même quand il y a le choix.
-  var UNIT_BAG = { sig:'', bag:[] }, lastUnitId = null;
-  function pickUnitFresh(){
-    var units = drawUnits(), sig = units.map(function(u){ return u.id; }).join(',');
-    if(UNIT_BAG.sig!==sig || !UNIT_BAG.bag.length){
-      var order, guard = 0;
-      do { order = shuffle(units.slice()); }          // on lit le sac par la fin (pop)
-      while(units.length>1 && order[order.length-1].id===lastUnitId && ++guard<50);
-      UNIT_BAG = { sig:sig, bag:order };
-    }
-    var bag = UNIT_BAG.bag, at = bag.length-1;
-    while(at>0 && bag[at].id===lastUnitId) at--;
-    var u = bag.splice(at,1)[0];
-    lastUnitId = u.id;
-    return u;
-  }
+  // Choix de l'activité : chacune sort une fois avant qu'aucune ne revienne, les plus anciennes d'abord (variete.js).
+  var lastUnitId = null;
+  function pickUnitFresh(){ var u = activiteSuivante('tout', drawUnits()); lastUnitId = u.id; return u; }
   var STREAK_GOALS = [20, 25, 30];   // paliers de la série sans faute : défis 12 (Facile), 13 (Moyen), 14 (Difficile)
   // Séries sans faute (paliers 20, 25, 30) : les 3 questions qui précèdent un palier non encore
   // débloqué (18e-20e, 23e-25e, 28e-30e) sont posées dans les sujets où l'enfant a le plus de mal
@@ -479,13 +465,12 @@
       // d'abord on retente dans la même famille (elle garde son tour), puis on en change
       var fresh = false;
       for(var again=0; again<4 && !fresh; again++){
-        generateFamilyQuestion(key);
+        VUS.pris = []; generateFamilyQuestion(key);
         sig = questionSignature(key);
         fresh = seenSigs.indexOf(sig) === -1;
       }
       if(fresh) break;
     }
-    forcedQcmType = null;
     if(review && review.why && lesson){
       // séance : une petite icône suffit (la ligne tient sur un téléphone étroit)
       document.getElementById('practice-family-tag').textContent += { 'raté':' · 🔁', 'suivi':' · 🎯', 'nouveau':' · ✨' }[review.why] || '';
@@ -496,7 +481,7 @@
       var tagEl = document.getElementById('practice-family-tag');
       tagEl.textContent += ' · 🎯 à travailler';
     }
-    seenSigs.push(sig);
+    seenSigs.push(sig); vusRetenir(); actNoter({ key:key, type:key === 'qcm' ? m4Current.typeId : null }); forcedQcmType = null;
     if(seenSigs.length > SEEN_MAX) seenSigs.shift();
     updateLessonButtons();
     aideVue = null; updateLevelPill(); updateSeancePill(); equipeAidesRendre();
@@ -805,7 +790,7 @@
   function domainUnits(domainId){
     var units = [];
     FAMILIES.forEach(function(f){
-      if(f.key!=='qcm' && domainOrFallback(f.domain)===domainId) units.push({ key:f.key, type:null, label:f.tag, levels:f.levels || [0,1,2] });
+      if(f.key!=='qcm' && domainOrFallback(f.domain)===domainId) units.push({ key:f.key, type:null, id:f.key, label:f.tag, levels:f.levels || [0,1,2] });
     });
     var seen = {};   // union des types de Quizz sur tous les niveaux : une activité ne disparaît jamais selon le niveau en cours
     M4_LEVELS.forEach(function(lv){
@@ -813,7 +798,7 @@
         var d = quizTypeById(t);
         if(!d || seen[t] || quizDomainId(d)!==domainId) return;
         seen[t] = true;
-        units.push({ key:'qcm', type:t, label:d.label || t, title:d.longLabel || d.label || t, levels:qcmTypeLevels(t) });
+        units.push({ key:'qcm', type:t, id:'qcm|' + t, label:d.label || t, title:d.longLabel || d.label || t, levels:qcmTypeLevels(t) });
       });
     });
     return units;
@@ -825,7 +810,7 @@
   function manualMixPick(){
     var av = manualMix.units.filter(function(u){ return unitAvailable(u, globalLevel); });
     if(!av.length) av = manualMix.units;
-    var u = pickFresh('manualmix|' + manualMix.id + '|' + globalLevel + '|' + av.length, av);
+    var u = activiteSuivante('mix|' + manualMix.id, av);
     return { key:u.key, type:u.type, why:'' };
   }
   function startManualUnit(u){

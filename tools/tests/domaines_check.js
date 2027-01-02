@@ -14,7 +14,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(r.empty.length === 0, 'aucun thème vide ' + r.empty);
   chk(['measure', 'estimate', 'mesures', 'perimetre', 'masses', 'contenances'].every(k => r.map.mesures.includes(k)) && r.map.mesures.length === 8, 'Mesures réunit Mesurer, Estimer, Unités de longueur, Périmètre, Masses, Contenances : ' + r.map.mesures);
   chk(['atelier-sym', 'atelier-axe', 'symVrai', 'symVisuel'].every(k => r.map.symetrie.includes(k)) && r.map.symetrie.length === 4, 'Symétrie : ' + r.map.symetrie);
-  chk(Math.max(...Object.values(r.map).map(l => l.length)) <= 28, 'aucun thème démesuré : ' + Object.entries(r.map).map(([k, l]) => k + ' ' + l.length).join(', '));
+  chk(Math.max(...Object.values(r.map).map(l => l.length)) <= 14, 'aucun thème démesuré (14 activités au plus) : ' + Object.entries(r.map).map(([k, l]) => k + ' ' + l.length).join(', '));
   // Progression : la compétence d'une réponse = le thème de l'activité
   const prog = JSON.parse(await ev(`JSON.stringify([progDomain('measure',null), progDomain('qcm','mesures'), progDomain('atelier-axe',null), progDomain('clock-lire',null), progDomain('qcm','calcul')])`));
   chk(prog.join() === 'mesures,mesures,symetrie,temps,calcul', 'la progression suit les mêmes thèmes : ' + prog);

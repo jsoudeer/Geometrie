@@ -14,7 +14,7 @@
   // Les parcours jouables (matière + classe). Le premier est celui d'origine : ses clés n'ont pas de suffixe.
   var PARCOURS_PRETS = ['maths-ce1', 'maths-cp', 'francais-cp', 'francais-ce1', 'decouverte-cp', 'decouverte-ce1', 'anglais-cp', 'anglais-ce1',
     'maths-ce2', 'maths-cm1', 'maths-cm2', 'francais-ce2', 'francais-cm1', 'francais-cm2', 'decouverte-ce2', 'decouverte-cm1', 'decouverte-cm2', 'anglais-ce2', 'anglais-cm1', 'anglais-cm2'];
-  var STOCK_SCHEMA = 3;
+  var STOCK_SCHEMA = 4;
   // part : 'commun' = récompenses, personnages, réglages (repris par un autre jeu de la série) ; 'parcours' = le travail scolaire.
   // forme : n = nombre entier, o = objet, l = liste, id = identifiant (ou vide), sinon les valeurs permises.
   var STOCK_CLES = {
@@ -24,7 +24,7 @@
     geo_bt_team_cats:['commun','o'], geo_bt_team_brainrot:['commun','o'], geo_bt_adv:['commun','o'], geo_bt_diff:['commun','n'], geo_bt_mode:['commun','train|adv'],
     geo_sfx_mode:['commun','id'], geo_voix:['commun','auto|touch'], geo_guides:['commun','o'],
     geo_classe:['commun','cp|ce1|ce2|cm1|cm2'], geo_jeux:['commun','o'], geo_parcours:['commun','id'], geo_bilan:['commun','o'],
-    geo_history:['parcours','l'], geo_dom_levels:['parcours','o'], geo_memo:['parcours','o'], geo_seance:['parcours','o'], geo_anims:['parcours','o'],
+    geo_history:['parcours','l'], geo_dom_levels:['parcours','o'], geo_memo:['parcours','o'], geo_seance:['parcours','o'], geo_vus:['parcours','l'], geo_anims:['parcours','o'],
     geo_qcm_level_overrides:['parcours','o'], geo_net_level_overrides:['parcours','o'], geo_packs:['parcours','o']
   };
   // Application installée (Capacitor) : les outils du téléphone ; null sur le site (appli.js, voix.js).
@@ -159,6 +159,25 @@
       PARCOURS_PRETS.forEach(function(p){ var d = a[p]; if(!d || typeof d !== 'object') return; delete a[p];
         Object.keys(d).forEach(function(k){ if(STOCK_CLES[k] && STOCK_CLES[k][0] === 'parcours' && stockValide(k, d[k]) && stockLire(k, p) === null) localStorage.setItem(stockCle(k, p), d[k]); }); });
       if(Object.keys(a).length) localStorage.setItem(stockCle('kvb_autres'), JSON.stringify(a)); else localStorage.removeItem(stockCle('kvb_autres'));
+    },
+    3: function(){
+      // en maths, « Nombres » et « Calcul » sont partagés : Fractions, Tables et Problèmes ont leur thème. L'historique suit
+      // l'activité ; le niveau atteint dans l'ancien thème est repris dans ceux qui en viennent.
+      var ou = {}; [['fractions', 'atelier-fraction fraction fracComparer fracAjouter fracLire fracSoustraire fracEntier fracQuantite fracEgales fracFois decFraction decChiffre decComparer decRanger decArrondir'],
+        ['tables', 'multiplier fois10 tablesMul tables tableMul mult25 mult11a19 decFois10 decFois diviser foisDizaines foisMalin division multiples'],
+        ['problemes', 'monnaie barres centimes prixVirgule payer tableau diagramme vie probleme2 problemeUn problemeDeux foisPlus proportion prixRendre courbe']]
+        .forEach(function(x){ x[1].split(' ').forEach(function(a){ ou[a] = x[0]; }); });
+      PARCOURS_PRETS.filter(function(p){ return /^maths/.test(p); }).forEach(function(p){
+        var h, n; try{ h = JSON.parse(stockLire('geo_history', p) || '[]'); }catch(e){} try{ n = JSON.parse(stockLire('geo_dom_levels', p) || '{}'); }catch(e){}
+        if(Array.isArray(h) && h.length){
+          h.forEach(function(e){ if(Array.isArray(e) && /^(nombres|calcul)$/.test(e[1])) e[1] = ou[e[2] === 'qcm' ? e[3] : e[2]] || e[1]; });
+          localStorage.setItem(stockCle('geo_history', p), JSON.stringify(h));
+        }
+        if(n && typeof n === 'object' && (n.nombres || n.calcul)){
+          [['fractions','nombres'], ['tables','calcul'], ['problemes','calcul']].forEach(function(x){ var d = n[x[1]]; if(d && !n[x[0]]) n[x[0]] = d.fixe ? { lv:d.lv, last:[], fixe:1 } : { lv:d.lv, last:[] }; });
+          localStorage.setItem(stockCle('geo_dom_levels', p), JSON.stringify(n));
+        }
+      });
     }
   };
   // Les copies automatiques : { v, date, commun, parcours }. Celles d'avant les parcours rangeaient tout dans « data ».

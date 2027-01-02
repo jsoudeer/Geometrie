@@ -29,7 +29,12 @@
   function lieuDe(id){ return LIEUX.filter(function(l){ return l.id === id; })[0]; }
   function expeSouvenirs(){ var o = jeuMem('expedition'); return Array.isArray(o.sou) ? o.sou : (o.sou = []); }
   // Hors des maths, chaque lieu prend un thème de la matière ouverte (les lieux et les souvenirs, eux, ne changent pas).
-  function lieuTheme(l){ return domainUnits(l.id).length ? l.id : DOMAINS[LIEUX.indexOf(l) % DOMAINS.length].id; }
+  // En maths, deux lieux réunissent plusieurs thèmes : on passe de l'un à l'autre à chaque question.
+  var LIEU_THEMES = { nombres:['nombres', 'fractions'], calcul:['calcul', 'tables', 'problemes'] };
+  function lieuTheme(l, n){
+    var t = (LIEU_THEMES[l.id] || [l.id]).filter(function(d){ return domainUnits(d).length; });
+    return t.length ? t[(n || 0) % t.length] : DOMAINS[LIEUX.indexOf(l) % DOMAINS.length].id;
+  }
   function lieuQuestions(l){ return DOMAINS.filter(function(d){ return d.id === lieuTheme(l); })[0].label; }
   // ---- la carte ----
   function expeCarte(){
@@ -106,12 +111,12 @@
   }
   function expeRoute(court){
     expeVue = null;
-    var c = jeuMem('expedition').cours, l = lieuDe(c.lieu), th = lieuTheme(l), lv = domLevel(th);
+    var c = jeuMem('expedition').cours, l = lieuDe(c.lieu), th = lieuTheme(l, c.n), lv = domLevel(th);
     missionLancer({
       texte:function(){ return l.ico + ' ' + (court ? 'Raccourci' : 'Sentier') + ' · 🎒 ' + c.prov; },
       tirer:function(){ return uniteDuTheme(th, court && !c.doux ? Math.min(2, lv + 1) : lv); },
       fini:function(ok){
-        missionFermer();
+        missionFermer(); c.n = (c.n || 0) + 1;
         if(ok){ var av = (court ? 2 : 1) + c.plus; c.pas = Math.min(EXPE_PAS, c.pas + av); c.plus = 0; c.mot = pick(['Bravo ! ', 'Bien joué ! ', 'En avant ! ']) + 'Tu avances ' + (av > 1 ? 'de ' + av + ' pas.' : 'd\'un pas.'); }
         else { c.prov = Math.max(0, c.prov - (court ? 2 : 1)); c.mot = pick(['Fausse route… ', 'Il faut contourner. ', 'Ça glisse ! ']) + 'Tu perds ' + (court ? '2 provisions.' : '1 provision.'); }
         if(court) c.doux = 0;

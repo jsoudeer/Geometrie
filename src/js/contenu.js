@@ -75,10 +75,11 @@
 
   /* ---- Outils pour écrire une question ---- */
   function cListe(t){ return t.split('|').map(function(x){ return x.trim(); }); }
-  // Une liste rangée du plus simple au plus difficile : la moitié qui correspond au niveau (au moins 6 éléments ; les parts se chevauchent).
-  function cNiveau(l, lv){ var n = l.length, m = Math.min(n, Math.max(6, Math.ceil(n/2))), d = Math.round((n - m)*lv/2); return l.slice(d, d + m); }
-  // Un élément de cette moitié, sans remise.
-  function cUn(cle, l, lv){ return pickFresh('contenu|' + cle + '|' + lv, cNiveau(l, lv)); }
+  // Une liste rangée du plus simple au plus difficile : la moitié qui correspond au niveau, et au moins « mini » éléments (12),
+  // sinon on retombe toujours sur les mêmes ; les parts se chevauchent.
+  function cNiveau(l, lv, mini){ var n = l.length, m = Math.min(n, Math.max(mini || 12, Math.ceil(n/2))), d = Math.round((n - m)*lv/2); return l.slice(d, d + m); }
+  // Un élément de cette moitié, le moins vu (variete.js).
+  function cUn(cle, l, lv){ return moinsVus('c|' + cle, cNiveau(l, lv), 1)[0]; }
   function cPlusieurs(l, n){ return shuffle(l.slice()).slice(0, n); }
   function cMaj(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
   function cPlus(q, plus){ for(var k in plus || {}) q[k] = plus[k]; return q; }
@@ -98,8 +99,8 @@
   // colonnes : { nom:[étiquettes] } ; n étiquettes en tout, au moins une par colonne
   function qTrier(question, colonnes, n, explication, plus){
     var noms = Object.keys(colonnes), rep = {}, pris = [], reste = [];
-    noms.forEach(function(c){ var l = shuffle(colonnes[c].slice()); pris.push([l[0], c]); l.slice(1).forEach(function(x){ reste.push([x, c]); }); });
-    pris = pris.concat(shuffle(reste).slice(0, Math.max(0, n - pris.length)));
+    noms.forEach(function(c){ var p = moinsVus('tri|' + question, colonnes[c], 1)[0]; pris.push([p, c]); colonnes[c].forEach(function(x){ if(x !== p) reste.push(x); }); });
+    moinsVus('tri|' + question, reste, Math.max(0, n - pris.length)).forEach(function(x){ pris.push([x, noms.filter(function(c){ return colonnes[c].indexOf(x) !== -1; })[0]]); });
     shuffle(pris).forEach(function(x){ rep[x[0]] = x[1]; });
     var phrases = pris.some(function(x){ return /[.!?]$|^[A-ZÀ-Ý].* .* /.test(x[0]); });   // des phrases (même sans leur point) à ranger : entre guillemets
     var bilan = noms.map(function(c){ return cMaj(c) + ' : ' + Object.keys(rep).filter(function(x){ return rep[x] === c; }).map(function(x){ return phrases ? '« ' + x + ' »' : x; }).join(', ').replace(/([^.!?] »|[^»])$/, '$1.'); }).join(' ');

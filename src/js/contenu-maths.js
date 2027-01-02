@@ -59,14 +59,14 @@
       var p = [randInt(1, [4, 9, 9][lv])*100, randInt(1, 9)*10, randInt(1, 9)], k = randInt(0, 2), n = p[0] + p[1] + p[2], o = lv === 2 ? shuffle([0, 1, 2]) : [0, 1, 2];
       return qEcrire(n + ' = ' + o.map(function(i){ return i === k ? '?' : p[i]; }).join(' + '), p[k], n + ' = ' + p.join(' + ') + '.');
     } });
-  registerContenu({ id:'fracComparer', matiere:'maths', theme:'nombres', nom:'Comparer des fractions', ce1:function(lv){
+  registerContenu({ id:'fracComparer', matiere:'maths', theme:'fractions', nom:'Comparer des fractions', ce1:function(lv){
     var a, b, n, m, e;
     if(lv === 0 || (lv === 2 && rnd() < 0.4)){ n = pick([3,4,5,6,8,10]); a = randInt(1, n - 1); do { b = randInt(1, n); } while(b === a); m = n; e = 'Les parts ont la même taille : on compare le nombre de parts.'; }
     else { a = b = 1; n = pick([2,3,4,5,6,8,10]); do { m = pick([2,3,4,5,6,8,10]); } while(m === n); e = 'Une seule part à chaque fois : plus on partage, plus la part est petite.'; }
     var s = a/n < b/m ? '<' : '>';
     return qChoisir('Quel signe faut-il mettre : ' + a + '/' + n + ' … ' + b + '/' + m + ' ?', s, [], e + ' ' + a + '/' + n + ' ' + s + ' ' + b + '/' + m + '.', { choix:['<', '=', '>'] });
   } });
-  registerContenu({ id:'fracAjouter', matiere:'maths', theme:'nombres', nom:'Additionner des fractions', ce1:function(lv){
+  registerContenu({ id:'fracAjouter', matiere:'maths', theme:'fractions', nom:'Additionner des fractions', ce1:function(lv){
     var n = pick([[3,4], [4,5,6], [6,8,10]][lv]), a = randInt(1, n - 2), b = randInt(1, n - a - (lv === 0 ? 1 : 0)), s = a + b;
     if(lv === 2 && rnd() < 0.5) return qChoisir('Combien faut-il ajouter à ' + a + '/' + n + ' pour faire 1 ?', (n - a) + '/' + n, [a + '/' + n, '1/' + n, n + '/' + (n - a), (n - a + 1) + '/' + n], a + '/' + n + ' + ' + (n - a) + '/' + n + ' = ' + n + '/' + n + ' = 1.');
     return qChoisir('Combien font ' + a + '/' + n + ' + ' + b + '/' + n + ' ?', s + '/' + n, [s + '/' + (2*n), (s + 1) + '/' + n, Math.abs(a - b) ? Math.abs(a - b) + '/' + n : '1/' + (2*n), a*b + '/' + (n + 1)], 'Les parts ont la même taille : ' + nb(a, 'part') + ' + ' + nb(b, 'part') + ' = ' + nb(s, 'part') + ', donc ' + s + '/' + n + '.');
@@ -79,7 +79,7 @@
     return lv === 2 && rnd() < 0.5 ? qEcrire(a + ' + ? = ' + s, b, a + ' + ' + b + ' = ' + s + '.') : qEcrire(a + ' + ' + b + ' = ?', s, a + ' + ' + b + ' = ' + s + '.');
   }
   registerContenu({ id:'tablesAdd', matiere:'maths', theme:'calcul', nom:'Tables d\'addition', cp:function(lv){ return mTableAdd(lv, lv); }, ce1:function(lv){ return mTableAdd(lv, lv ? 2 : 1); } });
-  registerContenu({ id:'tablesMul', matiere:'maths', theme:'calcul', nom:'Tables de multiplication', ce1:function(lv){
+  registerContenu({ id:'tablesMul', matiere:'maths', theme:'tables', nom:'Tables de multiplication', ce1:function(lv){
     var t = pick([[2,5,10], [2,3,4,5,10], [3,4,6,7,8,9]][lv]), n = randInt([1, 2, 3][lv], 10), r = t*n;
     return lv === 2 && rnd() < 0.4 ? qEcrire(t + ' × ? = ' + r, n, t + ' × ' + n + ' = ' + r + '.') : qEcrire(t + ' × ' + n + ' = ?', r, t + ' × ' + n + ' = ' + r + '.');
   } });
@@ -104,15 +104,15 @@
   registerContenu({ id:'ajouter9', matiere:'maths', theme:'calcul', nom:'Ajouter 9, 19, 29',
     cp:function(lv){ var a = randInt(2, [9, 40, 85][lv]); return qEcrire(a + ' + 9 = ?', a + 9, 'On ajoute 10, puis on enlève 1 : ' + (a + 10) + ' - 1 = ' + (a + 9) + '.'); },
     ce1:function(lv){ var p = pick([[9], [9, 19], [19, 29, 39]][lv]), a = randInt(12, [89, 300, 900][lv]); return qEcrire(a + ' + ' + p + ' = ?', a + p, 'On ajoute ' + (p + 1) + ', puis on enlève 1 : ' + (a + p + 1) + ' - 1 = ' + (a + p) + '.'); } });
-  registerContenu({ id:'mult25', matiere:'maths', theme:'calcul', nom:'Multiples de 25', ce1:function(lv){
+  registerContenu({ id:'mult25', matiere:'maths', theme:'tables', nom:'Multiples de 25', ce1:function(lv){
     var n = randInt(2, [4, 6, 8][lv]), r = 25*n;
     return rnd() < 0.5 ? qEcrire(n + ' × 25 = ?', r, 'On compte de 25 en 25, ' + n + ' fois : ' + Array.apply(null, Array(n)).map(function(x, i){ return 25*(i + 1); }).join(', ') + '.') : qChoisir('On compte de 25 en 25. Quel nombre vient juste après ' + r + ' ?', r + 25, [r + 5, r + 20, r + 50, r + 10], r + ' + 25 = ' + (r + 25) + '.');
   } });
-  registerContenu({ id:'mult11a19', matiere:'maths', theme:'calcul', nom:'Multiplier 11 à 19', ce1:function(lv){
+  registerContenu({ id:'mult11a19', matiere:'maths', theme:'tables', nom:'Multiplier 11 à 19', ce1:function(lv){
     var a = randInt(11, [13, 16, 19][lv]), b = randInt(2, [3, 5, 9][lv]);
     return qEcrire(b + ' × ' + a + ' = ?', a*b, b + ' × 10 = ' + b*10 + ' et ' + b + ' × ' + (a - 10) + ' = ' + b*(a - 10) + '. En tout : ' + a*b + '.');
   } });
-  registerContenu({ id:'prixVirgule', matiere:'maths', theme:'calcul', nom:'Lire un prix à virgule', ce1:function(lv){
+  registerContenu({ id:'prixVirgule', matiere:'maths', theme:'problemes', nom:'Lire un prix à virgule', ce1:function(lv){
     var e = randInt(1, [5, 9, 19][lv]), c = lv === 2 && rnd() < 0.4 ? randInt(1, 9) : randInt(1, 9)*10, p = e + ',' + (c < 10 ? '0' : '') + c + ' €', t = euroTxt(e*100 + c);
     return qChoisir('Une étiquette indique ' + p + '. C\'est combien ?', t, [euroTxt(c*100 + e > 9900 ? e*100 : c*100 + e), euroTxt((e + 1)*100 + c), c < 10 ? euroTxt(e*100 + c*10) : euroTxt(e*100 + c/10), euroTxt(e*100)], 'Avant la virgule, les euros ; après, les centimes : ' + t + '.');
   } });
@@ -132,7 +132,7 @@
     var r = reg[lv], x = mSomme(r[0], r[1], r[2]);
     return qToucher('Touche ce qu\'il faut pour payer exactement ' + x.s + ' €.', x.l.map(function(v){ return v + ' €'; }), x.bons.map(function(v){ return v + ' €'; }), x.bons.join(' + ') + ' = ' + x.s + ' €.', { aide:'Il n\'y a qu\'une façon de payer.' });
   }; }
-  registerContenu({ id:'payer', matiere:'maths', theme:'calcul', nom:'Payer juste', cp:mPayer([[[1,2,5], 4, 2], [[1,2,5,10], 5, 2], [[1,2,5,10,20], 5, 3]]), ce1:mPayer([[[1,2,5,10,20], 5, 3], [[2,5,10,20,50], 6, 3], [[1,2,5,10,20,50], 6, 4]]) });
+  registerContenu({ id:'payer', matiere:'maths', theme:'problemes', nom:'Payer juste', cp:mPayer([[[1,2,5], 4, 2], [[1,2,5,10], 5, 2], [[1,2,5,10,20], 5, 3]]), ce1:mPayer([[[1,2,5,10,20], 5, 3], [[2,5,10,20,50], 6, 3], [[1,2,5,10,20,50], 6, 4]]) });
 
   var C_CHOSES = [['pommes','🍎'], ['bananes','🍌'], ['poires','🍐'], ['fraises','🍓'], ['oranges','🍊']], C_ENFANTS = PRENOMS.map(function(p){ return [p.nom, p.f]; });
   // au-delà de 50, ce qu'on gagne dans un jeu : personne n'a 250 bananes
@@ -145,7 +145,7 @@
     if(k < 0.6 && col.filter(function(x){ return x === maxi; }).length === 1){ var q = L[col.indexOf(maxi)][0]; return qChoisir('Qui a le plus ' + deMot(C[j][0]) + ' ?', q, L.map(function(e){ return e[0]; }), q + ' en a ' + maxi + ' : c\'est le plus grand nombre de la colonne.', { figure:fig }); }
     return qEcrire('Combien ' + deMot(C[j][0]) + ' ' + L[i][0] + ' a-t-' + (L[i][1] ? 'elle' : 'il') + ' ?', b, 'On suit la ligne ' + cDe(L[i][0]) + ' jusqu\'à la colonne des ' + C[j][0] + ' : ' + b + '.', { figure:fig });
   }; }
-  registerContenu({ id:'tableau', matiere:'maths', theme:'calcul', nom:'Tableau à double entrée', cp:mTableau(9, false), ce1:mTableau(20, true) });
+  registerContenu({ id:'tableau', matiere:'maths', theme:'problemes', nom:'Tableau à double entrée', cp:mTableau(9, false), ce1:mTableau(20, true) });
   var C_SONDAGES = [['animal préféré', ['le chat','le chien','le lapin','le poisson']], ['fruit préféré', ['la pomme','la banane','la fraise','la cerise']], ['sport préféré', ['le foot','la danse','le judo','la natation']], ['couleur préférée', ['le rouge','le bleu','le vert','le jaune']]];
   function mBarres(max, ce1){ return function(lv){
     var s = pick(C_SONDAGES), C = s[1].slice(0, lv ? 4 : 3), v = []; while(v.length < C.length){ var x = randInt(1, max); if(v.indexOf(x) === -1) v.push(x); }
@@ -155,7 +155,7 @@
     if(k < 0.65){ var haut = rnd() < 0.5, e = v.indexOf((haut ? Math.max : Math.min).apply(null, v)); return qChoisir('Quelle réponse a été ' + (haut ? 'la plus' : 'la moins') + ' choisie ?', C[e], C, 'C\'est la barre la plus ' + (haut ? 'haute' : 'basse') + ' : ' + C[e] + '.', { figure:fig }); }
     return qEcrire('Combien d\'enfants ont choisi ' + C[a] + ' ?', v[a], 'La barre « ' + C[a] + ' » monte jusqu\'à ' + v[a] + '.', { figure:fig });
   }; }
-  registerContenu({ id:'diagramme', matiere:'maths', theme:'calcul', nom:'Diagramme en barres', cp:mBarres(8, false), ce1:mBarres(15, true) });
+  registerContenu({ id:'diagramme', matiere:'maths', theme:'problemes', nom:'Diagramme en barres', cp:mBarres(8, false), ce1:mBarres(15, true) });
   function mMotif(unites, loin){ return function(lv){
     var u = pick(unites[lv]), m = suiteDe(u), s = [], i; for(i=0;i<u.length*3;i++) s.push(m[i % u.length]);
     if(loin && lv){ var k = randInt(s.length + 2, lv === 2 ? 20 : 14), ok = m[(k - 1) % u.length]; return qChoisir('Si on continue, quelle sera la ' + k + 'e forme ?', ok, unique(m).concat(SUITE_SYMBOLS), 'Le motif ' + m.join(' ') + ' a ' + u.length + ' formes et se répète : la ' + k + 'e est ' + ok + '.', { figure:{ type:'rangee', d:{ l:s, par:u.length * 3 > 9 ? 6 : 9 } } }); }
@@ -169,7 +169,7 @@
 
   // ---- Grandeurs ----
   registerContenu({ id:'balance2', matiere:'maths', theme:'mesures', nom:'Comparer avec une balance',
-    cp:function(lv){ var o = cPlusieurs([['la pomme','🍎'], ['le livre','📕'], ['la balle','🎾'], ['la clé','🔑'], ['la tasse','☕'], ['la banane','🍌']], 2), plus = rnd() < 0.5;
+    cp:function(lv){ var o = cPlusieurs([['la pomme','🍎'], ['la poire','🍐'], ['l\'orange','🍊'], ['le citron','🍋'], ['la balle','🎾'], ['la tasse','☕'], ['la banane','🍌'], ['la tomate','🍅'], ['la pêche','🍑'], ['le kiwi','🥝'], ['l\'œuf','🥚'], ['l\'oignon','🧅']], 2), plus = rnd() < 0.5;
       return qChoisir('Quel objet est le plus ' + (plus ? 'lourd' : 'léger') + ' ?', o[plus ? 0 : 1][0], [o[plus ? 1 : 0][0], 'ils pèsent pareil'], 'Le plateau descend du côté du plus lourd : ' + o[0][0] + '.', { figure:{ type:'plateaux', d:{ bas:o[0], haut:o[1], gauche:rnd() < 0.5 ? 0 : 1 } } }); },
     cpNiveaux:[0],
     ce1:function(){ var o = cPlusieurs(['rouge','bleue','verte','jaune'], 3), d = shuffle([[0, 1], [1, 2]]);
@@ -182,7 +182,7 @@
     return pick([function(){ return qChoisir((n*100 + c) + ' cm, c\'est…', n + ' m ' + c + ' cm', [c/10 + ' m ' + n*10 + ' cm', (n + 1) + ' m ' + c + ' cm', n + ' m ' + c/10 + ' cm', n*10 + ' m ' + c + ' cm'], n*100 + ' cm = ' + n + ' m, et il reste ' + c + ' cm.'); }, function(){ return qEcrire(n + ' km = ? m', n*1000, '1 km = 1 000 m, donc ' + n + ' km = ' + n + ' 000 m.'); }])();
   } });
   registerContenu({ id:'cmOuM', matiere:'maths', theme:'mesures', nom:'Centimètre ou mètre ?', cpNiveaux:[0], cp:function(){
-    return qTrier('En centimètres ou en mètres ? Range chaque chose selon ce qui va le mieux pour la mesurer.', { 'centimètre (cm)':cListe('un crayon|une gomme|un doigt|une cuillère|une fourchette|une petite voiture'), 'mètre (m)':cListe('une maison|une rue|un arbre|un bus|une piscine|un terrain de foot') }, 6, 'Le centimètre sert pour les petits objets, le mètre pour les grands.');
+    return qTrier('En centimètres ou en mètres ? Range chaque chose selon ce qui va le mieux pour la mesurer.', { 'centimètre (cm)':cListe('un crayon|une gomme|un doigt|une cuillère|une fourchette|une petite voiture|un livre|un cahier|une brosse à dents|une tasse|un téléphone|une feuille de papier|une chaussure|un pinceau'), 'mètre (m)':cListe('une maison|une rue|un arbre|un bus|une piscine|un terrain de foot|un train|un avion|une baleine|un immeuble|le couloir de l\'école|une rivière|la cour de l\'école|un pont') }, 6, 'Le centimètre sert pour les petits objets, le mètre pour les grands.');
   } });
 
   // ---- Espace : un robot sur un quadrillage (aussi en Découverte) ----
