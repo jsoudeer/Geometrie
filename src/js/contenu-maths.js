@@ -135,8 +135,10 @@
   registerContenu({ id:'payer', matiere:'maths', theme:'calcul', nom:'Payer juste', cp:mPayer([[[1,2,5], 4, 2], [[1,2,5,10], 5, 2], [[1,2,5,10,20], 5, 3]]), ce1:mPayer([[[1,2,5,10,20], 5, 3], [[2,5,10,20,50], 6, 3], [[1,2,5,10,20,50], 6, 4]]) });
 
   var C_CHOSES = [['pommes','🍎'], ['bananes','🍌'], ['poires','🍐'], ['fraises','🍓'], ['oranges','🍊']], C_ENFANTS = PRENOMS.map(function(p){ return [p.nom, p.f]; });
+  // au-delà de 50, ce qu'on gagne dans un jeu : personne n'a 250 bananes
+  var C_GAINS = [['points','🎯'], ['étoiles','⭐'], ['pièces','🪙'], ['diamants','💎'], ['cœurs','💖']];
   function mTableau(max, ce1){ return function(lv){
-    var L = cPlusieurs(C_ENFANTS, lv ? 3 : 2), C = cPlusieurs(C_CHOSES, lv === 2 ? 3 : 2), v = L.map(function(){ var p = []; while(p.length < C.length){ var x = randInt(1, max); if(p.indexOf(x) === -1) p.push(x); } return p; });
+    var L = cPlusieurs(C_ENFANTS, lv ? 3 : 2), C = cPlusieurs(max > 50 ? C_GAINS : C_CHOSES, lv === 2 ? 3 : 2), v = L.map(function(){ var p = []; while(p.length < C.length){ var x = randInt(1, max); if(p.indexOf(x) === -1) p.push(x); } return p; });
     var fig = { type:'tableau', d:{ cols:C, rows:L.map(function(e, i){ return [e[0], v[i]]; }) } }, i = randInt(0, L.length - 1), j = randInt(0, C.length - 1), b = v[i][j];
     var col = v.map(function(l){ return l[j]; }), maxi = Math.max.apply(null, col), t = col.reduce(function(a, x){ return a + x; }, 0), k = rnd();
     if(ce1 && lv && k < 0.4) return qEcrire('Combien y a-t-il ' + deMot(C[j][0]) + ' en tout ?', t, 'On ajoute toute la colonne des ' + C[j][0] + ' : ' + col.join(' + ') + ' = ' + t + '.', { figure:fig });
@@ -147,7 +149,7 @@
   var C_SONDAGES = [['animal préféré', ['le chat','le chien','le lapin','le poisson']], ['fruit préféré', ['la pomme','la banane','la fraise','la cerise']], ['sport préféré', ['le foot','la danse','le judo','la natation']], ['couleur préférée', ['le rouge','le bleu','le vert','le jaune']]];
   function mBarres(max, ce1){ return function(lv){
     var s = pick(C_SONDAGES), C = s[1].slice(0, lv ? 4 : 3), v = []; while(v.length < C.length){ var x = randInt(1, max); if(v.indexOf(x) === -1) v.push(x); }
-    var fig = { type:'diagramme', d:{ titre:cMaj(s[0]) + ' de la classe', noms:C, v:v } }, k = rnd(), p = [0,1,2,3].slice(0, C.length), o = cPlusieurs(p, 2), a = v[o[0]] > v[o[1]] ? o[0] : o[1], b = a === o[0] ? o[1] : o[0];
+    var fig = { type:'diagramme', d:{ titre:cMaj(s[0]) + (v.reduce(function(t, y){ return t + y; }, 0) > 28 ? ' des élèves de l\'école' : ' de la classe'), noms:C, v:v } }, k = rnd(), p = [0,1,2,3].slice(0, C.length), o = cPlusieurs(p, 2), a = v[o[0]] > v[o[1]] ? o[0] : o[1], b = a === o[0] ? o[1] : o[0];
     if(ce1 && lv && k < 0.5) return rnd() < 0.5 ? qEcrire('Combien d\'enfants de plus ont choisi ' + C[a] + ' que ' + C[b] + ' ?', v[a] - v[b], v[a] + ' - ' + v[b] + ' = ' + (v[a] - v[b]) + '.', { figure:fig })
       : qEcrire('Chaque enfant a choisi une seule fois. Combien d\'enfants ont répondu ?', v.reduce(function(t, y){ return t + y; }, 0), 'On ajoute toutes les barres : ' + v.join(' + ') + ' = ' + v.reduce(function(t, y){ return t + y; }, 0) + '.', { figure:fig });
     if(k < 0.65){ var haut = rnd() < 0.5, e = v.indexOf((haut ? Math.max : Math.min).apply(null, v)); return qChoisir('Quelle réponse a été ' + (haut ? 'la plus' : 'la moins') + ' choisie ?', C[e], C, 'C\'est la barre la plus ' + (haut ? 'haute' : 'basse') + ' : ' + C[e] + '.', { figure:fig }); }

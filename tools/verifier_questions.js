@@ -2,6 +2,7 @@
 // Compare les réponses du jeu et celles d'une autre IA (fichiers de « Exporter des questions », VERIFICATION_QUESTIONS.md).
 //   node tools/verifier_questions.js questions.json reponses.json reponse-ia.json [suite-ia.json…]
 //   node tools/verifier_questions.js relecture.json relecture-ia.json [autre-ia.json…]      (remarques sur un fichier « relecture »)
+//   node tools/verifier_questions.js relecture.json reponse-ia.json      (l'autre IA a répondu elle-même à partir du fichier « relecture »)
 // L'ordre des fichiers est libre : chacun est reconnu par son champ « type ». Le rapport sort en Markdown.
 const fs = require('fs');
 
@@ -84,7 +85,8 @@ function rapportRelecture(r) {
 
 function verifier(fichiers) {
   const de = t => fichiers.filter(f => f && f.type === t);
-  const jeu = de('reponses-jeu')[0], qs = de('questions')[0], ias = de('reponses-ia');
+  // le fichier « relecture » contient à la fois les questions et les réponses du jeu : il suffit
+  const rel = de('relecture')[0], jeu = de('reponses-jeu')[0] || rel && { lot: rel.lot, reponses: rel.questions.map(q => ({ id: q.id, reponse: q.reponse, explication: q.explication })) }, qs = de('questions')[0] || rel, ias = de('reponses-ia');
   if (!jeu) throw new Error('Il manque le fichier des réponses du jeu (reponses-….json).');
   if (!qs) throw new Error('Il manque un fichier de questions.');
   if (!ias.length) throw new Error('Il manque la réponse de l\'autre IA (type « reponses-ia »).');
@@ -130,6 +132,6 @@ module.exports = { net, comparer, verifier, rapport, relire, rapportRelecture };
 if (require.main === module) {
   try {
     const f = process.argv.slice(2).map(p => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\ufeff/, '').replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '')));
-    process.stdout.write(f.some(x => x && x.type === 'relecture') ? rapportRelecture(relire(f)) : rapport(verifier(f)));
+    process.stdout.write(f.some(x => x && x.type === 'relecture-ia') ? rapportRelecture(relire(f)) : rapport(verifier(f)));
   } catch (e) { console.error('Erreur : ' + e.message); process.exit(1); }
 }

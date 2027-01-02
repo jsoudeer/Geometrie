@@ -107,6 +107,7 @@
     file:function(d){ return 'Une file ; le premier est à gauche : ' + d.l.join(' ') + '.'; },
     rangee:function(d){ return 'Une rangée de dessins : ' + d.l.join(' ') + '.'; },
     robot:function(d){
+      if(d.s === null) return 'Un quadrillage de 5 colonnes (A à E, de gauche à droite) et 5 lignes (1 à 5, de haut en bas). L\'étoile est en ' + coordLabel(d.x, d.y) + '.';
       return 'Un quadrillage de 5 colonnes (A à E, de gauche à droite) et 5 lignes (1 à 5, de haut en bas). ' + (d.lieux.length ? 'Départ en ' : 'Le robot est en ') + coordLabel(d.x, d.y) + (d.lieux.length ? ', en regardant ' : ' et regarde ') + C_SENS[d.s][0] + '.' +
         (d.lieux.length ? ' Lieux : ' + d.lieux.map(function(l){ return l[0] + ' en ' + l[1]; }).join(' ; ') + '.' : '');
     },
@@ -135,6 +136,7 @@
     ouverture:function(d){ return 'Un angle de ' + d.e + '°.'; },
     potence:function(d){ return 'La division posée : ' + d.a + ' divisé par ' + d.b + '.'; },
     courbe:function(d){ return 'Une courbe, « ' + d.titre + ' ». Valeurs : ' + d.noms.map(function(n, i){ return n + ' → ' + d.v[i]; }).join(', ') + '.'; },
+    repere:function(d){ return 'Un repère gradué de 0 à ' + d.n + '. ' + d.pts.map(function(p){ return 'Point ' + p[2] + ' : ' + p[0] + ' vers la droite, ' + p[1] + ' vers le haut'; }).join(' ; ') + '.'; },
     etapes:function(d){ return 'Un motif de carreaux qui grandit. ' + d.l.map(function(l, i){ return 'Étape ' + (i + 1) + ' : ' + nb(l.length, 'carreau', 'carreaux'); }).join(' ; ') + '.'; },
     planetes:function(d){ return 'Le Soleil à gauche, puis les huit planètes dans l\'ordre, sans leur nom. Une flèche « ? » montre la ' + cRang(d.k + 1).replace('1er', '1re') + ' en partant du Soleil.'; },
     meuble:function(d){ return 'Un dessin : ' + d.m + ' ; ' + { sur:'posé dessus', sous:'dessous', devant:'devant, entre nous et le meuble', 'derrière':'derrière, à moitié caché par le meuble' }[d.ou] + ', on voit ' + new Array(d.n + 1).join(d.e + ' ').trim() + '.'; }
@@ -144,7 +146,7 @@
   function expPhrase(t){ t = t.charAt(0).toUpperCase() + t.slice(1); return /[.!?]$/.test(t) ? t : t + '.'; }
 
   // Sans les choix, ces questions ont plusieurs bonnes réponses, ou ne veulent rien dire : on les donne aussi dans le fichier « libre ».
-  var EXP_CHOIX_UTILES = /\bces nombres|est pair|parmi|plus grande longueur|quelle unité|trajet va du|segment rouge est/i;
+  var EXP_CHOIX_UTILES = /\bces nombres|est pair|parmi|plus grande longueur|quelle unité|trajet va du|segment rouge est|quel programme|quel calcul donne|fraction est égale|ces deux droites|c'est…|combien font|environ combien|de quoi a-t-on besoin|quelle est cette figure|nom de ce solide|au milieu du segment|que peut-on|que sont|où trouve-t-on|on peut…|sont…$/i;
   var EXP_NIVEAUX = ['facile', 'moyen', 'difficile'], EXP_MAX = 30;
 
   // Une question d'activité à choix (registerQuizType) mise au format de contenu.js
@@ -159,36 +161,45 @@
   // Toutes les activités d'un parcours (« maths-cp », « francais-ce1 »…) : { id, nom, theme, niveaux, gen(niveau) }
   function expActivites(parcours){
     return TYPES_PAR_PARCOURS[parcours].map(function(d){
-      return { id:d.contenu || d.reprise ? parcours.split('-')[1] + '-' + d.id : d.id, nom:d.longLabel, theme:d.domain, niveaux:d.defaultLevels, gen:function(lv){
+      return { parcours:parcours, id:d.contenu || d.reprise ? parcours.split('-')[1] + '-' + d.id : d.id, nom:d.longLabel, theme:d.domain, niveaux:d.defaultLevels, gen:function(lv){
         var q = d.generate(lv); if(!q.contenu) return expQuiz(q);
         var c = Object.assign({}, q.contenu); c.figure = c.figure ? expPhrase(expFigure(c.figure)) : ''; return c;
       } };
     });
   }
-  // n questions différentes d'une activité, réparties entre les niveaux où l'enfant la rencontre
+  // n questions différentes d'une activité, réparties entre les niveaux où l'enfant la rencontre. Une question déjà tirée n'est jamais
+  // reprise : un niveau qui n'en donne plus de nouvelle (30 essais de suite) est laissé, les autres continuent.
   function expActivite(act, n){
-    var vus = {}, out = [], lvs = act.niveaux, rates = 0, i = 0;
-    while(out.length < n && rates < 40){
-      var k = i++ % lvs.length, q = act.gen(lvs[k]), cle = contenuCle(q);
-      if(vus[cle]){ rates++; continue; }
-      vus[cle] = 1; q.lv = lvs[k]; out.push(q);
+    var vus = {}, out = [], lvs = act.niveaux.slice(), rates = lvs.map(function(){ return 0; }), i = 0;
+    while(out.length < n && lvs.length){
+      var k = i++ % lvs.length, q = expNombres(act.gen(lvs[k]), act.parcours), cle = contenuCle(q);
+      if(!vus[cle]){ vus[cle] = 1; rates[k] = 0; q.lv = lvs[k]; out.push(q); }
+      else if(++rates[k] >= 30){ lvs.splice(k, 1); rates.splice(k, 1); }
     }
     return out;
   }
+  // les grands nombres comme à l'écran : « 477 903 », pas « 477903 » (sauf la réponse à taper)
+  function expNombres(q, parcours){
+    function f(x){ return typeof x === 'string' ? milliersDe(parcours, x) : Array.isArray(x) ? x.map(f) : x && typeof x === 'object' ? Object.keys(x).reduce(function(o, k){ o[f(k)] = f(x[k]); return o; }, {}) : x; }
+    for(var k in q) if(k !== 'format' && !(k === 'reponse' && q.format === 'ecrire')) q[k] = f(q[k]);
+    return q;
+  }
+  // manque : ce qui sépare le nombre demandé du nombre obtenu (activités épuisées, questions en moins)
   // choix : liste de « parcours/thème » (maths-ce1/formes) ou de parcours entiers ; n : questions par activité ; graine : même graine = même lot
   function expQuestions(choix, n, graine){
     return withSeed(graine, function(){
-      var qs = [], exclues = [];
+      var qs = [], exclues = [], manque = { activites:0, questions:0, visuelles:0 };
       expParcours().forEach(function(p){ var acts = expActivites(p); themesDe(p).forEach(function(th){
         if(choix.indexOf(p) === -1 && choix.indexOf(p + '/' + th.id) === -1) return;
         if(p === 'maths-ce1' && p === PARCOURS) FAMILIES.forEach(function(f){ if(f.key !== 'qcm' && f.domain === th.id) exclues.push({ activite:f.tag, raison:'se fait avec le doigt sur l\'écran' }); });
         acts.forEach(function(act){
           if(act.theme !== th.id) return;
-          var l; try{ l = expActivite(act, n); }catch(e){ exclues.push({ activite:act.nom, raison:e.message }); return; }
+          var l; try{ l = expActivite(act, n); }catch(e){ exclues.push({ activite:act.nom, raison:e.message }); manque.visuelles++; return; }
+          if(l.length < n){ manque.activites++; manque.questions += n - l.length; }
           l.forEach(function(q, i){ q.id = act.id + '-' + (i + 1); q.activite = act.nom; q.theme = th.label; q.parcours = p; qs.push(q); });
         });
       }); });
-      return { qs:qs, exclues:exclues };
+      return { qs:qs, exclues:exclues, manque:manque };
     });
   }
   // Les parcours jouables, classe par classe
@@ -287,6 +298,7 @@
     if(!parcours.some(function(p){ return /^maths/.test(p); })) l.splice(2, 1);   // hors des maths, les choix sont toujours donnés : le fichier « libre » serait le même
     return l;
   }
+  function expMille(t){ return milliersDe('', t); }
   function expTexte(o){ return JSON.stringify(o, null, 1); }
 
   function exportDialog(){
@@ -297,7 +309,15 @@
       function coche(txt, valeur, oui, dans){ var l = ajout('label', '', '', dans), c = document.createElement('input'); c.type = 'checkbox'; c.checked = oui; c.value = valeur; l.appendChild(c); l.appendChild(document.createTextNode(' ' + txt)); c.addEventListener('change', total); return c; }
       var fs = ajout('fieldset', 'exp-themes exp-parcours'), tousP = expParcours(); ajout('legend', '', 'Classes et matières', fs);
       // une matière par ligne, une classe par colonne
-      var casesP = []; MATIERES.forEach(function(m){ tousP.forEach(function(p){ if(p.split('-')[0] !== m.id) return; var c = coche(p.split('-')[1].toUpperCase(), p, p === PARCOURS, fs); c.setAttribute('aria-label', parcoursNom(p)); if(/-cp$/.test(p)) c.parentNode.setAttribute('data-matiere', m.icone + ' ' + m.nom); casesP.push(c); }); });
+      var casesP = [], tout = ajout('button', 'btn ghost exp-tout', '', fs); tout.type = 'button'; tout.id = 'exp-tout'; tout.addEventListener('click', function(){ cocher(casesP); });
+      MATIERES.forEach(function(m){
+        var ligne = [], t = ajout('button', 'exp-matiere', '', fs); t.type = 'button'; t.appendChild(document.createTextNode(m.icone + ' ' + m.nom)); ajout('small', '', '', t);
+        tousP.forEach(function(p){ if(p.split('-')[0] !== m.id) return; var c = coche(p.split('-')[1].toUpperCase(), p, p === PARCOURS, fs); c.setAttribute('aria-label', parcoursNom(p)); casesP.push(c); ligne.push(c); });
+        t.addEventListener('click', function(){ cocher(ligne); }); t.cases = ligne;
+      });
+      // tout cocher ; si tout l'est déjà, tout décocher
+      function pleines(l){ return l.every(function(c){ return c.checked; }); }
+      function cocher(l){ var v = !pleines(l); l.forEach(function(c){ c.checked = v; }); total(); }
       var det = ajout('details', 'exp-details'), casesT = []; ajout('summary', '', 'Choisir des thèmes', det);
       var groupes = MATIERES.map(function(m){
         var f = ajout('fieldset', 'exp-themes', '', det); ajout('legend', '', m.nom, f);
@@ -312,10 +332,12 @@
       function choix(){ var t = valeurs(casesT), l = []; valeurs(casesP).forEach(function(p){ t.forEach(function(x){ x = x.split('/'); if(x[0] === p.split('-')[0]) l.push(p + '/' + x[1]); }); }); return l; }
       function nombre(){ return Math.max(1, Math.min(EXP_MAX, parseInt(inp.value, 10) || 1)); }
       function total(){
-        var ps = valeurs(casesP), l = choix(), q = 0;
+        var ps = valeurs(casesP), l = choix(), q = 0, na = 0;
+        tout.textContent = pleines(casesP) ? 'Tout désélectionner' : 'Tout sélectionner';
+        Array.prototype.forEach.call(fs.querySelectorAll('.exp-matiere'), function(t){ t.lastChild.textContent = pleines(t.cases) ? 'tout décocher' : 'tout cocher'; });
         groupes.forEach(function(g){ g.f.hidden = !ps.some(function(p){ return p.split('-')[0] === g.m; }); });
-        ps.forEach(function(p){ expActivites(p).forEach(function(a){ if(l.indexOf(p + '/' + a.theme) !== -1) q += nombre(); }); });
-        tot.textContent = 'Environ ' + nb(q, 'question') + '.' + (q > 200 ? ' C\'est beaucoup pour une seule demande : mieux vaut une matière et une classe à la fois.' : '');
+        ps.forEach(function(p){ expActivites(p).forEach(function(a){ if(l.indexOf(p + '/' + a.theme) !== -1) na++; }); }); q = na*nombre();
+        tot.textContent = (q ? 'Jusqu\'à ' + expMille(nb(q, 'question')) + ' : ' + nb(na, 'activité') + ' × ' + nombre() + '.' : 'Coche au moins une case.') + (q > 200 ? ' C\'est beaucoup pour une seule demande : mieux vaut une matière et une classe à la fois.' : '');
         go.disabled = !q; zone.textContent = '';
       }
       go.addEventListener('click', function(){
@@ -323,7 +345,11 @@
         var j = new Date(), jour = [j.getFullYear(), ('0' + (j.getMonth() + 1)).slice(-2), ('0' + j.getDate()).slice(-2)].join('-'), ps = valeurs(casesP);
         zone.textContent = '';
         var msg = ajout('p', 'lesson-p', '', zone); msg.setAttribute('role', 'status');
-        msg.textContent = r.qs.length ? '✔ ' + nb(r.qs.length, 'question prête', 'questions prêtes') + '. Prends les fichiers maintenant : le prochain lot sera différent.' : 'Ces activités sont trop visuelles pour être exportées.';
+        msg.textContent = r.qs.length ? '✔ ' + expMille(nb(r.qs.length, 'question prête', 'questions prêtes')) + '. Prends les fichiers maintenant : le prochain lot sera différent.' : 'Ces activités sont trop visuelles pour être exportées.';
+        var k = r.manque, dit = [];
+        if(k.activites) dit.push(k.activites === 1 ? 'une activité n\'a pas ' + n + ' questions différentes (aucune n\'est donnée deux fois)' : k.activites + ' activités n\'ont pas ' + n + ' questions différentes (aucune n\'est donnée deux fois)');
+        if(k.visuelles) dit.push(k.visuelles === 1 ? 'une activité ne se décrit pas avec des mots' : k.visuelles + ' activités ne se décrivent pas avec des mots');
+        if(r.qs.length && dit.length) ajout('p', 'muted exp-manque', 'Il en manque ' + expMille(k.questions + k.visuelles*n) + ' : ' + dit.join(', et ') + '.', zone);
         if(!r.qs.length) return;
         expFichiers((ps.length === 1 ? ps[0] : 'plusieurs') + '-' + jour + '-' + graine, r, { graine:graine, themes:t, questions_par_activite:n }).forEach(function(f){
           var b = ajout('div', 'exp-fichier', '', zone); ajout('b', '', f.titre, b); ajout('small', 'muted', f.quoi, b);

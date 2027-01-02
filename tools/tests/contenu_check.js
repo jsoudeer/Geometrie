@@ -23,7 +23,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   // 2. beaucoup de questions : bien formées, une seule bonne réponse
   const tout = await J(`withSeed(41, function(){ var l = []; expParcours().forEach(function(p){ expActivites(p).forEach(function(a){ if(!/^(cp|ce1|ce2|cm1|cm2)-/.test(a.id)) return; a.niveaux.forEach(function(lv){ for(var i=0;i<40;i++){ var q; try{ q = a.gen(lv); }catch(e){ if(/trop visuelle/.test(e.message)) return; q = { erreur:e.message }; } q.id = a.id; q.lv = lv; q.p = p; l.push(q); } }); }); }); return l; })`);
   const meme = (a, b) => [...a].sort().join('|') === [...b].sort().join('|'), unique = l => new Set(l).size === l.length;
-  const CHAMPS = ['format', 'question', 'choix', 'reponse', 'explication', 'aide', 'texte', 'entendu', 'ecoute', 'masque', 'langue', 'figure', 'eclair', 'virgule', 'etiquettes', 'colonnes', 'gauche', 'droite', 'id', 'lv', 'p'];
+  const CHAMPS = ['format', 'question', 'choix', 'reponse', 'explication', 'resume', 'aide', 'texte', 'entendu', 'ecoute', 'masque', 'langue', 'figure', 'eclair', 'virgule', 'etiquettes', 'colonnes', 'gauche', 'droite', 'id', 'lv', 'p'];
   const net = m => m.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function defaut(q) {
     if (q.erreur) return q.erreur;
@@ -61,7 +61,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   const suit = (r, p) => { let { x, y, s } = r; p.replace(/avance de (\d)/g, (m, n) => Array(+n).fill('avance').join(', ')).split(', ').forEach(o => { if (/droite/.test(o)) s = (s + 1) % 4; else if (/gauche/.test(o)) s = (s + 3) % 4; else { x += [0, 1, 0, -1][s]; y += [-1, 0, 1, 0][s]; } }); return 'ABCDE'[x] + (y + 1); };
   tous('robot', q => suit(robot(q), q.question.match(/ordres : (.*)\. Où/)[1]) === q.reponse, 'robot : arrivée refaite');
   tous('programmer', q => { const but = q.question.match(/en ([A-E]\d)/)[1]; return q.choix.filter(c => suit(robot(q), c) === but).join('|') === q.reponse; }, 'robot : un seul programme arrive au but');
-  tous('lireCalendrier', q => { const J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']; if (q.format === 'ecrire') return +q.reponse <= +q.figure.match(/: (\d+) jours/)[1]; return J[(J.indexOf(q.figure.match(/un (\w+)\.$/)[1]) + +q.question.match(/le (\d+)/)[1] - 1) % 7] === q.reponse; }, 'calendrier : jour refait');
+  tous('lireCalendrier', q => { const J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']; const n = +q.figure.match(/: (\d+) jours/)[1], d = J.indexOf(q.figure.match(/un (\w+)\.$/)[1]), dates = j => Array.from({ length: n }, (x, i) => i + 1).filter(k => J[(d + k - 1) % 7] === j); let m; if ((m = q.question.match(/Combien y a-t-il de (\w+)s dans/))) return dates(m[1]).length === +q.reponse; if ((m = q.question.match(/date du (\d)e (\w+) d/))) return dates(m[2])[m[1] - 1] === +q.reponse; if (q.format === 'ecrire') return +q.reponse <= n; return J[(J.indexOf(q.figure.match(/un (\w+)\.$/)[1]) + +q.question.match(/le (\d+)/)[1] - 1) % 7] === q.reponse; }, 'calendrier : jour refait');
   tous('alphabet', q => q.format === 'choisir' || q.reponse.every((m, i) => !i || net(q.reponse[i - 1]) < net(m)), 'ordre alphabétique');
   tous('dictionnaire', q => { const m = q.question.match(/« ([^»]+) » à « ([^»]+) »/); return !m || q.choix.filter(c => net(c) >= net(m[1]) && net(c) <= net(m[2])).length === 1; }, 'dictionnaire : un seul mot dans la page');
   tous('motifs', q => { if (/ième|e forme/.test(q.question)) { const f = [...new Intl.Segmenter().segment(q.figure.replace(/^[^:]*: |\.$/g, '').replace(/ /g, ''))].map(x => x.segment), n = +q.question.match(/(\d+)e/)[1], u = q.explication.match(/a (\d) formes/)[1]; return f[(n - 1) % u] === q.reponse; } const f = q.figure.replace(/^[^:]*: |\.$/g, ''); return q.choix.filter(c => f.split(c).length > 3 && !f.split(c).join('').trim()).join() === q.reponse; }, 'motifs : un seul choix reconstruit la frise');
@@ -76,7 +76,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   const en = t => { let tot = 0, c = 0; t.split(/[ -]/).forEach(w => { if (w === 'and') return; if (w === 'hundred') c *= 100; else if (w === 'thousand') { tot += c * 1000; c = 0; } else { const v = w in EN10 ? EN10[w] : EN1.indexOf(w); if (v < 0) throw new Error(w); c += v; } }); return tot + c; };
   tous2('nombresEn', q => q.format === 'choisir' ? q.choix.filter(c => en(c) === +q.question.match(/\d+/)[0]).join() === q.reponse : / plus /.test(q.entendu) ? q.entendu.split(' plus ').map(en).reduce((a, b) => a + b) === +q.reponse : en(q.entendu) === +q.reponse, 'nombres en anglais relus');
   tous2('heureEn', q => { const t = q.entendu.replace(/It's |\./g, ''), [h, m] = q.reponse.split(' h').map(x => +x || 0); let a; if ((a = t.match(/^(.*) o'clock$/))) return en(a[1]) === h && !m; a = t.match(/^(.*) (past|to) (.*)$/); const v = a[1] === 'half' ? 30 : a[1] === 'quarter' ? 15 : en(a[1]), x = en(a[3]); return a[2] === 'past' ? h === x && m === v : h % 12 + 1 === x && m === 60 - v; }, 'heures en anglais relues');
-  tous2('prixEn', q => { const p = [...q.entendu.matchAll(/\bis ([a-z -]+?) pounds/g)].map(m => en(m[1])); return (p.length === 1 ? p[0] : /ensemble/.test(q.question) ? p[0] + p[1] : p[1]) === +q.reponse; }, 'prix en anglais relus');
+  tous2('prixEn', q => { const p = [...q.entendu.matchAll(/\b(?:is|costs|It's) ([a-z -]+?) pounds?\b/g)].map(m => en(m[1])); return (p.length === 1 ? p[0] : /ensemble/.test(q.question) ? p[0] + p[1] : p[1]) === +q.reponse; }, 'prix en anglais relus');
   tous2('epeler', q => q.entendu.replace(/, /g, '').toLowerCase() === q.reponse, 'mots épelés');
   tous2('machineVerbes', q => q.choix.filter(c => c === q.reponse).length === 1 && q.reponse.split(/[ ']/)[0].replace(/^j$/, 'je') === q.question.match(/« (\S+?)[ ']/)[1].replace(/^j$/, 'je'), 'machine à conjuguer : même personne');
   tous2('melanges', q => q.format !== 'ecrire' || (v => (/Combien pèse/.test(q.question) ? v[0] + v[1] : v[0] - v[1]) === +q.reponse)(q.question.match(/\d+/g).map(Number)), 'la masse se conserve');
@@ -97,6 +97,9 @@ withPage({ page: 'index_test.html' }, async (page) => {
 
   // 5. variété : assez de questions différentes pour plusieurs parties
   const pauvres = await J('withSeed(3, function(){ var l = []; expParcours().forEach(function(p){ expActivites(p).forEach(function(a){ if(!/^(cp|ce1|ce2|cm1|cm2)-/.test(a.id) || /heure|horloge/.test(a.id)) return; var n = expActivite(a, 6).length; if(n < 5) l.push(a.id + " : " + n); }); }); return l; })');
-  chk(pauvres.join() === 'ce1-metiersHistoire : 1', 'au moins 5 questions par activité, sauf les trois métiers de l\'histoire' + (pauvres.length > 1 ? ' — ' + pauvres : ''));
+  chk(!pauvres.length, 'au moins 5 questions différentes par activité' + (pauvres.length ? ' — ' + pauvres : ''));
+  // les classes ne se répètent pas
+  const cle = q => JSON.stringify([q.question, q.texte, q.entendu, q.figure, q.choix && q.format !== 'choisir' ? [...q.choix].sort() : 0, q.reponse]), ou = {}; tout.forEach(q => { const k = cle(q); (ou[k] = ou[k] || new Set()).add(q.p); });
+  const copies = Object.values(ou).filter(s => s.size > 1).length, diff = Object.keys(ou).length; console.log('  (' + copies + ' questions sur ' + diff + ' existent dans deux classes)'); chk(copies < diff * 0.05, 'moins de 5 % de copies entre les classes (tables, accords et conjugaison reviennent exprès)');
   console.log(bad ? 'ÉCHEC ' + bad : 'OK'); if (bad) process.exitCode = 1;
 }).then(e => { if (e.length) process.exitCode = 1; });

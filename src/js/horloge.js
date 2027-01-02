@@ -390,7 +390,7 @@
         question:'Combien y a-t-il de mois dans une année ?', explain:'L\'année a 12 mois, de janvier à décembre.' },
       voisinForm([1,2], 'MOIS', 'mois', true), voisinForm([1,2], 'MOIS', 'mois', false),
       { levels:[2], vars:{ a:{int:[0,6]}, gap:{int:[2,5]} }, answer:"gap+' jours'", wrong:"others(['2 jours','3 jours','4 jours','5 jours','6 jours'],gap+' jours',3)",
-        question:'Combien de jours passent de {at(JOURS,a)} à {at(JOURS,a+gap)} ?',
+        question:"Aujourd'hui, c'est {at(JOURS,a)}. Dans combien de jours sera-t-on {at(JOURS,a+gap)} ?",
         explain:'De {at(JOURS,a)} à {at(JOURS,a+gap)}, on avance de {gap} jours.', scene:{ type:'frise', de:'{at(JOURS,a)}', a:'{at(JOURS,a+gap)}', duree:'? jours' } },
       { levels:[2], w:2, vars:{ i:{int:[0,6]}, n:{int:[2,6]}, fwd:'rand()<0.6' }, answer:'at(JOURS,i+(fwd?n:-n))', wrong:'autres(JOURS,at(JOURS,i+(fwd?n:-n)),at(JOURS,i))',
         question:"Aujourd'hui, c'est {at(JOURS,i)}. Quel jour {fwd ? 'sera-t-on dans '+n+' jours ?' : 'était-on il y a '+n+' jours ?'}",

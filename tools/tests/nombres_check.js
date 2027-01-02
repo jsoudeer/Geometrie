@@ -90,13 +90,13 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
     // --- monnaie ---
     var M = { bad:0, count:[{},{},{}], values:[{},{},{}], dist:0, drawn:0 };
     for(lv=0; lv<3; lv++) for(i=0;i<500;i++){
-      q = def('monnaie').generate(lv); m = /^([\d€ +]+)€ = (\d+)€\.$/.exec(q.explain) || /^(.+) = (\d+)€\.$/.exec(q.explain);
+      q = def('monnaie').generate(lv);
       var items = q.explain.split(' = ')[0].replace(/€/g,'').split(' + ').map(Number), sum = items.reduce(function(a,b){return a+b;},0);
       M.count[lv][items.length] = 1; items.forEach(function(v){ M.values[lv][v] = 1; });
-      if(okOf(q)[0].label !== sum + '€') M.bad++;
+      if(okOf(q)[0].label !== sum + ' €') M.bad++;
       q.draw(); var labs = Array.prototype.map.call(svg.querySelectorAll('text'), function(t){ return t.textContent; });
       if(labs.length !== items.length || labs.slice().sort().join() !== items.map(function(v){return v+'€';}).sort().join()) M.drawn++;
-      if(!uniq(q) || q.choices.some(function(c){ return !/^\d+€$/.test(c.label); })) M.dist++;
+      if(!uniq(q) || q.choices.some(function(c){ return !/^\d+ €$/.test(c.label); })) M.dist++;
     }
     M.count = M.count.map(function(k){ return Object.keys(k).join(); }); M.values = M.values.map(function(k){ return Object.keys(k).map(Number).sort(function(x,y){return x-y;}).join(); }); R.mon = M;
     return JSON.stringify(R); })()`);
@@ -113,7 +113,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   chk(o.let.range[0][0] >= 10 && o.let.range[0][1] <= 69 && o.let.range[1][0] >= 70 && o.let.range[1][1] <= 99 && o.let.range[2][0] >= 101 && o.let.range[2][1] <= 999, 'nombres en lettres : plages 10-69 / 70-99 / 101-999 (' + o.let.range.join(' | ') + ')');
   chk(o.suite.bad === 0 && o.suite.dist === 0, 'suites : progression régulière, trou dessiné à la bonne place, réponse juste');
   chk(o.suite.steps.join('|') === '1,2,5,10|2,3,5,10|3,4,6,7,9,11,20,25' && o.suite.desc[0] === 0 && o.suite.desc[1] > 120 && o.suite.desc[1] < 280 && o.suite.holes[0] === '4' && o.suite.holes[1] !== '4', 'suites : pas par niveau, descente ≈ 40 % dès Moyen (' + o.suite.desc + '), trou en dernier en Facile seulement');
-  chk(o.mon.bad === 0 && o.mon.drawn === 0 && o.mon.dist === 0, 'monnaie : somme juste, pièces et billets dessinés = énoncé, réponses « n€ »');
+  chk(o.mon.bad === 0 && o.mon.drawn === 0 && o.mon.dist === 0, 'monnaie : somme juste, pièces et billets dessinés = énoncé, réponses « n € »');
   chk(o.mon.count.join('|') === '2|2,3|3,4' && o.mon.values.join('|') === '1,2,5|1,2,5,10|1,2,5,10,20', 'monnaie : nombre et valeurs par niveau (' + o.mon.count.join(' | ') + ' ; ' + o.mon.values.join(' | ') + ')');
   console.log(bad ? 'ÉCHEC nombres : ' + bad : 'nombres OK');
   if (bad) process.exitCode = 1;

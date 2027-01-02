@@ -17,7 +17,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
       o.mon[lv].n = Math.min(o.mon[lv].n||9, vals.length); o.mon[lv].N = Math.max(o.mon[lv].N||0, vals.length);
       o.mon[lv].v = Math.max(o.mon[lv].v||0, Math.max.apply(null, vals));
       var sum = vals.reduce(function(a,b){return a+b;},0);
-      if(mq.choices.filter(function(c){return c.ok && c.label===sum+'€';}).length!==1) o.badCount++;
+      if(mq.choices.filter(function(c){return c.ok && c.label===sum+' €';}).length!==1) o.badCount++;
     }
     o.nomN = o.nom.map(function(x){return Object.keys(x).length;}); o.cptN = o.cpt.map(function(x){return Object.keys(x).length;});
     o.nom0 = Object.keys(o.nom[0]); o.nom1 = Object.keys(o.nom[1]);
