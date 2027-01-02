@@ -42,6 +42,8 @@ const FAMS = ['measure', 'estimate', 'deform', 'net', 'qcm', 'clock-lire', 'cloc
       await page.click('#settings-btn'); await run('réglages');
       await page.click('#open-progress-btn'); await run('progression');
       await page.click('#progress-close');
+      await ev(`(function(){ var n = Date.now(), l = activitesDe('maths-ce1').slice(0, 9), h = []; l.forEach(function(x, i){ for(var k=0;k<10;k++) h.push([n - (9 - i)*86400000 + k*20000, x.theme, x.gen ? 'qcm' : x.id, x.gen ? x.id : '', i % 3, i % 3 === 0 || (i % 3 === 1 && k > 4) ? 1 : 0]); }); progEvents = h; })()`);
+      await page.click('#settings-btn'); await page.click('#open-rapport-btn'); await run('parents : compte rendu'); await page.click('#parents-tabs button:nth-child(2)'); await page.click('#parents-bas button'); await run('parents : objectifs'); await page.click('#parents-close');
       await page.click('#settings-btn'); await page.click('#open-guides-btn'); await run('guides (réglages)');
       await page.click('[data-guide="accueil"]'); await page.click('#guide-next'); await page.waitForTimeout(400); await run('guide en cours (étape sur un bouton)');
       await page.keyboard.press('Escape');

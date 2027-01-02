@@ -79,6 +79,8 @@
       <hr class="settings-divider">
 
       <h3 class="settings-part">👨‍👩‍👧 Pour les parents</h3>
+      <button class="btn ghost" id="open-rapport-btn" type="button" style="width:100%;margin-bottom:8px;">📝 Compte rendu de l'enfant</button>
+      <button class="btn ghost" id="open-objectifs-btn" type="button" style="width:100%;margin-bottom:8px;">📘 Objectifs des activités</button>
       <button class="btn ghost" id="open-progress-btn" type="button" style="width:100%;margin-bottom:8px;">📈 Progression de l'enfant</button>
       <button class="btn ghost" id="open-save-btn" type="button" style="width:100%;margin-bottom:8px;">💾 Sauvegarder ou restaurer</button>
       <button class="btn ghost" id="open-activity-config-btn" type="button" style="width:100%;margin-bottom:8px;">🎚️ Configurer les activités et leur difficulté</button>
@@ -179,6 +181,20 @@
       <button class="btn ghost" type="button" data-guide="boutique" style="width:100%;margin-bottom:8px;">⭐ Acheter un personnage</button>
       <button class="btn ghost" type="button" data-guide="bataille" style="width:100%;margin-bottom:8px;">⚔️ Combattre</button>
       <button class="btn ghost" type="button" data-guide="serie" style="width:100%;">🔥 Série sans faute</button>
+    </div>
+  </div>
+
+  <!-- Pour les parents : compte rendu de l'enfant, objectifs des activités (parents.js). S'imprime et se partage. -->
+  <div class="settings-overlay" id="parents-overlay" hidden>
+    <div class="settings-panel parents-panel" role="dialog" aria-modal="true" aria-labelledby="parents-title">
+      <div class="settings-panel-head">
+        <h2 id="parents-title">👨‍👩‍👧 Pour les parents</h2>
+        <button class="settings-close" id="parents-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div class="level-row" id="parents-tabs"></div>
+      <div id="parents-choix"></div>
+      <div id="parents-body"></div>
+      <div class="parents-bas" id="parents-bas"></div>
     </div>
   </div>
 

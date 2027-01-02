@@ -1,0 +1,125 @@
+// Pour les parents : ce que l'enfant apprend dans chaque activité de découverte du monde.
+// activité | ce qu'il apprend, à l'infinitif | classe : ce qui est propre à cette classe
+
+=== objectifs
+vivantOuNon | Distinguer ce qui est vivant de ce qui ne l'est pas
+quiVitOu | Associer un animal au milieu où il vit
+petitsAnimaux | Connaître le nom des petits des animaux
+queMange | Distinguer les animaux selon ce qu'ils mangent : plantes, animaux, ou les deux
+besoinsPlante | Savoir ce qu'il faut à une plante pour vivre : eau, lumière, sol
+partiesPlante | Nommer les parties d'une plante et leur rôle
+natureSaisons | Observer comment la nature change au fil des saisons
+sensAnimaux | Comprendre comment les animaux perçoivent leur milieu
+classer | Classer les êtres vivants selon ce qu'ils ont en commun | cm2 : et comprendre les fossiles et l'évolution
+chaines | Construire une chaîne alimentaire et comprendre son équilibre
+cyclesVie | Connaître les étapes de la vie d'un animal ou d'une plante | cm1 : et distinguer ovipare et vivipare | cm2 : et comprendre la reproduction
+milieux | Comprendre comment les êtres vivants sont adaptés à leur milieu
+aliments | Classer les aliments par famille
+articulations | Nommer les articulations et quelques os
+hygiene | Connaître les gestes d'hygiène et savoir pourquoi on les fait
+cinqSens | Connaître les cinq sens et leurs organes
+dents | Connaître ses dents et savoir en prendre soin
+manger | Comprendre à quoi servent les aliments | ce2 : et composer un repas équilibré | cm1 : et lire une étiquette | cm2 : et connaître le trajet de la digestion
+corpsBouge | Comprendre comment le corps bouge : os, muscles, articulations | cm1 : et prendre soin de son corps et de son attention | cm2 : et connaître la respiration et la circulation du sang
+plusLourd | Comparer des masses, sans confondre gros et lourd
+thermometre | Lire une température
+glaceEau | Reconnaître l'eau solide et l'eau liquide
+peser | Peser un objet avec des masses marquées
+fondre | Comprendre la fusion et la solidification de l'eau
+air | Comprendre que l'air existe, même si on ne le voit pas
+circuit | Savoir ce qu'il faut pour allumer une ampoule
+conducteur | Distinguer ce qui laisse passer le courant et ce qui l'arrête
+etatsEau | Connaître les états de l'eau et les changements d'état
+melanges | Savoir ce qui se dissout dans l'eau | cm1 : et séparer un mélange | cm2 : et comprendre la dissolution et l'évaporation
+lumiere | Comprendre comment se forme une ombre
+electricite | Comprendre un circuit électrique et ses dangers
+transparence | Distinguer transparent, translucide et opaque
+tare | Peser avec précision, en tenant compte du récipient
+mouvement | Décrire un mouvement et calculer une vitesse simple
+fabrique | Distinguer un objet fabriqué d'un objet naturel
+aQuoiSert | Savoir à quoi sert un objet de tous les jours
+partiesObjet | Comprendre le rôle de chaque partie d'un objet
+electrique | Distinguer les objets qui ont besoin d'électricité
+robot | Donner des consignes à un robot et prévoir où il arrive
+mecanismes | Comprendre des mécanismes simples : levier, roue, engrenage | cm1 : et l'évolution des objets
+materiaux | Connaître les matériaux, d'où ils viennent et à quoi ils conviennent
+programmation | Lire un programme et prévoir son résultat | cm1 : avec une boucle « répète » | cm2 : avec des boucles et des conditions
+internet | Utiliser Internet avec prudence et respect | cm1 : et vérifier une information | cm2 : et protéger ses données
+gestesPlanete | Connaître des gestes qui protègent la nature
+cielTerre | Comprendre le jour, la nuit, les saisons et le ciel | cm1 : et les phases de la Lune | cm2 : et le système solaire
+meteo | Décrire et mesurer le temps qu'il fait | cm1 : et distinguer météo et climat | cm2 : et comprendre le changement climatique
+risques | Connaître les risques naturels et savoir se protéger
+environnement | Trier, économiser, protéger | cm1 : et préserver la vie sauvage | cm2 : et comprendre les choix d'énergie
+jourNuit | Distinguer le jour et la nuit, et comprendre pourquoi ils alternent
+saisons | Connaître les quatre saisons et leur ordre
+joursMois | Connaître l'ordre des jours et des mois
+lireCalendrier | Se repérer dans un calendrier
+avantApres | Dire ce qui se passe avant, après ou en même temps
+maJournee | Ranger les moments d'une journée
+famille | Comprendre les liens de parenté sur un arbre généalogique
+mesurerTemps | Connaître les objets qui mesurent le temps
+siecles | Comprendre les années et les siècles | cm1 : et trouver le siècle d'une date | cm2 : et trouver le siècle d'une date
+romains | Lire et écrire les chiffres romains | ce2 : jusqu'à 30 environ | cm1 : jusqu'à 100 environ | cm2 : au-delà de 1 000
+autrefois | Distinguer la vie d'autrefois et celle d'aujourd'hui
+periodes | Connaître les grandes périodes de l'histoire
+traces | Savoir comment on connaît le passé
+metiersHistoire | Connaître les métiers qui étudient et gardent le passé
+quiSuisJe | Reconnaître des personnages de l'histoire
+histoireDates | Ranger des évènements du plus ancien au plus récent
+prehistoire | Connaître la vie à la Préhistoire et dans la Gaule romaine
+moyenAge | Connaître la vie et la société du Moyen Âge
+rois | Connaître François Ier, Henri IV et Louis XIV, et leur façon de gouverner
+explorations | Comprendre les grands voyages et leurs conséquences, dont l'esclavage
+revolution | Comprendre l'année 1789 et la fin des privilèges
+republiqueEcole | Comprendre comment la République et l'école se sont installées
+industrie | Comprendre comment les usines et le train ont changé la vie
+guerres | Connaître les deux guerres mondiales et leur mémoire
+unionEuropeenne | Comprendre pourquoi et comment l'Europe s'est unie
+planClasse | Lire le plan d'une classe
+devantDerriere | Utiliser gauche, droite, devant, derrière, entre
+vuDenHaut | Imaginer un objet vu d'en haut ou de face
+trajetPlan | Suivre un trajet sur un plan
+continents | Connaître les continents et les océans
+cardinaux | Utiliser nord, sud, est et ouest
+climats | Distinguer les zones chaudes, tempérées et froides
+paysages | Reconnaître un paysage de ville, de village ou de campagne
+reliefs | Connaître de grandes montagnes, de grands fleuves et de grands déserts
+villesMonde | Connaître de grandes villes du monde
+drapeaux | Associer un pays, son drapeau et sa capitale
+france | Connaître la géographie de la France : villes, fleuves, montagnes | cm1 : et ses régions | cm2 : et l'usage de ses ressources
+paysageCarte | Lire un paysage ou une carte | cm2 : et utiliser son échelle
+europe | Connaître les pays voisins et leurs capitales
+deplacer | Comparer les moyens de transport et leurs effets
+connecter | Comprendre comment Internet relie le monde
+monde | Comprendre comment on vit, on mange et on habite dans le monde
+emotions | Reconnaître une émotion et savoir quoi en faire
+reglesClasse | Comprendre à quoi servent les règles de la vie en groupe
+queFerais | Choisir une bonne réaction dans une situation de tous les jours
+harcelement | Reconnaître le harcèlement et savoir demander de l'aide
+ideesFaites | Repérer une idée toute faite sur les filles, les garçons ou les autres
+droits | Connaître les droits de l'enfant
+republique | Connaître les symboles et la devise de la République
+rue | Se déplacer en sécurité, à pied et à vélo
+secours | Savoir qui appeler en cas de danger, et quoi dire
+citoyen | Comprendre la vie en République : lois, vote, libertés
+premiersSecours | Connaître les numéros d'urgence et les bons réflexes
+melanger | Savoir quelle couleur donne un mélange
+chaudesFroides | Distinguer les couleurs chaudes et froides
+clairFonce | Ranger des couleurs du plus clair au plus foncé
+instruments | Reconnaître les instruments de musique et leurs familles
+graveAigu | Distinguer un son grave et un son aigu
+oeuvres | Connaître quelques œuvres et leurs artistes
+motsArt | Connaître les mots de l'art
+musique | Connaître les instruments et les mots de la musique | cm2 : et de grands compositeurs
+
+=== conseils
+vivant | Faites pousser une graine, observez un insecte, un arbre au fil des mois. Une photo par semaine suffit.
+corps | Parlez du corps quand l'occasion se présente : en cuisinant, en faisant du sport, chez le dentiste.
+matiere | Essayez en vrai : faire fondre un glaçon, mélanger du sel et de l'eau. Demandez d'abord « que va-t-il se passer ? »
+objets | Ouvrez un vieux stylo ou un jouet cassé, et cherchez ensemble à quoi sert chaque pièce.
+planete | Confiez-lui une vraie responsabilité : le tri, la lumière, le compost.
+duree | Accrochez un calendrier à sa hauteur et barrez les jours avant une fête.
+histoire | Regardez de vieilles photos avec les grands-parents. Une visite, un château, un musée : l'histoire devient vraie.
+espace | Laissez-lui le plan ou la carte pendant un trajet : « où sommes-nous ? où est le nord ? »
+vivre | Parlez d'une situation vécue à l'école : « qu'as-tu ressenti ? qu'est-ce qu'on pouvait faire ? »
+arts | Mélangez des peintures, écoutez un morceau en cherchant les instruments, regardez une œuvre pendant une minute entière.

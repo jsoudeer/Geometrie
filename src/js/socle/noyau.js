@@ -1004,12 +1004,14 @@
   var FAMILIES = [];
   // Une activité peut se limiter à certains niveaux (def.levels, ex. [0] = Facile seulement).
   function familyAvailable(f, level){ return !f.levels || f.levels.indexOf(level) !== -1; }
+  var TOUTES_FAMILLES = [];      // celles des autres parcours aussi (guide des parents)
   function registerFamily(def){
     var wrap = document.createElement('div');
     wrap.id = 'fam-' + def.key;
     wrap.hidden = true;
     if(def.markup) wrap.innerHTML = def.markup;
     document.getElementById('practice-exercise').appendChild(wrap);
+    TOUTES_FAMILLES.push(def);
     if(def.key === 'qcm' || (def.parcours || ['maths-ce1']).indexOf(PARCOURS) !== -1) FAMILIES.push(def);   // ailleurs, l'écran existe mais n'est jamais proposé
     if(def.build) def.build(wrap);
     // RÈGLE DE MISE EN PAGE commune à toutes les activités : la zone de réponse

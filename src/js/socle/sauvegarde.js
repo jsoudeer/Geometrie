@@ -63,10 +63,10 @@
   // Jeu affiché dans le cadre d'un autre site (version Claude) : les téléchargements y sont bloqués SANS erreur. On ne
   // propose alors que le code à copier, pour ne jamais annoncer une copie qui n'existe pas.
   var SAVE_FICHIER = window.self === window.top;
-  // Donne un fichier JSON à l'utilisateur : partage du téléphone dans l'application, téléchargement ailleurs.
-  function fichierDonner(nom, texte){
+  // Donne un fichier à l'utilisateur (JSON si rien n'est dit) : partage du téléphone dans l'application, téléchargement ailleurs.
+  function fichierDonner(nom, texte, type){
     if(NATIF) return natifPartager(nom, texte);
-    var url = URL.createObjectURL(new Blob([texte], { type:'application/json' })), a = document.createElement('a');
+    var url = URL.createObjectURL(new Blob([texte], { type:type || 'application/json' })), a = document.createElement('a');
     a.href = url; a.download = nom;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
     return Promise.resolve();

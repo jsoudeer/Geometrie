@@ -1,0 +1,17 @@
+// Pour les parents : la démarche du jeu et les conseils de rythme.
+
+=== demarche
+// titre | explication
+Un peu chaque jour | La Séance du jour compte dix questions, soit cinq à dix minutes. Quatre petites séances par semaine valent mieux qu'une longue.
+Ce qui est raté revient | Une notion ratée est reposée un peu plus loin, puis le lendemain, trois jours, une semaine et deux semaines plus tard. C'est ce qui aide à retenir longtemps.
+Ce qui est su laisse la place | Une activité est acquise après quatre bonnes réponses sur les cinq dernières. Le jeu passe alors à autre chose, et y revient de temps en temps.
+Un niveau par thème | Chaque thème a son niveau : Facile, Moyen ou Difficile. Il monte ou descend tout seul, selon les réponses. On peut aussi le choisir dans « Mon espace ».
+Se tromper sert à apprendre | Après une erreur, la réponse est montrée et expliquée. Il n'y a ni note, ni classement, ni temps imposé, sauf en Chrono.
+Une leçon à portée de main | Le bouton « ? » ouvre une leçon courte, avec un exemple. La lire ne fait rien perdre.
+Les programmes de l'école | Les activités suivent les programmes officiels du CP au CM2. Le jeu complète la classe, il ne la remplace pas.
+
+=== rythme
+// situation | conseil
+rare | Le plus utile serait la régularité : dix questions, trois ou quatre fois par semaine, toujours au même moment de la journée.
+bien | Le rythme est bon : gardez ces petits rendez-vous réguliers.
+long | Les séances sont longues. Dix à quinze minutes suffisent : on retient mieux en s'arrêtant avant d'être fatigué.

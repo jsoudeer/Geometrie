@@ -1,6 +1,6 @@
 {
   "nom": "Kawaii|Brain",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "template": "index.template.html",
   "output": "../index.html",
   "css": [
@@ -17,6 +17,7 @@
     "css/chaleur.css",
     "css/accueil.css",
     "css/jeux.css",
+    "css/parents.css",
     "css/paysage.css"
   ],
   "js": [
@@ -79,6 +80,7 @@
     "js/jeux/histoires.js",
     "js/jeux/jeux-carnet.js",
     "js/ecrans/profils.js",
+    "js/ecrans/parents.js",
     "js/ecrans/espace.js",
     "js/ecrans/accueil.js",
     "js/moteur/seance.js"
