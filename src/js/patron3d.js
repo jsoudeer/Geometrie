@@ -300,7 +300,7 @@
     });
   }
   registerFamily({
-    key:'net', tag:'Patron → Solide', domain:'solides', order:30,
+    key:'net', parcours:['maths-ce1', 'maths-ce2', 'maths-cm1', 'maths-cm2'], tag:'Patron → Solide', domain:'solides', order:30,
     // Chaque patron se règle niveau par niveau dans « Activités & difficulté ».
     config:{
       storageKey:'geo_net_level_overrides', defs:function(){ return NET_DEFS; }, rebuild:rebuildM3Pools,

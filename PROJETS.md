@@ -6,29 +6,33 @@ ligne quand elle est faite, puis la reporter dans `HISTORIQUE.md`.
 
 ## 0. Feuille de route (01/01/2027)
 
-Version actuelle : 0.13. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
+Version actuelle : 0.14. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
 
 **Pour clore ce chapitre**
 - [x] Accueil (classe, matière), Mon espace, dix jeux : première version (HISTORIQUE § 103).
 - [ ] Essayer les dix jeux en famille, régler ce qui est trop dur, trop long ou ennuyeux.
 - [ ] Images de l'interface avec Nano Banana, dans une session dédiée : `IMAGES_INTERFACE.md`.
-- [ ] Nom définitif (`nom` dans `src/manifest.json`), puis logo et icône. Renommer « MiaoStation 5 » (évoque une marque) seulement en cas de diffusion.
+- [x] Nom : **KawaiiBrain**, logo et icônes (HISTORIQUE § 108).
+- [ ] Renommer « MiaoStation 5 » (évoque une marque) seulement en cas de diffusion.
 - [ ] APK : toujours signé avec la même clé (secret GitHub), pour s'installer par-dessus l'ancien sans rien perdre ; l'essayer sur un téléphone.
 - [ ] Personnages retirés : les rendre à ceux qui les avaient gagnés (règle proposée : un personnage gagné ne disparaît jamais).
 
 **Jeux : suites possibles**
 - [ ] Carnet : 56 histoires restantes (24 écrites). Réserver les jeux sans exercice à l'après-Séance. Plus de questions dans Qui est-ce ?
 
-**CP et CE1, quatre matières** : jouables (HISTORIQUE § 107)
+**Du CP au CM2, quatre matières** : jouables (HISTORIQUE § 107 et 108)
+- [ ] Retours de l'utilisateur sur les cinq classes et sur l'interface ; réponses des autres IA aux lots de questions.
 - [x] Écrans des six formats, dessins, leçons, un rangement par parcours, plusieurs enfants sur un appareil.
 - [ ] Anglais : enregistrer une personne anglophone (`AUDIO.md` : noms des fichiers, liste des textes). En attendant, la voix de l'appareil.
 - [ ] Français : écouter sur un vrai téléphone les sons, les syllabes et les dictées ; enregistrer ce que la voix dit mal.
 - [ ] Relecture complète par un enseignant ou une autre IA : celle du 01/01/2027 était partielle.
-- [ ] Bataille, Tour, Marché, Duel : des calculs du CP (sans ×) quand la classe est le CP.
+- [ ] Bataille, Tour, Marché, Duel : des calculs à la mesure de la classe (sans × au CP, plus grands à partir du CE2). Aujourd'hui : ceux du CE1.
 - [ ] Allonger les banques de moins de 10 questions (les trois métiers de l'histoire, les dents, l'air…).
 
-**Ouvrir d'autres cases de l'accueil**
-- [ ] CE2, en commençant par les maths : écrire le contenu, puis ajouter le parcours (`src/README.md`, « Ouvrir un parcours »).
+**CE2, CM1, CM2 : ce qui manque encore**
+- [ ] Géométrie à faire au doigt pour le CM (tracer, mesurer un angle, reproduire) ; patrons du pavé et du prisme ; diagramme circulaire.
+- [ ] Plus de textes et de documents (6 par classe).
+- [ ] Sciences et histoire-géo du CM2 : à revoir quand ses nouveaux programmes s'appliqueront.
 
 **À trancher avant de retirer** : dessins de secours des personnages, mode Révision (proche de la Séance), trois difficultés d'Entraînement, images brutes de `wip/` (423 Mo), version Claude. `paquets.js` (sans écran) est gardé : base d'un atelier pour enseignants.
 

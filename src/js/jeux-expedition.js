@@ -21,7 +21,11 @@
     { id:'logique',  nom:'Temple des Énigmes',     ico:'🛕', pouvoirs:['monnaie','heure'],       sou:[['cle','🗝️','la clé sans serrure'],['piece','🧩','la pièce manquante'],['parchemin','📜','le parchemin plié']] }
   ];
   var EXPE_SOUVENIRS = LIEUX.length * 3;
-  var EXPE_AIDES = { classic:['⚔️','un pas de plus'], support:['💖','+2 provisions'], archer:['🏹','raccourci facile'] };
+  var EXPE_AIDES = {
+    classic:['⚔️','un pas de plus',   'tire le groupe : à la prochaine bonne réponse, vous avancez d\'un pas de plus.'],
+    support:['💖','+2 provisions',    'partage son goûter : 2 provisions de plus, tout de suite.'],
+    archer: ['🏹','raccourci facile', 'repère un passage : le prochain raccourci sera aussi facile que le sentier.']
+  }, expeVue = null;      // premier toucher : son pouvoir s'explique ; deuxième : il est lancé (comme dans l'Équipe du jour)
   function lieuDe(id){ return LIEUX.filter(function(l){ return l.id === id; })[0]; }
   function expeSouvenirs(){ var o = jeuMem('expedition'); return Array.isArray(o.sou) ? o.sou : (o.sou = []); }
   // Hors des maths, chaque lieu prend un thème de la matière ouverte (les lieux et les souvenirs, eux, ne changent pas).
@@ -64,7 +68,7 @@
         var o = jeuMem('expedition'), r = jeuRepos('expedition');
         eq.forEach(function(s){ r.push(s.id); });
         o.cours = { lieu:l.id, eq:eq.map(function(s){ return s.id; }), pas:0, prov:EXPE_PROV + eq.filter(function(s){ return l.pouvoirs.indexOf(s.skill) !== -1; }).length, util:[], plus:0, doux:0, mot:'Le voyage commence. Quelle route prends-tu ?' };
-        jeuSauver(); expeEtape();
+        expeVue = null; jeuSauver(); expeEtape();
       } });
   }
   // ---- une étape ----
@@ -78,11 +82,13 @@
       ch.appendChild(n);
     }
     z.appendChild(ch);
-    z.appendChild(jxEl('p', 'expe-mot', insecables(c.mot)));
+    var vu = eq.filter(function(s){ return s.id === expeVue; })[0], mot = jxEl('p', 'expe-mot', insecables(vu ? EXPE_AIDES[vu.role][0] + ' ' + vu.name + ' ' + EXPE_AIDES[vu.role][2] + ' Touche encore pour lancer.' : c.mot)); mot.setAttribute('role', 'status'); z.appendChild(mot);
     var a = jxEl('div', 'expe-aides');
     eq.forEach(function(s){
       var d = EXPE_AIDES[s.role], fini = c.util.indexOf(s.id) !== -1;
-      var b = jxBouton('expe-perso', '', function(){
+      var b = jxBouton('expe-perso' + (vu === s ? ' choisie' : ''), '', function(){
+        if(expeVue !== s.id){ expeVue = s.id; expeEtape(); document.querySelector('.expe-perso.choisie').focus({ preventScroll:true }); return; }
+        expeVue = null;
         c.util.push(s.id);
         if(s.role === 'support'){ c.prov += 2; c.mot = s.name + ' partage son goûter : 2 provisions de plus !'; }
         else if(s.role === 'classic'){ c.plus = 1; c.mot = s.name + ' est prêt' + jxAcc(s).e + ' à tirer le groupe : un pas de plus à la prochaine bonne réponse.'; }
@@ -99,6 +105,7 @@
       jxMettre(jxBouton('btn expe-route dur', '', function(){ expeRoute(true); }), jxEl('b', '', '⛰️ Le raccourci'), jxEl('small', '', (c.doux ? 'facile' : 'difficile') + ', juste : 2 pas · faux : −2 🎒'))));
   }
   function expeRoute(court){
+    expeVue = null;
     var c = jeuMem('expedition').cours, l = lieuDe(c.lieu), th = lieuTheme(l), lv = domLevel(th);
     missionLancer({
       texte:function(){ return l.ico + ' ' + (court ? 'Raccourci' : 'Sentier') + ' · 🎒 ' + c.prov; },

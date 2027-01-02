@@ -5,9 +5,9 @@
        💖 soutien    Deuxième chance : on peut se tromper une fois sur cette question
        ⚔️ classique  Pari : si la réponse est juste, elle vaut 3 ⭐ au lieu de 1 */
   var AIDES = {
-    archer:  { ico:'🏹', nom:'Œil perçant',     quoi:'retire deux mauvaises réponses' },
-    support: { ico:'💖', nom:'Deuxième chance', quoi:'tu peux te tromper une fois' },
-    classic: { ico:'⚔️', nom:'Pari',            quoi:'une bonne réponse vaut 3 ⭐' }
+    archer:  { ico:'🏹', nom:'Œil perçant',     quoi:'retire deux mauvaises réponses', pouvoir:'cache deux mauvaises réponses. Il en reste moins à regarder !' },
+    support: { ico:'💖', nom:'Deuxième chance', quoi:'tu peux te tromper une fois', pouvoir:'te protège : si tu te trompes, tu peux répondre une deuxième fois.' },
+    classic: { ico:'⚔️', nom:'Pari',            quoi:'une bonne réponse vaut 3 ⭐', pouvoir:'parie sur toi : si tu réponds juste, tu gagnes 3 ⭐ au lieu de 1.' }
   };
   // { jour, ids:[…], util:{ id:nombre }, vus:{ id:dernier jour } } ; l'équipe est tirée une fois par jour.
   function equipeDuJour(){
@@ -38,6 +38,17 @@
     var f = flowCourant; if(!f || f.closed) return false;
     return role === 'archer' ? aideMauvaises().length > 1 : role === 'support' ? !f.chance : !f.bonus;
   }
+  // Premier toucher : une bulle explique le pouvoir ; deuxième toucher : il est lancé. aideVue : celui qu'on est en train de lire.
+  var aideVue = null;
+  function aideToucher(s){
+    if(aideVue === s.id){ aideVue = null; if(aidesRestantes(s) > 0 && aidePossible(s.role)){ aideUtiliser(s); return; } }
+    else aideVue = s.id;
+    equipeAidesRendre();
+    var b = document.querySelector('#equipe-aides [data-aide="' + s.id + '"]'); if(b) b.focus({ preventScroll:true });
+  }
+  function aideFermer(){ if(aideVue !== null){ aideVue = null; equipeAidesRendre(); } }
+  document.addEventListener('click', function(e){ if(aideVue !== null && !e.target.closest('#equipe-aides')) aideFermer(); }, true);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') aideFermer(); });
   function aideUtiliser(s){
     if(!aidePossible(s.role) || aidesRestantes(s) < 1) return;
     var o = jeuMem('equipe');
@@ -55,20 +66,22 @@
     z.hidden = !on; z.innerHTML = ''; if(!on) return;
     equipeDuJour().forEach(function(s){
       var a = AIDES[s.role], n = aidesRestantes(s), f = flowCourant, actif = f && !f.closed && (s.role === 'support' ? f.chance : s.role === 'classic' ? f.bonus : false);
-      var b = jxBouton('aide' + (actif ? ' active' : ''), '', function(){ aideUtiliser(s); });
+      var b = jxBouton('aide' + (actif ? ' active' : '') + (aideVue === s.id ? ' choisie' : ''), '', function(){ aideToucher(s); }), prete = n > 0 && aidePossible(s.role);
       jxMettre(b, jxVisage(s), jxEl('span', 'aide-ico', a.ico));
-      b.disabled = n < 1 || !aidePossible(s.role);
-      if(n < 1) b.classList.add('finie');
-      b.title = a.nom + ' : ' + a.quoi;
-      b.setAttribute('aria-label', s.name + ', ' + a.nom + ' : ' + a.quoi + (n < 1 ? ' (déjà utilisé aujourd\'hui)' : ''));
+      b.setAttribute('data-aide', s.id);
+      if(!prete) b.classList.add('finie');
+      b.setAttribute('aria-expanded', aideVue === s.id ? 'true' : 'false');
+      b.setAttribute('aria-label', s.name + ', ' + a.nom + (n < 1 ? ', déjà utilisé aujourd\'hui' : ''));
       z.appendChild(b);
+      if(aideVue === s.id) z.appendChild(jxMettre(jxEl('span', 'aide-bulle'), jxEl('b', '', a.ico + ' ' + a.nom), jxEl('span', '', insecables(s.name + ' ' + a.pouvoir)),
+        jxEl('em', prete ? 'go' : '', actif ? '✔ C\'est lancé.' : n < 1 ? 'Déjà utilisé aujourd\'hui.' : prete ? '👆 Touche encore pour lancer.' : 'Pas possible sur cette question.')));
     });
   }
   registerJeu({
     id:'equipe', icone:'🤝', nom:'Équipe du jour', min:1,
     etat:function(){ return seanceDoneToday() ? '✔ Séance faite' : 'Trois aides t\'attendent'; },
     regles:['Chaque jour, trois personnages viennent t\'aider pendant la Séance.', '🏹 **Œil perçant** retire deux mauvaises réponses.', '💖 **Deuxième chance** : tu peux te tromper une fois.',
-      '⚔️ **Pari** : si tu réponds juste, tu gagnes 3 ⭐ au lieu de 1.', 'Chacun aide une seule fois. Un personnage diplômé 🎓 aide deux fois.', 'Demain, trois autres prendront leur place : toute ta collection passe à tour de rôle.'],
+      '⚔️ **Pari** : si tu réponds juste, tu gagnes 3 ⭐ au lieu de 1.', 'Touche un visage pour lire son pouvoir, touche-le encore pour le lancer.', 'Chacun aide une seule fois. Un personnage diplômé 🎓 aide deux fois.', 'Demain, trois autres prendront leur place : toute ta collection passe à tour de rôle.'],
     ouvrir:function(zone){
       zone.classList.add('jeu-equipe');
       var rang = jxEl('div', 'eq-rang');
@@ -78,7 +91,7 @@
           jxEl('span', 'eq-aide', a.ico + ' ' + a.nom), jxEl('small', '', n < 1 ? 'déjà utilisé' : a.quoi)));
       });
       zone.appendChild(rang);
-      zone.appendChild(jxEl('p', 'muted', seanceDoneToday() ? 'La Séance du jour est faite. Demain, une nouvelle équipe !' : 'Pendant la Séance, touche un visage en haut de la question pour utiliser son aide.'));
+      zone.appendChild(jxEl('p', 'muted', seanceDoneToday() ? 'La Séance du jour est faite. Demain, une nouvelle équipe !' : 'Pendant la Séance, touche un visage en haut de la question : il t\'explique son pouvoir. Touche-le encore pour le lancer.'));
       zone.appendChild(jxBouton('btn primary jx-large', seanceDoneToday() ? '📅 Encore une séance' : '📅 Commencer la Séance', function(){
         var encore = seanceDoneToday(); if(encore) seance = null;
         showTab('auto');

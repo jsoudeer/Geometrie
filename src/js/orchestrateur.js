@@ -499,7 +499,7 @@
     seenSigs.push(sig);
     if(seenSigs.length > SEEN_MAX) seenSigs.shift();
     updateLessonButtons();
-    updateLevelPill(); updateSeancePill(); equipeAidesRendre();
+    aideVue = null; updateLevelPill(); updateSeancePill(); equipeAidesRendre();
     if(mission) missionBandeau();
     voixNouvelleQuestion();
   }

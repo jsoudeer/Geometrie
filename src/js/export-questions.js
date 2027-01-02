@@ -126,6 +126,17 @@
       if(d.fil === 'meme') return 'Une pile, une ampoule, deux fils branchés sur la même borne de la pile.';
       return 'Une pile, une ampoule' + (d.grillee ? ' grillée' : '') + ', deux fils. Un fil part de chaque borne de la pile et rejoint l\'ampoule.' + (d.inter ? ' Sur le chemin, un interrupteur ' + (d.inter === 'ouvert' ? 'ouvert.' : 'fermé.') : d.objet ? ' Sur le chemin, ' + (d.objet === 'regle' ? 'une règle en plastique' : 'un trombone en métal') + ' entre deux bouts de fil.' : '');
     },
+    graduee:function(d){ return 'Une droite graduée. ' + nb(d.nb, 'intervalle égal', 'intervalles égaux') + ' ; étiquettes : ' + Object.keys(d.noms).map(function(i){ return 'graduation ' + i + ' = ' + d.noms[i]; }).join(', ') + '. La flèche « ? » montre la graduation ' + d.k + ' (la première à gauche est la graduation 0).'; },
+    parts:function(d){ var u = Math.ceil(d.a/d.n) || 1; return (u > 1 ? u + ' bandes identiques, chacune partagée' : 'Une bande partagée') + ' en ' + nb(d.n, 'part égale', 'parts égales') + '. Parts coloriées en tout : ' + d.a + '.'; },
+    cotee:function(d){ var n = d.pts.length; return 'Une figure à ' + n + ' côtés. Longueurs écrites sur les côtés, en faisant le tour : ' + d.noms.map(function(t){ return t || '(rien)'; }).join(', ') + '. ' + (d.droits && d.droits.length ? 'Angles droits marqués : ' + d.droits.length + ' sur ' + n + '.' : ''); },
+    carreaux:function(d){ return 'Un quadrillage. Carreaux coloriés (X), ligne par ligne : ' + d.g.map(function(r){ return r.map(function(v){ return v ? 'X' : '-'; }).join(''); }).join(' / ') + '.'; },
+    droites:function(d){ return 'Deux droites. ' + (d.t === 'para' ? 'Elles ont exactement la même inclinaison, et un écart constant entre elles.' : 'Elles se coupent ; l\'angle entre elles mesure ' + (d.t === 'perp' ? 90 : Math.min(d.e, 180 - d.e)) + '°.'); },
+    colonnes:function(d){ return 'L\'opération posée en colonnes : ' + d.a + ' ' + d.op + ' ' + d.b + '.'; },
+    ouverture:function(d){ return 'Un angle de ' + d.e + '°.'; },
+    potence:function(d){ return 'La division posée : ' + d.a + ' divisé par ' + d.b + '.'; },
+    courbe:function(d){ return 'Une courbe, « ' + d.titre + ' ». Valeurs : ' + d.noms.map(function(n, i){ return n + ' → ' + d.v[i]; }).join(', ') + '.'; },
+    etapes:function(d){ return 'Un motif de carreaux qui grandit. ' + d.l.map(function(l, i){ return 'Étape ' + (i + 1) + ' : ' + nb(l.length, 'carreau', 'carreaux'); }).join(' ; ') + '.'; },
+    planetes:function(d){ return 'Le Soleil à gauche, puis les huit planètes dans l\'ordre, sans leur nom. Une flèche « ? » montre la ' + cRang(d.k + 1).replace('1er', '1re') + ' en partant du Soleil.'; },
     meuble:function(d){ return 'Un dessin : ' + d.m + ' ; ' + { sur:'posé dessus', sous:'dessous', devant:'devant, entre nous et le meuble', 'derrière':'derrière, à moitié caché par le meuble' }[d.ou] + ', on voit ' + new Array(d.n + 1).join(d.e + ' ').trim() + '.'; }
   };
   function expFigure(f){ var fn = EXP_FIGURES[f.type]; if(!fn) throw new Error('figure trop visuelle (' + f.type + ')'); return fn(f.d); }
@@ -181,7 +192,7 @@
     });
   }
   // Les parcours jouables, classe par classe
-  function expParcours(){ var l = []; CLASSES.forEach(function(c){ MATIERES.forEach(function(m){ if(parcoursPret(m.id + '-' + c.id)) l.push(m.id + '-' + c.id); }); }); return l; }
+  function expParcours(){ var l = []; CLASSES.forEach(function(c){ MATIERES.forEach(function(m){ l.push(m.id + '-' + c.id); }); }); return l; }
 
   var EXPORT_CONSIGNES = {
     role:'Tu relis les questions d\'un jeu éducatif. Le but est de trouver les erreurs du jeu : réponds par toi-même, puis tes réponses seront comparées à celles du jeu.',
@@ -214,11 +225,14 @@
   };
   var EXP_PUBLIC = {
     cp:'CP : enfants de 6 et 7 ans, qui apprennent à lire. Les énoncés leur sont lus par l\'appareil ; ce que l\'enfant doit lire lui-même (mots, choix, textes) doit rester très simple.',
-    ce1:'CE1 : enfants de 7 et 8 ans, lecteurs débutants.'
+    ce1:'CE1 : enfants de 7 et 8 ans, lecteurs débutants.',
+    ce2:'CE2 : enfants de 8 et 9 ans. Nombres jusqu\'à 10 000 ; la virgule ne sert que pour les prix.',
+    cm1:'CM1 : enfants de 9 et 10 ans. Nombres jusqu\'à 999 999, décimaux jusqu\'aux centièmes.',
+    cm2:'CM2 : enfants de 10 et 11 ans. Nombres jusqu\'à 999 999 999, décimaux jusqu\'aux millièmes ; pas encore de pourcentages.'
   };
   // « relecture » : un fichier où tout est visible, à relire comme un maître ou une maîtresse
   var EXP_RELECTURE = {
-    role:'Tu es un maître ou une maîtresse de CP et de CE1, exigeant sur la langue et l\'exactitude. Tu relis les questions d\'un jeu éducatif avant qu\'elles soient montrées à des enfants.',
+    role:'Tu es un maître ou une maîtresse d\'école primaire, exigeant sur la langue et l\'exactitude. Tu relis les questions d\'un jeu éducatif avant qu\'elles soient montrées à des enfants.',
     a_verifier:[
       'La réponse est juste, et elle est la seule possible : aucun autre choix, ordre ou rangement ne convient aussi.',
       'L\'explication est vraie, utile à l\'enfant et ne se contente pas de répéter la réponse.',
@@ -282,8 +296,8 @@
       ajout('p', 'lesson-p', 'Pour faire relire ou vérifier les questions par une autre IA. La progression de l\'enfant ne change pas.');
       function coche(txt, valeur, oui, dans){ var l = ajout('label', '', '', dans), c = document.createElement('input'); c.type = 'checkbox'; c.checked = oui; c.value = valeur; l.appendChild(c); l.appendChild(document.createTextNode(' ' + txt)); c.addEventListener('change', total); return c; }
       var fs = ajout('fieldset', 'exp-themes exp-parcours'), tousP = expParcours(); ajout('legend', '', 'Classes et matières', fs);
-      // deux colonnes : CP et CE1 côte à côte, une matière par ligne
-      var casesP = []; MATIERES.forEach(function(m){ tousP.forEach(function(p){ if(p.split('-')[0] === m.id) casesP.push(coche(m.icone + ' ' + parcoursNom(p), p, p === PARCOURS, fs)); }); });
+      // une matière par ligne, une classe par colonne
+      var casesP = []; MATIERES.forEach(function(m){ tousP.forEach(function(p){ if(p.split('-')[0] !== m.id) return; var c = coche(p.split('-')[1].toUpperCase(), p, p === PARCOURS, fs); c.setAttribute('aria-label', parcoursNom(p)); if(/-cp$/.test(p)) c.parentNode.setAttribute('data-matiere', m.icone + ' ' + m.nom); casesP.push(c); }); });
       var det = ajout('details', 'exp-details'), casesT = []; ajout('summary', '', 'Choisir des thèmes', det);
       var groupes = MATIERES.map(function(m){
         var f = ajout('fieldset', 'exp-themes', '', det); ajout('legend', '', m.nom, f);

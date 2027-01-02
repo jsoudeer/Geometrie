@@ -81,17 +81,38 @@
   var F_ER = cListe('chanter|jouer|parler|danser|sauter|marcher|dessiner|regarder|écouter|aimer|donner|porter|manger|nager|ranger|lancer|commencer|avancer'), F_PERS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
   var F_TERM = { 'présent':['e','es','e','ons','ez','ent'], imparfait:['ais','ais','ait','ions','iez','aient'], futur:['ai','as','a','ons','ez','ont'] };
   var F_AUX = { 'être':{ 'présent':cListe('suis|es|est|sommes|êtes|sont'), imparfait:cListe('étais|étais|était|étions|étiez|étaient'), futur:cListe('serai|seras|sera|serons|serez|seront') }, avoir:{ 'présent':cListe('ai|as|a|avons|avez|ont'), imparfait:cListe('avais|avais|avait|avions|aviez|avaient'), futur:cListe('aurai|auras|aura|aurons|aurez|auront') } };
+  F_TERM['passé simple'] = ['ai','as','a','âmes','âtes','èrent'];
+  Object.assign(F_AUX['être'], { 'passé simple':cListe('fus|fus|fut|fûmes|fûtes|furent'), pp:'été' }); Object.assign(F_AUX.avoir, { 'passé simple':cListe('eus|eus|eut|eûmes|eûtes|eurent'), pp:'eu' });
+  // verbes irréguliers (CE2 et plus) : présent ; radical de l'imparfait ; du futur ; participe passé ; passé simple
+  var F_IRR = {}; ['faire|fais,fais,fait,faisons,faites,font|fais|fer|fait|fis,fis,fit,fîmes,fîtes,firent', 'aller|vais,vas,va,allons,allez,vont|all|ir|allé|allai,allas,alla,allâmes,allâtes,allèrent', 'dire|dis,dis,dit,disons,dites,disent|dis|dir|dit|dis,dis,dit,dîmes,dîtes,dirent', 'venir|viens,viens,vient,venons,venez,viennent|ven|viendr|venu|vins,vins,vint,vînmes,vîntes,vinrent',
+    'pouvoir|peux,peux,peut,pouvons,pouvez,peuvent|pouv|pourr|pu|pus,pus,put,pûmes,pûtes,purent', 'voir|vois,vois,voit,voyons,voyez,voient|voy|verr|vu|vis,vis,vit,vîmes,vîtes,virent', 'vouloir|veux,veux,veut,voulons,voulez,veulent|voul|voudr|voulu|voulus,voulus,voulut,voulûmes,voulûtes,voulurent', 'prendre|prends,prends,prend,prenons,prenez,prennent|pren|prendr|pris|pris,pris,prit,prîmes,prîtes,prirent',
+    'partir|pars,pars,part,partons,partez,partent|part|partir|parti|partis,partis,partit,partîmes,partîtes,partirent'].forEach(function(t){ var p = t.split('|'); F_IRR[p[0]] = { 'présent':p[1].split(','), imp:p[2], fut:p[3], pp:p[4], 'passé simple':p[5].split(',') }; });
+  // verbes en -er dont le radical change devant un e muet : j'appelle, il jettera, nous achetons
+  var F_MUET = { appeler:'appell', rappeler:'rappell', jeter:'jett', acheter:'achèt', lever:'lèv', peser:'pès', nettoyer:'nettoi', essuyer:'essui', employer:'emploi' };
+  var F_GROUPE2 = cListe('finir|choisir|grandir|réussir|remplir|obéir|rougir|bondir'), F_ETRE = ['aller', 'venir', 'partir', 'arriver', 'tomber', 'rester', 'entrer'];
+  function deuxieme(v){ return /ir$/.test(v) && !F_IRR[v] && !F_AUX[v]; }
+  function participe(v){ return (F_IRR[v] || F_AUX[v] || {}).pp || v.slice(0, -2) + (deuxieme(v) ? 'i' : 'é'); }
+  // p : 0 à 5 (je, tu, il, nous, vous, ils). Avec l'auxiliaire être, le participe est au masculin : accorde() le change pour « elle(s) ».
   function conjugue(v, temps, p){
-    if(temps === 'passé composé') return F_AUX.avoir['présent'][p] + ' ' + v.slice(0, -2) + 'é';
+    if(temps === 'passé composé' || temps === 'plus-que-parfait') return F_AUX[F_ETRE.indexOf(v) === -1 ? 'avoir' : 'être'][temps === 'passé composé' ? 'présent' : 'imparfait'][p] + ' ' + participe(v) + (F_ETRE.indexOf(v) !== -1 && p > 2 ? 's' : '');
     if(F_AUX[v]) return F_AUX[v][temps][p];
-    var t = F_TERM[temps][p], r = temps === 'futur' ? v : v.slice(0, -2);
-    if(temps !== 'futur' && /^[ao]/.test(t)) r = r.replace(/g$/, 'ge').replace(/c$/, 'ç');
+    var t = (F_TERM[temps] || [])[p], i = F_IRR[v];
+    if(i) return i[temps] ? i[temps][p] : temps === 'futur' ? i.fut + t : i.imp + t;
+    if(deuxieme(v)) return temps === 'futur' ? v + t : v.slice(0, -2) + (temps === 'imparfait' ? 'iss' + t : temps === 'présent' ? ['is','is','it','issons','issez','issent'][p] : ['is','is','it','îmes','îtes','irent'][p]);
+    if(F_MUET[v] && (temps === 'futur' || (temps === 'présent' && /^e/.test(t) && t !== 'ez'))) return F_MUET[v] + (temps === 'futur' ? 'er' : '') + t;
+    var r = temps === 'futur' ? v : v.slice(0, -2);
+    if(temps !== 'futur' && /^[aoâ]/.test(t)) r = r.replace(/g$/, 'ge').replace(/c$/, 'ç');
     return r + t;
   }
   function avecSujet(p, f){ var s = typeof p === 'number' ? F_PERS[p] : p; return s === 'je' && /^[aeéêiouh]/.test(f) ? 'j\'' + f : s + ' ' + f; }
-  var F_QUAND = { 'présent':'au présent', imparfait:'à l\'imparfait', futur:'au futur', 'passé composé':'au passé composé' };
+  var F_QUAND = { 'présent':'au présent', imparfait:'à l\'imparfait', futur:'au futur', 'passé composé':'au passé composé', 'passé simple':'au passé simple', 'plus-que-parfait':'au plus-que-parfait' };
   function fVerbesDe(lv){ return lv === 0 ? F_ER.slice(0, 12) : lv === 1 ? F_ER.slice(0, 12).concat(['être', 'avoir', 'être', 'avoir']) : F_ER.slice(6).concat(['être', 'avoir']); }
-  function fRegle(v, temps){ return F_AUX[v] ? 'Le verbe ' + v + ' s\'apprend par cœur.' : temps === 'passé composé' ? 'On prend « avoir » au présent, puis le verbe en -é.' : 'Verbe en -er ' + F_QUAND[temps] + (temps === 'futur' ? ', on garde tout le verbe et on ajoute ' : ' : ') + F_TERM[temps].map(function(x){ return '-' + x; }).join(', ') + '.' + (temps === 'futur' ? '' : /ger$/.test(v) ? ' Devant a et o, on garde le e : ge.' : /cer$/.test(v) ? ' Devant a et o, le c prend une cédille.' : ''); }
+  function fRegle(v, temps){
+    if(temps === 'plus-que-parfait' || (temps === 'passé composé' && !/er$/.test(v)) || (temps === 'passé composé' && F_ETRE.indexOf(v) !== -1)) return 'On prend « ' + (F_ETRE.indexOf(v) === -1 ? 'avoir' : 'être') + ' » ' + (temps === 'passé composé' ? 'au présent' : 'à l\'imparfait') + ', puis le participe passé : ' + participe(v) + '.' + (F_ETRE.indexOf(v) === -1 ? '' : ' Avec être, il s\'accorde avec le sujet.');
+    if(F_IRR[v]) return temps === 'imparfait' ? 'À l\'imparfait : ' + F_IRR[v].imp + '-, puis -ais, -ais, -ait, -ions, -iez, -aient.' : temps === 'futur' ? 'Au futur : ' + F_IRR[v].fut + '-, puis -ai, -as, -a, -ons, -ez, -ont.' : 'Le verbe ' + v + ' s\'apprend par cœur.';
+    if(deuxieme(v)) return 'Verbe du 2e groupe, comme finir : ' + { 'présent':'-is, -is, -it, -issons, -issez, -issent', imparfait:'-issais, -issais, -issait, -issions, -issiez, -issaient', futur:'-irai, -iras, -ira, -irons, -irez, -iront', 'passé simple':'-is, -is, -it, -îmes, -îtes, -irent' }[temps] + '.';
+    if(F_MUET[v] && temps !== 'imparfait' && temps !== 'passé simple') return 'Le verbe ' + v + ' change devant un e muet : ' + avecSujet(0, conjugue(v, 'présent', 0)) + ', mais nous ' + conjugue(v, 'présent', 3) + '.';
+    return F_AUX[v] ? 'Le verbe ' + v + ' s\'apprend par cœur.' : temps === 'passé composé' ? 'On prend « avoir » au présent, puis le verbe en -é.' : 'Verbe en -er ' + F_QUAND[temps] + (temps === 'futur' ? ', on garde tout le verbe et on ajoute ' : ' : ') + F_TERM[temps].map(function(x){ return '-' + x; }).join(', ') + '.' + (temps === 'futur' ? '' : /ger$/.test(v) ? ' Devant a et o, on garde le e : ge.' : /cer$/.test(v) ? ' Devant a et o, le c prend une cédille.' : ''); }
   function fConjugue(temps, verbes, personnes){ return function(lv){
     var t = typeof temps === 'string' ? temps : pick(temps), v = pick(verbes(lv)), p = pick(personnes(lv)), ok = conjugue(v, t, p), j = avecSujet(p, ok);
     return qEcrire('Conjugue ' + F_QUAND[t] + ' : ' + (j.charAt(1) === '\'' ? 'j\'' : F_PERS[p]) + ' … (' + v + ')', ok, cMaj(j) + '. ' + fRegle(v, t));

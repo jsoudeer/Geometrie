@@ -1,6 +1,6 @@
 {
-  "nom": "Kawa|louf",
-  "version": "0.13.0",
+  "nom": "Kawaii|Brain",
+  "version": "0.14.0",
   "template": "index.template.html",
   "output": "../index.html",
   "css": [
@@ -46,6 +46,11 @@
     "js/contenu-langue.js",
     "js/contenu-decouverte.js",
     "js/contenu-anglais.js",
+    "js/contenu-maths2.js",
+    "js/contenu-francais2.js",
+    "js/contenu-langue2.js",
+    "js/contenu-decouverte2.js",
+    "js/contenu-anglais2.js",
     "js/paquets.js",
     "js/niveaux.js",
     "js/orchestrateur.js",
@@ -57,6 +62,7 @@
     "js/bataille.js",
     "js/lecons.js",
     "js/lecons-contenu.js",
+    "js/lecons-contenu2.js",
     "js/progression.js",
     "js/guide.js",
     "js/chaleur.js",

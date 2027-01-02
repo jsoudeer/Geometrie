@@ -14,10 +14,9 @@
       return { d:d, lv:lv, n:tous.length, taux:taux, fixe:!!domLevels[d.id].fixe, acquis:acquis, sur:mes.length, part:(lv + (mes.length ? acquis / mes.length : 0)) / 3 };
     });
   }
-  // { n (réponses), part (avancement, de 0 à 1) } ; null : ce parcours n'existe pas encore. Seul le parcours ouvert se calcule : le
+  // { n (réponses), part (avancement, de 0 à 1) }. Seul le parcours ouvert se calcule : le
   // bilan des autres est celui gardé quand on les a quittés (geo_bilan).
   function bilanParcours(id){
-    if(!parcoursPret(id)) return null;
     if(id !== PARCOURS) return bilansGardes()[id] || { n:0, part:0 };
     var t = bilanThemes();
     return { n:t.reduce(function(s, x){ return s + x.n; }, 0), part:t.reduce(function(s, x){ return s + x.part; }, 0) / t.length };
@@ -58,12 +57,10 @@
       h.appendChild(jxEl('span', 'esp-mico', m.icone)).setAttribute('aria-hidden', 'true'); h.appendChild(document.createTextNode(m.nom)); l.appendChild(h);
       CLASSES.forEach(function(c){
         var id = m.id + '-' + c.id, b = bilanParcours(id), k = jxEl('td');
-        if(b){
-          var pc = Math.round(b.part * 100), x = jxBouton('esp-case', pc + '\u00a0%', function(){ if(id === PARCOURS) document.querySelector('#esp-themes button').focus(); else parcoursOuvrir(id, 'espace'); });
-          x.style.setProperty('--p', pc + '%'); x.setAttribute('aria-label', m.nom + ' ' + c.nom + ' : avancement ' + pc + ' %, voir les thèmes');
-          x.setAttribute('data-parcours', id); if(id === PARCOURS) x.setAttribute('aria-current', 'true');
-          k.appendChild(x);
-        } else { var n = jxEl('span', 'esp-vide', '·'); n.setAttribute('role', 'img'); n.setAttribute('aria-label', 'bientôt'); k.appendChild(n); }
+        var pc = Math.round(b.part * 100), x = jxBouton('esp-case', pc + '\u00a0%', function(){ if(id === PARCOURS) document.querySelector('#esp-themes button').focus(); else parcoursOuvrir(id, 'espace'); });
+        x.style.setProperty('--p', pc + '%'); x.setAttribute('aria-label', m.nom + ' ' + c.nom + ' : avancement ' + pc + ' %, voir les thèmes');
+        x.setAttribute('data-parcours', id); if(id === PARCOURS) x.setAttribute('aria-current', 'true');
+        k.appendChild(x);
         l.appendChild(k);
       });
     });

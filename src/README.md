@@ -48,9 +48,10 @@ src/
     sauvegarde.js       sauvegarder / restaurer (fichier JSON ou code) : `saveObjet`, `saveParse` (vérification), `saveApply`, annulation `kvb_avant`, parcours des autres jeux `kvb_autres`
     appli.js            propre à l'application (Capacitor) : double des données dans le téléphone, partage de la copie, bouton retour d'Android ; ne fait rien sur le site
     contenu-dessins.js  les scènes de contenu.js : robot, tableau, diagramme, balance, calendrier, circuit… (`dScene`)
-    contenu.js          les activités du CP et du CE1, toutes matières : registre (`registerContenu`, `repriseCP`), outils `q…` (section « Écrire du contenu ») ;
-                        puis contenu-maths, -francais (sons, lire, écrire), -langue (mots, phrase, accords, verbes), -decouverte, -anglais
-    lecons-contenu.js   leurs leçons : quelques lignes de texte par activité ; en anglais, la liste des mots à toucher
+    contenu.js          les activités des cinq classes, toutes matières : registre (`registerContenu`, `contenuPlus`, `reprise`), outils `q…` (section « Écrire du contenu ») ;
+                        puis contenu-maths, -francais (sons, lire, écrire), -langue (mots, phrase, accords, verbes), -decouverte, -anglais pour le CP et le CE1,
+                        et les mêmes suivis de « 2 » pour le CE2, le CM1 et le CM2
+    lecons-contenu.js, lecons-contenu2.js   leurs leçons : quelques lignes par activité, une version par classe si besoin (sinon celle de la classe d'avant) ; en anglais, la liste des mots à toucher
     export-questions.js (mode débogage) exporter des questions à faire relire ou vérifier par une autre IA, classe par classe et matière par matière : tirage, fichiers, et `EXP_FIGURES` : toute nouvelle scène
                         (`SCENES.x`) ou question dessinée (`figure:{ type, d }`) y a sa description en mots, ou `null` si c'est trop visuel (`VERIFICATION_QUESTIONS.md`)
     accueil.js          premier écran : ma classe, ma matière, les jeux, mon espace
@@ -240,14 +241,14 @@ registerJeu({ id:'tour', icone:'🗼', nom:'La tour', min:1,          // min : p
 ## Écrire du contenu
 `registerContenu({ id, matiere, theme, nom, cp, ce1 })` : `cp` et `ce1` reçoivent le niveau (0, 1, 2) et rendent une question `{ format, question, reponse, explication… }`. C'est tout : l'activité est jouable, avec son niveau, sa place dans la Séance et sa ligne dans la Progression.
 Six formats : `choisir`, `toucher`, `ordonner`, `trier`, `relier`, `ecrire` (détail en tête de `contenu.js`, écrans dans `formats.js`). Écrire avec les outils : `qChoisir`, `qToucher`, `qOrdonner`, `qTrier`, `qRelier`, `qEcrire`, et `cBanque` pour une liste
-« question | bonne | fausse | fausse # explication ». Une activité de maths du CE1 reprise au CP : `repriseCP(id, niveaux, réglages)`.
+« question | bonne | fausse | fausse # explication ». Ajouter une classe à une activité existante : `contenuPlus(id, { ce2:…, cm1:… })`. Reprendre une activité de maths du CE1 : `reprise(classe, id, niveaux, réglages)`. Nombre à virgule à taper : `virgule:true` (automatique si la réponse en a une) ; les calculs se font en entiers (`dv(n, chiffres après la virgule)`). Conjugaison : `conjugue(verbe, temps, personne)` (verbes irréguliers dans `F_IRR`).
 Règles :
 - hasard avec `rnd`, `pick`… seulement ; une seule bonne réponse ; **jamais de réponse à dire à voix haute** ;
 - un mot à entendre va dans `entendu`, des réponses ou des étiquettes à écouter : `ecoute:'choix'` ou `'etiquettes'` (`langue:'en'` pour l'anglais) ;
 - un dessin est une scène, `figure:{ type, d }`, ajoutée avec `dScene` et décrite dans `EXP_FIGURES` (`cachee:true` si les réponses la montrent déjà) ;
 - textes courts : tout tient sur un téléphone de 360 × 640. « Relier » : 40 signes au plus à droite ; « choisir » : deux lignes par réponse ;
-- une leçon dans `lecons-contenu.js`.
-Après : `contenu_check`, `parcours_check` (aussi avec `L=360 H=640`), `lecons_check`, puis regarder les écrans et relire un tirage (« Exporter des questions », fichier « À relire »).
+- une leçon dans `lecons-contenu2.js` (`lecons-contenu.js` pour le CP et le CE1).
+Après : `contenu_check`, `calculs_check` (maths), le `parcours…_check` de la classe (aussi avec `L=360 H=640`), `lecons_check`, puis regarder les écrans et relire un tirage (« Exporter des questions », fichier « À relire »).
 
 ## Ouvrir un parcours (une matière dans une classe)
 

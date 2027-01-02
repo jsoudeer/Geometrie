@@ -1,4 +1,4 @@
-// Les huit parcours (CP et CE1, quatre matières) sont jouables : chaque activité, à chacun de ses niveaux, s'affiche, tient sur un téléphone,
+// Les parcours du CP et du CE1 (les autres classes : parcours_ce2_check, parcours_cm1_check, parcours_cm2_check) sont jouables : chaque activité, à chacun de ses niveaux, s'affiche, tient sur un téléphone,
 // accepte la bonne réponse donnée comme un enfant la donnerait (formats.js), et refuse la mauvaise avant de montrer la solution.
 const { withPage, SHOTS } = require('./lib');
 const TAILLE = { width: +process.env.L || 390, height: +process.env.H || 780 };
@@ -30,7 +30,7 @@ const JOUEUR = `(function(){
       c.gauche.forEach(function(x, i){ clic(g[i]); var t = b[juste ? x : c.gauche[(i + 1) % c.gauche.length]]; clic(d[c.droite.indexOf(t)]); });
     }
     if(c.format === 'ecrire'){
-      var r = juste ? b : /^\\d+$/.test(b) ? String(+b + 1) : 'zzz'; for(var q=0;q<40;q++) FO.touche('⌫');
+      var r = juste ? b : /^\\d+$/.test(b) ? String(+b + 1) : /^\\d+,\\d+$/.test(b) ? String(+b.split(',')[0] + 1) + ',' + b.split(',')[1] : 'zzz'; for(var q=0;q<40;q++) FO.touche('⌫');
       r.split('').forEach(function(ch){
         var t = [].filter.call(z.querySelectorAll('.fo-pave .pave-t, .fo-clavier .fo-t'), function(x){ return (x._l || x.textContent).toLowerCase() === (ch === ' ' ? 'espace' : ch).toLowerCase(); })[0];
         if(!t) throw new Error('touche absente : ' + ch);
@@ -62,15 +62,18 @@ const JOUEUR = `(function(){
     return { format:c.format, err:err, ok:etapes.length > 0 && etapes.every(Boolean), deborde:deborde, q:q.question };
   };
 })()`;
-module.exports = { JOUEUR };
-if (require.main === module) withPage({ page: 'index_test.html', viewport: TAILLE }, async (page) => {
+module.exports = { JOUEUR, jouer };
+if (require.main === module) jouer('maths-cp,francais-cp,decouverte-cp,anglais-cp,maths-ce1,francais-ce1,decouverte-ce1,anglais-ce1');      // les autres classes : parcours_ce2_check, parcours_cm1_check, parcours_cm2_check
+function jouer(liste) { withPage({ page: 'index_test.html', viewport: TAILLE }, async (page) => {
   let bad = 0; const chk = (ok, m) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', m); if (!ok) bad++; };
   const ev = c => page.evaluate(x => window.__t.__eval(x), c);
-  const PARCOURS = process.env.P ? process.env.P.split(',') : ['maths-cp', 'francais-cp', 'decouverte-cp', 'anglais-cp', 'maths-ce1', 'francais-ce1', 'decouverte-ce1', 'anglais-ce1'];
+  const PARCOURS = (process.env.P || liste).split(',');
   for (const p of PARCOURS) {
     if (await ev('PARCOURS') !== p) { await ev(`parcoursOuvrir('${p}', 'practice'); 0`).catch(() => {}); await page.waitForFunction(x => window.__t && window.__t.__eval('PARCOURS') === x, p); await page.waitForTimeout(250); }
     await ev(`practiceMode = 'free'; window.__joueur = ${JOUEUR}; 0`);
-    const r = JSON.parse(await ev(`(function(){ var l = []; QCM_TYPE_DEFS.forEach(function(d){ if(!d.contenu && !d.reprise) return; d.defaultLevels.forEach(function(lv){ for(var k=0;k<3;k++) [true, false].forEach(function(j){ var x = window.__joueur(d.id, lv, j); x.id = d.id + '/' + lv + (j ? '' : ' faux'); l.push(x); }); }); }); return JSON.stringify(l); })()`));
+    // une activité à la fois : la page respire entre deux, et la mémoire se libère
+    const r = [], defs = JSON.parse(await ev("JSON.stringify(QCM_TYPE_DEFS.filter(function(d){ return d.contenu || d.reprise; }).map(function(d){ return d.id; }))"));
+    for (const id of defs) { r.push(...JSON.parse(await ev(`(function(){ var l = [], d = quizTypeById('${id}'); d.defaultLevels.forEach(function(lv){ for(var k=0;k<3;k++) [true, false].forEach(function(j){ var x = window.__joueur(d.id, lv, j); x.id = d.id + '/' + lv + (j ? '' : ' faux'); l.push(x); }); }); return JSON.stringify(l); })()`))); await page.waitForTimeout(20); }
     const ko = r.filter(x => x.err || !x.ok), debord = r.filter(x => x.deborde.length);
     chk(r.length > 30 && !ko.length, p + ' : ' + r.length + ' réponses données' + (ko.length ? ' — ' + ko.length + ' ko : ' + ko.slice(0, 5).map(x => x.id + ' (' + x.format + ') ' + x.err + ' « ' + x.q + ' »').join(' / ') : ''));
     const parType = [...new Set(debord.map(x => x.id.replace(' faux', '') + ' ' + x.format + ' : ' + x.deborde.join(', ')))];
@@ -84,4 +87,4 @@ if (require.main === module) withPage({ page: 'index_test.html', viewport: TAILL
     chk(!j.q.length && j.n >= 15 && j.lieux && j.dip, p + ' : les jeux suivent la matière (' + j.n + ' questions courtes différentes, expédition, diplômes) ' + j.q.slice(0, 3).join(' / '));
   }
   console.log(bad ? 'ÉCHEC ' + bad : 'OK'); if (bad) process.exitCode = 1;
-}).then(e => { if (e.length) process.exitCode = 1; });
+}).then(e => { if (e.length) process.exitCode = 1; }); }

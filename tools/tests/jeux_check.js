@@ -29,7 +29,11 @@ withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) 
   chk(vus.size >= 26, 'en deux semaines, ' + vus.size + ' personnages sur 28 sont venus');
   await ev("seance = null; seanceInfo.doneDay = 0; jeuOuvrir('equipe')"); await page.click('.jeu-zone .btn.primary');
   chk(await page.$$eval('#equipe-aides .aide', l => l.length) === 3 && await ev('practiceMode') === 'seance', 'pendant la Séance : trois visages');
-  const aide = async role => { await ev(`(function(){ seance.plan[seance.i] = { id:'qcm|calc', key:'qcm', type:'calc', why:'' }; seance.answered = false; showTab('auto'); })()`); await page.evaluate(i => document.querySelectorAll('#equipe-aides .aide')[i].click(), await ev(`equipeDuJour().map(function(s){ return s.role; }).indexOf('${role}')`)); };
+  await ev(`(function(){ seance.plan[seance.i] = { id:'qcm|calc', key:'qcm', type:'calc', why:'' }; seance.answered = false; showTab('auto'); })()`);
+  await page.click('#equipe-aides .aide:nth-of-type(1)'); chk(await page.$$eval('.aide-bulle', l => l.length) === 1 && /Touche encore pour lancer/.test(await page.textContent('.aide-bulle')) && await ev("Object.keys(jeuMem('equipe').util).length") === 0, 'premier toucher : la bulle explique le pouvoir, rien n\'est dépensé');
+  await page.screenshot({ path: '/tmp/geo_tests/aide_bulle.png' });
+  await page.click('.coach-bubble >> visible=true'); chk(!(await page.$('.aide-bulle')), 'toucher ailleurs ferme la bulle');
+  const aide = async role => { await ev(`(function(){ seance.plan[seance.i] = { id:'qcm|calc', key:'qcm', type:'calc', why:'' }; seance.answered = false; showTab('auto'); })()`); for (let fois = 0; fois < 2; fois++) await page.evaluate(i => document.querySelectorAll('#equipe-aides .aide')[i].click(), await ev(`equipeDuJour().map(function(s){ return s.role; }).indexOf('${role}')`)); };
   await aide('archer');
   chk(await page.$$eval('#m4-choices .choice-btn', l => l.filter(b => b.disabled && !b._ok).length === 2 && l.filter(b => b._ok && !b.disabled).length === 1), '🏹 Œil perçant : deux mauvaises réponses retirées, jamais la bonne');
   const et0 = await ev('stars'); await aide('classic'); await repondre(true);
@@ -38,6 +42,7 @@ withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) 
   chk(await ev('m4Flow.closed') === false && /Deuxième chance/.test(await page.textContent('#m4-feedback')), '💖 Deuxième chance : la question reste ouverte');
   const r0 = await ev('progEvents.length'); await repondre(true);
   chk(await ev('m4Flow.closed') === true && await ev('progEvents.length') === r0 + 1 && await ev('progEvents[progEvents.length-1][5]') === 1, 'puis la bonne réponse compte comme juste, une seule fois');
+  await ev("showTab('auto')"); await page.click('#equipe-aides .aide'); chk(/Déjà utilisé aujourd'hui/.test(await page.textContent('.aide-bulle')), 'une aide déjà utilisée le dit'); await page.keyboard.press('Escape'); chk(!(await page.$('.aide-bulle')), 'Échap ferme la bulle');
   await ev("showTab('auto')"); chk(await page.$$eval('#equipe-aides .aide.finie', l => l.length) === 3, 'chaque aide ne sert qu\'une fois');
   await ev("practiceModeButton('free').click()"); chk(await page.evaluate(() => document.getElementById('equipe-aides').hidden), 'pas d\'aides en dehors de la Séance');
   await ev(`(function(){ seance = null; m4Flow.start(); })()`); chk(await ev('m4Flow.maxTries') === 1 && !await ev('m4Flow.bonus'), 'question suivante : sans aide');
@@ -85,7 +90,9 @@ withPage({ page: 'index_test.html', equipe: null, accueil: true }, async (page) 
   await ev("showTab('auto')"); chk(await page.evaluate(() => !document.getElementById('practice-mode').hidden && document.getElementById('mission-hud').hidden) && await ev('practiceMode') !== 'mission', 'les exercices sont revenus à la normale');
   await ev("jeuOuvrir('expedition')"); chk(await ev("jeuMem('expedition').cours.pas") === 3 && await page.$('.expe-chemin') !== null, 'le voyage reprend où il en était');
   const roles = await ev("jeuMem('expedition').cours.eq.map(function(id){ return jxParId(id).role; })"); const av = await ev("jeuMem('expedition').cours");
-  for (let i = 1; i <= 3; i++) await page.click(`.expe-perso:nth-child(${i})`);
+  await page.click('.expe-perso:nth-child(1)'); chk(/Touche encore pour lancer/.test(await page.textContent('.expe-mot')) && await ev("jeuMem('expedition').cours.util.length") === 0, 'expédition : le premier toucher explique le pouvoir, sans le lancer');
+  await page.click('.expe-perso:nth-child(1)');
+  for (let i = 2; i <= 3; i++) for (let fois = 0; fois < 2; fois++) await page.click(`.expe-perso:nth-child(${i})`);
   const ap = await ev("jeuMem('expedition').cours"); chk(ap.prov === av.prov + 2 * roles.filter(r => r === 'support').length && (!roles.includes('classic') || ap.plus === 1) && (!roles.includes('archer') || ap.doux === 1) && await page.$$eval('.expe-perso:disabled', l => l.length) === 3, 'chaque personnage aide une fois (' + roles.join(', ') + ')');
   const et2 = await ev('stars'); while (await page.$('.expe-route')) await bonneRoute(false, true);
   chk(/Souvenir/.test((await fin()).titre) && await ev('expeSouvenirs().length') === 1 && await ev("jeuMem('expedition').cours") === null, 'arrivée : un souvenir, ' + (await ev('stars') - et2) + ' ⭐ avec les réponses');

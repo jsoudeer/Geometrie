@@ -17,7 +17,7 @@ Aujourd'hui il n'y a aucune piste. On peut les ajouter petit à petit : chacune 
    | `Le chat dort.` | `docs/audio/fr/le-chat-dort.mp3` |
 3. `python3 tools/audio.py` (met la liste à jour), puis `python3 tools/build.py`.
 
-Liste des textes à enregistrer, avec le nom de chaque fichier : `cd tools/tests && node ../liste_audio.js > /tmp/textes.csv` (elle se refait après chaque ajout de contenu). Au 01/01/2027 : 281 textes anglais, 296 français ; les phrases fabriquées (« I like cheese, bread and milk… ») restent à la voix de l'appareil.
+Liste des textes à enregistrer, avec le nom de chaque fichier : `cd tools/tests && node ../liste_audio.js > /tmp/textes.csv` (elle se refait après chaque ajout de contenu). Au 02/01/2027 : 489 textes anglais, 397 français ; les phrases fabriquées (« I like cheese, bread and milk… », grands nombres, heures, prix, lettres épelées) restent à la voix de l'appareil.
 
 ## À savoir
 - Poids : environ 10 ko par mot. Les pistes partent dans le site et dans l'application, pas dans la version Claude (elle garde la voix de l'appareil).

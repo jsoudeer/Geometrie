@@ -687,3 +687,18 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 - **Vu en jouant toutes les questions** : majuscules ajoutées aux lettres et aux mots à choisir (elles faussaient les questions de français) ; années coupées (« 1 976 ») ; fractions coupées en deux ; « Série : 0 / 20 » devient « 🔥 0 / 20 » sur téléphone, toutes les étiquettes tiennent sur une ligne.
 - Tests : `parcours_check` (chaque activité jouée juste et faux, à chaque niveau, rien ne dépasse), `profils_check`, `ecoute_check` (nouveaux) ; `contenu_check`, `stockage_check` et une quinzaine d'autres adaptés. `page.bataille()` ouvre la Bataille dans un test.
 - **Reste** : voir `PROJETS.md` § 0 (vraies voix anglaises, relecture complète, calcul du CP dans les jeux de combat).
+
+## 108. KawaiiBrain, et les cinq classes jouables du CP au CM2 (02/01/2027)
+**Demandé par l'utilisateur** : le premier des trois logos ; un premier toucher pour lire le pouvoir d'un compagnon, un deuxième pour le lancer ; les activités jusqu'au CM2, jouables tout de suite ; des lots de questions à donner à d'autres IA. Version 0.14.0.
+- **Nom et logo** : `nom` dans `src/manifest.json`, cerveau rose dans `src/logo.svg`. `tools/icones.js` refait toutes les icônes à partir du logo. `SAVE_APP` et `appId` ne changent pas.
+- **Compagnons** (Équipe du jour et Expédition) : premier toucher, une bulle explique le pouvoir ; deuxième toucher, il est lancé ; toucher ailleurs ou Échap ferme (`aideToucher`, `EXPE_AIDES`).
+- **Douze parcours de plus** (`PARCOURS_PRETS` : 20). Environ 560 activités jouables du CE2 au CM2. Les cases « Bientôt » de l'accueil et de Mon espace ont disparu, avec leur code.
+- **Programmes suivis** : maths et français de 2024-2025 ; découverte : CE2 « Questionner le monde », CM1 programmes de 2026, CM2 programmes de 2020, encore en vigueur en 2026-2027. Pas de pourcentages, de rapporteur ni de produit en croix avant la 6e.
+- **Fichiers** : `contenu-maths2.js`, `contenu-francais2.js` (18 textes, 18 documents), `contenu-langue2.js`, `contenu-decouverte2.js`, `contenu-anglais2.js`, `lecons-contenu2.js`. `contenuPlus` ajoute une classe à une activité ; `reprise(classe, …)` remplace `repriseCP`. Une leçon peut avoir une version par classe ; sinon, celle de la classe d'avant.
+- **Nombres à virgule** : touche « , » sur le pavé, « 3,5 » = « 3,50 » ; calculs faits en entiers, jamais d'arrondi de machine. Grands nombres écrits par tranches et en lettres jusqu'aux millions.
+- **Conjugaison calculée** : 2e groupe, neuf verbes irréguliers, appeler, jeter, acheter, nettoyer ; passé simple, plus-que-parfait, impératif, accord avec être.
+- **Dessins** : droite graduée, bandes de fractions, figure cotée, carreaux, deux droites, angle, opération en colonnes, division posée, courbe, motif qui grandit, planètes ; chacun décrit pour l'export.
+- **Trouvé en vérifiant** : « il était venu » proposé à l'imparfait ; une monnaie rendue négative ; un faux programme de robot qui arrivait au but en sortant du quadrillage (aussi au CE1) ; 1/2 proposé comme faux quand 2/4 était juste ; des bonnes réponses trop longues, donc trop faciles à repérer.
+- **Export des questions** : une ligne par matière, une colonne par classe.
+- Tests : `calculs_check` (30 000 égalités refaites par un autre chemin, chaque famille résolue depuis son énoncé ou sa figure), `parcours_ce2_check`, `parcours_cm1_check`, `parcours_cm2_check` ; `contenu_check` couvre les vingt parcours.
+- **Reste** : `PROJETS.md` § 0. Les jeux de combat gardent des calculs du CE1.

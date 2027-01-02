@@ -945,7 +945,7 @@
       { id:'parler', icon:'👋', short:'Échanger', label:'Comprendre et répondre' } ]
   };
   // un thème sans activité dans une classe n'y apparaît pas
-  var THEMES_ABSENTS = { 'maths-cp':['symetrie'], 'decouverte-cp':['histoire'] };
+  var THEMES_ABSENTS = { 'maths-cp':['symetrie'], 'decouverte-cp':['histoire'], 'francais-cm1':['sons'], 'francais-cm2':['sons'] };
   function themesDe(parcours){ var sans = THEMES_ABSENTS[parcours] || []; return MATIERE_THEMES[parcours.split('-')[0]].filter(function(d){ return sans.indexOf(d.id) === -1; }); }
   var DOMAINS = themesDe(PARCOURS);
   /* ---- Écran de démarrage : lettres, chiffres et signes qui flottent en fond ---- */

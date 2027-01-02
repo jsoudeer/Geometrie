@@ -12,7 +12,8 @@
      Changer la forme d'une donnée = STOCK_SCHEMA + 1 et une migration de plus. Format des fichiers : SAUVEGARDE.md. */
   var APP_VERSION = '@@VERSION@@';     // src/manifest.json
   // Les parcours jouables (matière + classe). Le premier est celui d'origine : ses clés n'ont pas de suffixe.
-  var PARCOURS_PRETS = ['maths-ce1', 'maths-cp', 'francais-cp', 'francais-ce1', 'decouverte-cp', 'decouverte-ce1', 'anglais-cp', 'anglais-ce1'];
+  var PARCOURS_PRETS = ['maths-ce1', 'maths-cp', 'francais-cp', 'francais-ce1', 'decouverte-cp', 'decouverte-ce1', 'anglais-cp', 'anglais-ce1',
+    'maths-ce2', 'maths-cm1', 'maths-cm2', 'francais-ce2', 'francais-cm1', 'francais-cm2', 'decouverte-ce2', 'decouverte-cm1', 'decouverte-cm2', 'anglais-ce2', 'anglais-cm1', 'anglais-cm2'];
   var STOCK_SCHEMA = 3;
   // part : 'commun' = récompenses, personnages, réglages (repris par un autre jeu de la série) ; 'parcours' = le travail scolaire.
   // forme : n = nombre entier, o = objet, l = liste, id = identifiant (ou vide), sinon les valeurs permises.

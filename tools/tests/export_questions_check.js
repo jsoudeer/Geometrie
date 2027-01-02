@@ -71,7 +71,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 844 } }, asy
   await page.click('#export-questions-btn'); await page.waitForTimeout(200);
   await page.screenshot({ path: SHOTS + 'export_choix.png' });
   await page.fill('#exp-n', '2');
-  chk(await page.locator('.exp-parcours input').count() === 8 && await page.locator('.exp-parcours input:checked').count() === 1, 'huit parcours proposés, maths du CE1 coché');
+  chk(await page.locator('.exp-parcours input').count() === 20 && await page.locator('.exp-parcours input:checked').count() === 1, 'vingt parcours proposés, maths du CE1 coché');
   await page.click('.exp-details summary'); await page.screenshot({ path: SHOTS + 'export_themes.png' });
   for (const c of await page.$$('.exp-details input:visible')) if (await c.getAttribute('value') !== 'maths/logique') await c.uncheck();
   chk(/Environ 12 questions/.test(await page.textContent('#info-body')), 'nombre de questions annoncé');

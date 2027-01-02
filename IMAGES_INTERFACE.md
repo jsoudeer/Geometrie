@@ -99,7 +99,7 @@ Produits du marché (icônes transparentes) : `produit-pomme`, `produit-banane`,
 décrire **le début** de l'histoire (`src/js/histoires.js`), jamais la fin ni la réponse à une question.
 
 ## 8. À faire en dernier, quand le nom sera choisi
-- **Logo** : aujourd'hui du texte en deux couleurs (`.logo`, `accueil.css`), qui suit le nom tout seul (`src/manifest.json`, `nom`).
+- **Logo** : fait (`src/logo.svg`, un cerveau rose, à côté du nom en deux couleurs). Les icônes de l'application en viennent : `cd tools/tests && node ../icones.js`.
 - **Icône de l'application** : `docs/icons/` (192, 512, « maskable », Apple). Idée : un visage moitié Lavandou, moitié Baguetto Montone.
 - **Image de démarrage** : `assets/branding/splash.png` (IMAGES_IA § 16). Elle porte « VS » et va bien telle quelle.
 

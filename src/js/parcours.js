@@ -2,8 +2,8 @@
      Un PARCOURS = une matière dans une classe, désigné par « matière-classe » (maths-ce1, francais-ce2…).
      Un seul est ouvert à la fois (PARCOURS) ; en ouvrir un autre recharge le jeu (parcoursOuvrir) : ses thèmes, ses activités et
      ses résultats remplacent ceux du précédent.
-     L'accueil (accueil.js) et Mon espace (espace.js) montrent TOUTES les cases de la grille ; seules celles de
-     PARCOURS_PRETS s'ouvrent. Ouvrir une case = écrire ses activités, puis l'ajouter ici.
+     L'accueil (accueil.js) et Mon espace (espace.js) montrent toutes les cases de la grille : 5 classes × 4 matières, toutes jouables.
+     Ajouter une classe ou une matière = écrire ses activités, l'ajouter ici et dans PARCOURS_PRETS (stockage.js).
      Chaque matière a deux guides, un par clan : leur image en pied sert d'illustration (sauf si une image
      « monde-<matière> » existe, voir UI_IMG). */
   var CLASSES = [{ id:'cp', nom:'CP' }, { id:'ce1', nom:'CE1' }, { id:'ce2', nom:'CE2' }, { id:'cm1', nom:'CM1' }, { id:'cm2', nom:'CM2' }];
@@ -14,7 +14,6 @@
     { id:'anglais',    nom:'Anglais',    icone:'💬', quoi:'Écouter et comprendre', guide:{ cats:'cat07', brainrot:'br29' } }
   ];
   // PARCOURS_PRETS, PARCOURS : stockage.js
-  function parcoursPret(id){ return PARCOURS_PRETS.indexOf(id) !== -1; }
   function parcoursNom(id){ var t = id.split('-'); function nom(l, x){ return l.filter(function(o){ return o.id === x; })[0].nom; } return nom(MATIERES, t[0]) + ' ' + nom(CLASSES, t[1]); }
   function parcoursOuvrir(id, ecran){
     if(id === PARCOURS){ showTab(ecran === 'practice' ? lastPracticeTab : ecran); return; }

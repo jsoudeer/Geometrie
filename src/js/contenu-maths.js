@@ -1,31 +1,31 @@
   /* ===================== CONTENU : MATHS DU CP ET DU CE1 (voir contenu.js) =====================
      1) les activités du CE1 reprises au CP, avec les nombres du CP (jusqu'à 100) ; 2) les activités nouvelles. Tout est calculé. */
-  repriseCP('comptage', [0, 1]);
-  repriseCP('numeration', [0, 1], [{ lo:11, hi:39 }, { lo:20, hi:99 }]);
-  repriseCP('lettres', [0, 1, 2], [{ lo:1, hi:20 }, { lo:20, hi:69 }, { lo:70, hi:99 }]);
-  repriseCP('ordre', [0, 1, 2], [{ hi:20 }, { hi:60 }, { hi:100 }]);
-  repriseCP('tableau100', [0, 1, 2]);
-  repriseCP('droite', [0]);
-  repriseCP('plusMoins', [0]);
-  repriseCP('calc', [0, 1, 2], [{ max:5 }, { max:10 }, { max:20 }]);
-  repriseCP('soustraction', [0, 1, 2], [{ aLo:2, aHi:5, bLo:1 }, { aLo:4, aHi:10, bLo:1 }, { aLo:10, aHi:20, bLo:1 }]);
-  repriseCP('doubleMoitie', [0, 1], [{ hi:5 }, { hi:10 }]);
-  repriseCP('complement', [0, 1]);
-  repriseCP('maisons', [0, 1, 2], [{ maisons:[3,4,5], tadd:[1,2] }, { maisons:[5,6,7,8], tadd:[2,3,4] }, { maisons:[8,9,10], tadd:[5,6,7,8,9] }]);
-  repriseCP('compare', [0, 1, 2], [{ lo:0, hi:10, pExpr:0 }, { lo:0, hi:60, pExpr:0 }, { lo:5, hi:99, pExpr:0.3 }]);
-  repriseCP('addition', [0, 1]);
-  repriseCP('vie', [1]);
-  repriseCP('barres', [0]);
-  repriseCP('monnaie', [0, 1, 2], [{ pool:[1,2], cmin:2, cmax:3 }, { pool:[1,2,5,10], cmin:2, cmax:3 }, { pool:[5,10,20,50], cmin:2, cmax:3 }]);
-  repriseCP('suiteFormes', [0, 1]);
-  repriseCP('suiteNombres', [0, 1, 2], [{ steps:[1,2], f0:5 }, { steps:[1,2,5,10], pDesc:0.2, f0:20, dx:10, hole:0 }, { steps:[2,5,10], pDesc:0.4, f0:30, dx:10, hole:0 }]);
-  repriseCP('intrus', [0]);
-  repriseCP('heure', [0]); repriseCP('horlogeChoix', [0]);
-  repriseCP('calendrier', [0]);
-  repriseCP('sides', [0]); repriseCP('vertices', [0]); repriseCP('name', [0]);
-  repriseCP('align', [0]); repriseCP('image', [1]); repriseCP('chasse', [1]);
-  repriseCP('solideNom', [0]); repriseCP('solideCompte', [0]);
-  repriseCP('situer', [0, 1]); repriseCP('codage', [1]); repriseCP('decodage', [2]);
+  reprise('cp', 'comptage', [0, 1]);
+  reprise('cp', 'numeration', [0, 1], [{ lo:11, hi:39 }, { lo:20, hi:99 }]);
+  reprise('cp', 'lettres', [0, 1, 2], [{ lo:1, hi:20 }, { lo:20, hi:69 }, { lo:70, hi:99 }]);
+  reprise('cp', 'ordre', [0, 1, 2], [{ hi:20 }, { hi:60 }, { hi:100 }]);
+  reprise('cp', 'tableau100', [0, 1, 2]);
+  reprise('cp', 'droite', [0]);
+  reprise('cp', 'plusMoins', [0]);
+  reprise('cp', 'calc', [0, 1, 2], [{ max:5 }, { max:10 }, { max:20 }]);
+  reprise('cp', 'soustraction', [0, 1, 2], [{ aLo:2, aHi:5, bLo:1 }, { aLo:4, aHi:10, bLo:1 }, { aLo:10, aHi:20, bLo:1 }]);
+  reprise('cp', 'doubleMoitie', [0, 1], [{ hi:5 }, { hi:10 }]);
+  reprise('cp', 'complement', [0, 1]);
+  reprise('cp', 'maisons', [0, 1, 2], [{ maisons:[3,4,5], tadd:[1,2] }, { maisons:[5,6,7,8], tadd:[2,3,4] }, { maisons:[8,9,10], tadd:[5,6,7,8,9] }]);
+  reprise('cp', 'compare', [0, 1, 2], [{ lo:0, hi:10, pExpr:0 }, { lo:0, hi:60, pExpr:0 }, { lo:5, hi:99, pExpr:0.3 }]);
+  reprise('cp', 'addition', [0, 1]);
+  reprise('cp', 'vie', [1]);
+  reprise('cp', 'barres', [0]);
+  reprise('cp', 'monnaie', [0, 1, 2], [{ pool:[1,2], cmin:2, cmax:3 }, { pool:[1,2,5,10], cmin:2, cmax:3 }, { pool:[5,10,20,50], cmin:2, cmax:3 }]);
+  reprise('cp', 'suiteFormes', [0, 1]);
+  reprise('cp', 'suiteNombres', [0, 1, 2], [{ steps:[1,2], f0:5 }, { steps:[1,2,5,10], pDesc:0.2, f0:20, dx:10, hole:0 }, { steps:[2,5,10], pDesc:0.4, f0:30, dx:10, hole:0 }]);
+  reprise('cp', 'intrus', [0]);
+  reprise('cp', 'heure', [0]); reprise('cp', 'horlogeChoix', [0]);
+  reprise('cp', 'calendrier', [0]);
+  reprise('cp', 'sides', [0]); reprise('cp', 'vertices', [0]); reprise('cp', 'name', [0]);
+  reprise('cp', 'align', [0]); reprise('cp', 'image', [1]); reprise('cp', 'chasse', [1]);
+  reprise('cp', 'solideNom', [0]); reprise('cp', 'solideCompte', [0]);
+  reprise('cp', 'situer', [0, 1]); reprise('cp', 'codage', [1]); reprise('cp', 'decodage', [2]);
 
   // ---- Nombres ----
   var C_ANIMAUX = cListe('🐱|🐶|🐰|🐸|🐷|🐮|🐵|🦁|🐼|🐯|🐔|🐧|🐢|🦉|🦊|🐻|🐭|🐴|🐝|🐞');
@@ -185,10 +185,10 @@
 
   // ---- Espace : un robot sur un quadrillage (aussi en Découverte) ----
   var C_SENS = [['vers le haut', 0, -1], ['vers la droite', 1, 0], ['vers le bas', 0, 1], ['vers la gauche', -1, 0]];
-  function robotSuit(x, y, s, prog){
+  function robotSuit(x, y, s, prog, libre){
     for(var i=0;i<prog.length;i++){
       if(prog[i] === 'tourne à droite') s = (s + 1) % 4; else if(prog[i] === 'tourne à gauche') s = (s + 3) % 4; else { x += C_SENS[s][1]; y += C_SENS[s][2]; }
-      if(x < 0 || y < 0 || x > 4 || y > 4) return null;
+      if(!libre && (x < 0 || y < 0 || x > 4 || y > 4)) return null;
     }
     return [x, y, s];
   }
@@ -205,15 +205,15 @@
     return qChoisir('Le robot suit ces ordres : ' + r.p.join(', ') + '. Où arrive-t-il ?', ok, shuffle(faux), 'En suivant les ordres un par un, il arrive en ' + ok + '.', { figure:robotFigure(r.x, r.y, r.s), aide:'« Tourne » : il pivote sans changer de case.' });
   }
   // « avance, avance, tourne à gauche » → « avance de 2, tourne à gauche »
-  function robotTexte(p){ return p.join(', ').replace(/avance(, avance)+/g, function(m){ return 'avance de ' + m.split(', ').length; }); }
-  function robotProgramme(pas, tours){
+  function robotTexte(p, court){ var t = p.join(', ').replace(/avance(, avance)+/g, function(m){ return 'avance de ' + m.split(', ').length; }); return court ? t.replace(/tourne à/g, 'à') : t; }      // court : « à droite » (longs programmes)
+  function robotProgramme(pas, tours, court){
     var r = robotTirage(pas, tours), but = coordLabel(r.f[0], r.f[1]), faux = [], g = 0;
     while(faux.length < 2 && g++ < 300){
       var q = r.p.slice(), k = randInt(0, q.length - 1); q[k] = pick(['avance', 'tourne à droite', 'tourne à gauche'].filter(function(o){ return o !== q[k]; })); if(rnd() < 0.3) q.push('avance');
-      var f = robotSuit(r.x, r.y, r.s, q); if(f && f[0] === r.f[0] && f[1] === r.f[1]) continue;
-      if(faux.indexOf(robotTexte(q)) === -1) faux.push(robotTexte(q));
+      var f = robotSuit(r.x, r.y, r.s, q, true); if(f[0] === r.f[0] && f[1] === r.f[1]) continue;   // même en sortant du quadrillage, il ne doit pas arriver au but
+      if(faux.indexOf(robotTexte(q, court)) === -1) faux.push(robotTexte(q, court));
     }
-    return qChoisir('Quel programme amène le robot en ' + but + ' ?', robotTexte(r.p), faux, 'Ce programme finit en ' + but + ', les autres non.', { figure:robotFigure(r.x, r.y, r.s), aide:'« Tourne » : il pivote sans changer de case.' });
+    return qChoisir('Quel programme amène le robot en ' + but + ' ?', robotTexte(r.p, court), faux, 'Ce programme finit en ' + but + ', les autres non.', { figure:robotFigure(r.x, r.y, r.s), aide:'« ' + (court ? 'À droite' : 'Tourne') + ' » : il pivote sans changer de case.' });
   }
   registerContenu({ id:'programmer', matiere:'maths', theme:'repere', nom:'Programmer un déplacement', cp:function(lv){ return robotProgramme([2, 3, 3][lv], [0, 1, 1][lv] || 1); }, ce1:function(lv){ return robotProgramme([3, 4, 5][lv], [1, 1, 2][lv]); } });
   function mEmpile(R, C, H){
