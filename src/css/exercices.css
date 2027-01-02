@@ -87,7 +87,7 @@
   /* téléphone étroit : « Nouvelle activité », « ? » et « Vérifier » restent sur une seule ligne */
   @media (max-width:420px){
     .btn-row:has(> .lesson-btn:not([hidden])){ gap:7px; flex-wrap:nowrap; }
-    .btn-row:has(> .lesson-btn:not([hidden])) > .btn{ padding-left:10px; padding-right:10px; font-size:13.5px; }
+    .btn-row:has(> .lesson-btn:not([hidden])) > .btn{ padding-left:8px; padding-right:8px; font-size:13.5px; }
     .btn-row:has(> .lesson-btn:not([hidden])) > .btn.lesson-btn{ flex-basis:44px; padding:0; font-size:17px; }
   }
   @media (max-width:340px){ .btn-row:has(> .lesson-btn:not([hidden])){ flex-wrap:wrap; } }

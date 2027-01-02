@@ -197,7 +197,7 @@ temps | Demandez l'heure deux ou trois fois par jour sur une horloge à aiguille
 mesures | Cuisinez ensemble : peser, mesurer, doubler une recette. Faites d'abord deviner, puis vérifiez.
 nombres | Lisez les nombres qu'on croise : plaques, prix, pages d'un livre. « Quel est celui d'avant ? Et le plus grand ? »
 fractions | Partagez une pizza, une tablette de chocolat, une feuille : la moitié, le quart, les trois quarts.
-calcul | Deux ou trois calculs de tête sur un trajet suffisent. Demandez surtout comment il a fait.
+calcul | Deux ou trois calculs de tête sur un trajet suffisent. Demandez surtout « comment as-tu trouvé ? »
 tables | Une seule table à la fois, cinq minutes, plusieurs jours de suite. Demandez-la dans le désordre et à l'envers : « 24, c'est 3 fois combien ? »
 problemes | Faites raconter le problème avec ses mots, ou le dessiner, avant de calculer. Au magasin, confiez-lui la monnaie.
 logique | Jouez à des jeux où l'on cherche : dominos, échecs, mots mêlés, devinettes. Laissez du temps, sans souffler la réponse.
