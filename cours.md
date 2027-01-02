@@ -7,7 +7,7 @@ Ce fichier reprend, sur le même modèle que **⚙️ Réglages → Configurer l
 ---
 
 ## 0. L'accueil et Mon espace
-Après l'écran de démarrage (« Commencer à jouer ▶ »), l'**accueil** : on choisit **sa classe** (CP à CM2, retenue pour la prochaine fois), puis **sa matière**. Le **CP** et le **CE1** sont prêts dans les quatre matières : maths, français, découverte du monde, anglais ; les autres classes affichent « 🚧 Bientôt ». Chaque matière a ses niveaux et sa Séance du jour ; les étoiles et les personnages sont les mêmes partout. En bas : **🎮 Les jeux** et **🧒 Mon espace**. Le bouton **🏠** ramène toujours ici.
+Après l'écran de démarrage (« Commencer à jouer ▶ »), l'**accueil** : on choisit **sa classe** (CP à CM2, retenue pour la prochaine fois), puis **sa matière**. Les cinq classes sont prêtes dans les quatre matières : maths, français, découverte du monde, anglais. Chaque matière a ses niveaux et sa Séance du jour ; les étoiles et les personnages sont les mêmes partout. En bas : **🎮 Les jeux** et **🧒 Mon espace**. Le bouton **🏠** ramène toujours ici.
 
 **Mon espace** réunit tout :
 - **👤 qui joue** : à la première visite, on écrit son prénom ; la partie déjà commencée devient la sienne. Ensuite, toucher le prénom permet de **changer de joueur**, d'en ajouter un (six au plus), de renommer ou d'effacer un profil. Chacun a ses étoiles, ses personnages et ses niveaux ;
@@ -26,10 +26,12 @@ Une séance courte, choisie pour **apprendre** :
 
 | Ce qui est posé | Combien | Repère |
 |---|---|---|
-| **Notions suivies** : les deux moins réussies, reprises chaque jour jusqu'à être acquises (4 bonnes réponses sur les 5 dernières) ou pendant 5 séances au plus | 2 notions, 2 fois chacune | 🎯 |
+| **Notions suivies** : celles qui sont vraiment ratées (moins de 8 réponses justes sur 10), reprises chaque jour jusqu'à être acquises (4 bonnes réponses sur les 5 dernières) ou pendant 3 séances au plus ; ensuite elles se reposent | 2 notions au plus, 2 fois chacune | 🎯 |
 | **À revoir** : ce qui a été raté un autre jour | 3 au plus | 🔁 |
 | **Nouveauté** : une activité jamais faite | 1 | ✨ |
 | **Pour la confiance** : des activités bien réussies, au début et à la fin | le reste | |
+
+À chaque fois, le jeu prend d'abord ce qui n'a pas été fait **depuis le plus longtemps**, et jamais deux activités du même sujet dans la même séance (par exemple deux sur l'électricité).
 
 - Une question **ratée** revient **3 ou 4 questions plus loin**, une seule fois ; 2 reprises au plus par séance.
 - À la fin : le bilan, ce que l'on reverra demain, et **+5 ⭐** pour la première séance du jour. On peut en refaire une (sans bonus) ou continuer en Aléatoire.
@@ -58,7 +60,7 @@ Le bouton 🔊, dans la bulle de la question, la lit à voix haute avec les rép
 | **Aléatoire** | Une activité tirée au hasard à chaque question | Toutes les activités (70) |
 | **Révision** (à côté d'Aléatoire) | Le jeu repose surtout les exercices ratés, avec aussi des exercices jamais faits | Mêmes activités ; étiquette « 🔁 à revoir », « 🌱 peu pratiqué » ou « ✨ pas encore fait » |
 | **Chrono** (1, 2, 3 ou 5 min) | On choisit la **durée** et le **niveau** (Facile, Moyen ou Difficile), puis un maximum de bonnes réponses avant la fin du temps | Seulement Mesurer, Estimer, Quizz et Lire l'heure (réponse en un geste) |
-| **Manuel** | On choisit un **thème** (grille de tuiles) (🔷 Formes & angles, 🦋 Symétrie, 🧭 Repérage, 🧊 Solides & patrons, 🕒 Heure & calendrier, 📏 Mesures, 🔢 Nombres & fractions, ➕ Calcul & problèmes, 🧩 Logique & énigmes), puis une activité de ce thème ou « 🎲 Un peu de tout » (mélange des activités du thème), puis un niveau : **aucun niveau n'est choisi d'office et aucune épreuve n'apparaît** tant qu'on n'a pas touché Facile, Moyen ou Difficile ; ce toucher affiche l'épreuve et replie la liste des activités (bouton « Afficher / Masquer les activités », plus de minuterie) | Toutes les familles |
+| **Manuel** | On choisit un **thème** (grille de tuiles) (🔷 Formes & angles, 🦋 Symétrie, 🧭 Repérage, 🧊 Solides & patrons, 🕒 Heure & calendrier, 📏 Mesures, 🔢 Nombres, 🍕 Fractions & décimaux, ➕ Calcul & opérations posées, ✖️ Tables : multiplier & diviser, 🛒 Problèmes & données, 🧩 Logique & énigmes ; au CP, ni symétrie, ni fractions, ni tables), puis une activité de ce thème ou « 🎲 Un peu de tout » (mélange des activités du thème), puis un niveau : **aucun niveau n'est choisi d'office et aucune épreuve n'apparaît** tant qu'on n'a pas touché Facile, Moyen ou Difficile ; ce toucher affiche l'épreuve et replie la liste des activités (bouton « Afficher / Masquer les activités », plus de minuterie) | Toutes les familles |
 
 En chronométré, à la fin : +1 ⭐ pour 2 bonnes réponses (au moins 1 ⭐).
 
@@ -127,7 +129,7 @@ Après la réponse, le patron se plie **lentement, une face après l'autre** (fa
 *Explication :* elle est écrite à partir du pliage réellement calculé (par exemple « une face se pose sur une autre (en trop) et il reste un trou »). La bonne réponse elle-même se déduit du calcul : un patron ajouté ne peut pas être mal étiqueté. Le dessin est fixe pour un patron donné ; seul le choix du patron est tiré au hasard.
 
 ### 🧠 Quizz (59 types de questions)
-Les types sont rangés dans les **mêmes 9 thèmes** que les autres activités (un seul découpage pour tout le jeu : mode Manuel, réglages, progression) : par exemple le thème 📏 Mesures réunit Mesurer, Estimer une longueur, Unités de longueur et Périmètre. Dans « Activités & difficulté » chaque thème est repliable.
+Les types sont rangés dans les **mêmes 12 thèmes** que les autres activités (un seul découpage pour tout le jeu : mode Manuel, réglages, progression) : par exemple le thème 📏 Mesures réunit Mesurer, Estimer une longueur, Unités de longueur et Périmètre. Dans « Activités & difficulté » chaque thème est repliable.
 
 Les questions « (visuel) » proposent des **réponses dessinées** (petits schémas à toucher) au lieu de mots.
 
@@ -330,11 +332,11 @@ Des parties courtes qui font servir **tous** les personnages débloqués. La **B
 ## Répartition des questions (tirage sans remise)
 **Priorité activité par activité** : pour chaque activité (une famille, ou une sorte de question du quiz) au niveau en cours, le jeu regarde ses 10 dernières réponses. Une activité **ratée** pèse lourd, une activité **jamais faite** ou **peu pratiquée** (moins de 5 réponses) aussi, une activité toujours réussie très peu (mais elle reste possible).
 - **Révision** : toutes les questions sont choisies ainsi (9 fois sur 10 parmi les activités à travailler) ; une seule sorte de quiz ratée suffit à faire revenir le quiz. Jamais deux fois de suite le même écran. La révision ne compte pas pour la série sans faute.
-- **Aléatoire** : une activité ratée est reposée environ **quatre questions plus loin** ; en plus, environ **une question sur sept** va à une activité à travailler, d'abord celles que la mémoire des erreurs prévoit pour aujourd'hui (jamais deux rapprochées, jamais juste après une faute) (étiquette « 🔁 à revoir », « 🌱 peu pratiqué » ou « ✨ pas encore fait ») ; les autres sont tirées **à égalité entre toutes les activités**. Pas en Chrono.
+- **Aléatoire** : une activité ratée est reposée **une fois, huit questions plus loin ou un peu après** ; en plus, environ **une question sur sept** va à une activité à travailler, d'abord celles que la mémoire des erreurs prévoit pour aujourd'hui (jamais deux rapprochées, jamais juste après une faute) (étiquette « 🔁 à revoir », « 🌱 peu pratiqué » ou « ✨ pas encore fait ») ; les autres sont tirées **à égalité entre toutes les activités**. Pas en Chrono.
 - **Séries sans faute** : les 3 questions avant un palier vont aux **activités** les moins réussies (et non plus aux grands thèmes).
 - **Progression de l'enfant** : la synthèse liste les **activités à travailler** (sous 90 % sur leurs 20 dernières réponses) et celles **peu pratiquées** au niveau en cours.
 
-En mode Aléatoire, chaque activité sort une fois par tour avant qu'aucune ne revienne, et jamais deux fois de suite. Une question déjà vue dans la série est retirée (4 essais dans la même activité, puis changement d'activité).
+En mode Aléatoire, chaque activité sort une fois par tour avant qu'aucune ne revienne, en commençant par celles que l'enfant n'a pas vues depuis le plus longtemps : le jeu s'en souvient d'un jour à l'autre. Deux questions de suite changent de thème, et les activités qui parlent de la même chose (les quatre sur l'heure, les trois sur l'électricité…) sont écartées les unes des autres. **Dans une activité aussi** : les questions, les mots à trier et les paires à relier jamais vus passent d'abord, puis les plus anciens. Une question déjà vue dans la série est retirée (4 essais dans la même activité, puis changement d'activité).
 
 ## Bataille : choix d'équipe et animations
 - **Choix d'équipe** : trois boutons — « ⚡ Équipe complète (les plus forts) », « 🎲 Au hasard » et « Vider ». Quand la place d'un rôle est pleine, choisir un personnage de plus fait sortir le **plus ancien** choisi de ce rôle.

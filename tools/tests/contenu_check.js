@@ -27,13 +27,13 @@ withPage({ page: 'index_test.html' }, async (page) => {
   const net = m => m.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function defaut(q) {
     if (q.erreur) return q.erreur;
-    if (/undefined|NaN|\[object|null/.test(JSON.stringify(q))) return 'texte cassé';
+    if (/undefined|NaN|\[object|\bnull\b/.test(JSON.stringify(q))) return 'texte cassé';
     const k = Object.keys(q).find(x => !CHAMPS.includes(x)); if (k) return 'champ inconnu : ' + k;
     if (!q.question || !q.explication || q.explication.length < 4) return 'question ou explication vide';
     const t = [q.question, q.aide, q.texte, q.explication].filter(Boolean).join(' ');
     if (q.format === 'ordonner' && net(q.explication) === net(q.reponse.join(', ') + '.')) return 'l\'explication répète la réponse';
     if (/ {2}|(^|[^.])\.\.($|[^.])|\.\s?\.\s|^ | ,| \.(?!\.)/.test(t)) return 'espaces ou ponctuation';
-    const el = t.replace(/«[^»]*»/g, '').match(/(?<![\p{L}-])(de|que|je|ne|se|me|te|le|la|jusque) (?!onz|oui)[aeéèêiouAEÉI]\p{L}/u); if (el) return 'élision : ' + el[0];
+    const el = t.replace(/«[^»]*»/g, '').match(/(?<![\p{L}-])(de|que|je|ne|se|me|te|le|la|jusque) (?!onz|oui|[IVX]+e)[aeéèêiouAEÉI]\p{L}/u); if (el) return 'élision : ' + el[0];
     if (/à voix haute|répète (après|le|la)|prononce /i.test(t)) return 'réponse à dire à voix haute';
     if (q.p.startsWith('anglais') && (q.entendu || q.ecoute) && q.langue !== 'en') return 'langue de la voix';
     if (q.ecoute && !/^(choix|etiquettes)$/.test(q.ecoute)) return 'ecoute';

@@ -6,7 +6,7 @@
           un radar de synthèse, un détail par compétence, l'activité des derniers jours ;
        2) orienter les séries sans faute (paliers 20, 25, 30) : les 3 dernières
           questions sont posées dans les sujets les plus faibles (progWeakPick).
-     Les 9 compétences sont les thèmes (DOMAINS, noyau.js) : chaque famille et chaque type de quiz
+     Les compétences sont les thèmes (DOMAINS, noyau.js) : chaque famille et chaque type de quiz
      y est rangé par son champ `domain`, rien à déclarer ici pour une nouvelle activité. */
   var PROG_MAX_EVENTS = 3000;    // on garde les 3000 dernières réponses
   var PROG_RECENT = 40;          // « niveau récent » d'une compétence = ses 40 dernières réponses
@@ -93,7 +93,7 @@
      mémoire des erreurs la prévoit aujourd'hui (seance.js).
      Une activité toujours réussie et bien pratiquée garde un poids faible (0,25), pour ne pas tourner en rond.
      - Révision : toutes les questions sont tirées ainsi (progReviewPick, voir plus bas) ;
-     - Aléatoire : une activité ratée est reposée une fois 4 questions plus loin ; sinon environ 15 % des questions vont à une activité à travailler (nouvelle, peu faite ou ratée), le reste
+     - Aléatoire : une activité ratée est reposée une fois 8 questions plus loin ; sinon environ 15 % des questions vont à une activité à travailler (nouvelle, peu faite ou ratée), le reste
        suit le tirage habituel sans remise, égal entre TOUTES les activités (progNudgePick ; à partir de 20 réponses à ce niveau ;
        jamais deux de suite rapprochées (4 questions d'écart), pas juste après une faute, pas la même activité dans les 8 dernières) ;
      - séries sans faute : les 3 questions avant un palier vont aux activités les moins réussies (progWeakPick). */
@@ -123,7 +123,7 @@
   }
   // Mode Aléatoire : null = tirage habituel ; sinon l'activité à mettre en avant (jamais deux priorités rapprochées, jamais
   // juste après une faute) :
-  //  1) une activité ratée il y a 4 questions ou plus : reposée UNE fois (retryQueue, seance.js) ;
+  //  1) une activité ratée il y a 8 questions ou plus : reposée UNE fois (retryQueue, seance.js) ;
   //  2) sinon, 15 % des questions (30 % s'il y a des activités à revoir aujourd'hui) vont à une activité à revoir,
   //     nouvelle, peu faite ou ratée.
   function progNudgePick(){
@@ -145,6 +145,8 @@
       .filter(function(u){ return !!u.why; });
     var rested = units.filter(function(u){ return nudgeRecent.indexOf(u.id) === -1; });   // pas la même activité en boucle (si d'autres sont à travailler)
     if(rested.length) units = rested;
+    var loin = units.filter(function(u){ return actDepuis(u.id) > ids.length/3; });      // ni une activité qu'on vient de voir (variete.js)
+    if(loin.length) units = loin;
     var other = units.filter(function(u){ return u.key !== lastFamily; });
     if(other.length) units = other;
     if(!units.length) return null;
@@ -256,7 +258,7 @@
     if(fewActs.length) ul2.appendChild(progMk('li', '', '🌱 Peu pratiquées ' + (levelMode==='auto' ? 'au niveau de leur thème' : 'en ' + LEVEL_NAMES[globalLevel]) + ' (moins de ' + PROG_FEW + ' réponses) : ' + fewActs.length + ' activité' + (fewActs.length>1?'s':'') + ' — ' +
       fewActs.slice(0, 6).map(function(u){ return progActivityLabel([0,0,u.key,u.type||'']); }).join(', ') + (fewActs.length > 6 ? '…' : '')));
     body.appendChild(ul2);
-    body.appendChild(progMk('p', 'muted settings-hint', '📅 La Séance du jour (10 questions) suit 2 notions jusqu\'à ce qu\'elles soient acquises et reprend les activités ratées les jours d\'avant. 🎲 En Aléatoire, une activité ratée revient une fois, 4 questions plus loin.'));
+    body.appendChild(progMk('p', 'muted settings-hint', '📅 La Séance du jour (10 questions) suit jusqu\'à 2 notions difficiles, le temps de les apprendre, et reprend les activités ratées les jours d\'avant. 🎲 En Aléatoire, une activité ratée revient une fois, 8 questions plus loin.'));
     body.appendChild(progMk('p', 'muted settings-hint', '🎯 Dans les séries sans faute (paliers 20, 25 et 30), les 3 questions avant un palier sont posées sur les activités les moins réussies (il faut au moins 20 réponses enregistrées).'));
     var unknown = stats.filter(function(st){ return st.rateRecent===null; });
     if(unknown.length) body.appendChild(progMk('p', 'muted settings-hint', 'Pas encore assez de réponses (moins de ' + PROG_MIN_RECENT + ') : ' + unknown.map(function(st){ return st.skill.short; }).join(', ') + '.'));

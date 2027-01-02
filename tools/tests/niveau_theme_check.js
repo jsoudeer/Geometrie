@@ -7,7 +7,7 @@ withPage({ page: 'index_test.html', depart: true }, async (page) => {
   const J = async c => JSON.parse(await ev('JSON.stringify(' + c + ')'));
   const lv = () => J('Object.keys(domLevels).reduce(function(o,k){ o[k]=domLevels[k].lv; return o; }, {})');
   await ev('practiceModeButton("free").click(); 0');
-  chk(Object.values(await lv()).every(v => v === 0) && Object.keys(await lv()).length === 9, 'nouvel enfant : 9 thèmes en Facile');
+  chk(Object.values(await lv()).every(v => v === 0) && Object.keys(await lv()).length === 12, 'nouvel enfant : 12 thèmes en Facile');
   // répond à une question d'un thème donné
   const rep = (type, ok) => ev(`currentFamily='qcm'; m4Current=Object.assign(quizTypeById('${type}').generate(0), {typeId:'${type}', domain:quizDomainId(quizTypeById('${type}'))}); globalLevel=levelFor({key:'qcm',type:'${type}'}); onPracticeAnswered(${ok}); 0`);
   for (let i = 0; i < 3; i++) await rep('calc', true);
@@ -19,7 +19,7 @@ withPage({ page: 'index_test.html', depart: true }, async (page) => {
   chk(/Calcul : tu passes en Moyen/.test(await page.evaluate(() => (document.querySelector('.auto-advance-toast') || {}).textContent || '')), 'annonce avec la question suivante');
   // une question de Calcul est posée en Moyen, une de Mesures en Facile
   const r = await J(`(function(){ var o={}; for(var i=0;i<140;i++){ nextPracticeQuestion(); var d=unitDomain({key:currentFamily, type:currentFamily==='qcm'?m4Current.typeId:null}); (o[d]=o[d]||{})[globalLevel]=1; } return o; })()`);
-  chk(Object.keys(r.calcul).join() === '1' && Object.keys(r.mesures).join() === '0' && Object.keys(r).length === 9, 'questions posées : Calcul en Moyen, Mesures en Facile ' + JSON.stringify(r));
+  chk(Object.keys(r.calcul).join() === '1' && Object.keys(r.mesures).join() === '0' && Object.keys(r).length === 12, 'questions posées : Calcul en Moyen, Mesures en Facile ' + JSON.stringify(r));
   chk(await page.evaluate(() => /^[●○]{3}$/.test(document.getElementById('level-pill').textContent) && !document.getElementById('level-pill').hidden), 'pastille ●○○ à côté du nom de l\'activité');
   // descend, sans passer sous Facile
   for (const ok of [true, false, false, true]) await rep('calc', ok);

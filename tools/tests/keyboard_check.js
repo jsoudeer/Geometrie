@@ -22,7 +22,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await page.keyboard.press('Enter');
   chk(await page.evaluate(() => document.activeElement.classList.contains('coach-bubble')), 'Entrée : question suivante, focus sur la nouvelle question');
   // même chose avec un quiz
-  await ev(`manualFamily='qcm'; generateFamilyQuestion('qcm');`);
+  await ev(`manualFamily='qcm'; for(var i=0;i<60;i++){ generateFamilyQuestion('qcm'); if(document.querySelector('#m4-choices .choice-btn')) break; } 0`);      // (une question à choix)
   await page.focus('#m4-choices .choice-btn'); await page.keyboard.press('Enter');
   chk(await page.evaluate(() => document.activeElement.id) === 'm4-feedback', 'quiz : focus sur le retour après la réponse');
   console.log(bad ? 'ÉCHEC (' + bad + ')' : 'OK');

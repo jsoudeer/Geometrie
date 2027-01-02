@@ -6,7 +6,7 @@ ligne quand elle est faite, puis la reporter dans `HISTORIQUE.md`.
 
 ## 0. Feuille de route (01/01/2027)
 
-Version actuelle : 0.15. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
+Version actuelle : 0.16. **But** : un jeu familial fini, installé par un fichier APK où tout est ouvert. Vente, magasins, dépôt de marque : mis de côté par l'utilisateur.
 
 **Pour clore ce chapitre**
 - [x] Accueil (classe, matière), Mon espace, dix jeux : première version (HISTORIQUE § 103).
@@ -28,7 +28,7 @@ Version actuelle : 0.15. **But** : un jeu familial fini, installé par un fichie
 - [ ] Français : écouter sur un vrai téléphone les sons, les syllabes et les dictées ; enregistrer ce que la voix dit mal.
 - [ ] Relecture par un enseignant (les IA ont relu les réponses et donné un avis, activité par activité).
 - [ ] Bataille, Tour, Marché, Duel : des calculs à la mesure de la classe (sans × au CP, plus grands à partir du CE2). Aujourd'hui : ceux du CE1.
-- [ ] Allonger les banques de moins de 10 questions (les trois métiers de l'histoire, les dents, l'air…).
+- [x] Banques allongées, mémoire de ce qui a été vu, thèmes de maths partagés (HISTORIQUE § 110). Restent courtes par nature : jours, couleurs, membres de la famille en anglais.
 
 **Avis de la relecture du 02/01/2027, pas encore traités**
 - [ ] De vraies images (animaux, paysages, tableaux) et de vrais extraits de musique : aujourd'hui des mots et des emojis.
@@ -42,7 +42,8 @@ Version actuelle : 0.15. **But** : un jeu familial fini, installé par un fichie
 **CE2, CM1, CM2 : ce qui manque encore**
 - [ ] Géométrie à faire au doigt pour le CM (tracer, mesurer un angle, reproduire) ; patrons du pavé et du prisme ; diagramme circulaire.
 - [ ] Plus de textes et de documents (6 par classe).
-- [ ] Sciences et histoire-géo du CM2 : à revoir quand ses nouveaux programmes s'appliqueront.
+- [ ] Rentrée 2027 : nouveaux programmes de sciences, d'histoire-géo et de langues au CE1, au CE2 et au CM2. Le jeu les suit déjà presque partout ; ce qui reste est dans `PROGRAMMES.md` § 3.
+- [ ] Évaluations nationales : s'en inspirer pour des questions types (`PROGRAMMES.md` § 2) ; suivre l'ordre de l'année d'après les sommaires des cahiers, si l'utilisateur les photographie.
 
 **À trancher avant de retirer** : dessins de secours des personnages, mode Révision (proche de la Séance), trois difficultés d'Entraînement, images brutes de `wip/` (423 Mo), version Claude. `paquets.js` (sans écran) est gardé : base d'un atelier pour enseignants.
 
@@ -89,10 +90,8 @@ moins pertinent.
 
 ### Plutôt pour plus tard, selon la diffusion
 
-- [ ] **Programmes officiels du cycle 2** (Bulletin officiel de l'Éducation nationale) : pas une
-  obligation, mais la référence pour aligner le contenu. Utile si l'appli est proposée à des
-  enseignants ; `cours.md` pourrait indiquer, pour chaque activité, la compétence du
-  programme travaillée.
+- [ ] **Programmes officiels** : lus et comparés au jeu dans `PROGRAMMES.md`. Si l'appli est proposée à des
+  enseignants, `cours.md` pourrait indiquer, pour chaque activité, la compétence du programme travaillée.
 - [ ] **Environnement numérique de l'Éducation nationale** : une diffusion dans les écoles
   fait entrer dans des cadres propres (connexion via l'ENT, protection des données des élèves).
 - [ ] **Directive européenne sur l'accessibilité** (European Accessibility Act, en vigueur

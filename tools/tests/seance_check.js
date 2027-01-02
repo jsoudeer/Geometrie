@@ -81,15 +81,15 @@ withPage({ page: 'index_test.html', depart: true }, async (page) => {
   // Aléatoire : une activité ratée revient vite, une seule fois, sans envahir la partie
   let bad = 0; const chk = (ok, msg) => { console.log(ok ? '  ok' : '  ✘ ÉCHEC', msg); if (!ok) bad++; };
   const r = JSON.parse(await page.evaluate(x => window.__t.__eval(x), `(function(){ practiceMode='free'; appMode='auto'; levelMode='auto'; progEvents=[]; memo={}; retryQueue=[]; freeStreak=0; levelUnits();
-    var last={}, pend={}, gaps=[], prio=0, afterMiss=0, N=600, run=[], prevOk=1;
+    var last={}, pend={}, gaps=[], prio=0, afterMiss=0, N=2000, run=[], prevOk=1;
     for(var i=0;i<N;i++){ nextPracticeQuestion(); var id=lessonUnitNow(), tag=document.getElementById('practice-family-tag').textContent;
       if(/🔁|🌱|✨/.test(tag)){ prio++; run.push(i); if(!prevOk) afterMiss++; }
       if(pend[id]!==undefined){ gaps.push(i-pend[id]); delete pend[id]; }
       var ok=Math.random()<0.7; if(!ok) pend[id]=i; prevOk=ok; onPracticeAnswered(ok); }
     gaps.sort(function(a,b){return a-b;}); var minRun=99; for(var k=1;k<run.length;k++) minRun=Math.min(minRun, run[k]-run[k-1]);
-    return JSON.stringify({ med:gaps[Math.floor(gaps.length/2)], prio:prio/N, minRun:minRun, afterMiss:afterMiss }); })()`));
+    return JSON.stringify({ med:gaps[Math.floor(gaps.length/2)], vite:gaps.filter(function(g){ return g <= 30; }).length/gaps.length, tot:gaps[0], prio:prio/N, minRun:minRun, afterMiss:afterMiss }); })()`));
   console.log('Aléatoire', JSON.stringify(r));
-  chk(r.med <= 25, 'une activité ratée revient après ' + r.med + ' questions (médiane ; c\'était 62)');
+  chk(r.vite >= 0.48 && r.tot >= 8, 'une activité ratée revient vite (' + Math.round(100 * r.vite) + ' % en 30 questions au plus), mais jamais avant ' + r.tot + ' questions');
   chk(r.prio <= 0.21 && r.minRun >= 5 && r.afterMiss === 0, 'priorités : ' + Math.round(r.prio * 100) + ' % des questions, espacées d\'au moins ' + r.minRun + ', jamais juste après une faute');
   console.log(bad ? 'ÉCHEC' : 'OK'); process.exit(bad || process.exitCode ? 1 : 0);
 }));

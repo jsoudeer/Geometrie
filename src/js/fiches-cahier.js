@@ -65,7 +65,7 @@
       svg.appendChild(el('line', { x1:X0 + ls, y1:44, x2:X0 + ls, y2:158, stroke:'#c0392b', 'stroke-width':1.5, 'stroke-dasharray':'4,3' }));
       scText(svg, 100, 186, 11, 'l\'écart est en rouge', 'var(--text-soft)', '700');
     } };
-  registerTemplateType({ id:'barres', domain:'calcul', label:'Schéma en barres', longLabel:'Schéma en barres (problèmes)', defaultLevels:[0,1,2], tag:'Schéma en barres', freshForms:true,
+  registerTemplateType({ id:'barres', domain:'problemes', label:'Schéma en barres', longLabel:'Schéma en barres (problèmes)', defaultLevels:[0,1,2], tag:'Schéma en barres', freshForms:true,
     levels:[ { hi:20, nLo:2, nHi:3, vHi:5 }, { hi:50, nLo:2, nHi:5, vHi:9 }, { hi:100, nLo:3, nHi:6, vHi:10 } ],
     forms:[
       // chercher le tout
@@ -301,7 +301,7 @@
         scText(svg, cx, cy + 5, v >= 100 ? 14 : 13, euroTxt(v), null, '800');
       });
     } };
-  registerTemplateType({ id:'centimes', domain:'calcul', label:'Euros et centimes', longLabel:'Monnaie : euros et centimes', defaultLevels:[0,1,2], tag:'Monnaie',
+  registerTemplateType({ id:'centimes', domain:'problemes', label:'Euros et centimes', longLabel:'Monnaie : euros et centimes', defaultLevels:[0,1,2], tag:'Monnaie',
     levels:[ {}, {}, {} ],
     forms:[
       { vars:{ P:{obj:'pieces(level)', fields:['items','labels','tot','good','wrong']} }, answer:'P.good', wrong:'P.wrong',
@@ -340,7 +340,7 @@
         p.cols.forEach(function(c, j){ var q = i === p.qr && j === p.qc; cell(j + 1, i + 1, q ? '?' : r*c, false, q); });
       });
     } };
-  registerTemplateType({ id:'tableMul', domain:'calcul', label:'Tableau de multiplication', longLabel:'Tableau de multiplication (lire une case)', defaultLevels:[1,2], tag:'Tables',
+  registerTemplateType({ id:'tableMul', domain:'tables', label:'Tableau de multiplication', longLabel:'Tableau de multiplication (lire une case)', defaultLevels:[1,2], tag:'Tables',
     levels:[ {}, {}, {} ],
     forms:[ { vars:{ P:{obj:'tabmul(level)', fields:['rows','cols','qr','qc','r','c','ans']} }, answer:'P.ans', extras:['P.ans+P.r','P.ans-P.r','P.ans+P.c','P.ans+1','P.r+P.c'],
       question:'Quel nombre se cache sous le « ? » ?', sub:'Ligne × colonne',
@@ -421,7 +421,7 @@
   // ---------------------------------------------------------------------------------------------
   // 9. MULTIPLIER PAR 10 et 10. DIZAINES EN TOUT
   // ---------------------------------------------------------------------------------------------
-  registerTemplateType({ id:'fois10', domain:'calcul', label:'Multiplier par 10', longLabel:'Multiplier par 10', defaultLevels:[0,1,2], tag:'Calcul',
+  registerTemplateType({ id:'fois10', domain:'tables', label:'Multiplier par 10', longLabel:'Multiplier par 10', defaultLevels:[0,1,2], tag:'Calcul',
     levels:[ { lo:1, hi:9 }, { lo:10, hi:50 }, { lo:10, hi:99 } ],
     forms:[
       { vars:{ n:{int:['lo','hi']}, r:'n*10' }, answer:'r', extras:['n+10','r+10','n*100','r+1'],

@@ -722,3 +722,23 @@ L'identifiant des sauvegardes (`kawaii-vs-brainrot`) et celui de l'application (
 - Suites de formes : l'arrêt tombe n'importe où dans le motif (la réponse était souvent la première forme).
 - Tests : `export_questions_check` § 6, `contenu_check` (moins de 5 % de copies entre les classes, au moins 5 questions par activité), `calculs_check`, `formes_check`, `relecture_check`, `parcours_check` (mot coupé, réponses sur la question, étiquette sur la consigne).
 - **Laissé** (avis relevés, pas encore traités) : `PROJETS.md` § 0, « Avis de la relecture du 02/01/2027 ».
+
+## 110. Plus de variété, douze thèmes en maths, et les programmes lus un par un (02/01/2027)
+**Demandé par l'utilisateur** : « dans découverte CE1 je suis souvent tombé sur le circuit électrique et la description d'une feuille, peut-être revoir l'algo pour bien diversifier » ; « en math, on doit scinder Calcul et Nombre, trop grande liste en manuel » ; a-t-on les programmes détaillés de l'année en cours et à venir ? Version 0.16.0.
+- **Pourquoi ça se répétait** (mesuré : 120 questions de découverte CE1, en 12 ouvertures du jeu) : une activité sortait jusqu'à 11 fois, et l'électricité 9 à 11 fois. Quatre causes :
+  1. le tour « chaque activité une fois » repartait de zéro à chaque ouverture et à chaque changement de niveau ;
+  2. chaque liste était coupée en deux selon le niveau : pour la plante, il restait 5 parties dont 4 affichées, donc toujours la même question ;
+  3. la Séance suivait deux notions quatre fois chacune, même peu ratées, pendant cinq séances ;
+  4. quatre activités différentes parlaient d'électricité.
+- **Nouveau fichier `variete.js`** : le jeu se souvient d'un jour à l'autre. Les activités passent de la plus ancienne à la plus récente (`activiteSuivante`), le thème change à chaque question, les sujets voisins sont écartés (`SUJETS`) ; dans une activité, ce qui n'a jamais été vu passe d'abord (`moinsVus`, mémoire `geo_vus`).
+- **Séance** : une notion n'est suivie que si elle est vraiment ratée (moins de 80 %), deux fois par séance, trois séances au plus, puis elle se repose ; le reste va à ce qui n'a pas été fait depuis le plus longtemps. Aléatoire : une activité ratée revient une fois, huit questions plus loin.
+- **Après** : en Aléatoire, les 48 activités sont vues, la plus fréquente 4 ou 5 fois ; aucune question posée deux fois. En Séance, toutes vues aussi (39 auparavant) ; seules les notions ratées reviennent, 8 ou 9 fois au plus sur 12 séances.
+- **Banques allongées** : environ 900 lignes de plus, surtout en découverte du monde, du CP au CM2 ; les listes courtes sont complétées ou alternent plusieurs formes de question (`cMelange`). « L'ampoule s'allume-t-elle ? » et « Le circuit électrique » n'en font plus qu'une. Nouveau au CE1 : « Bien manger » (à quoi servent les aliments).
+- **Douze thèmes en maths** au lieu de neuf : Nombres, **Fractions & décimaux**, Calcul & opérations posées, **Tables : multiplier & diviser**, **Problèmes & données** (avec la monnaie et les graphiques). 13 activités au plus dans un thème, au lieu de 27. Au CP : ni fractions, ni tables. Un seul découpage partout : Manuel, réglages, niveaux, Progression, Mon espace.
+  - `STOCK_SCHEMA` 4 : chaque réponse déjà donnée suit son activité ; le niveau atteint en Nombres ou en Calcul est repris dans les thèmes qui en viennent. Rien n'est perdu.
+  - Expédition : toujours neuf lieux ; la Plaine des Nombres et le Volcan du Calcul passent d'un de leurs thèmes à l'autre à chaque question (`LIEU_THEMES`). Le Marché suit le niveau des problèmes, la Tour celui des tables pour × et ÷.
+  - Mon espace, petit téléphone : au-delà de neuf thèmes, le dessin se met à côté du nom.
+- **Programmes** : tous lus sur education.gouv.fr (maths, français, sciences, histoire-géographie, langues, du CP au CM2). `PROGRAMMES.md` : ce qui s'applique cette année et à la rentrée 2027, les liens, ce que le jeu couvre et ce qui reste. Une trentaine de questions ajoutées pour les manques trouvés (rotation de la Terre, volumes, accès à l'eau, tonne, eau douce, Maastricht…).
+- **Erreurs trouvées en relisant** : un « 29 février » en année courte (calendrier du CE1) ; deux droits de l'enfant qui allaient avec le même exemple ; « fleuve » proposé comme faux alors qu'il était juste.
+- Tests : `variete_check` (nouveau : douze ouvertures du jeu de suite, 2 262 couples activité × niveau mesurés) ; `stockage_check` (schéma 4) ; une dizaine d'autres adaptés.
+- **Reste** : suivre l'ordre de l'année de la classe (sommaires des cahiers à photographier) ; `PROGRAMMES.md` § 3, « reste ».

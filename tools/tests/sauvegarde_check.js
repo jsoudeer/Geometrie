@@ -17,7 +17,7 @@ withPage({ page: 'index_test.html' }, async (page) => {
   copy = fs.readFileSync(await dl.path(), 'utf8');
   chk(/^kawaii-vs-brainrot-\d{4}-\d\d-\d\d\.json$/.test(dl.suggestedFilename()), 'fichier : ' + dl.suggestedFilename());
   const o = JSON.parse(copy);
-  chk(o.app === 'kawaii-vs-brainrot' && o.v === 3 && o.version && o.commun.geo_stars === '137' && JSON.parse(o.parcours['maths-ce1'].geo_history).length === 50, 'copie complète, en deux parts (' + Object.keys(o.commun).length + ' + ' + Object.keys(o.parcours['maths-ce1']).length + ' éléments, ' + Math.round(copy.length / 1024) + ' Ko)');
+  chk(o.app === 'kawaii-vs-brainrot' && o.v === 4 && o.version && o.commun.geo_stars === '137' && JSON.parse(o.parcours['maths-ce1'].geo_history).length === 50, 'copie complète, en deux parts (' + Object.keys(o.commun).length + ' + ' + Object.keys(o.parcours['maths-ce1']).length + ' éléments, ' + Math.round(copy.length / 1024) + ' Ko)');
   await page.screenshot({ path: '/tmp/geo_tests/sauvegarde.png' });
 }).then(() => withPage({ page: 'index_test.html' }, async (page) => {
   // autre appareil, avec sa propre petite progression

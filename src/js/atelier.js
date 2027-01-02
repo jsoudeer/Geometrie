@@ -218,7 +218,7 @@
     if(state==='failed'){ atFrac.on = atFrac.on.map(function(v, i){ return i < need; }); atFracDraw(); }
   }
   registerFamily({
-    key:'atelier-fraction', parcours:['maths-ce1', 'maths-ce2', 'maths-cm1'], tag:'Colorier une fraction', domain:'nombres',
+    key:'atelier-fraction', parcours:['maths-ce1', 'maths-ce2', 'maths-cm1'], tag:'Colorier une fraction', domain:'fractions',
     note:'Un disque ou une bande est partagé(e) en parts égales ; on colorie la fraction demandée (la moitié, le quart, les trois quarts, le tiers, les deux tiers). Facile : 2 ou 4 parts ; Moyen : + 3 parts ; Difficile : 4, 6 ou 8 parts, parfois une fraction écrite (5/8).',
     build:function(wrap){ atFrac.ui = makeAtelier('atelier-fraction', wrap, atFracCheck); },
     generate:atFracGenerate,

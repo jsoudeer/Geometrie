@@ -33,7 +33,7 @@ const FAMS = ['measure', 'estimate', 'deform', 'net', 'qcm', 'clock-lire', 'cloc
         await run('question ' + f);
       }
       // retour de réponse (question fermée)
-      await ev(`generateFamilyQuestion('qcm'); document.querySelector('#m4-choices .choice-btn').click()`);
+      await ev(`for(var i=0;i<60;i++){ generateFamilyQuestion('qcm'); if(document.querySelector('#m4-choices .choice-btn')) break; } document.querySelector('#m4-choices .choice-btn').click()`);
       await run('quizz répondu');
       await ev(`m3Reduce=true; generateFamilyQuestion('net'); document.querySelector('#m3-choices .choice-btn').click()`);
       await page.waitForTimeout(100);

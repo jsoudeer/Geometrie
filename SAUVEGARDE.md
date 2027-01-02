@@ -2,13 +2,13 @@
 
 Code : `src/js/stockage.js` (mémoire de l'appareil), `src/js/sauvegarde.js` (copies : fichier ou code). Tests : `stockage_check`, `sauvegarde_check`.
 
-## Une copie (version 3)
+## Une copie (version 4)
 
 ```json
 {
   "app": "kawaii-vs-brainrot",
-  "v": 3,
-  "version": "0.13.0",
+  "v": 4,
+  "version": "0.16.0",
   "date": "2027-01-01T10:00:00.000Z",
   "profil": "Zoé",
   "commun":   { "geo_stars": "40", "geo_owned_cats": "[…]", "geo_theme": "cats" },
@@ -59,3 +59,4 @@ Le nom d'une clé dépend du profil et du parcours ouverts ; seul `stockCle` (st
 | 1 | 27/12/2026 (HISTORIQUE § 90) | Tout dans `data`, thème de l'historique désigné par son rang |
 | 2 | 01/01/2027 (HISTORIQUE § 102) | `commun` et `parcours` séparés, thème désigné par son nom |
 | 3 | 01/01/2027 (HISTORIQUE § 107) | Plusieurs parcours dans le jeu (ceux gardés dans `kvb_autres` y prennent leur place), profils ; `profil` dans la copie ; copies automatiques en `commun` et `parcours` |
+| 4 | 02/01/2027 (HISTORIQUE § 110) | Maths : « Nombres » et « Calcul » partagés en cinq thèmes ; l'historique suit l'activité, le niveau atteint est repris dans les nouveaux thèmes. Nouvelle donnée `geo_vus` (600 empreintes au plus des contenus déjà posés, une liste par parcours ; l'effacer ne fait rien perdre) |

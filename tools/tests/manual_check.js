@@ -44,7 +44,7 @@ withPage({ page: 'index_test.html', viewport: { width: 390, height: 900 } }, asy
   await page.click('#manual-show-activities-btn');
   await pickDomain('Heure');   // niveau non choisi : c'est l'état testé au retour
   const themes = await page.evaluate(() => [...document.querySelectorAll('#manual-domain-row .level-btn')].map(x => x.textContent.replace('✔ ', '')));
-  chk(themes.length === 9, 'les 9 thèmes : ' + themes.join(' | '));
+  chk(themes.length === 12, 'les 12 thèmes : ' + themes.join(' | '));
   // retour à Facile (auto) puis Manuel : cohérent
   await page.click('#menu-btn'); await page.click('.tab-btn[data-tab="facile"]');
   chk(await vis('practice-exercise') && !(await vis('manual-picker')), 'Facile (auto) : épreuve visible comme avant');

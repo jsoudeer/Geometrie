@@ -79,7 +79,7 @@
     note:'« a + ? = cible ». Facile : compléments à {target0} ; Moyen : à {target1} ; Difficile : à {target2} (multiples de 5).' });
 
   // -- Tables de multiplication --
-  registerTemplateType({ id:'tables', domain:'calcul', label:'Tables', longLabel:'Tables de multiplication', defaultLevels:[1,2],
+  registerTemplateType({ id:'tables', domain:'tables', label:'Tables', longLabel:'Tables de multiplication', defaultLevels:[1,2],
     levels:[ { tables:[2,10] }, { tables:[2,5,10] }, { tables:[2,3,4,5,6,10] } ],
     forms:[
       { w:'level==2 ? 0.6 : 1', vars:{ t:{pick:'tables'}, n:{int:[1,10]}, r:'t*n' }, answer:'r', extras:['r+t','r-t','r+10','r-10'],
@@ -155,7 +155,7 @@
     return { levels:levels, vars:{ c:cSpec, r:{int:[3,'repR']}, total:'r*c' }, answer:'total', extras:['total+c','total-c','r+c','total+1','total-1','c*(r+1)'],
       question:'Combien font {r} fois {c} ?', explain:'{somme(c,r)} = {total} ({r} × {c}).' };
   }
-  registerTemplateType({ id:'multiplier', domain:'calcul', label:'Multiplier, partager', longLabel:'Multiplier et partager (grilles, paquets)', defaultLevels:[0,1,2],
+  registerTemplateType({ id:'multiplier', domain:'tables', label:'Multiplier, partager', longLabel:'Multiplier et partager (grilles, paquets)', defaultLevels:[0,1,2],
     levels:[
       { rHi:3, cLo:2, cHi:5,  repR:4, kids:[2],             eachLo:1, eachHi:5, gLo:3, gHi:8, gC:[2,5,10],       icons:PART_ICONS },
       { rHi:5, cLo:2, cHi:5,  repR:5, kids:[2,3,4,5],       eachLo:2, eachHi:5, gLo:2, gHi:5, gC:[2,5,10],       icons:PART_ICONS },
@@ -247,7 +247,7 @@
     }
     throw new Error('fractions : pas assez de figures différentes');
   };
-  registerTemplateType({ id:'fraction', domain:'nombres', label:'Fractions (visuel)', longLabel:'Fractions : lire ou colorier (dessins)', defaultLevels:[0,1,2], tag:'Fractions',
+  registerTemplateType({ id:'fraction', domain:'fractions', label:'Fractions (visuel)', longLabel:'Fractions : lire ou colorier (dessins)', defaultLevels:[0,1,2], tag:'Fractions',
     levels:[
       { dens:[2,4], tmax:1, tnum:[1,1], tden:[2,4], tnom:['la moitié','le quart'] },
       { dens:[2,3,4], tmax:3, tnum:[1,1,3,1], tden:[2,4,4,3], tnom:['la moitié','le quart','les trois quarts','le tiers'] },

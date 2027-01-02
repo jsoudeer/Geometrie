@@ -28,12 +28,12 @@ const { withPage, SHOTS } = require('./lib');
     await page.click('#home-btn'); const g1 = await page.$eval('.monde-maths img', i => i.src); await page.click('#theme-toggle'); chk(await page.$eval('.monde-maths img', i => i.src) !== g1, 'changer de clan change les guides des matières');
 
     console.log('— Mon espace');
-    await ev(`(function(){ progEvents = []; for(var i=0;i<20;i++) progEvents.push([Date.now(), 'calcul', 'qcm', 'tables', 1, i % 5 ? 1 : 0]); nivChoisir('calcul', 1); nivChoisir('temps', 2); })()`);
+    await ev(`(function(){ progEvents = []; for(var i=0;i<20;i++) progEvents.push([Date.now(), 'calcul', 'qcm', 'calc', 1, i % 5 ? 1 : 0]); nivChoisir('calcul', 1); nivChoisir('temps', 2); })()`);
     await page.click('#acc-espace');
     chk(await page.$$eval('.esp-case', l => l.length) === 20 && await page.$eval('.esp-case[aria-current]', b => b.dataset.parcours) === 'maths-ce1', 'une grille de 4 matières × 5 classes, vingt cases, celle du moment est marquée');
     const th = await page.$$eval('.esp-theme', l => l.map(b => [b.dataset.theme, b.querySelector('.esp-points').textContent, Math.round(parseFloat(b.querySelector('i').style.width))]));
-    chk(th.length === 9 && th.find(t => t[0] === 'calcul')[1] === '●●○' && th.find(t => t[0] === 'calcul')[2] === Math.round(100 * (1 + 1 / await ev("unitesMonNiveau().filter(function(u){ return unitDomain(u) === 'calcul'; }).length")) / 3) && th.find(t => t[0] === 'temps')[1] === '●●●' && th.find(t => t[0] === 'temps')[2] === 67, 'neuf thèmes avec leur niveau et leur avancement (calcul : Moyen, une activité acquise)');
-    chk(await page.$eval('.esp-case[aria-current]', b => parseInt(b.textContent)) === Math.round(await ev('bilanThemes().reduce(function(s, x){ return s + x.part; }, 0) / 9 * 100')), 'la case donne la moyenne des thèmes');
+    chk(th.length === 12 && th.find(t => t[0] === 'calcul')[1] === '●●○' && th.find(t => t[0] === 'calcul')[2] === Math.round(100 * (1 + 1 / await ev("unitesMonNiveau().filter(function(u){ return unitDomain(u) === 'calcul'; }).length")) / 3) && th.find(t => t[0] === 'temps')[1] === '●●●' && th.find(t => t[0] === 'temps')[2] === 67, 'douze thèmes avec leur niveau et leur avancement (calcul : Moyen, une activité acquise)');
+    chk(await page.$eval('.esp-case[aria-current]', b => parseInt(b.textContent)) === Math.round(await ev('bilanThemes().reduce(function(s, x){ return s + x.part; }, 0) / DOMAINS.length * 100')), 'la case donne la moyenne des thèmes');
     await page.click('.esp-theme[data-theme="calcul"]'); chk(/20 réponses, dont 80 %.*1 activité acquise sur/.test(await page.textContent('#info-body')), 'un thème touché : où il en est');
     await page.click('#esp-niveau .level-btn:nth-child(3)'); await page.check('#esp-fixe'); await page.keyboard.press('Escape');
     chk(await ev("domLevel('calcul')") === 2 && /●●● 🔒/.test(await page.textContent('.esp-theme[data-theme="calcul"]')), 'niveau changé et gardé');
