@@ -81,13 +81,14 @@
   /* ---- Pédagogie (pedagogie.js) : pliage de symétrie, bouton « ? », leçons ---- */
   .sym-fold-copy *{ fill:var(--good); fill-opacity:.28; stroke:var(--good); stroke-dasharray:none; }
   .sym-verdict{ font-size:13px; }
-  .btn.lesson-btn{ flex:0 0 auto; min-width:46px; padding:12px 0; font-size:18px; line-height:1; border-radius:50%; aspect-ratio:1; }
+  /* même forme et même hauteur que « Nouvelle activité », sa voisine */
+  .btn.lesson-btn{ flex:0 0 46px; align-self:stretch; padding:0; font-size:18px; line-height:1; }
   .btn.lesson-btn[hidden]{ display:none; }
   /* téléphone étroit : « Nouvelle activité », « ? » et « Vérifier » restent sur une seule ligne */
   @media (max-width:420px){
     .btn-row:has(> .lesson-btn:not([hidden])){ gap:7px; flex-wrap:nowrap; }
     .btn-row:has(> .lesson-btn:not([hidden])) > .btn{ padding-left:10px; padding-right:10px; font-size:13.5px; }
-    .btn-row:has(> .lesson-btn:not([hidden])) > .btn.lesson-btn{ min-width:40px; width:40px; font-size:17px; }
+    .btn-row:has(> .lesson-btn:not([hidden])) > .btn.lesson-btn{ flex-basis:44px; padding:0; font-size:17px; }
   }
   @media (max-width:340px){ .btn-row:has(> .lesson-btn:not([hidden])){ flex-wrap:wrap; } }
   .lesson-body .lesson-p{ margin:6px 0; line-height:1.45; }
