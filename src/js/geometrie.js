@@ -6,7 +6,7 @@
 
   /* ===================== MODULE 1 : MESURER ===================== */
   registerFamily({
-    key:'measure', tag:'Mesurer', domain:'mesures', order:10, timed:true,
+    key:'measure', parcours:['maths-ce1', 'maths-ce2', 'maths-cm1'], tag:'Mesurer', domain:'mesures', order:10, timed:true,
     note:'Une seule épreuve, sans sous-types. Le niveau fixe les paramètres du tirage : longueur du trait (1 à 9 cm en Facile, avec des plages plus larges et des demi-cm en Difficile), position de départ de la règle (toujours 0 en Facile/Moyen, peut démarrer dans les négatifs en Difficile) et décalage du segment. À l\'intérieur de cette plage, tout est tiré au hasard à chaque question — c\'est la plage elle-même qui est fixée par le niveau, pas les valeurs.',
     markup:[
       '<div class="coach-row">',
@@ -157,7 +157,7 @@
   ];
   var estLen = 5, estStart = 0;
   registerFamily({
-    key:'estimate', tag:'Estimer une longueur', domain:'mesures', order:12, timed:true,
+    key:'estimate', parcours:['maths-ce1', 'maths-ce2'], tag:'Estimer une longueur', domain:'mesures', order:12, timed:true,
     note:'La règle mesure toujours 10 cm mais seuls le 0 et le 10 sont écrits : on estime la longueur du trait à l\'œil. Facile : le trait part du 0, longueurs de 1 à 9 cm, réponses espacées d\'au moins 2 cm. Moyen : le trait part du 0, réponses à 1 cm près. Difficile : le trait est posé plus bas et ne part pas du 0, longueurs en demi-centimètres. La longueur, la position et les réponses proposées sont tirées au hasard. Après la réponse, les graduations apparaissent pour vérifier.',
     markup:[
       '<div class="coach-row">',

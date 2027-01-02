@@ -17,12 +17,8 @@
     document.getElementById('acc-espace-etat').textContent = profilNom() ? profilNom() + ' · mes niveaux' : 'Mes niveaux, ma collection';
   }
   function accueilCarte(m){
-    var id = m.id + '-' + classeChoisie, pret = parcoursPret(id), nomC = CLASSES.filter(function(c){ return c.id === classeChoisie; })[0].nom;
-    var carte = jxBouton('monde monde-' + m.id + (pret ? '' : ' bientot'), '', function(){
-      if(pret){ parcoursOuvrir(id, 'practice'); return; }
-      carte.classList.remove('shake'); void carte.offsetWidth; carte.classList.add('shake');
-      showSmallToast('🚧 ' + m.nom + ' ' + nomC + ' : en construction. Le CP et le CE1 sont prêts !');
-    });
+    var id = m.id + '-' + classeChoisie, nomC = CLASSES.filter(function(c){ return c.id === classeChoisie; })[0].nom;
+    var carte = jxBouton('monde monde-' + m.id, '', function(){ parcoursOuvrir(id, 'practice'); });
     var img = (UI_IMG['monde-' + m.id]) || (CUSTOM_IMG[m.guide[currentThemeKey()]] || {}).u;
     if(img){
       var i = document.createElement('img'); i.src = img; i.alt = ''; i.className = 'monde-perso' + (UI_IMG['monde-' + m.id] ? ' ui-vraie' : '');
@@ -32,15 +28,10 @@
     t.appendChild(jxEl('b', 'monde-nom', m.nom));
     t.appendChild(jxEl('small', 'monde-quoi', m.quoi));
     carte.appendChild(t);
-    if(pret){
-      var pc = Math.round(bilanParcours(id).part * 100), faite = seanceFaite(id);
-      carte.appendChild(jxEl('span', 'monde-etat', faite ? '✔ Séance' : '📅 Séance'));
-      var bar = jxEl('span', 'monde-barre'), f = jxEl('i'); f.style.width = pc + '%'; bar.appendChild(f); carte.appendChild(bar);
-      carte.appendChild(jxEl('span', 'vh', ' ' + nomC + (faite ? ', faite aujourd\'hui' : ', à faire aujourd\'hui') + ', avancement ' + pc + ' %'));
-    } else {
-      carte.appendChild(jxEl('span', 'monde-etat', '🚧 Bientôt'));
-      carte.appendChild(jxEl('span', 'vh', ' ' + nomC));
-    }
+    var pc = Math.round(bilanParcours(id).part * 100), faite = seanceFaite(id);
+    carte.appendChild(jxEl('span', 'monde-etat', faite ? '✔ Séance' : '📅 Séance'));
+    var bar = jxEl('span', 'monde-barre'), f = jxEl('i'); f.style.width = pc + '%'; bar.appendChild(f); carte.appendChild(bar);
+    carte.appendChild(jxEl('span', 'vh', ' ' + nomC + (faite ? ', faite aujourd\'hui' : ', à faire aujourd\'hui') + ', avancement ' + pc + ' %'));
     return carte;
   }
   document.getElementById('acc-jeux').addEventListener('click', function(){ showTab('jeux'); });

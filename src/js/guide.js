@@ -41,7 +41,7 @@
       steps:[
         { enter:function(){ showTab('home'); }, text:'Bienvenue ! Je te montre en une minute où tout se trouve. Tu pourras revoir ce guide quand tu veux dans les réglages ⚙️.' },
         { sel:'#acc-classes', enter:function(){ showTab('home'); }, text:'D\'abord, choisis ta classe. Le jeu s\'en souviendra.' },
-        { sel:'#acc-mondes', enter:function(){ showTab('home'); }, text:'Puis ta matière. Le CP et le CE1 sont prêts ; les autres classes arriveront petit à petit.' },
+        { sel:'#acc-mondes', enter:function(){ showTab('home'); }, text:'Puis ta matière : maths, français, découverte du monde ou anglais.' },
         { sel:'#acc-jeux', enter:function(){ showTab('home'); }, text:'Les jeux : la bataille, l\'expédition, le marché… C\'est là que tes personnages servent.' },
         { sel:'#acc-espace', enter:function(){ showTab('home'); }, text:'Mon espace : ton niveau dans chaque thème, et tout ce que tu as gagné.' },
         { sel:'#menu-btn', enter:function(){ showTab(lastPracticeTab); }, text:'Dans les exercices, touche ton personnage pour ouvrir le menu : « À mon niveau » règle la difficulté tout seul, thème par thème. Tu peux aussi choisir Facile, Moyen ou Difficile, ou le mode Manuel pour choisir toi-même l\'activité.' },

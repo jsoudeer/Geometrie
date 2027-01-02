@@ -296,7 +296,7 @@ Des parties courtes qui font servir **tous** les personnages débloqués. La **B
 
 | Jeu | Comment on joue | Ce qu'on travaille |
 |---|---|---|
-| 🤝 **Équipe du jour** | Chaque jour, trois personnages aident pendant la Séance, une fois chacun : 🏹 retire deux mauvaises réponses, 💖 donne une deuxième chance, ⚔️ parie (bonne réponse = 3 ⭐) | Savoir quand on est sûr de soi |
+| 🤝 **Équipe du jour** | Chaque jour, trois personnages aident pendant la Séance, une fois chacun. On touche une première fois pour lire son pouvoir, une deuxième pour le lancer : 🏹 retire deux mauvaises réponses, 💖 donne une deuxième chance, ⚔️ parie (bonne réponse = 3 ⭐) | Savoir quand on est sûr de soi |
 | 🎓 **Les diplômes** | Chaque personnage a son activité. 5 questions avec lui, 4 justes : un tampon. Trois tampons, trois jours différents : diplômé, +5 ⭐, et il aide deux fois dans l'Équipe du jour | Une activité par personnage |
 | 🧑‍🏫 **Le professeur, c'est toi** | Trois personnages rendent une copie de trois lignes : juste ou faux ? Si c'est faux, trouver la bonne réponse | Repérer une erreur |
 | 🗺️ **L'expédition** | Trois personnages partent vers un lieu (chacun a son thème). Sentier : question à son niveau, 1 pas. Raccourci : question plus difficile, 2 pas, mais une erreur coûte 2 provisions 🎒. Au bout, un souvenir (27 à trouver). Chacun ne part qu'une fois par jour | Un thème au choix |
@@ -381,7 +381,7 @@ Douze nouvelles activités, toutes dans le Quizz (avec leur leçon « ? ») :
 - **Le cercle** (centre, rayon, diamètre = 2 rayons) et **compléter un rectangle ou un carré** sur quadrillage.
 - En Difficile : la **table de 6** s'ajoute aux tables, et les **doubles et moitiés des centaines** (double de 300, moitié de 800).
 
-## Le CP et le CE1, matière par matière (janvier 2027)
+## Classe par classe, matière par matière (janvier 2027)
 Chaque activité a sa leçon « ? ». F, M et D : les mots, les nombres ou les phrases deviennent plus longs ou plus rares.
 
 **Répondre** : choisir ; **toucher** toutes les bonnes réponses ; **ranger dans l'ordre** ; **trier** dans des colonnes ; **relier** ; **écrire** un nombre, un mot ou une phrase sur le clavier du jeu (accents compris). Sauf pour « choisir », il y a **deux essais** : après le premier, ce qui est faux est en rouge ; après le deuxième, la solution s'affiche.
@@ -392,5 +392,16 @@ Chaque activité a sa leçon « ? ». F, M et D : les mots, les nombres ou les p
 | **Français** | 35 : sons et syllabes, lire des mots et des phrases, petits textes, copier, dictées, un ou une, pluriel, présent | 53 : sons complexes, textes, dictées, vocabulaire, dictionnaire, grammaire, accords, conjugaison, homophones |
 | **Découverte du monde** | 37 : vivant, corps, matière, objets, temps, plan et espace, vivre ensemble, arts | 49 : plantes, animaux, électricité, périodes de l'histoire, cartes, climats, droits, secours, arts |
 | **Anglais** | 13 : écouter et toucher, couleurs, animaux, école, corps, saluer, comptines | 19 : en plus, vêtements, météo, famille, jours et mois, j'aime, rimes, dialogues |
+
+| Matière | CE2 | CM1 | CM2 |
+|---|---|---|---|
+| **Maths** | 80 activités : nombres jusqu'à 10 000, fractions, prix à virgule, toutes les tables, multiplication posée, problèmes à étapes, périmètre, durées | 72 : nombres jusqu'à 999 999, fractions plus grandes que 1, nombres à virgule, division, parenthèses, proportionnalité, hasard, aires, angles | 71 : nombres jusqu'à 999 999 999, millièmes, division à virgule, fractions de dénominateurs différents, aire du rectangle, courbes, programmes avec boucles |
+| **Français** | 55 : textes, documents, dictées, familles de mots, compléments, accords, verbes irréguliers | 50 : textes plus longs, COD et COI, mots qui relient, sens figuré, pronoms, participe passé avec être, impératif | 44 : attribut, phrase complexe, complément du nom, registres de langue, passé simple, plus-que-parfait, participe passé avec avoir |
+| **Découverte du monde** | 35 : chaînes alimentaires, états de l'eau, Préhistoire, Moyen Âge, France, chiffres romains, secours | 38 : mélanges, lumière, phases de la Lune, rois, grands voyages, 1789, cartes, se nourrir, droits de l'enfant | 38 : digestion, électricité, vitesse, planètes, climat, République, guerres mondiales, Europe, institutions |
+| **Anglais** | 28 : petites phrases, heure pile, contraires, pluriels, lire quelques lignes | 28 : épeler, heure, prix, métiers, ville, questions, petits textes | 20 : nombres jusqu'à 2 000, présent, questions, dialogues, petits textes |
+
+**Nombres à virgule** : le pavé a une touche « , » quand la réponse peut en avoir besoin. « 3,5 » et « 3,50 » sont acceptés tous les deux.
+
+La Bataille, la Tour, le Marché et le Duel gardent pour l'instant des calculs du CE1, quelle que soit la classe.
 
 Certaines activités des cahiers ne sont pas dans le jeu : lire ou répéter à voix haute (le jeu n'écoute pas), tracer, créer.

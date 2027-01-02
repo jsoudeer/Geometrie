@@ -7,12 +7,12 @@
        vue-lire     un texte à lire ; vue-ecoute : quelque chose à écouter, ou un mot montré une seconde (contenu.js)
        vue-format   trier, relier, ordonner, toucher : la zone de réponse prend la place (formats.js)
      Les textes ne changent pas (mêmes caractères) : seules la taille et les coupures de ligne sont réglées ici. */
-  var UNITE_RE = /^(?:mm|cm|dm|m|km|g|kg|cL|L|mL|h|min|c|€|ans|fois)[.,?!]?$/;
+  var UNITE_RE = /^(?:mm|cm|dm|m|km|cm²|dm²|m²|mg|g|kg|t|cL|dL|L|hL|mL|h|min|s|c|€|ans|fois)[.,?!]?$/;
   function echappe(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   // Un calcul dans la phrase (« 8 + 2 ? », « 7 + ? = 10 », « 3 kg … 500 g », « ⬆ ⬅ ») : mis en valeur, jamais coupé.
   var CALC_RE = (function(){
-    var nb = '\\d[\\d\\u00a0]*(?:/\\d+)?', un = '(?:\\s(?:mm|cm|km|kg|cL|m|g|L|€|c)(?![\\wÀ-ÿ]))?', terme = '(?:(?:' + nb + un + '(?:\\s\\d+' + un + ')?)|\\?' + un + '|x(?![\\wÀ-ÿ]))';
-    return new RegExp(terme + '(?:\\s*[+\\-×=<>…]\\s*' + terme + ')+(?:\\s\\?|\\.)?|[⬆⬇⬅➡](?:[\\s\\uFE0F]*[⬆⬇⬅➡])*\\.?', 'g');
+    var nb = '\\(?\\d[\\d\\u00a0]*(?:,\\d+)?(?:/\\d+)?\\)?', un = '(?:\\s(?:cm²|dm²|m²|mm|cm|dm|dam|hm|km|mg|kg|cL|mL|dL|hL|min|m|g|t|L|€|c|h|s)(?![\\wÀ-ÿ²]))?\\)?', terme = '(?:(?:' + nb + un + '(?:\\s\\d+' + un + ')?)|\\(?\\?' + un + '|x(?![\\wÀ-ÿ]))';
+    return new RegExp(terme + '(?:\\s*[+\\-×÷=<>…]\\s*' + terme + ')+(?:\\s\\?|\\.)?|[⬆⬇⬅➡](?:[\\s\\uFE0F]*[⬆⬇⬅➡])*\\.?', 'g');
   })();
   // Pas de coupure au milieu de « 7 h 45 », « 9 cm », « mesure-t-on », ni avant « ? » ou « : ».
   function sansCoupure(txt){
@@ -32,7 +32,7 @@
     var out = '', at = 0, m;
     CALC_RE.lastIndex = 0;
     while((m = CALC_RE.exec(txt))){
-      out += sansCoupure(txt.slice(at, m.index)) + '<span class="' + (/[⬆⬇⬅➡]/.test(m[0]) ? 'q-fleches' : 'q-calc' + (m[0].length > 15 ? ' q-long q-tres-long' : m[0].length > 12 ? ' q-long' : '')) + '">' + echappe(m[0]) + '</span>';
+      out += sansCoupure(txt.slice(at, m.index)) + '<span class="' + (/[⬆⬇⬅➡]/.test(m[0]) ? 'q-fleches' : 'q-calc' + (m[0].length > 15 ? ' q-long q-tres-long' : m[0].length > (/[a-z]/i.test(m[0]) ? 11 : 12) ? ' q-long' : '')) + '">' + echappe(m[0]) + '</span>';
       at = m.index + m[0].length;
     }
     return out + sansCoupure(txt.slice(at));
@@ -88,7 +88,7 @@
         c.draw(csvg);
       } else {
         // majuscule au début, sauf pour un symbole d'unité (g, kg, cm, cL…) : « G » ou « Cm » seraient faux
-        b.textContent = milliers(q.exact || /^(mm|cm|dm|m|km|g|kg|cL|L|mL)\b/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
+        b.textContent = milliers(q.exact || /^(mm|cm|dm|m|km|mg|g|kg|t|cL|dL|hL|L|mL|s|min|h)(?![\wÀ-ÿ'’])/.test(c.label) ? c.label : c.label.charAt(0).toUpperCase()+c.label.slice(1));
       }
       b.addEventListener('click', function(){ onChoix(c, b); });
       wrap.appendChild(b);

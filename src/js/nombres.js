@@ -14,6 +14,14 @@
     if(d===8) return u===0 ? 'quatre-vingts' : 'quatre-vingt-' + LETTRES_U[u];
     return 'quatre-vingt-' + LETTRES_U[10+u];
   }
+  // Grands nombres (CE2 et plus) : « douze mille trois cents », « deux millions » (mille est invariable, million prend un s).
+  function grandNombreEnLettres(n){
+    var m = Math.floor(n/1e6), k = Math.floor(n/1000) % 1000, r = n % 1000, l = [];
+    if(m) l.push(nombreEnLettres(m) + ' million' + (m > 1 ? 's' : ''));
+    if(k) l.push((k === 1 ? '' : nombreEnLettres(k).replace(/(cent|vingt)s$/, '$1') + ' ') + 'mille');
+    if(r || !l.length) l.push(nombreEnLettres(r));
+    return l.join(' ');
+  }
   function nombreEnLettres(n){
     var c = Math.floor(n/100), r = n%100;
     if(c===0) return lettres100(r);
@@ -21,7 +29,7 @@
     return r===0 ? cent : cent + ' ' + lettres100(r);
   }
   // ---- Opérations posées : explications colonne par colonne ----
-  var COL_NAMES = ['unités','dizaines','centaines'];
+  var COL_NAMES = ['unités','dizaines','centaines','milliers'];
   function addExplain(a, b){
     var parts = [], carry = 0, i, da, db, s, A = String(a), B = String(b), len = Math.max(A.length, B.length);
     for(i=0;i<len;i++){

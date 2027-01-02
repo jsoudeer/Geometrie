@@ -1,9 +1,10 @@
-  /* ===================== CONTENU : LES QUESTIONS DU CP ET DU CE1, TOUTES MATIÈRES =====================
-     Une activité = registerContenu({ id, matiere, theme, nom, cp, ce1 }) ; cp et ce1 : une fonction (niveau 0, 1, 2) → question,
-     ou rien si la classe ne la fait pas ; cpNiveaux / ce1Niveaux : les niveaux qui existent ([0,1,2] par défaut).
+  /* ===================== CONTENU : LES QUESTIONS DES CINQ CLASSES, TOUTES MATIÈRES =====================
+     Une activité = registerContenu({ id, matiere, theme, nom, cp, ce1, ce2, cm1, cm2 }) ; pour chaque classe : une fonction (niveau 0, 1, 2) → question,
+     ou rien si la classe ne la fait pas ; cpNiveaux, ce1Niveaux… : les niveaux qui existent ([0,1,2] par défaut).
      Elle devient un type de Quizz (registerQuizType) dans le parcours « matière-classe » : Séance, niveaux, Progression, leçons et
-     jeux marchent donc comme pour les autres. Une activité de maths du CE1 reprise au CP avec d'autres nombres :
-     repriseCP(id, niveaux, réglages).
+     jeux marchent donc comme pour les autres. Ajouter une classe à une activité déjà écrite : contenuPlus(id, { ce2:… }).
+     Reprendre une activité de maths du CE1 dans une autre classe : reprise(classe, id, niveaux, réglages).
+     Fichiers : contenu-*.js (CP et CE1), contenu-*2.js (CE2, CM1, CM2).
      Une question = { format, question, reponse, explication } et, selon le format (écrans : formats.js) :
        choisir    choix (une bonne réponse)                       reponse : le texte du choix
        toucher    choix (plusieurs bonnes réponses)               reponse : la liste, sans ordre
@@ -20,12 +21,14 @@
        figure     { type, d } : un dessin de SCENES (contenu-dessins.js), décrit dans EXP_FIGURES ; cachee : déjà visible dans les réponses
      JAMAIS de réponse à dire à voix haute (choix de l'utilisateur, 01/01/2027). */
   var CONTENUS = [];
-  function registerContenu(c){
-    CONTENUS.push(c);
-    ['cp', 'ce1'].forEach(function(cl){
-      if(!c[cl]) return;
-      registerQuizType({ id:c.id, domain:c.theme, label:c.nom, longLabel:c.nom, defaultLevels:c[cl + 'Niveaux'] || [0, 1, 2], contenu:true, randomNote:contenuNote(c),
-        generate:function(lv){ return contenuJeu(c[cl](lv), c); } }, c.matiere + '-' + cl);
+  function registerContenu(c){ CONTENUS.push(c); contenuClasses(c, c); }
+  // Ajoute des classes à une activité déjà écrite : contenuPlus('tableau', { ce2:…, cm1:… }). Même leçon, même nom (sauf si « nom » est donné).
+  function contenuPlus(id, o){ var c = CONTENUS.filter(function(x){ return x.id === id; })[0]; contenuClasses(Object.assign({}, c, { nom:o.nom || c.nom }), o); }
+  function contenuClasses(c, par){
+    ['cp', 'ce1', 'ce2', 'cm1', 'cm2'].forEach(function(cl){
+      if(!par[cl]) return;
+      registerQuizType({ id:c.id, domain:c.theme, label:c.nom, longLabel:c.nom, defaultLevels:par[cl + 'Niveaux'] || [0, 1, 2], contenu:true, randomNote:contenuNote(c),
+        generate:function(lv){ return contenuJeu(par[cl](lv), c); } }, c.matiere + '-' + cl);
     });
   }
   // En Chronométré : seulement ce qui se répond vite (pas de texte à lire, ni à trier, relier, ordonner, pas de phrase à écrire).
@@ -51,10 +54,10 @@
       reveal:f && SCENES[f.type].reveal ? function(){ SCENES[f.type].reveal(document.getElementById('m4Svg'), f.d); } : null,
       choices:q.format === 'choisir' ? q.choix.map(function(l){ return { label:String(l), ok:String(l) === q.reponse }; }) : [] };
   }
-  // Reprend une activité de maths du CE1 au CP. niveaux : ceux du CE1 qu'on garde ; reglages : les nombres du CP (fiches seulement).
-  // Le premier niveau gardé devient « Facile », le suivant « Moyen »…
-  function repriseCP(id, niveaux, reglages){
-    var d = quizTypeById(id, 'maths-ce1'), def = d;
+  // Reprend une activité de maths du CE1 dans une autre classe. niveaux : ceux du CE1 qu'on garde, le premier devient « Facile »… ;
+  // reglages : d'autres nombres, niveau par niveau (fiches seulement).
+  function reprise(classe, id, niveaux, reglages){
+    var d = quizTypeById(id, 'maths-ce1'), def = d, cp = classe === 'cp';
     if(!d) return;   // thème retiré (src/README.md, « Retirer un thème »)
     if(reglages){
       var f = {}, k; for(k in TEMPLATE_FICHES[id]) f[k] = TEMPLATE_FICHES[id][k];
@@ -62,10 +65,11 @@
       def = makeTemplateDef(f);
     }
     registerQuizType({ id:id, domain:d.domain, label:d.label, longLabel:d.longLabel, defaultLevels:niveaux.map(function(n, i){ return i; }), reprise:true,
-      randomNote:'Comme au CE1, avec les nombres du CP.', generate:function(lv, svgId){
-        for(var g=0;g<60;g++){ var q = def.generate(niveaux[lv], svgId); if(!/ × /.test(q.question + q.sub)) break; }   // le signe × s'apprend au CE1
-        q.explain = q.explain.replace(/ × /g, ' fois '); return q;
-      } }, 'maths-cp');
+      randomNote:'Comme au CE1' + (cp ? ', avec les nombres du CP.' : ', à partir des questions les plus difficiles.'), generate:function(lv, svgId){
+        for(var g=0;g<60;g++){ var q = def.generate(niveaux[lv], svgId); if(!cp || !/ × /.test(q.question + q.sub)) break; }   // le signe × s'apprend au CE1
+        if(cp) q.explain = q.explain.replace(/ × /g, ' fois ');
+        return q;
+      } }, 'maths-' + classe);
   }
 
   /* ---- Outils pour écrire une question ---- */

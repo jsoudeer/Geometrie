@@ -1,8 +1,8 @@
-# Kawalouf (nom provisoire) — jeu éducatif du CP et du CE1
+# KawaiiBrain — jeu éducatif du CP au CM2
 
 > Pour travailler sur le projet (humain ou Claude) : lire d'abord `CLAUDE.md`, puis `src/README.md` et `HISTORIQUE.md`.
 
-Jeu pour le CP et le CE1 : maths, français, découverte du monde et anglais, et deux clans de 40 personnages à débloquer. Une page et ses images, sans bibliothèque. Rien n'est envoyé : la progression reste sur l'appareil.
+Jeu pour l'école primaire, du CP au CM2 : maths, français, découverte du monde et anglais, et deux clans de 40 personnages à débloquer. Une page et ses images, sans bibliothèque. Rien n'est envoyé : la progression reste sur l'appareil.
 
 - **Séance du jour** : 10 questions choisies (notions suivies, à revoir, nouveauté), +5 ⭐.
 - **Aléatoire, Révision, Chrono, Manuel** : jouer librement, retravailler, relever un défi, choisir un thème.

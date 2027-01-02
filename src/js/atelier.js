@@ -155,7 +155,7 @@
     }
   }
   registerFamily({
-    key:'atelier-sym', tag:'Compléter la symétrie', domain:'symetrie',
+    key:'atelier-sym', parcours:['maths-ce1', 'maths-ce2', 'maths-cm1', 'maths-cm2'], tag:'Compléter la symétrie', domain:'symetrie',
     note:'Une moitié de figure est donnée ; on touche les cases de l\'autre côté de la ligne rouge pour la compléter en miroir. Facile : 4 cases sur 3×4 ; Moyen : 6 cases sur 3×5 ; Difficile : 9 cases, et la ligne peut être verticale OU horizontale. La figure est tirée au hasard (au moins une case touche la ligne).',
     build:function(wrap){ atSym.ui = makeAtelier('atelier-sym', wrap, atSymCheck); },
     generate:function(level){
@@ -218,7 +218,7 @@
     if(state==='failed'){ atFrac.on = atFrac.on.map(function(v, i){ return i < need; }); atFracDraw(); }
   }
   registerFamily({
-    key:'atelier-fraction', tag:'Colorier une fraction', domain:'nombres',
+    key:'atelier-fraction', parcours:['maths-ce1', 'maths-ce2', 'maths-cm1'], tag:'Colorier une fraction', domain:'nombres',
     note:'Un disque ou une bande est partagé(e) en parts égales ; on colorie la fraction demandée (la moitié, le quart, les trois quarts, le tiers, les deux tiers). Facile : 2 ou 4 parts ; Moyen : + 3 parts ; Difficile : 4, 6 ou 8 parts, parfois une fraction écrite (5/8).',
     build:function(wrap){ atFrac.ui = makeAtelier('atelier-fraction', wrap, atFracCheck); },
     generate:atFracGenerate,
@@ -273,7 +273,7 @@
     if(state==='failed'){ atCopy.mine = atCopy.model.map(function(row){ return row.slice(); }); atCopyDraw(false); }
   }
   registerFamily({
-    key:'atelier-copie', tag:'Reproduire le modèle', domain:'formes',
+    key:'atelier-copie', parcours:['maths-ce1', 'maths-ce2'], tag:'Reproduire le modèle', domain:'formes',
     note:'Un modèle est dessiné sur une grille ; on le reproduit case par case sur une grille vide (repérage, observation). Facile seulement (grille 4×4, 5 cases tirées au hasard) : au-delà, la recopie est trop longue ; Moyen et Difficile proposent « Trouver l\'erreur » à la place.',
     levels:[0],
     build:function(wrap){ atCopy.ui = makeAtelier('atelier-copie', wrap, atCopyCheck); },
@@ -476,7 +476,7 @@
     one(0);
   }
   registerFamily({
-    key:'atelier-axe', tag:'Axes de symétrie', domain:'symetrie',
+    key:'atelier-axe', parcours:['maths-ce1', 'maths-ce2', 'maths-cm1', 'maths-cm2'], tag:'Axes de symétrie', domain:'symetrie',
     note:'Une figure en cases et des lignes de pliage en pointillés : on touche celles qui sont de vrais axes de symétrie. Si on se trompe, les cases qui ne se superposent pas au pliage sont entourées en rouge. Facile : 4×4, la figure a 1 axe (vertical ou horizontal) ; Moyen : 5×5, lignes verticale/horizontale, 0, 1 ou 2 axes ; Difficile : 5×5 ou 6×6, avec les 2 diagonales, de 0 à 4 axes. La figure est construite pour avoir exactement les axes voulus (et vérifiée), le reste est tiré au hasard.',
     build:function(wrap){ atAxe.ui = makeAtelier('atelier-axe', wrap, atAxeCheck); },
     generate:atAxeGenerate,

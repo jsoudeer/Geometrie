@@ -17,7 +17,7 @@ const ABIME = ['', '{', 'null', '[]', '{}', '42', '-5', 'NaN', '"x"', '[null,1,"
       try {
         await recharge('?depart');
         if (await ev('ecranCourant()') !== 'home' || await page.$$eval('.monde', l => l.length) !== 4) r = 'pas d\'accueil';
-        await ev(`showTab('espace'); showTab('jeux'); JEUX.forEach(function(j){ jeuOuvrir(j.id); }); showTab('home')`); await page.click('.monde:not(.bientot)').catch(() => page.evaluate(() => { document.querySelector('.acc-classe:nth-child(2)').click(); document.querySelector('.monde-maths').click(); }));
+        await ev(`showTab('espace'); showTab('jeux'); JEUX.forEach(function(j){ jeuOuvrir(j.id); }); showTab('home')`); await page.click('.monde').catch(() => page.evaluate(() => { document.querySelector('.acc-classe:nth-child(2)').click(); document.querySelector('.monde-maths').click(); }));
         r = r || await page.evaluate(() => [...document.querySelectorAll('#practice-exercise > [id^=fam-]')].some(x => !x.hidden && x.offsetParent) ? '' : 'pas de question');
         await ev(`renderShop(); renderBtSetup(); document.getElementById('open-progress-btn').click(); document.getElementById('progress-close').click(); document.getElementById('open-save-btn').click(); closeInfoDialog(); addStar(1); 0`);
       } catch (e) { r = String(e).slice(0, 160); }
@@ -45,18 +45,18 @@ const ABIME = ['', '{', 'null', '[]', '{}', '42', '-5', 'NaN', '"x"', '[null,1,"
     chk(await ev(`progEvents.map(function(e){ return e[1]; }).join() === 'calcul,solides,formes' && mascotIds.brainrot === 'br07' && localStorage.getItem('geo_schema') === '3' && !localStorage.getItem('geo_mascot_id') && !localStorage.getItem('geo_fighter_display')`), 'données de la version 1 mises à jour');
     chk(await ev(`progSkillStats().filter(function(s){ return s.n; }).map(function(s){ return s.skill.id; }).join() === 'formes,solides,calcul'`), 'la Progression les compte dans le bon thème');
     // 4) copie faite par un autre jeu de la série : étoiles et personnages repris, le travail en maths ne bouge pas, rien n'est perdu
-    const autre = { app: 'kawaii-vs-brainrot', v: 2, date: '2027-02-01T10:00:00Z', commun: { geo_stars: '55', geo_owned_cats: '["cat01","cat05"]' }, parcours: { 'francais-ce2': { fr_historique: '[1,2,3]' } } };
+    const autre = { app: 'kawaii-vs-brainrot', v: 2, date: '2027-02-01T10:00:00Z', commun: { geo_stars: '55', geo_owned_cats: '["cat01","cat05"]' }, parcours: { 'francais-6e': { fr_historique: '[1,2,3]' } } };
     await page.click('#settings-btn'); await page.click('#open-save-btn'); await page.fill('#save-code', JSON.stringify(autre)); await page.click('#save-read'); await page.waitForSelector('#save-yes');
     chk(/autre jeu de la série/.test(await page.evaluate(() => document.getElementById('save-confirm').innerText)), 'copie d\'un autre jeu : la fenêtre le dit');
     await Promise.all([page.waitForNavigation(), page.click('#save-yes')]); await page.waitForFunction(() => window.__t);
     chk(await ev(`stars === 55 && !!ownedCats.cat05 && progEvents.length === 3`), 'étoiles et personnages repris, 3 réponses de maths gardées');
-    chk(await ev(`(function(){ var o = saveBuild(); return o.parcours['francais-ce2'].fr_historique === '[1,2,3]' && JSON.parse(o.parcours['maths-ce1'].geo_history).length === 3 && o.commun.geo_stars === '55' && !o.commun.geo_history; })()`), 'la copie suivante contient les deux parcours');
+    chk(await ev(`(function(){ var o = saveBuild(); return o.parcours['francais-6e'].fr_historique === '[1,2,3]' && JSON.parse(o.parcours['maths-ce1'].geo_history).length === 3 && o.commun.geo_stars === '55' && !o.commun.geo_history; })()`), 'la copie suivante contient les deux parcours');
     // 4 bis) schéma 2 : les parcours gardés de côté (kvb_autres) et qui sont maintenant dans le jeu y prennent leur place ; anciennes copies lisibles
     await ev('saveLocked = true; 0');
     await page.evaluate(() => { const h = JSON.stringify([[1, 'sons', 'qcm', 'alphabet', 0, 1]]); localStorage.clear(); localStorage.setItem('geo_schema', '2'); localStorage.setItem('geo_stars', '55'); localStorage.setItem('geo_owned_cats', '["cat01","cat05"]'); localStorage.setItem('geo_history', JSON.stringify([1, 2, 3].map(i => [i, 'calcul', 'qcm', 'calc', 0, 1])));
-      localStorage.setItem('kvb_autres', JSON.stringify({ 'francais-cp': { geo_history: h, intrus: 'x' }, 'francais-ce2': { fr_historique: '[1]' } })); localStorage.setItem('kvb_auto', JSON.stringify({ v: 2, date: new Date(Date.now() - 86400000).toISOString(), data: { geo_stars: '31', geo_history: h } })); });
+      localStorage.setItem('kvb_autres', JSON.stringify({ 'francais-cp': { geo_history: h, intrus: 'x' }, 'francais-6e': { fr_historique: '[1]' } })); localStorage.setItem('kvb_auto', JSON.stringify({ v: 2, date: new Date(Date.now() - 86400000).toISOString(), data: { geo_stars: '31', geo_history: h } })); });
     await recharge();
-    chk(await ev(`localStorage.getItem('geo_schema') === '3' && JSON.parse(localStorage.getItem('geo_history@francais-cp')).length === 1 && !('intrus@francais-cp' in localStorage) && Object.keys(JSON.parse(localStorage.getItem('kvb_autres'))).join() === 'francais-ce2'`), 'schéma 2 : le français du CP mis de côté est repris, le reste reste de côté');
+    chk(await ev(`localStorage.getItem('geo_schema') === '3' && JSON.parse(localStorage.getItem('geo_history@francais-cp')).length === 1 && !('intrus@francais-cp' in localStorage) && Object.keys(JSON.parse(localStorage.getItem('kvb_autres'))).join() === 'francais-6e'`), 'schéma 2 : le français du CP mis de côté est repris, le reste reste de côté');
     chk(await ev(`stockCopies().map(function(c){ return c.commun.geo_stars; }).join() === '55,31' && saveParse(JSON.stringify(Object.assign(saveObjet(stockCopies()[1], ''), { v:2 }))).complet`), 'une copie automatique d\'avant les parcours se lit encore');
     chk(await ev(`(function(){ var t = stockObjet(); return Object.keys(t.parcours).sort().join() === 'francais-cp,maths-ce1' && stockLire('geo_history', 'francais-cp') !== stockLire('geo_history'); })()`), 'chaque parcours a son historique');
     // 5) mémoire pleine : prévenu une fois, le jeu continue, une restauration ratée ne perd rien

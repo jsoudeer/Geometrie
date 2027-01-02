@@ -12,7 +12,7 @@
 
   // ---- Mode "Lire l'heure" (même moteur que le QCM, ciblé sur m5Svg) ----
   registerFamily({
-    key:'clock-lire', tag:'Lire l\'heure', domain:'temps', order:50, timed:true,
+    key:'clock-lire', parcours:['maths-ce1', 'maths-ce2'], tag:'Lire l\'heure', domain:'temps', order:50, timed:true,
     note:'Une seule épreuve. L\'heure affichée est tirée au hasard à chaque question. Le niveau fixe uniquement la précision autorisée : heure pile ou demie en Facile, + quarts d\'heure en Moyen. En Difficile : cadran sans chiffres, toutes les 5 minutes et les heures de 0 h à 23 h (l\'énoncé précise le moment de la journée).',
     markup:[
       '<div class="coach-row">',
@@ -56,7 +56,7 @@
 
   // ---- Mode "Régler l'heure" (glisser les aiguilles au doigt) ----
   registerFamily({
-    key:'clock-regler', tag:'Régler l\'heure', domain:'temps', order:60,
+    key:'clock-regler', parcours:['maths-ce1', 'maths-ce2'], tag:'Régler l\'heure', domain:'temps', order:60,
     note:'Une seule épreuve. L\'heure cible à reproduire est tirée au hasard à chaque question. Le niveau fixe la précision : heure pile ou demie en Facile, + quarts d\'heure en Moyen, toutes les 5 minutes et heure de 0 h à 23 h en Difficile (l\'énoncé donne alors le moment de la journée ; il faut placer la petite aiguille comme sur le cadran, par exemple 15 h se lit 3 h). La petite aiguille se place comme sur une vraie horloge : on choisit l\'heure (12 positions) et elle se décale toute seule d\'un peu plus en avant quand la grande aiguille avance (à 8 h 10, elle est un peu après le 8 ; à 8 h 30, à mi-chemin du 9). Elle est acceptée dès qu\'elle est sur la bonne heure. Les chiffres de 1 à 12 sont écrits en Facile et en Moyen, pas en Difficile.',
     markup:[
       '<div class="coach-row">',
@@ -253,11 +253,11 @@
     else if(minuteVal===30) bigTxt = 'La grande aiguille (les minutes) est sur le 6 : c\'est la demi-heure, 30 minutes.';
     else if(minuteVal===15) bigTxt = 'La grande aiguille (les minutes) est sur le 3 : c\'est le quart, 15 minutes.';
     else if(minuteVal===45) bigTxt = 'La grande aiguille (les minutes) est sur le 9 : 45 minutes.';
-    else bigTxt = 'La grande aiguille (les minutes) est sur le ' + big + ' : on compte de 5 en 5, ' + big + ' × 5 = ' + minuteVal + ' minutes.';
+    else bigTxt = 'La grande aiguille (les minutes) est sur le ' + big + ' : ' + big + ' × 5 = ' + minuteVal + ' minutes.';
     var h12 = hour % 12; if(h12===0) h12 = 12;
     var smallTxt = minuteVal===0
       ? 'La petite aiguille (les heures) est pile sur le ' + h12 + '.'
-      : 'La petite aiguille (les heures) a dépassé le ' + h12 + ' sans atteindre le ' + ((h12%12)+1) + '.';
+      : 'La petite aiguille (les heures) est entre le ' + h12 + ' et le ' + ((h12%12)+1) + '.';
     return bigTxt + ' ' + smallTxt + ' Il est donc ' + label + '.';
   }
   // ---- Difficile : les heures de 0 h 00 à 23 h 59 (format 24 h) ----

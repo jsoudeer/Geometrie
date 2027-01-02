@@ -68,7 +68,7 @@
     if(!c){ return; }
     if(c.format === 'choisir'){
       var l = c.choix.map(String);
-      zone.classList.toggle('emoji', l.every(foEmoji) && l.every(function(t){ return Array.from(t).length < 4; }));
+      zone.classList.toggle('emoji', l.every(foEmoji) && l.every(function(t){ return Array.from(t).length < 6; }));
       zone.classList.toggle('lignes', l.some(function(t){ return t.length > 24; }));
       zone.classList.toggle('trois', l.length === 3);
       zone.classList.toggle('cols3', l.length === 3 && l.every(function(t){ return t.length < 9; }));
@@ -84,9 +84,11 @@
     var b = c.reponse;
     if(c.format === 'toucher') return r.length === b.length && r.slice().sort().join('|') === b.slice().sort().join('|');
     if(c.format === 'ordonner') return r.length === b.length && r.every(function(x, i){ return foPareil(x, b[i]); });
-    if(c.format === 'ecrire') return foNet(r, c) === foNet(b, c);
+    if(c.format === 'ecrire') return /^\d+(,\d+)?$/.test(b) ? foNombre(r) === foNombre(b) : foNet(r, c) === foNet(b, c);
     return Object.keys(b).every(function(k){ return foPareil(r[k], b[k]); });
   }
+  // « 3,50 », « 03,5 » et « 3,5 » : le même nombre
+  function foNombre(t){ t = String(t).replace(/\s/g, '').replace(/^0+(?=\d)/, ''); return t.indexOf(',') === -1 ? t : t.replace(/,?0*$/, ''); }
   // La casse ne compte que dans une phrase (« Pense à la majuscule »).
   function foNet(t, c){ t = String(t).replace(/[’‘]/g, '\'').replace(/\s+/g, ' ').trim(); return foPhrase(c) ? t : t.toLowerCase(); }
   function foPhrase(c){ return / |[.?!]$/.test(c.reponse); }
@@ -165,7 +167,7 @@
   function foTrier(zone, c){
     var file = c.etiquettes.slice(), ou = {}, long = c.colonnes.length > 3 || c.etiquettes.concat(c.colonnes).some(function(t){ return t.length > 17; });
     var lettres = m4Current.exact && c.colonnes.every(function(t){ return t.length < 4; });      // « f », « ph » : pas de majuscule
-    zone.classList.toggle('rangs', long);
+    zone.classList.toggle('rangs', long); zone.classList.toggle('serre', !long && c.colonnes.length > 2 && c.colonnes.some(function(t){ return t.split(/[ -]/).some(function(m){ return m.length > 10; }); }));      // « Préposition » en entier
     var cour = foDiv('fo-courant', zone), cols = foDiv('fo-colonnes', zone), listes = [];
     cour.setAttribute('aria-live', 'polite'); cols.style.setProperty('--n', c.colonnes.length);
     c.colonnes.forEach(function(nom, i){
@@ -253,12 +255,12 @@
   // ---- écrire ----
   var FO_LETTRES = ['azertyuiop', 'qsdfghjklm', 'wxcvbn\'-', 'éèêàâçùîôûœ'];
   function foEcrire(zone, c){
-    var nombre = /^\d+$/.test(c.reponse), phrase = !nombre && foPhrase(c), txt = '', maj = false, max = nombre ? 5 : Math.max(14, c.reponse.length + 8);
+    var nombre = /^\d+(,\d+)?$/.test(c.reponse), virgule = nombre && (!!c.virgule || /,/.test(c.reponse)), phrase = !nombre && foPhrase(c), txt = '', maj = false, max = nombre ? 11 : Math.max(14, c.reponse.length + 8);
     var ligne = foDiv('fo-champ', zone), cl = foDiv(nombre ? 'fo-pave' : 'fo-clavier' + (phrase ? ' phrase' : ''), zone), touches = [];
     ligne.setAttribute('role', 'status'); ligne.setAttribute('aria-live', 'polite');
     zone.classList.toggle('phrase', phrase);
     function rendre(etat){
-      ligne.className = 'fo-champ' + (etat ? ' ' + etat : ''); ligne.textContent = txt || (nombre ? '?' : ''); ligne.classList.toggle('vide', !txt);
+      ligne.className = 'fo-champ' + (etat ? ' ' + etat : ''); ligne.textContent = nombre ? milliers(txt) || '?' : txt; ligne.classList.toggle('vide', !txt);
       ligne.setAttribute('aria-label', txt ? 'Tu as écrit : ' + txt : 'Rien n\'est écrit');
       touches.forEach(function(b){ if(b._l) b.textContent = maj ? b._l.toUpperCase() : b._l; });
     }
@@ -266,11 +268,13 @@
       if(m4Flow.closed) return;
       if(t === '⌫') txt = txt.slice(0, -1);
       else if(t === '⇧'){ maj = !maj; rendre(); return; }
+      else if(t === ',' && nombre){ if(virgule && txt && txt.indexOf(',') === -1) txt += ','; }
       else if(txt.length < max && !(t === ' ' && (!txt || / $/.test(txt)))){ txt += maj && !nombre ? t.toUpperCase() : t; maj = false; }
       rendre(); foChange();
     }
     function touche(t, cls, aria, parent){ var b = foBouton(cls, t, function(){ taper(t === 'espace' ? ' ' : t); }); if(aria) b.setAttribute('aria-label', aria); parent.appendChild(b); touches.push(b); return b; }
-    if(nombre) ['1','2','3','4','5','⌫','6','7','8','9','0'].forEach(function(t){ touche(t, 'pave-t', t === '⌫' ? 'Effacer' : '', cl); });
+    if(virgule) cl.classList.add('virgule');
+    if(nombre) ['1','2','3','4','5','⌫','6','7','8','9','0'].concat(virgule ? [','] : []).forEach(function(t){ touche(t, 'pave-t', t === '⌫' ? 'Effacer' : t === ',' ? 'Virgule' : '', cl); });
     else {
       FO_LETTRES.forEach(function(r, i){
         var d = foDiv('fo-rang', cl);
@@ -301,5 +305,5 @@
     if(e.key === 'Backspace'){ e.preventDefault(); FO.touche('⌫'); }
     else if(e.key === 'Enter' && !surBouton){ e.preventDefault(); formatVerifier(); }
     else if(e.key === ' ' && surBouton) return;
-    else if(FO.nombre ? /^\d$/.test(e.key) : /^[a-zà-ÿœ '\-.,?!]$/i.test(e.key)){ e.preventDefault(); FO.touche(e.key); }
+    else if(FO.nombre ? /^[\d,.]$/.test(e.key) : /^[a-zà-ÿœ '\-.,?!]$/i.test(e.key)){ e.preventDefault(); FO.touche(FO.nombre && e.key === '.' ? ',' : e.key); }
   });

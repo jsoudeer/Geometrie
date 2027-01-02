@@ -1,14 +1,24 @@
-  /* ===================== LEÇONS DU CP ET DU CE1 (bouton « ? », voir lecons.js) =====================
+  /* ===================== LEÇONS DES ACTIVITÉS DE CONTENU (bouton « ? », voir lecons.js) =====================
      Une leçon = quelques lignes séparées par « | » ; **gras** ; une ligne qui commence par « ! » est l'astuce.
-     { cp:…, ce1:… } quand les deux classes n'apprennent pas la même chose. Le titre est le nom de l'activité.
-     Une activité reprise du CE1 au CP (repriseCP) garde la leçon du CE1. lecons_check vérifie que chacune a la sienne. */
+     { cp:…, ce1:…, ce2:…, cm1:…, cm2:… } quand les classes n'apprennent pas la même chose. Le titre est le nom de l'activité.
+     Une activité reprise du CE1 au CP (reprise) garde la leçon du CE1. lecons_check vérifie que chacune a la sienne. */
+  var LECON_TEXTES = {}, LECON_CLASSES = ['cp', 'ce1', 'ce2', 'cm1', 'cm2'];
+  // t : un texte pour toutes les classes, ou { classe: texte } ; appelée deux fois, les classes s'ajoutent
   function leconContenu(id, t){
-    var c = CONTENUS.filter(function(x){ return x.id === id; })[0];
+    var c = CONTENUS.filter(function(x){ return x.id === id; })[0], avant = LECON_TEXTES[id] ? null : lessonFor('qcm|' + id);      // avant : une leçon de mots (leconMots), gardée pour les petites classes
+    LECON_TEXTES[id] = Object.assign(LECON_TEXTES[id] || {}, typeof t === 'string' ? { cp:t } : t);
     registerLesson({ title:c.nom, build:function(body, U){
-      var l = (typeof t === 'string' ? t : t[/-cp$/.test(PARCOURS) ? 'cp' : 'ce1']).split('|').map(function(x){ return insecables(milliers(x.trim())); });
+      if(avant && !LECON_CLASSES.slice(0, LECON_CLASSES.indexOf(PARCOURS.split('-')[1]) + 1).some(function(x){ return LECON_TEXTES[id][x]; })) return avant.build(body, U);
+      var l = leconTexte(id).split('|').map(function(x){ return insecables(milliers(x.trim())); });
       U.list(body, l.filter(function(x){ return x.charAt(0) !== '!'; }));
       l.forEach(function(x){ if(x.charAt(0) === '!') U.tip(body, x.slice(1)); });
     } }, ['qcm|' + id]);
+  }
+  // celle de la classe ouverte, sinon de la classe d'avant la plus proche, sinon la première écrite
+  function leconTexte(id){
+    var t = LECON_TEXTES[id], k = LECON_CLASSES.indexOf(PARCOURS.split('-')[1]), i;
+    for(i=k;i>=0;i--) if(t[LECON_CLASSES[i]]) return t[LECON_CLASSES[i]];
+    for(i=k;i<5;i++) if(t[LECON_CLASSES[i]]) return t[LECON_CLASSES[i]];
   }
   (function(l){ for(var id in l) leconContenu(id, l[id]); })({
     // ---- français : sons et lettres ----

@@ -205,3 +205,101 @@
     if(d.ou === 'sur') animaux(y - 2, d.m === 'une chaise' && n > 1 ? 23 : s);
     else animaux(188, s + 8);
   });
+
+  /* ---- CE2, CM1, CM2 ---- */
+  // Droite graduée avec ses étiquettes (texte) ; k : la graduation cherchée
+  dScene('graduee', function(svg, d){
+    var x0 = 14, w = 172, y = 112, i, x;
+    svg.appendChild(dLigne(x0 - 6, y, x0 + w + 6, y, { 'stroke-width':3 }));
+    for(i=0;i<=d.nb;i++){
+      x = x0 + i*w/d.nb; var t = d.noms[i];
+      svg.appendChild(dLigne(x, y - (t ? 11 : 7), x, y + (t ? 11 : 7), { 'stroke-width':t ? 3 : 1.8 }));
+      if(t) svg.appendChild(svgText(x, y + 30, 14, t));
+    }
+    x = x0 + d.k*w/d.nb;
+    svg.appendChild(el('polygon', { points:(x - 9) + ',' + (y - 46) + ' ' + (x + 9) + ',' + (y - 46) + ' ' + x + ',' + (y - 13), fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':2.2, 'stroke-linejoin':'round' }));
+    svg.appendChild(svgText(x, y - 54, 21, '?'));
+  });
+  // Des unités toutes pareilles, partagées en n parts ; a parts coloriées en tout (plus grand que n : plusieurs unités)
+  dScene('parts', function(svg, d){
+    var u = Math.ceil(d.a/d.n) || 1, W = 176, h = Math.min(34, 130/u - 8), i, j;
+    for(i=0;i<u;i++) for(j=0;j<d.n;j++) svg.appendChild(dRect(12 + j*W/d.n, 30 + i*(h + 10), W/d.n, h, i*d.n + j < d.a ? 'var(--accent2)' : 'var(--surface)', { 'stroke-width':1.5 }));
+    for(i=0;i<u;i++) svg.appendChild(dRect(12, 30 + i*(h + 10), W, h, 'none', { 'stroke-width':3 }));
+  });
+  // Figure cotée : pts (0 à 100), noms des côtés (vide : rien d'écrit) ; droits : sommets à angle droit
+  dScene('cotee', function(svg, d){
+    var p = d.pts.map(function(q){ return [30 + q[0]*1.4, 30 + q[1]*1.4]; }), n = p.length, cx = 0, cy = 0;
+    p.forEach(function(q){ cx += q[0]/n; cy += q[1]/n; });
+    svg.appendChild(el('polygon', { points:isoPoly(p), fill:'var(--accent2)', 'fill-opacity':.35, stroke:'var(--text)', 'stroke-width':2.6, 'stroke-linejoin':'round' }));
+    (d.droits || []).forEach(function(i){
+      var a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n], u = Math.hypot(a[0] - b[0], a[1] - b[1]), v = Math.hypot(c[0] - b[0], c[1] - b[1]), e = [(a[0] - b[0])/u*9, (a[1] - b[1])/u*9], f = [(c[0] - b[0])/v*9, (c[1] - b[1])/v*9];
+      svg.appendChild(el('path', { d:'M' + [b[0] + e[0], b[1] + e[1]] + 'L' + [b[0] + e[0] + f[0], b[1] + e[1] + f[1]] + 'L' + [b[0] + f[0], b[1] + f[1]], fill:'none', stroke:'var(--text)', 'stroke-width':1.6 }));
+    });
+    d.noms.forEach(function(t, i){
+      if(!t) return; var a = p[i], b = p[(i + 1) % n], mx = (a[0] + b[0])/2, my = (a[1] + b[1])/2, k = Math.hypot(mx - cx, my - cy) || 1;
+      svg.appendChild(svgText(mx + (mx - cx)/k*(Math.abs(mx - cx) > Math.abs(my - cy) ? 20 : 8), my + (my - cy)/k*13 + 5, 13.5, t));
+    });
+  });
+  // Quadrillage dont des carreaux sont coloriés ; g : lignes de 0 et de 1
+  dScene('carreaux', function(svg, d){
+    var c = Math.min(176/d.g[0].length, 150/d.g.length), x0 = 100 - c*d.g[0].length/2, y0 = 100 - c*d.g.length/2;
+    d.g.forEach(function(r, i){ r.forEach(function(v, j){ svg.appendChild(dRect(x0 + j*c, y0 + i*c, c, c, v ? 'var(--accent2)' : 'var(--surface)', { 'stroke-width':1, stroke:'var(--text-soft)' })); }); });
+  });
+  // Deux droites : 'para', 'perp' ou 'sec' ; a : inclinaison en degrés
+  dScene('droites', function(svg, d){
+    function droite(cx, cy, a, c){ var x = Math.cos(a*Math.PI/180)*80, y = Math.sin(a*Math.PI/180)*80; svg.appendChild(dLigne(cx - x, cy - y, cx + x, cy + y, { stroke:c, 'stroke-width':4 })); }
+    var n = d.a*Math.PI/180;
+    if(d.t === 'para'){ droite(100 - Math.sin(n)*22, 100 + Math.cos(n)*22, d.a, 'var(--accent)'); droite(100 + Math.sin(n)*22, 100 - Math.cos(n)*22, d.a, '#3E7BFA'); }
+    else { droite(100, 100, d.a, 'var(--accent)'); droite(100, 100, d.a + (d.t === 'perp' ? 90 : d.e), '#3E7BFA'); }
+  });
+  // Opération en colonnes, nombres à virgule compris ; les chiffres s'alignent sur les unités, sauf pour × (à droite)
+  dScene('colonnes', function(svg, d){
+    function pos(t){ var v = t.indexOf(','); return d.op === '×' || v === -1 ? 0 : t.length - 1 - v; }
+    var w = 25, dec = Math.max(pos(d.a), pos(d.b)), l = [[d.a, 72], [d.b, 112]], max = Math.max.apply(null, l.map(function(q){ return q[0].replace(',', '').length + dec - pos(q[0]); })), x1 = 100 + max*w/2;
+    l.forEach(function(q){
+      var t = q[0].split(''), k = -(dec - pos(q[0]));
+      for(var i=t.length-1;i>=0;i--){ if(t[i] === ','){ svg.appendChild(svgText(x1 + k*w, q[1] + 3, 30, ',')); continue; } k--; svg.appendChild(svgText(x1 + k*w + w/2, q[1], 30, t[i])); }
+    });
+    svg.appendChild(svgText(x1 - max*w - 14, 112, 30, d.op));
+    svg.appendChild(dLigne(x1 - max*w - 26, 124, x1 + 6, 124, { 'stroke-width':3 }));
+  });
+  // Division posée (potence)
+  dScene('potence', function(svg, d){
+    svg.appendChild(svgText(66, 78, 32, d.a)); svg.appendChild(svgText(144, 78, 32, d.b));
+    svg.appendChild(dLigne(112, 48, 112, 150, { 'stroke-width':3 })); svg.appendChild(dLigne(112, 92, 182, 92, { 'stroke-width':3 }));
+    svg.appendChild(svgText(146, 124, 24, '?'));
+  });
+  // Courbe : noms (sous l'axe), v (0 à max), unite
+  dScene('courbe', function(svg, d){
+    var x0 = 30, y0 = 156, W = 156, H = 116, n = d.v.length, px = function(i){ return x0 + 12 + i*(W - 20)/(n - 1); }, py = function(v){ return y0 - v*H/d.max; }, i;
+    for(i=0;i<=d.max;i+=d.pas){ svg.appendChild(dLigne(x0, py(i), x0 + W, py(i), { stroke:'var(--text-soft)', 'stroke-width':.6 })); svg.appendChild(dTexte(x0 - 5, py(i) + 3.5, 10, String(i), { 'text-anchor':'end' })); }
+    svg.appendChild(dLigne(x0, y0, x0 + W, y0)); svg.appendChild(dLigne(x0, y0, x0, y0 - H - 6));
+    svg.appendChild(el('polyline', { points:d.v.map(function(v, k){ return px(k) + ',' + py(v); }).join(' '), fill:'none', stroke:'var(--accent)', 'stroke-width':3, 'stroke-linejoin':'round' }));
+    d.v.forEach(function(v, k){ svg.appendChild(dLigne(px(k), y0, px(k), py(v), { 'stroke-width':.8, 'stroke-dasharray':'2,3' })); svg.appendChild(el('circle', { cx:px(k), cy:py(v), r:3.6, fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':1.2 })); svg.appendChild(svgText(px(k), y0 + 14, 10, d.noms[k])); });
+    svg.appendChild(svgText(100, 24, 12, d.titre));
+  });
+  // Un motif qui grandit : les trois premières étapes, en carreaux [[x, y]…]
+  dScene('etapes', function(svg, d){
+    var L = d.l.map(function(c){ return Math.max.apply(null, c.map(function(q){ return q[0]; })) + 1; }), H = Math.max.apply(null, [].concat.apply([], d.l).map(function(q){ return q[1]; })) + 1, T = L.reduce(function(a, b){ return a + b; }, 0);
+    var c = Math.min(13, 150/T, 110/H), larg = L.map(function(n){ return Math.max(n*c, 46); }), x = 100 - (larg.reduce(function(a, b){ return a + b; }, 0) + 16)/2;
+    d.l.forEach(function(pts, i){ var g = x + (larg[i] - L[i]*c)/2; pts.forEach(function(q){ svg.appendChild(dRect(g + q[0]*c, 130 - (q[1] + 1)*c, c, c, 'var(--accent2)', { 'stroke-width':1.3 })); }); svg.appendChild(svgText(x + larg[i]/2, 150, 12, 'étape ' + (i + 1))); x += larg[i] + 8; });
+  });
+  // Le Soleil et ses planètes, dans l'ordre (les tailles ne sont pas à l'échelle) ; k : celle qu'on cherche
+  var D_PLANETES = [['Mercure', 4, '#A9A29B'], ['Vénus', 6, '#E8C27A'], ['la Terre', 6.5, '#4D9BE6'], ['Mars', 5, '#D9603B'], ['Jupiter', 13, '#D8A878'], ['Saturne', 11, '#E5CE95'], ['Uranus', 8.5, '#9AD9DD'], ['Neptune', 8.5, '#4468D8']];
+  dScene('planetes', function(svg, d){
+    svg.appendChild(el('circle', { cx:-6, cy:100, r:34, fill:'#FFC83D', stroke:'#E89A00', 'stroke-width':2 }));
+    var x = 36;
+    D_PLANETES.forEach(function(p, i){
+      x += p[1]; svg.appendChild(el('circle', { cx:x, cy:100, r:p[1], fill:p[2], stroke:'var(--text)', 'stroke-width':1.2 }));
+      if(i === 5) svg.appendChild(el('ellipse', { cx:x, cy:100, rx:17, ry:4, fill:'none', stroke:'var(--text)', 'stroke-width':1.6, transform:'rotate(-14 ' + x + ' 100)' }));
+      if(i === d.k){ svg.appendChild(el('path', { d:'M' + x + ' ' + (100 - p[1] - 6) + 'l-6 -12h12z', fill:'var(--accent)', stroke:'var(--text)', 'stroke-width':1.5 })); svg.appendChild(svgText(x, 100 - p[1] - 22, 18, '?')); }
+      x += p[1] + 6 + (i === 4 || i === 5 ? 5 : 0);
+    });
+  });
+  // Un angle ouvert de e degrés ; a : inclinaison du premier côté
+  dScene('ouverture', function(svg, d){
+    function p(t, l){ return [Math.cos(t*Math.PI/180)*l, -Math.sin(t*Math.PI/180)*l]; }
+    var u = p(d.a, 92), v = p(d.a + d.e, 92), cx = 100 - (Math.max(0, u[0], v[0]) + Math.min(0, u[0], v[0]))/2, cy = 100 - (Math.max(0, u[1], v[1]) + Math.min(0, u[1], v[1]))/2, i = p(d.a, 30), j = p(d.a + d.e, 30);
+    svg.appendChild(el('path', { d:'M' + cx + ' ' + cy + 'L' + (cx + i[0]) + ' ' + (cy + i[1]) + 'A30 30 0 0 0 ' + (cx + j[0]) + ' ' + (cy + j[1]) + 'Z', fill:'var(--accent2)', 'fill-opacity':.6 }));
+    [u, v].forEach(function(q){ svg.appendChild(dLigne(cx, cy, cx + q[0], cy + q[1], { 'stroke-width':4, 'stroke-linecap':'round' })); });
+  });

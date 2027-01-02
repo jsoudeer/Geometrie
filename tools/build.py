@@ -32,8 +32,9 @@ ACCROCHE = 'Apprendre en jouant, avec des personnages à débloquer'
 
 
 def logo():
+    """Le cerveau (src/logo.svg, dont tools/icones.js tire aussi les icônes) et le nom en deux couleurs."""
     a, b = (M['nom'].split('|') + [''])[:2]
-    return '<span class="logo"><span class="logo-a">%s</span><span class="logo-b">%s</span></span>' % (a, b)
+    return read('logo.svg').strip() + '<span class="logo"><span class="logo-a">%s</span><span class="logo-b">%s</span></span>' % (a, b)
 
 
 def build():
