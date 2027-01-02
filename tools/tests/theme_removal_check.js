@@ -13,7 +13,8 @@ function buildWithout(file) {
   const read = p => fs.readFileSync(path.join(SRC, p), 'utf8');
   const tpl = read(m.template);
   const css = m.css.map(read).join('');
-  const js = m.js.filter(p => p !== file).map(read).join('');
+  const textes = fs.readFileSync(path.join(SRC, '../index.html'), 'utf8').match(/^  var TXT = .*\n/m)[0];      // les textes, déjà assemblés
+  const js = m.js.filter(p => p !== file).map(p => p === '@textes' ? textes : read(p)).join('');
   let html = tpl.replace('@@CSS@@\n', css).replace('@@JS@@\n', js);
   const hook = "\n  window.__t = { __eval:function(c){ return eval(c); } };\n";
   const i = html.lastIndexOf('\n})();\n</script>');

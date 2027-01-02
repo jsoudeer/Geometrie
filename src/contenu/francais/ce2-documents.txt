@@ -1,0 +1,37 @@
+// Français, documents à lire, CE2. Mode d'emploi : src/contenu/README.md
+
+=== Bibliothèque de Montclair
+Bibliothèque de Montclair. Ouverte du mardi au samedi, de 10 h à 18 h. Le mercredi, jusqu'à 20 h. Carte gratuite pour les moins de 18 ans. On peut emprunter 6 livres pour 3 semaines. Retard : 10 centimes par jour et par livre.
+question : Quel jour la bibliothèque est-elle fermée ? | le lundi | le mercredi | le samedi # Elle est ouverte du mardi au samedi.
+question : Combien de livres peut-on emprunter ? | 6 | 3 | 18 # C'est écrit : « 6 livres pour 3 semaines ».
+question : Lina a 9 ans. Combien paie-t-elle sa carte ? | rien | 9 € | 10 centimes # La carte est gratuite pour les moins de 18 ans.
+
+=== Fabriquer un moulin à vent
+Fabriquer un moulin à vent. Matériel : une feuille carrée, une punaise, un crayon avec une gomme. 1. Plie la feuille en deux dans un sens, puis dans l'autre, en diagonale. 2. Coupe chaque pli jusqu'à la moitié. 3. Ramène une pointe sur deux au centre. 4. Fixe le tout sur la gomme avec la punaise.
+question : Quelle forme a la feuille ? | carrée | ronde | triangulaire # La liste dit : « une feuille carrée ».
+question : Que fait-on juste après avoir plié ? | on coupe chaque pli | on met la punaise | on souffle # C'est l'étape 2.
+question : À quoi sert ce texte ? | à fabriquer un objet | à raconter une histoire | à donner une recette # C'est une notice de fabrication.
+
+=== SOMMAIRE
+SOMMAIRE. Les volcans, page 4. Les tremblements de terre, page 12. Les tempêtes, page 20. Se protéger, page 28. Lexique, page 34. Index, page 38.
+question : À quelle page lire sur les tempêtes ? | page 20 | page 12 | page 28 # Le sommaire indique : Les tempêtes, page 20.
+question : Où chercher le sens d'un mot difficile ? | dans le lexique | dans le sommaire | sur la couverture # Le lexique explique les mots.
+question : De quoi parle ce livre ? | des catastrophes naturelles | de la cuisine | des animaux # Volcans, tremblements de terre et tempêtes.
+
+=== Gare de Lormes, départs
+Gare de Lormes, départs. 8 h 05 : Valence, voie 2. 8 h 20 : Mâcon, voie 1, retard 10 min. 8 h 45 : Valence, voie 3. 9 h 10 : Dijon, voie 1.
+question : De quelle voie part le train de Dijon ? | voie 1 | voie 2 | voie 3 # 9 h 10 : Dijon, voie 1.
+question : À quelle heure partira vraiment le train de Mâcon ? | 8 h 30 | 8 h 20 | 8 h 10 # 8 h 20 et 10 minutes de retard : 8 h 30.
+question : Combien de trains vont à Valence ? | 2 | 1 | 3 # À 8 h 05 et à 8 h 45.
+
+=== Bonjour Madame Roux, Jules a de la fièvre depuis
+Bonjour Madame Roux, Jules a de la fièvre depuis hier soir. Il ne pourra pas venir à l'école aujourd'hui. Pouvez-vous donner ses devoirs à son voisin Adem ? Merci beaucoup. Mme Klein, maman de Jules.
+question : Qui a écrit ce message ? | la maman de Jules | Madame Roux | Adem # C'est signé : Mme Klein, maman de Jules.
+question : Qui est sans doute Madame Roux ? | la maîtresse de Jules | sa voisine | le médecin # On lui demande de donner les devoirs.
+question : Qui apportera les devoirs ? | Adem | Jules | Madame Roux # On demande de les donner à Adem.
+
+=== Attention, peinture fraîche
+Attention, peinture fraîche ! L'escalier A est fermé jusqu'à jeudi. Merci d'utiliser l'escalier B ou l'ascenseur. Les chiens doivent être tenus en laisse. Le gardien.
+question : Quel escalier ne peut-on pas utiliser ? | l'escalier A | l'escalier B | les deux # L'escalier A est fermé.
+question : Pourquoi est-il fermé ? | On vient de le peindre | Il est cassé | Il y a un chien # « Peinture fraîche » : elle n'est pas sèche.
+question : Qui a écrit l'affiche ? | le gardien | le peintre | un chien # C'est signé : le gardien.

@@ -1,0 +1,426 @@
+// Français, CM1. Mode d'emploi : src/contenu/README.md
+
+=== indices · Lire entre les lignes
+« Le médecin rangea son stéthoscope en souriant. » Le malade va… | mieux | plus mal | partir en voyage # Le sourire du médecin rassure.
+« Ses chaussures laissaient des traces de sable jusqu'à la cuisine. » D'où vient-il ? | de la plage | de l'école | de la montagne # Le sable vient de la plage.
+« Il vérifia trois fois que la porte était bien fermée. » Comment est-il ? | inquiet | endormi | joyeux # On vérifie plusieurs fois quand on a peur.
+« La salle se leva et applaudit pendant dix minutes. » Le spectacle était… | très réussi | raté | annulé # On applaudit longtemps ce qu'on a adoré.
+« Il compta ses pièces, soupira et reposa le jouet. » Pourquoi ? | Il n'a pas assez d'argent | Le jouet est cassé | Il est pressé # Il a compté ses pièces avant de reposer le jouet.
+« Le capitaine ordonna de baisser les voiles. » Que craint-il ? | la tempête | la chaleur | le calme plat # Trop de vent peut casser le mât.
+« Elle relut la lettre, puis la déchira en mille morceaux. » La lettre l'a… | mise en colère | fait rire | rassurée # On déchire ce qui nous met en colère.
+« Les volets étaient clos, l'herbe haute, la boîte aux lettres pleine. » La maison est… | inhabitée depuis longtemps | toute neuve | en fête # Personne n'a pris le courrier ni tondu.
+« Le gardien plongea du mauvais côté et tout le stade se leva. » Que s'est-il passé ? | un but | un arrêt | une blessure # Le ballon est entré de l'autre côté.
+« Quand il passait, les conversations s'arrêtaient et les regards se baissaient. » Les gens ont… | peur de lui | envie de rire | sommeil # On se tait et on baisse les yeux devant quelqu'un qui fait peur.
+« Les valises attendaient dans l'entrée et le chat miaulait, inquiet. » Que va-t-il se passer ? | un départ | un repas | un orage # Les valises sont prêtes.
+« Comme tu as grandi ! » dit Mamie en levant la tête pour l'embrasser. Qui est le plus grand ? | l'enfant | Mamie | ils sont pareils # Mamie doit lever la tête.
+« Inutile de rester là : je vois tes pieds sous le rideau. » À quoi jouent-ils ? | à cache-cache | au ballon | aux cartes # L'un s'est caché derrière le rideau.
+« Elle souffla sur ses doigts rouges et remit ses gants. » Que sait-on ? | Elle a froid | Elle s'est brûlée | Elle a peint un mur # Elle remet ses gants : le froid a rougi ses doigts.
+« Il ouvrit le frigo, le referma, l'ouvrit encore. Rien n'avait changé. » Que cherche-t-il ? | quelque chose de bon | ses clés | la lumière # Il espère trouver ce qui lui plaît.
+« Nina posa le livre, les yeux humides, et chercha un mouchoir. » L'histoire était… | triste | drôle | ennuyeuse # Elle a pleuré en lisant.
+
+=== dicteeChoix · Dictée à choix
+longtemps | lontemps | longtant
+apercevoir | appercevoir | aperçevoir | Un seul p : apercevoir.
+développer | déveloper | dévelloper | Un seul l, deux p : développer.
+seconde | segonde | sconde | On entend [g], mais on écrit c : seconde.
+événement | évènemant | événemment
+rythme | rytme | rithme | r-y-t-h-m-e.
+parmi | parmis | parmit | Sans s à la fin : parmi.
+malgré | malgrè | malgrés | Sans s à la fin : malgré.
+beaucoup | beaucoups | baucoup
+immense | imense | immence | Deux m : immense.
+orchestre | orquestre | orkestre | ch fait le son [k] : orchestre.
+fantôme | fantome | phantôme
+accident | acident | accidant | Deux c : accident.
+galop | galot | gallop
+
+=== chercherErreur · Chercher l'erreur
+Les voiles du bateau était blanches. | était | Le sujet est « les voiles » : étaient.
+Elle c'est blessée au genou. | c'est | Devant un verbe avec « elle » : elle s'est blessée.
+Nous avons acheter des fruits. | acheter | On peut dire « vendu » : acheté.
+Les journals parlent du match. | journals | Un journal, des journaux.
+Mes amies sont parti hier. | parti | Avec être, on accorde : mes amies sont parties.
+Ou vas-tu si vite ? | Ou | « Où » avec un accent : c'est un lieu.
+Tu doit finir tes devoirs. | doit | Avec « tu » : tu dois.
+Ce livre et passionnant. | et | On peut dire « était » : est.
+Ils mangeait au restaurant. | mangeait | Avec « ils » : mangeaient.
+Ces chaussures sont trop petite. | petite | « Ces chaussures » : féminin pluriel, petites.
+Je prend le train demain. | prend | Avec « je » : je prends.
+
+=== signesPhrase · Virgule, deux-points…
+Le renard … affamé, guette la poule. | , | Le mot « affamé » est encadré par deux virgules.
+Il cria … « Au voleur ! » | : | Les deux-points annoncent des paroles.
+Je suis fatigué … j'ai mal dormi. | : | Les deux-points annoncent une explication.
+Viens ici … petit chenapan ! | , | La virgule sépare celui à qui on parle.
+Le jour se lève … les oiseaux chantent déjà. | ; | Le point-virgule sépare deux phrases qui vont ensemble.
+Quand il pleut … nous restons dans la classe. | , | Une virgule après ce qui dit quand.
+L'été est sec … l'hiver est humide. | ; | Le point-virgule sépare deux phrases qui vont ensemble.
+Mon frère … qui adore lire, a fini le livre. | , | « qui adore lire » est encadré par deux virgules.
+Voici ma liste … du pain, du lait, des œufs. | : | Les deux-points annoncent une liste.
+Hier soir … un orage a éclaté. | , | Une virgule après ce qui dit quand.
+Certains dorment … d'autres lisent. | ; | Le point-virgule sépare deux phrases qui vont ensemble.
+Il n'a pas répondu … il n'avait pas entendu. | : | Les deux-points annoncent une explication.
+
+=== organiserTexte · Organiser un texte
+Il était une fois une ville sans couleurs. | Un matin, une fillette trouva un pot de peinture jaune. | Elle peignit d'abord sa porte, puis toute la rue. | Bientôt, chaque habitant voulut sa couleur. | Depuis, on l'appelle la ville arc-en-ciel.
+En automne, l'écureuil ramasse des noisettes. | Il les enterre ensuite un peu partout. | Quand vient l'hiver, il en retrouve la plupart. | Celles qu'il a oubliées deviennent des arbres.
+Tout d'abord, choisis un pot percé. | Remplis-le ensuite de terre. | Dépose alors la graine et recouvre-la. | Pour finir, arrose sans noyer la terre.
+La tempête se leva au milieu de la nuit. | Aussitôt, le capitaine fit baisser les voiles. | Pendant des heures, les vagues secouèrent le navire. | Au matin, enfin, la mer redevint calme.
+Notre classe a décidé de créer un journal. | Nous avons d'abord choisi un titre. | Chacun a ensuite écrit un article. | La semaine suivante, nous l'avons imprimé. | Maintenant, toute l'école le lit !
+Dans un petit port vivait un vieux pêcheur. | Un soir, il remonta une bouteille dans son filet. | À l'intérieur, il découvrit une carte. | Dès le lendemain, il prit la mer pour suivre la croix rouge. | Personne ne sait ce qu'il trouva, mais il sourit toujours.
+Le papier que tu jettes peut servir de nouveau. | On le trie d'abord, puis on le transporte à l'usine. | Là, il est mélangé à de l'eau. | La pâte obtenue est enfin séchée et pressée.
+Pour commencer, mets ton casque. | Vérifie ensuite tes freins et tes pneus. | Une fois sur la piste, roule à droite. | Avant de tourner, tends le bras.
+Hier, il faisait très chaud dans la classe. | La maîtresse a donc ouvert toutes les fenêtres. | Soudain, un pigeon est entré. | Après trois tours au plafond, il est reparti.
+Le volcan dormait depuis des siècles. | Un matin, la terre se mit à trembler. | Peu après, une fumée noire monta du cratère. | Les habitants quittèrent alors le village.
+
+=== repetitions · Éviter les répétitions
+Quel mot peut remplacer « dit » quand on parle très fort ? | crie | murmure | pense # Crier, c'est parler très fort.
+Quel mot peut remplacer « dit » quand on parle tout bas ? | murmure | hurle | ordonne # Murmurer, c'est parler tout bas.
+« J'ai écrit à mes cousins et j'ai envoyé une photo à mes cousins. » Par quoi remplacer la deuxième fois ? | leur : je leur ai envoyé une photo | lui : je lui ai envoyé une photo | les : je les ai envoyé une photo # « À mes cousins », pluriel : leur.
+Quel groupe peut remplacer « Louis XIV » ? | le Roi-Soleil | le château | la reine # C'est le surnom de Louis XIV.
+« Il fait un gâteau. » Quel verbe est plus précis ? | prépare | dit | met # On prépare un gâteau.
+« Il y a un château sur la colline. » Quelle phrase évite « il y a » ? | Un château se dresse sur la colline. | Il y a une colline. | Un château il y a. # Le verbe « se dresser » est plus précis.
+« Elle pense à ses vacances, elle parle de ses vacances. » Quelle est la meilleure suite ? | elle en parle | elle y parle | elle les parle # « en » remplace « de ses vacances ».
+« Mamie fait une tarte. Mamie la met au four. » Par quoi remplacer le deuxième « Mamie » ? | Elle | Il | Lui # « Mamie » est féminin singulier : elle.
+Quel mot peut remplacer « très grand » ? | immense | minuscule | joli # Un seul mot plus fort.
+Quel mot peut remplacer « une maison » quand elle est très grande et très riche ? | une villa | une cabane | un placard # On choisit un mot plus précis.
+« Le lion rugit. … guette sa proie. » Que mettre pour ne pas répéter « le lion » ? | Le fauve | Le lionceau | La gazelle # « Le fauve » désigne bien le lion.
+« Il va au marché et il achète du pain. » Comment éviter le deuxième « il » ? | Il va au marché et achète du pain. | Il va au marché il achète du pain. | Va au marché et il achète. # Avec « et », on n'est pas obligé de répéter le sujet.
+
+=== synonymes · Synonymes
+Ce vase est fragile. | fragile | délicat | solide | lourd
+Il a commis une erreur. | une erreur | une faute | un vol | un effort
+La forêt est silencieuse. | silencieuse | calme | sombre | dense
+Nous débutons le travail. | débutons | commençons | finissons | refusons
+Cette histoire est véridique. | véridique | vraie | longue | inventée
+Le roi est courroucé. | courroucé | en colère | malade | ravi
+Elle possède un vélo. | possède | a | vend | répare
+Ce plat est savoureux. | savoureux | délicieux | brûlant | fade
+Il a obtenu la victoire. | obtenu | remporté | perdu | oublié
+Le chemin est sinueux. | sinueux | tortueux | droit | court
+
+=== familles · Familles de mots
+terre | terrible | terrestre | souterrain | atterrir
+corps | cordage | corporel | corsage | incorporer
+jour | joue | journée | ajourner | journal
+pied | pièce | piéton | pédale | piétiner
+air | haïr | aérien | aérer | aérosol
+nombre | ombre | nombreux | dénombrer | numéro
+force | forge | renforcer | effort | fortifier
+école | écologie | écolier | scolaire | scolarité
+œil | œuf | oculaire | oculiste | monocle
+fin | faim | final | finir | finalement
+
+=== prefixes · Préfixes et suffixes
+« Préhistoire » : que veut dire « pré- » ? | avant | après | contre # La préhistoire, c'est avant l'histoire.
+« Parapluie » : que veut dire « para- » ? | qui protège de | qui aime | avec # Parapluie, parasol, paratonnerre : ils protègent.
+« Antivol » : que veut dire « anti- » ? | contre | avant | sous # Un antivol lutte contre le vol.
+« Survoler » : que veut dire « sur- » ? | au-dessus | dessous | entre # Survoler, c'est voler au-dessus.
+« International » : que veut dire « inter- » ? | entre | contre | sans # Entre plusieurs nations.
+« Triangle » : que veut dire « tri- » ? | trois | deux | grand # Trois angles.
+« Redescendre » : que veut dire « re- » ? | de nouveau | jamais | avant # Descendre de nouveau.
+Quel mot finit par un suffixe de métier ? | pharmacien | ancien | bien # Le pharmacien tient la pharmacie.
+Quel nom vient de l'adjectif « gentil » ? | gentillesse | gentiment | gentilment # « -esse » donne un nom.
+Quel adverbe vient de « lent » ? | lentement | lenteur | ralentir # « -ment » donne un adverbe.
+
+=== sens · Un mot, plusieurs sens
+racine | Cherche la racine du mot. | sa partie principale | ce qui est sous la terre | ce qui tient la dent
+note | Il chante une fausse note. | un son | un résultat à l'école | un petit mot écrit
+palais | La reine rentre au palais. | un château | le haut de la bouche | un tribunal
+bande | Une bande de loups hurle. | un groupe | un ruban | un dessin
+plateau | Nous randonnons sur le plateau. | une grande étendue plate en hauteur | un objet pour servir | une scène de télévision
+courant | Le courant emporte la barque. | le mouvement de l'eau | l'électricité | habituel
+cours | Le cours de la rivière est lent. | l'écoulement | une leçon | un prix
+grave | Sa voix est grave. | basse | dangereuse | sérieuse
+tirer | Il faut tirer la leçon de cette erreur. | comprendre | attirer vers soi | lancer
+clé | C'est la clé du mystère. | la solution | un objet en métal | un outil
+
+=== dictionnaire · Chercher dans le dictionnaire
+Sous quelle forme cherche-t-on « dansaient » dans le dictionnaire ? | danser | dansait | danse # On cherche les verbes à l'infinitif.
+Sous quelle forme cherche-t-on « chevaux » ? | cheval | chevaux | chevaline # On cherche les noms au singulier.
+Sous quelle forme cherche-t-on « blanches » ? | blanc | blanche | blancs # On cherche les adjectifs au masculin singulier.
+« n. f. » veut dire… | nom féminin | nom facile | nombre faible # n. : nom ; f. : féminin.
+« adj. » veut dire… | adjectif | adjoint | ajouter # C'est une abréviation.
+« syn. » annonce… | un synonyme | un contraire | un exemple # syn. : synonyme ; contr. : contraire.
+Dans un article, à quoi servent les numéros 1, 2, 3 ? | à séparer les sens du mot | à compter les lettres | à donner la page # Un mot a souvent plusieurs sens.
+Sous quelle forme cherche-t-on « finissons » ? | finir | finit | fini # On cherche les verbes à l'infinitif.
+« v. » veut dire… | verbe | ville | vrai # C'est la nature du mot.
+Dans le dictionnaire, « n. f. » veut dire… | nom féminin | nombre faux | nom de famille # Et « n. m. » : nom masculin.
+Entre « fleur » et « forêt », quel mot se trouve dans le dictionnaire ? | foire | flamme | fruit # f-l, puis f-o-i, puis f-o-r.
+Un mot qui a plusieurs sens a dans le dictionnaire… | plusieurs définitions numérotées | une seule ligne | plusieurs pages # On choisit selon la phrase.
+
+=== motsCroises · Mots croisés
+Cent ans. | siècle
+Maison du roi. | château
+Elle tourne autour de la Terre. | lune
+Il mange de tout. | omnivore
+Étendue très sèche. | désert
+Femelle du cheval. | jument
+Il écrit des livres. | écrivain
+Montagne qui crache de la lave. | volcan
+Contraire de départ. | arrivée
+Ensemble de pays : l'Europe en est un. | continent
+
+=== expressions · Drôles d'expressions
+« Mettre la charrue avant les bœufs », c'est… | faire les choses dans le désordre | travailler à la ferme | aller très vite # Les bœufs doivent être devant.
+« Avoir le cœur sur la main », c'est être… | généreux | malade | amoureux # On donne facilement.
+« Tomber dans les pommes », c'est… | s'évanouir | glisser | récolter des fruits # On perd connaissance.
+« Coûter les yeux de la tête », c'est… | coûter très cher | faire pleurer | être gratuit # Les yeux sont très précieux.
+« Jeter l'éponge », c'est… | abandonner | faire la vaisselle | se fâcher # Cela vient de la boxe.
+« Chercher midi à quatorze heures », c'est… | compliquer les choses | avoir faim | être en retard # Midi est à midi !
+« Avoir la tête dans les nuages », c'est… | rêver | être très grand | voler # On ne fait pas attention.
+« Prendre ses jambes à son cou », c'est… | s'enfuir en courant | faire de la gymnastique | se casser la jambe # On court très vite.
+« Avoir deux mains gauches », c'est être… | maladroit | gaucher | très fort # On casse ou on rate tout ce qu'on touche.
+« Être sur un petit nuage », c'est être… | très heureux | en avion | endormi # On se sent léger.
+« Couper les cheveux en quatre », c'est… | s'attarder sur des détails | aller chez le coiffeur | partager en parts égales # C'est chercher des complications inutiles.
+« Avoir d'autres chats à fouetter », c'est… | avoir mieux à faire | élever des chats | être en colère # On a des choses plus importantes à régler.
+« Mettre la puce à l'oreille », c'est… | faire naître un doute | gratter | parler tout bas # Un détail fait réfléchir.
+« Tourner autour du pot », c'est… | ne pas dire les choses clairement | jouer à un jeu | faire la cuisine # On hésite à parler franchement.
+« Donner un coup de main », c'est… | aider | frapper | applaudir # On prête ses mains pour un moment.
+« Passer l'éponge », c'est… | pardonner | faire le ménage | mouiller quelqu'un # On efface la faute, comme sur un tableau.
+
+=== sensFigure · Sens propre, sens figuré
+Le glaçon fond au soleil.
+Le lion dévore sa proie.
+Les loups hurlent la nuit.
+Elle nage dans la piscine.
+Le feu brûle dans la cheminée.
+Papa coupe une planche.
+Le chat grimpe à l'arbre.
+L'aigle vole très haut.
+Il pleut depuis ce matin.
+L'eau du lac est froide.
+Elle casse un œuf.
+Le maçon porte une brique.
+
+=== sensFigure-2 · Sens propre, sens figuré
+Mon cœur fond devant ce chaton.
+Elle dévore son livre.
+Le vent hurle dans la nuit.
+Il nage dans le bonheur.
+Il brûle d'impatience.
+Il me coupe toujours la parole.
+Les prix grimpent.
+Le temps vole.
+Les compliments pleuvent.
+Il m'a lancé un regard froid.
+Tu me casses les oreilles.
+Elle porte un beau prénom.
+
+=== registres · Façons de parler
+une voiture | une bagnole
+un ami | un copain
+un livre | un bouquin
+un enfant | un môme
+l'argent | le fric
+un vêtement | une fringue
+le travail | le boulot
+rire | rigoler
+fatigué | crevé
+
+=== trouverVerbe
+Au loin retentit une cloche. | retentit | retentir
+Les randonneurs fatigués dorment sous la tente. | dorment | dormir
+La rivière en crue envahit les champs. | envahit | envahir
+Jamais je ne reviendrai ici. | reviendrai | revenir
+Le lendemain, toute la famille repartait. | repartait | repartir
+Que prépare le cuisinier pour le dîner ? | prépare | préparer
+Sur la branche dormait un singe. | dormait | dormir
+Mes grands-parents vivaient à la ferme. | vivaient | vivre
+Le maire inaugurera le nouveau stade. | inaugurera | inaugurer
+
+=== trouverSujet
+Au fond du jardin se cache un hérisson. | se cache | un hérisson | Au fond du jardin | se
+Les voisins du dessus déménagent lundi. | déménagent | Les voisins du dessus | lundi | dessus
+Que mangent les pandas ? | mangent | les pandas | Que | mangent
+Dans la cour jouent une dizaine d'enfants. | jouent | une dizaine d'enfants | Dans la cour | jouent
+Jouer aux échecs demande de la patience. | demande | Jouer aux échecs | de la patience | aux échecs
+Papa nous attend devant la gare. | attend | Papa | nous | la gare
+Chaque été arrivent les touristes. | arrivent | les touristes | Chaque été | arrivent
+La boîte de crayons est vide. | est | La boîte de crayons | crayons | vide
+
+=== pronom · Remplacer par un pronom
+Je parle à ma grand-mère. Je … parle. | lui | la | leur | « à ma grand-mère » : lui.
+Il écrit à ses amis. Il … écrit. | leur | les | lui | « à ses amis » : leur, sans s.
+Elle mange des cerises. Elle … mange. | en | les | y | « des cerises » : en.
+Nous allons à la mer. Nous … allons. | y | en | la | « à la mer », un lieu : y.
+Tu regardes le film. Tu … regardes. | le | lui | la | « le film » : le.
+Il pense à ses vacances. Il … pense. | y | les | lui | « à ses vacances », une chose : y.
+Je téléphone à Karim. Je … téléphone. | lui | le | y | « à Karim » : lui.
+Elle revient de Paris. Elle … revient. | en | y | le | « de Paris » : en.
+
+=== determinants · Les déterminants
+« Mes », « ton », « leur » sont des déterminants… | possessifs | démonstratifs | articles # Ils disent à qui c'est.
+« Ce », « cette », « ces » sont des déterminants… | démonstratifs | possessifs | articles # Ils montrent.
+« Le », « une », « des » sont… | des articles | des pronoms | des adverbes # Articles définis ou indéfinis.
+Dans « Je les vois », « les » est… | un pronom | un article | un adjectif # « les » est devant un verbe : il remplace un nom.
+Dans « les oiseaux », « les » est… | un article | un pronom | un nom # Il est devant un nom : c'est un déterminant.
+Dans « leur maison », « leur » est… | un déterminant possessif | un pronom | un nom # La maison est à eux.
+Dans « Je leur parle », « leur » est… | un pronom | un déterminant | un adverbe # Il est devant un verbe.
+« Au » veut dire… | à le | de le | dans le # « Je vais au parc » : à le parc, qu'on contracte en « au ».
+« Quel » dans « Quel livre veux-tu ? » est un déterminant… | interrogatif | possessif | numéral # Il sert à poser une question.
+« Trois » dans « trois pommes » est un déterminant… | numéral | démonstratif | possessif # Il donne un nombre.
+« Chaque élève a … cahier. » | son | leurs | ses # Chaque élève : un seul, donc « son ».
+« Au » dans « au marché », c'est… | à + le | de + le | à + la # « Au » est un déterminant contracté.
+
+=== groupeNominal · Le groupe nominal
+« Une belle histoire » : quel est le nom principal ? | histoire | belle | une # C'est le nom : on peut enlever « belle ».
+« Le petit chien noir de ma voisine » : quel est le nom principal ? | chien | voisine | noir # On parle du chien, pas de la voisine.
+« Un gâteau délicieux » : quelle est la fonction de « délicieux » ? | épithète du nom | sujet du verbe | complément du verbe # Il est collé au nom « gâteau » : épithète.
+« Cette immense forêt » : combien d'adjectifs ? | 1 | 2 | 3 # « Cette » est un déterminant ; « immense » est l'adjectif.
+Quel groupe nominal est bien écrit ? | une longue route | une route longues | un longue route # « Route » est féminin singulier : longue.
+« Les hautes montagnes enneigées » : combien d'adjectifs ? | 2 | 1 | 3 # Hautes et enneigées.
+Que peut-on enlever de « un vieux chapeau » sans casser le groupe ? | vieux | chapeau | un # « Un chapeau » reste correct.
+« Trois petits cochons » : quel est le nom principal ? | cochons | petits | trois # Les autres mots se rapportent à lui.
+« Le vélo de Lina » : quel groupe complète le nom « vélo » ? | de Lina | le | vélo de # C'est un complément du nom.
+« Une tasse à café » : quel groupe complète le nom ? | à café | une | tasse à # Il précise de quelle tasse on parle.
+Quel groupe nominal est au pluriel ? | des chevaux rapides | un cheval rapide | le cheval # « Des » et « chevaux » marquent le pluriel.
+« Un chat noir et blanc » : combien d'adjectifs ? | 2 | 1 | 3 # Noir et blanc.
+Quel groupe ne contient pas de nom ? | très rapidement | un grand arbre | ma sœur # « Rapidement » est un adverbe.
+
+=== complements · Les compléments
+Le chat attrape une souris. | une souris | COD | Le chat attrape quoi ? Une souris : COD.
+Je parle à mon frère. | à mon frère | COI | Je parle à qui ? À mon frère : COI.
+Hier, nous avons nagé. | Hier | complément circonstanciel | Il dit quand : on peut le déplacer ou l'enlever.
+Elle dessine un château. | un château | COD | Elle dessine quoi ? Un château : COD.
+Il pense à ses vacances. | à ses vacances | COI | Il pense à quoi ? À ses vacances : COI.
+Dans le jardin, les fleurs poussent. | Dans le jardin | complément circonstanciel | Il dit où : on peut le déplacer.
+Nous regardons les étoiles. | les étoiles | COD | Nous regardons quoi ? Les étoiles : COD.
+Le maître raconte une légende chaque soir. | chaque soir | complément circonstanciel | Il dit quand : on peut l'enlever.
+Tu ressembles à ta mère. | à ta mère | COI | Tu ressembles à qui ? À ta mère : COI.
+
+=== motsLiaison · Les mots qui relient
+Il fait froid, … je mets un bonnet. | donc | car | ni # « Donc » annonce la conséquence.
+Je reste au lit … je suis malade. | car | donc | or # « Car » annonce la cause.
+Il n'aime … les épinards, … les choux. | ni… ni | et… et | ou… ou # Après « ne », on dit « ni… ni ».
+Elle est fatiguée, … elle continue. | mais | car | ou # « Mais » oppose deux idées.
+Tu viens avec nous … tu restes ici ? | ou | car | ni # « Ou » propose un choix.
+Le loup frappa … entra sans attendre. | et | mais | ni # « Et » ajoute une action.
+Il a beaucoup révisé, … il a réussi. | donc | mais | ni # « Donc » annonce la conséquence.
+Prends un manteau, … il gèle. | car | donc | ou # « Car » annonce la cause.
+Ce film est long, … il est passionnant. | mais | car | ni # « Mais » oppose deux idées.
+Elle ferme les volets … éteint la lampe. | et | ni | car # « Et » ajoute une action.
+Nous partirons … le soleil se lèvera. | quand | ni | or # « Quand » dit à quel moment.
+Tous les insectes ont six pattes ; … l'araignée en a huit : ce n'est donc pas un insecte. | or | ni | ou # « Or » ajoute un fait au raisonnement.
+Je ne sais … chanter … danser. | ni… ni | et… et | ou… et # Après « ne », on dit « ni… ni ».
+
+=== pluriel · Singulier, pluriel
+un bal | bals | Bal, carnaval, festival, régal prennent un s.
+un festival | festivals | Bal, carnaval, festival, régal prennent un s.
+un travail | travaux | Travail, corail, vitrail font leur pluriel en -aux.
+un détail | détails | La plupart des mots en -ail prennent un s.
+un pneu | pneus | Pneu et bleu prennent un s.
+un caillou | cailloux | Caillou fait partie des sept mots en -ou qui prennent un x.
+un tuyau | tuyaux | Les mots en -au prennent presque tous un x.
+un œil | yeux | Un œil, des yeux : à apprendre par cœur.
+un hôpital | hôpitaux | Les mots en -al font presque tous leur pluriel en -aux.
+une voix | voix | Le mot finit déjà par un x : il ne change pas.
+
+=== homophones · Homophones (a, à, et…)
+Les enfants mettent … manteaux. | leurs | leur # Devant un nom pluriel : leurs.
+Je … ai donné une pomme. | leur | leurs # Devant un verbe, « leur » est invariable.
+Elle … trompée de route. | s'est | c'est # Se tromper : elle s'est trompée.
+… la fin de l'histoire. | C'est | S'est # On peut dire « cela est » : c'est.
+Je ne sais pas … tu habites. | où | ou # C'est un lieu : où.
+Prends … manteau, il fait froid. | ton | t'ont # « Ton » manteau : le tien.
+On … invité tes cousins. | a | à # On peut dire « avait » : a.
+… oiseaux chantent. (ceux que j'entends) | Ces | Ses # On les montre : ces.
+Tu … pris mon stylo ? | as | a # Avec « tu » : as.
+Il y a … de bruit ici. | trop | trot # Le trot, c'est la façon de courir du cheval.
+
+=== infinitif · Infinitif et verbe conjugué
+nous verrons | voir
+il ira | aller
+je voulais | vouloir
+tu viendras | venir
+elles purent | pouvoir
+il fut | être
+ils eurent | avoir
+nous prenons | prendre
+je nettoie | nettoyer
+tu jettes | jeter
+ils sauront | savoir
+elle vint | venir
+tu courras | courir
+ils tiennent | tenir
+j'envoie | envoyer
+nous vivions | vivre
+elle écrivit | écrire
+vous buvez | boire
+ils meurent | mourir
+tu reçois | recevoir
+nous craignons | craindre
+vous dites | dire
+
+=== tempsReconnaitre · Quel est ce temps ?
+[présent]
+Le glacier fond lentement.
+Vous dites la vérité.
+Ils reçoivent un colis.
+Tu sais nager le crawl.
+Nous obéissons aux règles.
+Je nettoie mon vélo.
+Les touristes veulent visiter la grotte.
+[imparfait]
+Chaque été, nous allions au lac.
+Les mineurs travaillaient dur.
+Tu rougissais souvent.
+Le vent soufflait dans la cheminée.
+Je voulais te parler.
+Vous étiez en retard.
+Autrefois, on s'éclairait à la bougie.
+[futur]
+Le facteur passera demain.
+Nous choisirons un film.
+Tu seras surpris.
+Les oiseaux reviendront au printemps.
+Je t'enverrai une carte.
+Vous saurez la réponse.
+On prendra le premier train.
+[passé composé]
+Les invités sont arrivés.
+J'ai perdu mes clés.
+Tu as réussi ton saut.
+Nous sommes restés à la maison.
+Le maire a ouvert le bal.
+Elles ont reçu une lettre.
+Vous êtes montés à la tour.
+[passé simple]
+Le chevalier tira son épée.
+Ils furent surpris.
+La porte s'ouvrit.
+Les pirates prirent la fuite.
+Elle eut très peur.
+Le roi donna un grand festin.
+Soudain, les lumières s'éteignirent.
+explication : Cherche le verbe et regarde sa fin.
+
+=== groupesVerbes · Les groupes de verbes
+[1er groupe]
+chanter
+danser
+marcher
+appeler
+nager
+oublier
+jeter
+arriver
+[2e groupe]
+finir
+grandir
+choisir
+rougir
+bondir
+obéir
+réussir
+remplir
+[3e groupe]
+faire
+venir
+prendre
+voir
+partir
+aller
+dire
+dormir
+courir

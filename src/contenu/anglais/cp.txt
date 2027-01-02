@@ -1,0 +1,30 @@
+// Anglais, CP. Mode d'emploi : src/contenu/README.md
+
+=== saluer · Se présenter, saluer
+Hello! | bonjour | au revoir | merci | « Hello » veut dire bonjour.
+Goodbye! | au revoir | bonjour | s'il te plaît | « Goodbye » veut dire au revoir.
+Thank you! | merci | pardon | bonjour | « Thank you » veut dire merci.
+Please. | s'il te plaît | merci | au revoir | « Please » veut dire s'il te plaît.
+My name is Tom. | elle dit son prénom | elle dit son âge | elle dit au revoir | « My name is » veut dire : je m'appelle.
+I am six. | elle dit son âge | elle dit son prénom | elle dit merci | « I am six » : j'ai six ans.
+Good night! | bonne nuit | bon appétit | bonjour | « Good night » se dit avant de dormir.
+Yes! | oui | non | peut-être | « Yes » veut dire oui.
+No! | non | oui | merci | « No » veut dire non.
+
+=== dialogue · Répondre à quelqu'un
+Hello! | Hello! | Goodbye! | Thank you! | À bonjour, on répond bonjour.
+What's your name? | My name is Léa. | I am six. | Goodbye! | On te demande ton prénom.
+How old are you? | I am six. | My name is Tom. | Hello! | On te demande ton âge.
+Goodbye! | Goodbye! | Hello! | Yes, please. | À au revoir, on répond au revoir.
+Here is a cake for you! | Thank you! | Goodbye! | I am six. | On dit merci quand on reçoit quelque chose.
+Do you want some milk? | Yes, please. | My name is Tom. | Good night! | On te propose du lait.
+Good night! | Good night! | Hello! | I am six. | On se dit bonne nuit avant de dormir.
+Are you happy? | Yes! | Goodbye! | My name is Léa. | On te demande si tu es content.
+
+=== comptines · Comptines : le mot qui manque
+Twinkle, twinkle, little… | ⭐ | 🌳 | 🐟 | « Twinkle, twinkle, little star » : brille, petite étoile.
+Row, row, row your… | 🚣 | 🚲 | 🚗 | « Row your boat » : rame dans ton bateau.
+Baa, baa, black… | 🐑 | 🐶 | 🐱 | « Black sheep » : le mouton noir.
+Old MacDonald had a… | 🚜 la ferme | 🏖️ la plage | 🏫 l'école | « A farm » : une ferme.
+Hickory, dickory, dock. The… ran up the clock. | 🐭 | 🐘 | 🐮 | « The mouse » : la souris monte sur l'horloge.
+Humpty Dumpty sat on a… | 🧱 | 🛏️ | 🪑 | « A wall » : un mur.

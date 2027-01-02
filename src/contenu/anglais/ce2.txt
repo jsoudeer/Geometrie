@@ -1,0 +1,105 @@
+// Anglais, CE2. Mode d'emploi : src/contenu/README.md
+
+=== contrairesEn · Les contraires
+question : Relie chaque mot à son contraire.
+big | small
+hot | cold
+happy | sad
+day | night
+yes | no
+up | down
+black | white
+old | young
+good | bad
+boy | girl
+in | out
+hello | goodbye
+summer | winter
+stop | go
+here | there
+man | woman
+morning | evening
+mother | father
+brother | sister
+king | queen
+
+=== grammaireEn · Compléter la phrase
+I … seven. | am | is | are # « I am seven » : j'ai sept ans.
+She … happy. | is | am | are # Avec he, she, it : is.
+They … my friends. | are | is | am # Avec we, you, they : are.
+It … a dog. | is | are | am # « It is a dog » : c'est un chien.
+You … tall. | are | is | am # Avec you : are.
+I … a cat. | have got | has got | is got # « I have got » : j'ai.
+He … a bike. | has got | have got | are got # Avec he, she, it : has got.
+I like … | apples | an apples | a apple # « I like apples » : j'aime les pommes.
+We … at school. | are | is | am # Avec we, you, they : are.
+This is … apple. | an | a | are # Devant une voyelle : an.
+I can … | swim | swims | swimming # Après « can », le verbe ne change pas.
+She … a red bag. | has got | have got | is got # Avec he, she, it : has got.
+My name … Lucy. | is | am | are # « My name is » : je m'appelle.
+There are two … | dogs | dog | a dog # Au pluriel, on ajoute un s.
+
+=== phrasesEn · Remettre la phrase
+I am eight. | J'ai huit ans.
+I like apples. | J'aime les pommes.
+My name is Lou. | Je m'appelle Lou.
+It is a cat. | C'est un chat.
+I have got a dog. | J'ai un chien.
+The bird is blue. | L'oiseau est bleu.
+I live in France. | J'habite en France.
+She is my sister. | C'est ma sœur.
+The cat is black. | Le chat est noir.
+I can swim. | Je sais nager.
+This is my bag. | Voici mon sac.
+It is very cold. | Il fait très froid.
+
+=== questionsEn · Les mots pour demander
+question : Relie chaque mot à son sens.
+What? | quoi ?
+Where? | où ?
+Who? | qui ?
+How old? | quel âge ?
+What colour? | quelle couleur ?
+When? | quand ?
+Why? | pourquoi ?
+How many? | combien ?
+How? | comment ?
+How much? | combien ça coûte ?
+What time? | quelle heure ?
+Which one? | lequel ?
+Whose? | à qui ?
+What day? | quel jour ?
+
+=== saluer · Se présenter, saluer
+I'm from France. | Je viens de France. | J'aime la France. | Je vais en France. | « From » dit d'où l'on vient.
+See you tomorrow! | À demain ! | À ce soir ! | Bonne nuit ! | « Tomorrow » veut dire demain.
+I live in Paris. | J'habite à Paris. | J'aime Paris. | Je pars de Paris. | « Live » veut dire habiter.
+I've got two brothers. | J'ai deux frères. | J'ai deux sœurs. | Je suis avec mon frère. | « Brother » veut dire frère.
+Happy birthday! | Joyeux anniversaire ! | Joyeux Noël ! | Bonne année ! | « Birthday » : le jour de la naissance.
+I'm sorry. | Je suis désolé. | Je suis fatigué. | Je suis en retard. | On le dit pour s'excuser.
+Have a nice day! | Bonne journée ! | Bon appétit ! | Bonne nuit ! | « Day » veut dire jour.
+Excuse me. | Excusez-moi. | Merci. | Au revoir. | Pour attirer l'attention de quelqu'un, poliment.
+
+=== dialogue · Répondre à quelqu'un
+Where do you live? | I live in Lyon. | I'm eight. | It's Monday. | « Where » : on cherche un endroit.
+Have you got a pet? | Yes, I've got a cat. | It's sunny. | I'm from France. | « A pet » : un animal de compagnie.
+What's the weather like? | It's raining. | I like rugby. | It's ten o'clock. | « Weather » : le temps qu'il fait.
+What's your favourite colour? | It's red. | It's a book. | I'm fine. | On te demande ta couleur préférée.
+Can you swim? | Yes, I can. | Yes, it is. | I'm nine. | À « can you », on répond « I can ».
+How many pencils have you got? | Five. | Blue. | In my bag. | « How many » : combien.
+Who is this? | It's my sister. | It's a table. | It's Friday. | « Who » : on parle d'une personne.
+Would you like an apple? | Yes, please. | I'm an apple. | It's an orange. | On te propose quelque chose, poliment.
+
+=== cultureEn · Chez les Anglais
+Quelle est la capitale de l'Angleterre ? | Londres | Dublin | Paris # En anglais : London.
+De quelle couleur sont les bus célèbres de Londres ? | rouges | verts | jaunes # On les appelle « double-deckers » : ils ont deux étages.
+Que fête-t-on le 31 octobre ? | Halloween | Noël | Pâques # Les enfants se déguisent et disent « Trick or treat! ».
+Comment dit-on « Joyeux Noël » ? | Merry Christmas | Happy birthday | Good night # « Christmas » : Noël.
+Quel animal apporte les œufs de Pâques, en Angleterre ? | un lapin | une cloche | un renard # « The Easter Bunny ».
+Dans quel pays parle-t-on anglais ? | en Australie | en Italie | au Portugal # Mais aussi aux États-Unis, en Irlande, en Inde…
+Comment dit-on « Joyeux anniversaire » en anglais ? | Happy birthday | Merry Christmas | Good morning # On le chante devant le gâteau.
+Que boit-on souvent l'après-midi en Angleterre ? | du thé | de la soupe | de l'eau salée # « Tea time »… avec des petits gâteaux.
+Que portent beaucoup d'écoliers anglais ? | un uniforme | un maillot de bain | un déguisement # Souvent un pull aux couleurs de l'école.
+Comment s'appelle le plat de poisson pané et de frites ? | fish and chips | hot dog | pancake # On l'achète à emporter.
+Que demandent les enfants à Halloween ? | des bonbons | des livres | des légumes # « Trick or treat! » : un bonbon ou un sort !
+En Angleterre, les célèbres cabines de téléphone sont… | rouges | bleues | blanches # Comme les bus et les boîtes aux lettres.

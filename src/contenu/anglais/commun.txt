@@ -1,0 +1,397 @@
+// Anglais, mots partagés par plusieurs classes. Mode d'emploi : src/contenu/README.md
+
+=== mots-cp-ce1
+[couleurs]
+red | rouge | 🔴
+blue | bleu | 🔵
+yellow | jaune | 🟡
+green | vert | 🟢
+black | noir | ⚫
+white | blanc | ⚪
+orange | orange | 🟠
+purple | violet | 🟣
+brown | marron | 🟤
+pink | rose | 🌸
+[animaux]
+a cat | un chat | 🐱
+a dog | un chien | 🐶
+a bird | un oiseau | 🐦
+a fish | un poisson | 🐟
+a rabbit | un lapin | 🐰
+a horse | un cheval | 🐴
+a cow | une vache | 🐮
+a pig | un cochon | 🐷
+a duck | un canard | 🦆
+a frog | une grenouille | 🐸
+a mouse | une souris | 🐭
+a lion | un lion | 🦁
+a monkey | un singe | 🐵
+an elephant | un éléphant | 🐘
+a snake | un serpent | 🐍
+a tiger | un tigre | 🐯
+a sheep | un mouton | 🐑
+[ecole]
+a book | un livre | 📕
+a pencil | un crayon à papier | ✏️
+a pen | un stylo | 🖊️
+a ruler | une règle | 📏
+scissors | des ciseaux | ✂️
+a schoolbag | un cartable | 🎒
+a chair | une chaise | 🪑
+a computer | un ordinateur | 💻
+a notebook | un cahier | 📓
+paper | du papier | 📄
+a bin | une poubelle | 🗑️
+[manger]
+an apple | une pomme | 🍎
+a banana | une banane | 🍌
+bread | du pain | 🍞
+cheese | du fromage | 🧀
+milk | du lait | 🥛
+an egg | un œuf | 🥚
+water | de l'eau | 💧
+a cake | un gâteau | 🎂
+a carrot | une carotte | 🥕
+a strawberry | une fraise | 🍓
+a tomato | une tomate | 🍅
+an ice cream | une glace | 🍦
+chips | des frites | 🍟
+a sandwich | un sandwich | 🥪
+[corps]
+a hand | une main | 🖐️
+a nose | un nez | 👃
+an eye | un œil | 👁️
+a mouth | une bouche | 👄
+an ear | une oreille | 👂
+a foot | un pied | 🦶
+a leg | une jambe | 🦵
+an arm | un bras | 💪
+a tooth | une dent | 🦷
+[vetements]
+a hat | un chapeau | 👒
+a T-shirt | un tee-shirt | 👕
+trousers | un pantalon | 👖
+a dress | une robe | 👗
+shoes | des chaussures | 👟
+socks | des chaussettes | 🧦
+a coat | un manteau | 🧥
+gloves | des gants | 🧤
+a scarf | une écharpe | 🧣
+[emotions]
+happy | je suis content | 😀
+sad | je suis triste | 😢
+angry | je suis en colère | 😠
+scared | j'ai peur | 😨
+tired | je suis fatigué | 😴
+surprised | je suis surpris | 😮
+hungry | j'ai faim | 🍽️
+sick | je suis malade | 🤒
+[meteo]
+sunny | il y a du soleil | ☀️
+rainy | il pleut | 🌧️
+cloudy | il y a des nuages | ☁️
+snowy | il neige | ❄️
+windy | il y a du vent | 🌬️
+stormy | il y a de l'orage | ⛈️
+hot | il fait chaud | 🥵
+cold | il fait froid | 🥶
+[famille]
+mother | maman
+father | papa
+sister | sœur
+brother | frère
+grandmother | grand-mère
+grandfather | grand-père
+aunt | tante
+uncle | oncle
+
+=== jacquesADit
+touch your nose | toucher son nez
+clap your hands | taper dans ses mains
+jump | sauter
+sit down | s'asseoir
+stand up | se lever
+touch your head | toucher sa tête
+close your eyes | fermer les yeux
+turn around | faire un tour sur soi-même
+touch your ears | toucher ses oreilles
+raise your hand | lever la main
+open your mouth | ouvrir la bouche
+stamp your feet | taper des pieds
+be quiet | ne pas faire de bruit
+look at me | me regarder
+open your book | ouvrir son livre
+point to the door | montrer la porte du doigt
+stand on one leg | se tenir sur une jambe
+write your name | écrire son nom
+shake your head | secouer la tête
+count to five | compter jusqu'à cinq
+touch your knees | toucher ses genoux
+walk slowly | marcher lentement
+smile | sourire
+cross your arms | croiser les bras
+draw a circle | dessiner un rond
+pick up your pencil | prendre son crayon
+knock on the table | frapper sur la table
+look at the window | regarder la fenêtre
+
+=== mots-ce2-cm1
+[maison]
+a house | une maison | 🏠
+a bed | un lit | 🛏️
+a door | une porte | 🚪
+a window | une fenêtre | 🪟
+a table | une table
+a key | une clé | 🔑
+a lamp | une lampe | 💡
+a shower | une douche | 🚿
+a sofa | un canapé | 🛋️
+a clock | une horloge | 🕰️
+a garden | un jardin | 🏡
+a mirror | un miroir | 🪞
+[pieces]
+the kitchen | la cuisine | 🍳
+the bedroom | la chambre | 🛏️
+the bathroom | la salle de bains | 🛁
+the living room | le salon | 🛋️
+the garden | le jardin | 🌳
+the garage | le garage | 🚗
+the toilet | les toilettes | 🚽
+the dining room | la salle à manger | 🍽️
+the office | le bureau | 💻
+the laundry room | la buanderie | 🧺
+[sports]
+football | le football | ⚽
+tennis | le tennis | 🎾
+swimming | la natation | 🏊
+basketball | le basket | 🏀
+cycling | le vélo | 🚴
+running | la course à pied | 🏃
+skiing | le ski | ⛷️
+horse riding | l'équitation | 🏇
+rugby | le rugby | 🏉
+dancing | la danse | 💃
+judo | le judo | 🥋
+[transports]
+a car | une voiture | 🚗
+a bus | un bus | 🚌
+a train | un train | 🚆
+a plane | un avion | ✈️
+a bike | un vélo | 🚲
+a boat | un bateau | ⛵
+a taxi | un taxi | 🚕
+a lorry | un camion | 🚚
+a helicopter | un hélicoptère | 🚁
+a scooter | une trottinette | 🛴
+[ville]
+a school | une école | 🏫
+a hospital | un hôpital | 🏥
+a library | une bibliothèque | 📚
+a castle | un château | 🏰
+a bridge | un pont | 🌉
+a church | une église | ⛪
+a shop | un magasin | 🏪
+a post office | un bureau de poste | 🏤
+a cinema | un cinéma | 🎦
+a stadium | un stade | 🏟️
+[metiers]
+a teacher | un professeur | 🧑‍🏫
+a doctor | un médecin | 🧑‍⚕️
+a farmer | un agriculteur | 🧑‍🌾
+a firefighter | un pompier | 🧑‍🚒
+a cook | un cuisinier | 🧑‍🍳
+a police officer | un policier | 👮
+a pilot | un pilote | 🧑‍✈️
+an astronaut | un astronaute | 🧑‍🚀
+a singer | un chanteur | 🧑‍🎤
+a scientist | un scientifique | 🧑‍🔬
+a mechanic | un mécanicien | 🧑‍🔧
+[nature]
+a tree | un arbre | 🌳
+a flower | une fleur | 🌷
+the sun | le soleil | ☀️
+the moon | la lune | 🌙
+a star | une étoile | ⭐
+a mountain | une montagne | ⛰️
+the sea | la mer | 🌊
+a leaf | une feuille | 🍂
+a mushroom | un champignon | 🍄
+a rainbow | un arc-en-ciel | 🌈
+an island | une île | 🏝️
+fire | le feu | 🔥
+
+=== mots-cm
+[animaux]
+a bear | un ours | 🐻
+a wolf | un loup | 🐺
+a fox | un renard | 🦊
+a goat | une chèvre | 🐐
+a bee | une abeille | 🐝
+a butterfly | un papillon | 🦋
+a whale | une baleine | 🐋
+a giraffe | une girafe | 🦒
+a zebra | un zèbre | 🦓
+an owl | un hibou | 🦉
+a turtle | une tortue de mer | 🐢
+a spider | une araignée | 🕷️
+a shark | un requin | 🦈
+a hedgehog | un hérisson | 🦔
+[manger]
+rice | du riz | 🍚
+a lemon | un citron | 🍋
+a pear | une poire | 🍐
+grapes | du raisin | 🍇
+a potato | une pomme de terre | 🥔
+pizza | de la pizza | 🍕
+chocolate | du chocolat | 🍫
+honey | du miel | 🍯
+butter | du beurre | 🧈
+an onion | un oignon | 🧅
+a pineapple | un ananas | 🍍
+cherries | des cerises | 🍒
+a biscuit | un biscuit | 🍪
+salad | de la salade | 🥗
+a pepper | un poivron | 🫑
+a peach | une pêche | 🍑
+popcorn | du pop-corn | 🍿
+a pancake | une crêpe épaisse | 🥞
+[ecole]
+a rubber | une gomme
+glue | de la colle
+a desk | un bureau
+the board | le tableau
+a pencil case | une trousse
+a notebook | un cahier | 📓
+paper | du papier | 📄
+a calculator | une calculatrice | 🧮
+a map | une carte | 🗺️
+the playground | la cour de récréation
+[corps]
+hair | les cheveux
+a finger | un doigt
+a knee | un genou
+a shoulder | une épaule
+the back | le dos
+an elbow | un coude
+the neck | le cou
+a toe | un orteil
+the belly | le ventre
+a cheek | une joue
+[vetements]
+boots | des bottes | 🥾
+a cap | une casquette | 🧢
+glasses | des lunettes | 👓
+a tie | une cravate | 👔
+a swimsuit | un maillot de bain | 🩱
+shorts | un short | 🩳
+a ring | une bague | 💍
+a necklace | un collier | 📿
+a crown | une couronne | 👑
+an umbrella | un parapluie | ☂️
+sandals | des sandales | 👡
+[maison]
+a bath | une baignoire | 🛁
+a toilet | des toilettes | 🚽
+a candle | une bougie | 🕯️
+a broom | un balai | 🧹
+a spoon | une cuillère | 🥄
+a cup | une tasse | ☕
+a bottle | une bouteille | 🍾
+a box | une boîte | 📦
+a basket | un panier | 🧺
+soap | du savon | 🧼
+a bucket | un seau | 🪣
+a ladder | une échelle | 🪜
+[sports]
+volleyball | le volley | 🏐
+climbing | l'escalade | 🧗
+surfing | le surf | 🏄
+boxing | la boxe | 🥊
+fishing | la pêche | 🎣
+ice skating | le patin à glace | ⛸️
+table tennis | le tennis de table | 🏓
+golf | le golf | ⛳
+badminton | le badminton | 🏸
+archery | le tir à l'arc | 🏹
+rowing | l'aviron | 🚣
+bowling | le bowling | 🎳
+[transports]
+a ship | un grand navire | 🚢
+a motorbike | une moto | 🏍️
+an ambulance | une ambulance | 🚑
+a tractor | un tracteur | 🚜
+a rocket | une fusée | 🚀
+a canoe | un canoë | 🛶
+a tram | un tramway | 🚊
+a fire engine | un camion de pompiers | 🚒
+the underground | le métro | 🚇
+a police car | une voiture de police | 🚓
+a cable car | un téléphérique | 🚡
+[ville]
+a bank | une banque | 🏦
+a hotel | un hôtel | 🏨
+a factory | une usine | 🏭
+a fountain | une fontaine | ⛲
+a station | une gare | 🚉
+a statue | une statue | 🗽
+traffic lights | des feux tricolores | 🚦
+a museum | un musée | 🏛️
+a playground | une aire de jeux | 🛝
+a tent | une tente | ⛺
+[metiers]
+a judge | un juge | 🧑‍⚖️
+an artist | un artiste | 🧑‍🎨
+a builder | un ouvrier du bâtiment | 👷
+a detective | un détective | 🕵️
+a student | un étudiant | 🧑‍🎓
+a dancer | un danseur | 🕺
+a guard | un garde | 💂
+a pilot | un pilote | 🧑‍✈️
+a magician | un magicien | 🧙
+an engineer | un ingénieur | 🧑‍💻
+[nature]
+a river | une rivière | 🏞️
+a desert | un désert | 🏜️
+a beach | une plage | 🏖️
+snow | la neige | ❄️
+a cloud | un nuage | ☁️
+a volcano | un volcan | 🌋
+a cactus | un cactus | 🌵
+a rock | un rocher | 🪨
+wood | du bois | 🪵
+a feather | une plume | 🪶
+a shell | un coquillage | 🐚
+rain | la pluie | 🌧️
+the Earth | la Terre | 🌍
+
+=== pluriels
+cat | cats | On ajoute un s.
+dog | dogs | On ajoute un s.
+book | books | On ajoute un s.
+apple | apples | On ajoute un s.
+horse | horses | On ajoute un s.
+girl | girls | On ajoute un s.
+flower | flowers | On ajoute un s.
+box | boxes | Après x, s, ch, sh : on ajoute -es.
+bus | buses | Après x, s, ch, sh : on ajoute -es.
+sandwich | sandwiches | Après x, s, ch, sh : on ajoute -es.
+fox | foxes | Après x, s, ch, sh : on ajoute -es.
+glass | glasses | Après x, s, ch, sh : on ajoute -es.
+baby | babies | Le y devient -ies après une consonne.
+boy | boys | Après une voyelle, le y reste : on ajoute un s.
+strawberry | strawberries | Le y devient -ies après une consonne.
+toy | toys | Après une voyelle, le y reste : on ajoute un s.
+butterfly | butterflies | Le y devient -ies après une consonne.
+watch | watches | Après x, s, ch, sh : on ajoute -es.
+child | children | Un enfant, des enfants : à apprendre par cœur.
+mouse | mice | Une souris, des souris : à apprendre par cœur.
+foot | feet | Un pied, des pieds : à apprendre par cœur.
+tooth | teeth | Une dent, des dents : à apprendre par cœur.
+man | men | Un homme, des hommes : à apprendre par cœur.
+woman | women | Une femme, des femmes : à apprendre par cœur.
+sheep | sheep | Un mouton, des moutons : le mot ne change pas.
+knife | knives | Le f devient -ves, comme dans wolf, wolves.
+leaf | leaves | Le f devient -ves, comme dans knife, knives.
+wolf | wolves | Le f devient -ves, comme dans leaf, leaves.
+country | countries | Le y devient -ies après une consonne.
+key | keys | Après une voyelle, le y reste : on ajoute un s.

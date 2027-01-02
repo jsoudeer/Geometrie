@@ -1,0 +1,657 @@
+// Découverte du monde, CM1. Mode d'emploi : src/contenu/README.md
+
+=== classer · Classer les animaux
+Quel animal est un mammifère ? | le dauphin | le requin | le saumon # Le dauphin allaite son petit et respire avec des poumons.
+Combien de pattes a un insecte ? | 6 | 8 | 4 # Six pattes : fourmi, abeille, mouche.
+L'araignée est-elle un insecte ? | non, elle a 8 pattes | oui, elle est petite | oui, elle a des ailes # Les insectes ont 6 pattes.
+Que partagent tous les vertébrés ? | un squelette à l'intérieur du corps | des plumes ou des poils sur la peau | quatre pattes et une queue # Ils ont une colonne vertébrale.
+Lequel est un invertébré ? | l'escargot | la grenouille | le serpent # Il n'a pas de squelette interne.
+Quel attribut partagent tous les oiseaux ? | des plumes | des poils | des écailles et des nageoires # Seuls les oiseaux ont des plumes aujourd'hui.
+La baleine a des mamelles. Dans quel groupe la range-t-on ? | les mammifères | les poissons | les oiseaux # On classe selon ce que les animaux ont, pas selon l'endroit où ils vivent.
+Deux animaux qui peuvent avoir ensemble des petits, eux-mêmes capables d'en avoir, sont… | de la même espèce | du même pays | du même âge # C'est la définition d'une espèce.
+La grenouille, le chat et la mésange ont en commun… | un squelette et quatre membres | des poils et quatre pattes | des œufs et des plumes # Tous les trois ont des os et quatre membres.
+Le manchot ne vole pas. Est-ce un oiseau ? | oui, il a des plumes | non, il nage | non, il a froid # Les plumes, pas le vol, font l'oiseau.
+Quel animal a des écailles et des nageoires avec des rayons ? | la truite | le dauphin | la baleine # Le dauphin et la baleine sont des mammifères.
+Pour trouver le nom d'une plante ou d'un insecte, on suit… | une clé de détermination | une boussole | un thermomètre # On répond à des questions, pas à pas.
+L'escargot, la limace et la moule sont des… | mollusques | insectes | poissons # Leur corps est mou.
+Un chien et une chienne de races différentes peuvent avoir des chiots. Ils sont donc… | de la même espèce | d'espèces différentes | cousins # Les races ne sont pas des espèces.
+Le mulet, petit d'un âne et d'une jument, ne peut presque jamais avoir de petits. L'âne et le cheval sont donc… | deux espèces | une seule espèce | deux races # Leurs petits ne peuvent pas se reproduire.
+Lequel a six pattes et des antennes ? | le scarabée | l'araignée | le mille-pattes # C'est un insecte.
+
+=== chaines · Qui mange qui ?
+Par quoi commence presque toujours une chaîne alimentaire ? | une plante | un carnivore | un insecte # Les plantes fabriquent leur nourriture grâce à la lumière.
+Dans « herbe → lapin → renard », que veut dire la flèche ? | est mangé par | mange | vit avec # L'herbe est mangée par le lapin.
+Dans un étang, tous les poissons meurent. Que deviennent les hérons ? | ils manquent de nourriture | ils sont plus nombreux | rien ne change # Les hérons mangent des poissons.
+Plusieurs chaînes alimentaires reliées forment… | un réseau alimentaire | un groupe d'espèces | un troupeau sauvage # Un animal mange souvent plusieurs choses.
+Le ver de terre mange les feuilles mortes. C'est… | un décomposeur | un prédateur | une proie # Il transforme les feuilles en terre fertile.
+Le renard chasse le lapin. Le renard est… | le prédateur | la proie | le producteur # Le prédateur chasse ; la proie est chassée.
+On supprime les coccinelles d'un jardin. Que deviennent les pucerons ? | ils se multiplient | ils disparaissent | ils mangent les fleurs fanées # Les coccinelles ne les mangent plus.
+Lequel est un producteur ? | l'herbe | le lapin | le renard # Il fabrique sa matière avec la lumière, l'eau et l'air.
+Un animal qui mange à la fois des plantes et des animaux est… | omnivore | herbivore | carnivore # Comme le sanglier ou l'être humain.
+Le poisson-clown et l'anémone de mer se protègent l'un l'autre. C'est… | une coopération | une prédation | une chasse # Chacun y gagne.
+On coupe tous les arbres d'un bois. Qui perd son abri ? | les oiseaux et les écureuils | personne | seulement les poissons # Tout le réseau en souffre.
+Que trouve-t-on au bout de beaucoup de chaînes alimentaires ? | un grand prédateur | une algue | une fleur # L'aigle, le loup, le requin.
+Un jeune animal mange, et sa masse augmente. Pourquoi ? | il fabrique sa propre matière avec sa nourriture | il garde sa nourriture entière | il boit de l'air # Manger permet de grandir.
+Dans « chêne → chenille → mésange », qui mange la chenille ? | la mésange | le chêne | personne # La flèche veut dire : est mangé par.
+
+=== cyclesVie · Cycles de vie
+question : Ovipare ou vivipare ?
+[ovipare (pond des œufs)]
+la poule
+la tortue
+la grenouille
+le saumon
+le papillon
+le crocodile
+l'ornithorynque
+l'aigle
+la fourmi
+l'autruche
+le serpent à collier
+la mouche
+le lézard vert
+la truite
+le canard
+[vivipare (porte ses petits)]
+la vache
+la chienne
+la baleine
+la lapine
+la jument
+la souris
+la chauve-souris
+le dauphin
+la girafe
+la marmotte
+l'éléphante
+la chatte
+le phoque
+l'ourse
+la brebis
+explication : Un animal ovipare pond des œufs. Chez un vivipare, le petit grandit dans le ventre de sa mère. L'ornithorynque est un mammifère… qui pond !
+
+=== milieux · Vivre dans son milieu
+Pourquoi l'ours blanc a-t-il une fourrure épaisse ? | pour garder sa chaleur | pour nager plus vite | pour faire peur # Il vit dans le froid de l'Arctique.
+À quoi servent les pattes palmées du canard ? | à nager | à creuser | à grimper # Elles poussent mieux l'eau.
+Les cloportes préfèrent vivre… | à l'ombre et à l'humidité | en plein soleil | dans l'eau salée # On les trouve sous les pierres et les feuilles.
+Une route coupe une forêt en deux. Que peut-on construire pour les animaux ? | un passage au-dessus ou en dessous | un grand mur le long de la route | un parking à l'entrée de la forêt # On l'appelle un « écopont » ou un « crapauduc ».
+Pourquoi les hirondelles partent-elles en automne ? | il n'y a plus assez d'insectes | elles ont trop chaud | leurs nids sont pleins # Elles rejoignent des pays où elles trouvent à manger.
+Un phasme ressemble à une brindille. À quoi cela sert-il ? | à ne pas être vu | à mieux voler | à trouver de l'eau # Cela s'appelle le camouflage.
+Dans un écosystème, les êtres vivants… | dépendent les uns des autres | vivent sans jamais se rencontrer | sont tous de la même espèce # Nourriture, abri, pollinisation : tout est lié.
+Le chameau peut rester longtemps sans boire. C'est utile… | dans le désert | à la ferme | dans la forêt # Il supporte aussi de grands écarts de température.
+Une mare, avec ses plantes, ses animaux et son eau, est… | un écosystème | une espèce | un climat # Tout y est lié.
+Où y a-t-il le plus d'espèces différentes ? | dans une forêt tropicale | sur un parking | dans un champ de blé # Chaleur, pluie et abris : la vie y est très variée.
+Les racines des arbres aident le sol à… | ne pas partir avec la pluie | devenir salé | geler # Sans arbres, la terre glisse plus facilement.
+Quel animal construit des barrages qui créent des mares ? | le castor | le renard | la taupe # D'autres espèces s'y installent.
+Beaucoup de petits animaux du sol… | mangent les feuilles mortes | vivent en haut des arbres | nagent en mer # Vers, cloportes et mille-pattes.
+On met des filets trop serrés en mer. Que se passe-t-il ? | les jeunes poissons sont pris aussi | les poissons grandissent mieux | la mer se vide d'eau # Ils n'ont pas le temps de se reproduire.
+
+=== corpsBouge · Os, muscles, mouvement
+Après une heure sur un exercice difficile, que faut-il au cerveau ? | une pause | un écran | du bruit # L'attention se repose.
+Faire deux choses difficiles en même temps, cela… | fait faire plus d'erreurs | fait gagner du temps | repose le cerveau # Le cerveau passe de l'une à l'autre et se fatigue.
+Combien d'heures un enfant de 9 ans doit-il dormir environ ? | entre 9 et 11 heures | 6 heures | 15 heures # Le sommeil aide à grandir et à apprendre.
+Pour bien retenir une leçon, le mieux est de… | la revoir plusieurs jours de suite | la lire une seule fois | la lire devant la télé # La mémoire aime les petits rappels.
+Pourquoi éviter les écrans avant de dormir ? | leur lumière retarde le sommeil | leur bruit réveille les voisins | leur chaleur sèche les yeux pour toujours # Mieux vaut un livre.
+À la puberté, que se passe-t-il ? | le corps devient peu à peu celui d'un adulte | le corps s'arrête de grandir d'un coup | les dents de lait commencent à pousser # Chacun à son rythme, souvent entre 8 et 14 ans.
+Qui peut répondre à tes questions sur ton corps ? | un adulte de confiance ou un médecin | n'importe qui sur Internet | personne # Ton corps t'appartient, et tu as le droit de poser des questions.
+Quel organe commande la mémoire, le langage et les mouvements ? | le cerveau | le cœur | le foie # Il est protégé par le crâne.
+Une illusion d'optique trompe… | ton cerveau | tes dents | ton estomac # Il interprète mal ce que voient les yeux.
+Pour se concentrer, il vaut mieux… | éteindre la télé | garder son téléphone à la main | changer d'exercice sans arrêt # Moins il y a de distractions, mieux c'est.
+Pendant le sommeil, le cerveau… | range ce qu'on a appris | s'arrête | se vide # C'est pour cela que dormir aide à retenir.
+À la puberté, tout le monde change au même âge ? | non, chacun à son rythme | oui, à 10 ans | oui, à 12 ans # Commencer tôt ou tard, c'est normal.
+À la puberté, que peut-il se passer pour les filles comme pour les garçons ? | des poils poussent sous les bras | les os disparaissent | les cheveux tombent tous # La taille, la voix et la peau changent aussi.
+Se tester sans regarder sa leçon, cela… | aide à mieux retenir | fait oublier | ne sert à rien # Chercher dans sa mémoire la rend plus solide.
+
+=== manger · Bien manger
+Quelle boisson est indispensable ? | l'eau | le soda | le sirop # Le corps est fait en grande partie d'eau.
+Quels aliments donnent de l'énergie pour longtemps ? | les féculents | les bonbons | le sel # Pâtes, riz, pain, lentilles.
+Les protéines de la viande, du poisson ou des lentilles servent à… | construire les muscles | colorer la peau | dormir # Elles construisent et réparent le corps.
+À quoi sert le calcium du lait et du fromage ? | aux os et aux dents | à la voix | aux cheveux seulement # Les os ont besoin de calcium.
+Comment conserver longtemps de la viande ? | au froid | au soleil | dans un placard # Le froid ralentit les microbes.
+Une date « à consommer jusqu'au » est dépassée depuis une semaine sur un poisson. Que fait-on ? | on ne le mange pas | on le mange vite | on le lave # Des microbes ont pu s'y développer.
+Le yaourt est fabriqué grâce à… | des bactéries utiles | du sable | de la lumière # Certains micro-organismes nous aident.
+Combien de portions de fruits et légumes par jour ? | au moins cinq | une | vingt # Une portion, c'est environ une poignée.
+Lequel est un produit brut, non transformé ? | une pomme | un biscuit | des chips # Moins un aliment est transformé, mieux c'est en général.
+Sur une étiquette, le premier ingrédient de la liste est… | celui qu'il y a le plus | le moins cher | le plus sucré # La liste va du plus présent au moins présent.
+Un Nutri-Score A veut dire que le produit est… | plutôt bon pour la santé | très sucré | très cher # De A, vert foncé, à E, orange foncé.
+Le petit-déjeuner sert surtout à… | retrouver de l'énergie après la nuit | dormir mieux | faire de la place # On n'a pas mangé depuis dix heures environ.
+Lequel vient du blé ? | le pain | le yaourt | l'omelette # On moud le blé pour faire de la farine.
+Avec quoi fait-on le beurre ? | la crème du lait | l'huile | la farine # On bat la crème très longtemps.
+
+=== melanges · Mélanges et solutions
+De l'eau et du sirop forment un mélange… | homogène | hétérogène | impossible # On ne distingue plus les deux.
+De l'eau et de l'huile forment un mélange… | hétérogène | homogène | solide # On voit deux couches.
+On ajoute toujours plus de sel dans un verre d'eau. À la fin, le sel reste au fond. La solution est… | saturée | transparente | gazeuse # L'eau ne peut plus en dissoudre.
+Comment récupérer le sel de l'eau de mer ? | en laissant l'eau s'évaporer | en filtrant l'eau avec un tissu | en tamisant l'eau très vite # C'est ce qu'on fait dans les marais salants.
+Un filtre retient… | les petits morceaux solides | le sel dissous | la couleur du sirop # Ce qui est dissous passe à travers.
+Le sucre a disparu dans le thé. En fait, il… | est toujours là, dissous | est devenu de l'air | a été détruit # Le thé a un goût sucré.
+Laisser les particules tomber au fond, c'est… | décanter | dissoudre | geler # L'eau du dessus devient claire.
+Du sable dans l'eau forme un mélange… | hétérogène | homogène | saturé # On voit encore les grains.
+Le café soluble dans l'eau chaude forme un mélange… | homogène | hétérogène | solide # On ne distingue plus les grains.
+Le lait, le thé, l'eau salée sont des… | mélanges | corps purs | solides # Ils contiennent plusieurs choses.
+Un solide qui se mélange à l'eau jusqu'à ne plus se voir est… | soluble | opaque | lourd # Le sel et le sucre sont solubles.
+Pour égoutter des pâtes, on utilise une passoire. C'est… | un tamisage | une évaporation | une dissolution # Les trous laissent passer l'eau, pas les pâtes.
+Dans 1 litre d'eau froide, peut-on dissoudre 5 kg de sel ? | non, il y a une limite | oui, toujours | oui, en remuant # Environ 360 g au plus : au-delà, la solution est saturée.
+Un verre d'huile et le même verre d'eau : l'huile est… | un peu plus légère | bien plus lourde | pareille # C'est pour cela qu'elle flotte sur l'eau.
+
+=== lumiere · Lumière et ombres
+Tu rapproches ta main de la lampe. Son ombre sur le mur… | grandit | rapetisse | disparaît # Plus l'objet est près de la lampe, plus l'ombre est grande.
+La lumière va… | en ligne droite | en zigzag | en rond # C'est pourquoi les ombres ont la forme de l'objet.
+Un cadran solaire donne l'heure grâce à… | une ombre | une pile | un aimant # L'ombre tourne quand le Soleil avance dans le ciel.
+Pour avoir une ombre, il faut une source de lumière, un écran et… | un objet opaque | un miroir | de l'eau # L'objet arrête la lumière.
+Pourquoi ne faut-il jamais regarder le Soleil directement ? | cela brûle les yeux | cela le fait bouger | cela donne froid # Même avec des lunettes de soleil.
+La Lune brille parce qu'elle… | renvoie la lumière du Soleil | brûle comme une étoile | garde la lumière du jour # Elle ne produit pas de lumière.
+Avec deux lampes allumées, combien d'ombres un objet peut-il avoir ? | deux | une | aucune # Chaque lampe crée la sienne.
+L'ombre qu'on voit par terre, derrière un objet, s'appelle… | l'ombre portée | l'ombre propre | la pénombre # L'ombre propre est sur l'objet lui-même.
+La partie d'une balle qui n'est pas éclairée s'appelle… | l'ombre propre | l'ombre portée | le reflet # Elle est du côté opposé à la lampe.
+On bouge la lampe vers la gauche. L'ombre de l'objet va… | vers la droite | vers la gauche | nulle part # Elle est toujours du côté opposé à la lampe.
+Un papier calque laisse passer la lumière, mais on voit flou. Il est… | translucide | transparent | opaque # Entre transparent et opaque.
+La nuit, pourquoi fait-il sombre ? | notre côté de la Terre est à l'ombre | le Soleil s'éteint | la Lune prend la lumière # La Terre arrête la lumière du Soleil.
+Une éclipse de Soleil arrive quand… | la Lune passe devant le Soleil | le Soleil s'éteint | la Terre s'arrête # L'ombre de la Lune touche la Terre.
+
+=== transparence · Transparent ou opaque
+question : Comment la lumière traverse-t-elle cet objet ?
+[transparent]
+une vitre propre
+l'eau claire
+un verre de lunettes
+l'air
+un aquarium vide
+un pare-brise propre
+une loupe
+un film alimentaire tendu
+un bocal vide
+[translucide]
+du papier calque
+un rideau léger
+un verre dépoli
+un brouillard léger
+un vitrail
+un abat-jour en papier
+une feuille de papier huilée
+un glaçon plein de bulles
+une méduse
+[opaque]
+un mur
+une planche
+un livre
+une assiette
+une brique
+un volet fermé
+un miroir
+une porte en fer
+du papier aluminium
+un carton
+explication : Transparent : on voit nettement à travers. Translucide : la lumière passe, mais on voit flou. Opaque : la lumière ne passe pas.
+
+=== tare · Peser avec précision
+À quoi sert le bouton « tare » d'une balance ? | à remettre l'affichage à zéro avec le récipient posé | à éteindre la balance quand on a fini | à peser deux objets en même temps # On pèse alors seulement ce qu'on ajoute.
+1 kg de plumes et 1 kg de plomb : lequel est le plus lourd ? | ils pèsent pareil | le plomb | les plumes # Un kilo est un kilo ; les plumes prennent plus de place.
+On aplatit une boule de pâte à modeler. Sa masse… | reste la même | augmente | diminue # La forme change, pas la quantité de matière.
+On coupe une pomme en quatre. Les quatre morceaux ensemble pèsent… | autant que la pomme | plus que la pomme | moins que la pomme # Rien n'a été enlevé.
+Une balance indique 1 kg pour une petite souris. Que penses-tu ? | la balance est déréglée | c'est normal | la souris a froid # Une souris pèse environ 20 g.
+Un glaçon fond dans un verre fermé. La masse du verre… | ne change pas | augmente | diminue # L'eau est toujours là, mais liquide.
+Que mesure-t-on avec une balance ? | la masse | la température | la longueur # En grammes ou en kilogrammes.
+Le plateau est vide, mais l'écran indique 12 g. Que faut-il faire ? | remettre à zéro avec « tare » | peser sans rien changer | poser un poids de 12 g # Sinon, chaque pesée aurait 12 g de trop.
+Un litre d'eau pèse… | 1 kg | 100 g | 10 kg # Un kilogramme : facile à retenir.
+Combien de grammes dans 1 kg ? | 1 000 g | 100 g | 10 g # Kilo veut dire mille.
+Lequel pèse environ 1 kg ? | un paquet de farine | une plume | un vélo # Le vélo pèse plutôt 15 kg.
+Une bouteille pleine pèse 1 050 g, vide 50 g. L'eau pèse… | 1 000 g | 1 100 g | 50 g # 1 050 - 50 = 1 000.
+Deux objets de même taille ont-ils toujours la même masse ? | non | oui | oui, s'ils sont ronds # Une balle en mousse et une balle en métal n'ont pas la même masse.
+On verse 200 g d'eau dans un vase plus haut. Elle pèse maintenant… | 200 g | plus de 200 g | moins de 200 g # Changer de récipient ne change pas la masse.
+Pour peser du sable, il faut d'abord… | peser le récipient vide, ou faire la tare | mouiller le sable | compter les grains # Sinon on pèse aussi le récipient.
+
+=== mecanismes · Objets et mécanismes
+question : Range du plus ancien au plus récent :
+pour s'éclairer : la torche | la lampe à huile | la lampe à gaz | l'ampoule électrique
+pour communiquer : le pigeon voyageur | le télégraphe | le téléphone fixe | le téléphone portable
+pour écouter de la musique : le phonographe | la cassette | le CD | la musique en ligne
+pour se déplacer : la marche à pied | la charrette | le train à vapeur | l'avion
+pour écrire : la tablette d'argile | la plume d'oie | la machine à écrire | l'ordinateur
+pour calculer : le boulier | la machine à calculer mécanique | la calculatrice électronique
+pour laver le linge : le lavoir | la lessiveuse en métal | la machine à laver
+pour se chauffer : le feu de camp | la cheminée | le poêle à charbon | le radiateur électrique
+pour garder une image : le dessin dans la grotte | la peinture sur toile | la photo argentique | la photo numérique
+pour moudre le grain : la pierre à la main | le moulin à eau | le moulin électrique
+pour mesurer le temps : le cadran solaire | l'horloge à poids | la montre à quartz
+pour voler : la montgolfière | le biplan en toile | l'avion à réaction
+pour lire : le parchemin roulé | le livre imprimé | la liseuse
+
+=== materiaux · Les matériaux
+question : Relie chaque matériau à ce qu'il sait faire.
+le verre | laisser voir à travers
+le caoutchouc | s'étirer et reprendre sa forme
+le cuivre | bien conduire l'électricité
+la laine | garder la chaleur
+le liège | flotter
+l'acier | résister à de gros poids
+l'argile | se modeler puis durcir au four
+l'aluminium | alléger les avions
+le papier | se plier facilement
+la pierre | durer des siècles
+le plastique | prendre toutes les formes une fois chauffé
+le coton | faire des vêtements légers
+le béton | couler dans un moule puis devenir dur
+la mousse | amortir les chocs
+le cuir | faire des chaussures solides
+la cire | brûler lentement dans une bougie
+explication : On choisit un matériau selon ce que l'objet doit faire.
+
+=== internet · Bien utiliser Internet
+Comment vérifier une information lue en ligne ? | la comparer avec d'autres sources sûres | regarder si elle est amusante | compter les photos # Qui l'a écrite ? Quand ? D'où vient-elle ?
+Une image peut-elle être truquée ? | oui | non | seulement les dessins # On peut modifier ou fabriquer une photo.
+On se moque d'un camarade dans un groupe de discussion. Que fais-tu ? | je ne participe pas et j'en parle à un adulte | je mets un pouce pour ne pas être fâché | je partage pour que tout le monde rie # C'est du harcèlement en ligne. Le 3018 peut aider.
+À partir de quel âge faut-il, en général, pour s'inscrire sur un réseau social ? | 13 ans au moins | 6 ans | 9 ans # La plupart des réseaux l'interdisent aux plus jeunes.
+Ce que tu publies sur Internet… | peut rester très longtemps | s'efface le soir | n'est vu que par toi # D'autres peuvent le copier.
+Que fait un moteur de recherche ? | il trouve des pages avec les mots tapés | il vérifie si les informations sont vraies | il écrit les pages que l'on lit # Il ne dit pas si c'est vrai.
+Une page « Wikipédia » est écrite par… | beaucoup de personnes bénévoles | un seul professeur | un robot # On peut s'y tromper : on vérifie les sources.
+Tu prends une photo de ta classe. Peux-tu la mettre en ligne ? | non, il faut l'accord de chacun | oui, c'est la mienne | oui, si elle est belle # Pour un enfant, ce sont les parents qui décident.
+Un site est-il sûr parce qu'il est joli ? | non | oui | oui, s'il a des couleurs # On regarde qui l'a fait, et quand.
+À quoi servent les publicités dans un jeu gratuit ? | à gagner de l'argent | à reposer les yeux | à aider au jeu # Rien n'est vraiment gratuit.
+Quel est le meilleur mot de passe ? | une longue phrase secrète | azerty | ton prénom et ton âge # Plus il est long, plus il est solide.
+Une information te met très en colère. Avant de la partager… | tu vérifies | tu ajoutes des points d'exclamation | tu l'envoies à tous # Les fausses nouvelles jouent avec nos émotions.
+Combien de temps par jour faut-il bouger quand on a 9 ans ? | au moins une heure | cinq minutes | jamais # Moins d'écran laisse du temps pour bouger.
+
+=== cielTerre · La Terre et le ciel
+Combien de temps entre deux pleines lunes ? | environ 29 jours | 7 jours | 365 jours # À peu près un mois.
+Pourquoi voit-on la Lune changer de forme ? | on ne voit que la partie éclairée par le Soleil | elle grossit puis rétrécit chaque mois | des nuages en cachent une partie # La Lune reste une boule.
+On ne voit presque pas la Lune dans le ciel. C'est… | la nouvelle lune | la pleine lune | un quartier # Sa face éclairée est de l'autre côté.
+On voit un disque entier tout brillant. C'est… | la pleine lune | la nouvelle lune | un croissant # Toute la face visible est éclairée.
+Dans quel ordre ? Après le premier quartier vient… | la pleine lune | la nouvelle lune | le premier croissant # Nouvelle lune, premier quartier, pleine lune, dernier quartier.
+Le Soleil se lève du côté… | de l'est | de l'ouest | du nord # Il se couche du côté de l'ouest.
+Le Soleil semble bouger dans le ciel parce que… | la Terre tourne sur elle-même | le Soleil tourne autour de la Terre | le vent le pousse # La Terre fait un tour en 24 heures.
+Dans l'ordre : nouvelle lune, premier quartier, pleine lune, puis… | dernier quartier | nouvelle lune | premier croissant # Et le cycle recommence.
+Au premier quartier, on voit… | la moitié du disque | tout le disque | rien # En France, c'est la moitié droite.
+Combien de temps met la Lune pour faire le tour de la Terre ? | environ un mois | un jour | un an # Un peu plus de 27 jours.
+Quelle face de la Lune voyons-nous ? | toujours la même | une différente chaque nuit | les deux à la fois # Elle tourne sur elle-même en même temps qu'autour de nous.
+Vers midi, le Soleil est… | au plus haut dans le ciel | au ras de l'horizon | derrière la Terre # Les ombres sont alors les plus courtes.
+
+=== meteo · Le temps qu'il fait
+Quel instrument mesure la pluie ? | le pluviomètre | le thermomètre | la girouette # Il se lit en millimètres.
+La température passe de 8 °C à 3 °C. Elle a… | baissé de 5 °C | monté de 5 °C | baissé de 11 °C # 8 - 3 = 5.
+Un vent qui « vient du nord » souffle… | vers le sud | vers le nord | vers l'est # On le nomme d'après l'endroit d'où il vient.
+D'où vient la pluie ? | des gouttes d'eau des nuages | de la mer, soulevée par le vent | de la glace qui vient de l'espace # Les gouttes grossissent et tombent.
+Il fait -2 °C. L'eau des flaques… | gèle | bout | s'évapore d'un coup # Elle gèle en dessous de 0 °C.
+On entend le tonnerre… | après avoir vu l'éclair | avant l'éclair | sans éclair # La lumière va bien plus vite que le son.
+Pour prévoir le temps, les météorologues utilisent… | des satellites et des stations de mesure | des télescopes et des cartes du ciel | des sismographes et des boussoles # Ils comparent beaucoup de mesures.
+Lundi 12 °C, mardi 15 °C, mercredi 9 °C. Quel jour a été le plus froid ? | mercredi | lundi | mardi # 9 est le plus petit nombre.
+Il est tombé 4 mm de pluie lundi et 7 mm mardi. En tout… | 11 mm | 3 mm | 28 mm # 4 + 7 = 11.
+L'appareil qui mesure la vitesse du vent est… | l'anémomètre | le baromètre | le pluviomètre # Ses petites coupelles tournent.
+Dans une station météo, les thermomètres sont placés… | à l'ombre | en plein soleil | sous la terre # Au soleil, on mesurerait la chaleur de l'appareil.
+On relève la température toutes les heures. Pour voir comment elle change, on trace… | une courbe | un triangle | une carte au trésor # On voit d'un coup d'œil quand elle monte.
+D'un jour à l'autre, la température la plus basse est souvent… | au lever du jour | à midi | à 16 h # La Terre s'est refroidie toute la nuit.
+
+=== environnement · Protéger la planète
+Le meilleur déchet est… | celui qu'on ne produit pas | celui qu'on brûle | celui qu'on jette en mer # Réduire d'abord, puis réutiliser, puis recycler.
+Pourquoi laisser un coin d'herbes hautes dans le jardin ? | pour abriter des insectes | pour cacher les déchets | pour l'arroser plus # Les insectes nourrissent les oiseaux.
+Quel geste économise le plus d'eau ? | une douche courte plutôt qu'un bain | laisser couler l'eau | laver la voiture chaque jour # Un bain utilise beaucoup plus d'eau.
+Un jouet est cassé. Que faire d'abord ? | essayer de le réparer | le jeter | en racheter un # Il existe des ateliers de réparation.
+Acheter des fruits de saison et de la région permet… | de moins transporter | de manger plus sucré | de payer toujours plus # Moins de camions et d'avions.
+L'eau du robinet vient des rivières ou du sous-sol. Avant d'arriver chez nous, elle est… | rendue potable dans une usine | bouillie par le maire | salée # Potable : qu'on peut boire.
+Un « nichoir » sert à… | abriter des oiseaux | nourrir des poissons | ranger des outils # On l'installe avant le printemps.
+Pourquoi éteindre les lumières des villes la nuit ? | pour les animaux et pour l'énergie | pour voir les voitures | pour dormir au bureau # Trop de lumière désoriente les oiseaux et les insectes.
+Réparer, donner, échanger : cela évite de… | fabriquer du neuf | parler | recycler # Chaque objet neuf demande de l'eau, de l'énergie et des matières.
+Quel déchet met le plus de temps à disparaître dans la nature ? | une bouteille en plastique | une peau de banane | une feuille de papier # Plusieurs centaines d'années.
+Lequel aide les hérissons ? | un passage sous la clôture | une route de plus | une lampe toute la nuit # Ils ont besoin de circuler d'un jardin à l'autre.
+Que mettre dans un composteur ? | des épluchures | des piles | du verre # En quelques mois, elles deviennent de la terre.
+Quand arroser un jardin pour gaspiller le moins d'eau ? | le soir ou tôt le matin | à midi | quand il pleut # À midi, l'eau s'évapore vite.
+
+=== periodes · Les grandes périodes
+question : À quelle période ?
+[l'Antiquité]
+les Gaulois
+les arènes romaines
+les pharaons
+Jules César
+le pont du Gard
+Cléopâtre
+Alexandre le Grand
+les Jeux olympiques d'Olympie
+les thermes
+les voies romaines
+Vercingétorix
+[le Moyen Âge]
+les châteaux forts
+les chevaliers
+les cathédrales
+les seigneurs
+Jeanne d'Arc
+Charlemagne
+les troubadours
+Hugues Capet
+la corvée des paysans
+les abbayes
+Aliénor d'Aquitaine
+[les Temps modernes]
+Louis XIV
+le château de Versailles
+les comédies de Molière
+l'édit de Nantes
+François Ier
+Henri IV
+la caravelle de Colomb
+Léonard de Vinci
+le Code noir
+Magellan
+[la Préhistoire]
+la grotte de Lascaux
+les outils en silex
+la chasse au mammouth
+la découverte du feu
+les menhirs de Carnac
+Ötzi, l'homme des glaces
+les premiers villages
+les premiers paysans
+explication : Préhistoire : avant l'écriture. Antiquité : jusqu'en 476. Moyen Âge : de 476 à 1492. Temps modernes : de 1492 à 1789.
+
+=== moyenAge · Le Moyen Âge
+La terre commandée par un seigneur s'appelle… | une seigneurie | une république | une colonie # Les paysans y travaillent et lui doivent des services.
+Le travail gratuit que les paysans doivent au seigneur est… | la corvée | la dîme | la croisade # Réparer un chemin, faire les foins…
+La part des récoltes donnée à l'Église est… | la dîme | la corvée | l'impôt sur le sel # Environ un dixième.
+Un style d'église aux murs épais, aux petites fenêtres et aux voûtes arrondies est… | roman | gothique | moderne # Le style roman vient avant le gothique.
+Un style d'église très haute, avec de grands vitraux et des arcs en pointe, est… | gothique | roman | antique # Notre-Dame de Paris est gothique.
+Où vivent et prient les moines ? | dans une abbaye | dans un donjon | dans une mairie # Cluny est une grande abbaye.
+La plupart des gens, au Moyen Âge, sont… | des paysans | des rois | des marchands # Neuf personnes sur dix environ vivent à la campagne.
+Dans un village, la paroisse, c'est… | la communauté autour de l'église | le marché du samedi matin | l'armée du seigneur # Baptêmes, mariages et fêtes s'y déroulent.
+Le Moyen Âge dure environ… | mille ans | cent ans | dix ans # De 476 à 1492.
+Comment s'appelle le chevalier qui jure fidélité à un seigneur ? | un vassal | un moine | un marchand # En échange, il reçoit souvent une terre.
+À quoi servent les foires, au Moyen Âge ? | à vendre et acheter | à élire le roi | à faire la guerre # Des marchands viennent de toute l'Europe.
+Que bâtit-on autour des villes pour les protéger ? | des remparts | des vitraux | des péages # De hauts murs avec des portes.
+Quelle maladie tue beaucoup de gens en 1348 ? | la peste noire | le rhume | la rage # Peut-être un tiers des habitants de l'Europe.
+Que mange surtout un paysan ? | du pain et de la soupe | de la viande tous les jours | des pommes de terre # La pomme de terre viendra d'Amérique, bien plus tard.
+Qui apprend à lire, au Moyen Âge ? | surtout les gens d'Église et les nobles | tout le monde | les paysans # Il n'y a pas d'école pour tous.
+
+=== rois · Les rois de France
+Quel roi a fait venir Léonard de Vinci en France ? | François Ier | Louis XIV | Henri IV # Il aimait les artistes de la Renaissance.
+Que permet l'édit de Nantes, en 1598 ? | aux protestants de pratiquer leur religion | aux femmes de voter | aux paysans de chasser # Il met fin aux guerres de Religion.
+Quel roi a signé l'édit de Nantes ? | Henri IV | François Ier | Louis XVI # Il a voulu la paix entre catholiques et protestants.
+Quel roi a fait construire le grand château de Versailles ? | Louis XIV | Henri IV | Charlemagne # Il y réunit les nobles autour de lui.
+Comment surnommait-on Louis XIV ? | le Roi-Soleil | le Roi-Chevalier | l'Empereur # Le soleil était son emblème.
+Une monarchie absolue, c'est quand… | le roi a tous les pouvoirs | le peuple vote | il n'y a pas de chef # Le roi dit tenir son pouvoir de Dieu.
+La Renaissance est une période de… | renouveau des arts et des sciences | guerres sans fin | construction des premiers trains # Elle commence en Italie.
+Quel château de la Loire a fait construire François Ier ? | Chambord | Versailles | Carcassonne # Il est célèbre pour son escalier double.
+Quel ministre a aidé Louis XIII à renforcer le pouvoir du roi ? | Richelieu | Molière | Gutenberg # Il a aussi créé l'Académie française.
+Quel roi a été assassiné en 1610 ? | Henri IV | Louis XIV | François Ier # Par Ravaillac, à Paris.
+Combien de temps Louis XIV a-t-il régné ? | 72 ans | 10 ans | 30 ans # C'est le plus long règne de l'histoire de France.
+Que se passe-t-il pour les protestants quand Louis XIV annule l'édit de Nantes, en 1685 ? | ils n'ont plus le droit de pratiquer | ils deviennent rois | ils votent # Beaucoup quittent la France.
+Pourquoi les nobles vivent-ils à Versailles ? | le roi veut les surveiller | ils n'ont pas de maison | ils y travaillent la terre # Ils espèrent aussi ses faveurs.
+Quelle langue devient celle des actes officiels en 1539, avec François Ier ? | le français | le latin | l'italien # C'est l'ordonnance de Villers-Cotterêts.
+Qui a écrit les fables et qui a composé la musique au temps de Louis XIV ? | La Fontaine et Lully | Hugo et Ravel | Verne et Bizet # Le roi aimait protéger les artistes.
+
+=== explorations · Les grands voyages
+Quel navigateur atteint l'Amérique en 1492 ? | Christophe Colomb | Magellan | Vasco de Gama # Il croyait arriver en Asie.
+Quelle expédition fait la première le tour du monde, de 1519 à 1522 ? | celle de Magellan | celle de Colomb | celle de Jacques Cartier # Magellan est mort en route ; ses marins ont fini le voyage.
+Quel bateau utilisent les explorateurs ? | la caravelle | le paquebot | la galère romaine # Elle est rapide et résiste à l'océan.
+Quel instrument indique le nord ? | la boussole | le sablier | la longue-vue # Son aiguille est aimantée.
+Que cherchaient surtout les Européens en Asie ? | des épices et de la soie | des pommes de terre | du charbon # Ces produits valaient très cher.
+Que deviennent beaucoup de peuples d'Amérique après l'arrivée des Européens ? | ils meurent de maladies, de guerres et de travail forcé | ils s'enrichissent tous grâce au commerce | ils partent vivre en Europe # Des millions de personnes sont mortes.
+Le commerce qui déportait des Africains pour en faire des esclaves en Amérique s'appelle… | la traite | la chasse | la corvée # Des millions d'hommes, de femmes et d'enfants en ont été victimes.
+Qu'était le Code noir, en 1685 ? | des règles du roi sur l'esclavage | un code secret de l'armée | des règles pour écrire les livres # Il traitait des êtres humains comme des biens.
+Quel légume vient d'Amérique ? | la tomate | le chou | le navet # Comme la pomme de terre et le maïs.
+Quel navigateur portugais atteint l'Inde en contournant l'Afrique, en 1498 ? | Vasco de Gama | Jacques Cartier | Christophe Colomb # La route des épices est ouverte.
+Quel Français explore le Canada à partir de 1534 ? | Jacques Cartier | Magellan | Vasco de Gama # Il remonte le fleuve Saint-Laurent.
+Qui vivait en Amérique avant l'arrivée des Européens ? | des peuples comme les Aztèques et les Incas | personne | des Romains # Ils avaient de grandes villes.
+Que rapportaient les Européens d'Amérique ? | de l'or, de l'argent, du maïs | du thé de Chine | des kangourous # Et des plantes inconnues, comme la tomate.
+Dans les plantations des Antilles, que cultivait-on surtout ? | la canne à sucre | le blé | la vigne # Des esclaves y travaillaient de force.
+Pourquoi la mer faisait-elle si peur aux marins ? | on ne connaissait pas la route | l'eau était douce | les bateaux volaient # Tempêtes, maladies, manque d'eau potable.
+
+=== revolution · L'année 1789
+les États généraux (mai)
+la prise de la Bastille (14 juillet)
+la fin des privilèges (4 août)
+la Déclaration des droits de l'homme (26 août)
+
+=== revolution-2 · L'année 1789
+Que se passe-t-il le 14 juillet 1789 ? | la prise de la Bastille | le couronnement de Napoléon | la mort de Louis XIV # La Bastille était une prison de Paris.
+Qui était roi de France en 1789 ? | Louis XVI | Louis XIV | François Ier # Il avait réuni les États généraux.
+Avant 1789, qui payait le plus d'impôts ? | le tiers état | la noblesse | le clergé # Le tiers état, c'était presque tout le peuple.
+Que décide-t-on dans la nuit du 4 août 1789 ? | la fin des privilèges | la construction de Versailles | le vote des femmes # Nobles et clergé perdent leurs avantages.
+Quel texte dit que « les hommes naissent et demeurent libres et égaux en droits » ? | la Déclaration des droits de l'homme et du citoyen | l'édit de Nantes, signé par Henri IV | le Code noir de Louis XIV # Elle date du 26 août 1789.
+Comment appelait-on les plaintes écrites pour le roi ? | les cahiers de doléances | les journaux du peuple | les registres de paroisse # Chaque village écrivait ses demandes.
+Les trois ordres étaient le clergé, la noblesse et… | le tiers état | l'armée | les marchands # Le tiers état regroupait tous les autres.
+Qui vient chercher le roi à Versailles, en octobre 1789 ? | des femmes de Paris | des soldats anglais | des marchands # Elles réclament du pain.
+Pourquoi le peuple est-il en colère en 1789 ? | le pain est trop cher | il fait trop chaud | il y a trop d'écoles # Les récoltes ont été mauvaises.
+Quelles sont les couleurs de la cocarde, en 1789 ? | bleu, blanc, rouge | vert et or | noir et blanc # Le bleu et le rouge de Paris, le blanc du roi.
+Que jurent les députés dans la salle du Jeu de paume ? | de donner une constitution à la France | d'obéir au roi | de jouer chaque jour # C'était le 20 juin 1789.
+Un privilège, avant la Révolution, c'était… | un avantage réservé à certains | un droit pour tous | une fête # Les nobles payaient peu d'impôts.
+Que sont devenus les droits de l'homme de 1789 aujourd'hui ? | ils font toujours partie de nos lois | ils sont oubliés | ils sont interdits # La Déclaration est citée dans notre Constitution.
+
+=== quiSuisJe · Qui suis-je ?
+J'ai peint La Joconde et dessiné des machines volantes. Qui suis-je ? | Léonard de Vinci | François Ier | Molière # Un génie de la Renaissance.
+Roi, j'ai gagné à Marignan en 1515. Qui suis-je ? | François Ier | Henri IV | Louis XIV # Marignan est en Italie.
+J'ai écrit et joué des comédies devant Louis XIV. Qui suis-je ? | Molière | Victor Hugo | La Fontaine # Le Malade imaginaire, L'Avare…
+J'ai écrit des fables avec des animaux. Qui suis-je ? | Jean de La Fontaine | Molière | Magellan # Le Corbeau et le Renard.
+J'ai signé l'édit de Nantes. Qui suis-je ? | Henri IV | Louis XVI | Charlemagne # En 1598.
+J'ai inventé l'imprimerie à caractères mobiles en Europe. Qui suis-je ? | Gutenberg | Colomb | Léonard de Vinci # Vers 1450 : les livres deviennent plus nombreux.
+Mes marins ont fait le premier tour du monde, mais je suis mort en route. Qui suis-je ? | Magellan | Colomb | Cartier # C'était de 1519 à 1522.
+J'ai battu le roi d'Angleterre et agrandi Paris au XIIe siècle. Qui suis-je ? | Philippe Auguste | Louis XVI | Henri IV # Il a fait construire le premier Louvre.
+Roi de France en 1789, j'ai réuni les États généraux. Qui suis-je ? | Louis XVI | Louis XIV | Clovis # Il a été exécuté en 1793.
+Jeune fille de Lorraine, j'ai délivré Orléans. Qui suis-je ? | Jeanne d'Arc | Aliénor d'Aquitaine | Blanche de Castille # En 1429.
+J'ai sculpté David et peint un immense plafond à Rome. Qui suis-je ? | Michel-Ange | Léonard de Vinci | Molière # Le plafond de la chapelle Sixtine.
+Navigateur, j'ai exploré le Canada pour François Ier. Qui suis-je ? | Jacques Cartier | Magellan | Gutenberg # En 1534.
+Astronome, j'ai observé la Lune avec une lunette et dit que la Terre tourne. Qui suis-je ? | Galilée | Molière | Henri IV # On l'a forcé à dire le contraire.
+
+=== continents · Continents et océans
+Quel continent compte le plus d'habitants ? | l'Asie | l'Europe | l'Océanie # Plus de la moitié de l'humanité.
+Combien d'habitants y a-t-il sur Terre, environ ? | 8 milliards | 800 millions | 80 milliards # On a passé les 8 milliards en 2022.
+Les lignes qui vont d'un pôle à l'autre sont… | les méridiens | les parallèles | les frontières # Les parallèles sont dans l'autre sens.
+Quel océan se trouve entre l'Afrique et l'Australie ? | l'océan Indien | l'océan Atlantique | l'océan Arctique # Il borde aussi l'Inde.
+La Guyane est une région française située en… | Amérique du Sud | Afrique | Océanie # Elle touche le Brésil.
+La Réunion est une île de l'océan… | Indien | Atlantique | Pacifique # À l'est de Madagascar.
+Quel est le plus grand désert chaud du monde ? | le Sahara | le Gobi | l'Atacama # Il couvre le nord de l'Afrique.
+Le plus long fleuve d'Afrique est… | le Nil | l'Amazone | le Rhin # Il traverse l'Égypte.
+La plus grande forêt tropicale du monde est… | l'Amazonie | la forêt des Landes | la Forêt-Noire # En Amérique du Sud.
+Quel sommet est le plus haut du monde ? | l'Everest | le mont Blanc | le Kilimandjaro # Environ 8 850 mètres, dans l'Himalaya.
+Le mont Kilimandjaro est en… | Afrique | Asie | Europe # En Tanzanie.
+Un pays entouré d'eau de tous les côtés est… | une île | une presqu'île | un continent # Le Japon, Madagascar, l'Islande.
+La Nouvelle-Calédonie est dans l'océan… | Pacifique | Atlantique | Arctique # Près de l'Australie.
+
+=== france · La France
+Quelle très grande ville est un port de la Méditerranée ? | Marseille | Nantes | Lille # Avec Paris et Lyon, l'une des trois plus grandes.
+Dans quelle région est Strasbourg ? | le Grand Est | la Bretagne | l'Occitanie # Près de l'Allemagne.
+Quelle région est tout à l'ouest, entourée par la mer ? | la Bretagne | l'Île-de-France | le Grand Est # Ses plus grandes villes sont Rennes et Brest.
+Combien y a-t-il de régions en France, avec l'outre-mer ? | 18 | 101 | 5 # 13 en Europe et 5 outre-mer.
+Combien y a-t-il de départements ? | 101 | 18 | 50 # Dont cinq outre-mer.
+Dans quelle région est Paris ? | l'Île-de-France | la Normandie | les Hauts-de-France # C'est la région la plus peuplée.
+Environ combien d'habitants y a-t-il en France ? | 69 millions | 7 millions | 690 millions # Un peu moins d'un humain sur cent.
+La Martinique est une île… | des Antilles | de l'océan Indien | de la Méditerranée # Elle est en Amérique.
+Quelle montagne est la plus haute de France ? | le mont Blanc | le puy de Sancy | le ballon d'Alsace # 4 800 mètres environ.
+Où habite la plus grande partie des Français ? | dans les villes et autour | en haute montagne | sur des îles # Environ quatre personnes sur cinq.
+Quelle ville est au bord de la Garonne, célèbre pour ses avions ? | Toulouse | Lille | Reims # On y fabrique les Airbus.
+Qu'est-ce qu'un littoral ? | le bord de la mer | le sommet d'une montagne | le centre d'une ville # La France en a des milliers de kilomètres.
+Une plaine est un grand espace… | plat | pointu | sous la mer # Comme la Beauce, près de Chartres.
+Quelle ville est en Corse ? | Ajaccio | Nice | Toulon # La Corse est une île de la Méditerranée.
+
+=== france-2 · La France
+question : Relie chaque ville à l'eau qui la borde.
+Paris | la Seine
+Lyon | le Rhône
+Bordeaux | la Garonne
+Nantes | la Loire
+Strasbourg | le Rhin
+Marseille | la Méditerranée
+Brest | l'océan Atlantique
+Dunkerque | la mer du Nord
+Cherbourg | la Manche
+Annecy | un lac des Alpes
+Saint-Denis de La Réunion | l'océan Indien
+explication : Beaucoup de grandes villes sont nées au bord de l'eau.
+
+=== france-3 · La France
+[montagne]
+les Alpes
+les Pyrénées
+le Jura
+les Vosges
+le Massif central
+[fleuve]
+la Seine
+la Loire
+le Rhône
+la Garonne
+le Rhin
+le Maroni
+[région]
+la Bretagne
+la Normandie
+l'Occitanie
+le Grand Est
+la Guadeloupe
+La Réunion
+
+=== paysageCarte · Lire un paysage
+Sur une carte, à quoi sert la légende ? | à expliquer les couleurs et les dessins | à donner le titre et la date | à calculer les distances # On la lit avant tout.
+Sur une carte, à quoi sert l'échelle ? | à connaître les vraies distances | à trouver la direction du nord | à expliquer les couleurs # 1 cm peut valoir 1 km.
+Sur la plupart des cartes, le nord est… | en haut | en bas | à droite # La flèche d'orientation le montre.
+1 cm sur la carte vaut 5 km. Deux villes sont à 4 cm. Quelle distance les sépare ? | 20 km | 9 km | 4 km # 4 × 5 = 20 km.
+Face au nord, l'est est… | à droite | à gauche | derrière # Et l'ouest est à gauche.
+Le premier plan d'une photo, c'est… | ce qui est le plus près | le ciel | ce qui est le plus loin # L'arrière-plan est au fond.
+Sur une carte, une tache bleue au milieu des terres est… | un lac | une forêt | une ville # Le vert montre souvent les forêts.
+Une carte qui montre les routes et les villes est utile pour… | voyager | connaître la météo | compter les animaux # Il existe beaucoup de sortes de cartes.
+Sur une carte en relief, le marron foncé montre souvent… | les hautes montagnes | la mer | les villes # Les plaines sont en vert.
+Dos au nord, devant toi, c'est… | le sud | l'est | l'ouest # Le sud est à l'opposé du nord.
+Un plan de ville a une échelle… | plus détaillée qu'une carte de France | moins détaillée qu'un planisphère | inutile # On y voit chaque rue.
+Le Soleil se couche du côté de l'ouest. Le soir, face au Soleil, tu regardes vers… | l'ouest | le nord | l'est # Le nord est alors à ta droite.
+Une photo prise d'avion, tout droit vers le bas, ressemble à… | un plan | un portrait | une affiche # On voit le dessus des choses.
+
+=== europe · Pays et capitales
+question : Relie chaque pays à sa capitale.
+l'Espagne | Madrid
+l'Italie | Rome
+l'Allemagne | Berlin
+la Belgique | Bruxelles
+le Portugal | Lisbonne
+le Royaume-Uni | Londres
+la Grèce | Athènes
+l'Irlande | Dublin
+la Pologne | Varsovie
+l'Autriche | Vienne
+la Suède | Stockholm
+les Pays-Bas | Amsterdam
+la Croatie | Zagreb
+la Finlande | Helsinki
+
+=== deplacer · Se déplacer
+Un lieu où l'on passe du train au bus ou au tramway est… | un pôle multimodal | un péage | un parking seulement # Plusieurs moyens de transport s'y rejoignent.
+Quel transport ne rejette pas de gaz et fait bouger ? | le vélo | le scooter | le taxi # La marche aussi.
+Pour aller de Paris à Marseille (environ 770 km) en un peu plus de 3 h, on prend… | le TGV | le vélo | le bus de ville # Il roule à 300 km/h.
+Le covoiturage, c'est… | partager une voiture | louer un vélo | conduire plus vite # Moins de voitures et moins de frais.
+Pourquoi les villes créent-elles des pistes cyclables ? | pour la sécurité des cyclistes | pour garer plus de voitures | pour faire passer les camions # Et pour donner envie de laisser la voiture.
+Une « heure de pointe », c'est quand… | tout le monde se déplace en même temps | les trains roulent plus vite | les magasins viennent de fermer # Le matin et le soir.
+Une voiture électrique… | ne rejette pas de gaz en roulant | roule sans énergie | ne fait jamais de bruit ni d'accident # Mais il faut fabriquer sa batterie et son électricité.
+Quel transport emmène le plus de monde à la fois en ville ? | le métro | la voiture | la trottinette # Plusieurs centaines de personnes par rame.
+Un trajet « domicile-travail », c'est aller… | de chez soi à son travail | en vacances | au marché # Des millions de gens le font chaque jour.
+Habiter loin de la ville oblige souvent à… | utiliser la voiture | marcher | prendre le métro # Il y a moins de bus et de trains.
+Comment une personne en fauteuil monte-t-elle dans le bus ? | grâce à une rampe | par la fenêtre | elle ne peut jamais # Les transports doivent être accessibles à tous.
+Quel réseau permet aux trains de circuler ? | les voies ferrées | les autoroutes | les canaux # Il y en a près de 28 000 km en France.
+
+=== connecter · Internet et le monde
+Comment les données voyagent-elles entre les continents ? | surtout par des câbles au fond des mers | surtout par des avions et des bateaux | surtout par des ondes de radio # Les satellites en transportent une petite part.
+Un centre de données, c'est… | un bâtiment rempli d'ordinateurs | une école d'informatique | une bibliothèque ouverte à tous # Il garde nos photos, nos vidéos, nos messages.
+Tout le monde a-t-il Internet sur Terre ? | non, plus de deux milliards de personnes ne l'ont pas | oui, partout depuis l'an 2000 | non, seuls les pays d'Europe l'ont # L'accès reste très inégal.
+Une vidéo regardée en ligne utilise-t-elle de l'énergie ? | oui | non | seulement la nuit # Les réseaux et les centres de données consomment de l'électricité.
+Internet relie… | des ordinateurs du monde entier | seulement les écoles | seulement la France # C'est un réseau de réseaux.
+Pour se connecter sans fil à la maison, on utilise… | le wifi | le gaz | un aimant # Une box reçoit Internet et le diffuse.
+Un message électronique s'appelle… | un courriel | un colis | un télégramme # On dit aussi un mail.
+Combien de temps met un message pour aller à l'autre bout du monde ? | moins d'une seconde | une journée | une semaine # Il voyage presque à la vitesse de la lumière.
+À quoi sert un satellite de télécommunication ? | à transmettre des messages | à éclairer la nuit | à nettoyer l'espace # Il tourne autour de la Terre.
+Sans Internet, comment s'informer ? | le journal, la radio, la bibliothèque | c'est impossible | en dormant # On le faisait très bien avant !
+Comment appelle-t-on une personne qui vole des données ? | un pirate informatique | un facteur | un capitaine # On s'en protège avec de bons mots de passe.
+Dans un village sans magasin, Internet permet… | de commander et d'apprendre à distance | de faire pousser le blé | de changer le climat # Il rapproche des services.
+
+=== monde · Vivre dans le monde
+Quel aliment nourrit le plus de gens en Asie ? | le riz | le blé | la pomme de terre # Il pousse dans des rizières.
+Une culture vivrière sert à… | nourrir ceux qui la cultivent | être vendue très loin | décorer # Elle fait vivre la famille.
+Environ combien de personnes souffrent de la faim dans le monde ? | des centaines de millions | quelques milliers | personne # Alors qu'on produit assez pour tous.
+L'eau potable, c'est l'eau… | qu'on peut boire sans danger | qui vient directement de la mer | qui est toujours froide # Beaucoup d'enfants n'en ont pas chez eux.
+L'agriculture biologique n'utilise pas… | de pesticides de synthèse | de tracteurs ni d'outils | d'eau pour arroser # Ce sont des produits chimiques contre les insectes ou les herbes.
+Dans certains pays, des enfants ne vont pas à l'école parce qu'ils… | travaillent ou n'ont pas d'école proche | ont trop de vacances dans l'année | apprennent tout sur Internet # Pourtant, l'éducation est un droit.
+Un circuit court, c'est… | acheter presque directement au producteur | acheter dans le plus grand magasin | acheter des produits venus de très loin # Au marché ou à la ferme.
+Que cultive-t-on dans une rizière ? | du riz | du maïs | des pommes # Les pieds dans l'eau.
+Le cacao du chocolat vient surtout… | d'Afrique de l'Ouest | du pôle Nord | de Bretagne # Côte d'Ivoire et Ghana.
+Une ferme qui élève des animaux fait de… | l'élevage | la pêche | l'industrie # Vaches, moutons, poules…
+Un marché où les agriculteurs vendent eux-mêmes est un marché… | de producteurs | aux puces | de Noël # Il y a moins de transport.
+Pourquoi faut-il économiser l'eau des rivières ? | les champs, les villes et les animaux en ont besoin | elle est trop chaude | elle appartient aux poissons # Il faut la partager.
+Quel pays est le plus peuplé du monde ? | l'Inde | la France | le Canada # Elle a dépassé la Chine en 2023.
+Dans certains pays, des enfants marchent longtemps chaque jour pour aller chercher… | de l'eau potable | du courrier | du sable # Tout le monde n'a pas l'eau au robinet.
+Une eau « potable » est une eau… | que l'on peut boire sans danger | salée | très froide # Une eau sale peut rendre malade.
+Dans le monde, tous les enfants vont-ils à l'école ? | non, des millions n'y vont pas | oui, tous | non, aucun # Certains travaillent, ou l'école est trop loin.
+Avec quoi fabrique-t-on un yaourt ? | du lait et des ferments | de l'eau et du sucre | de la farine # Le lait est un produit agricole ; le yaourt, un produit transformé.
+
+=== citoyen · Vivre en République
+La laïcité permet à chacun… | de croire ou de ne pas croire | de ne pas aller à l'école | de tout faire # L'école publique respecte toutes les convictions.
+Quel texte protège les enfants du monde entier ? | la Convention internationale des droits de l'enfant | la Déclaration des droits de 1789 | le règlement de l'école # Elle date de 1989.
+Lequel est un droit de l'enfant ? | être soigné | conduire une voiture | voter # Comme aller à l'école, être protégé, jouer.
+« Les filles ne peuvent pas être pilotes. » C'est… | un préjugé | une loi | une vérité # Tous les métiers sont ouverts aux filles et aux garçons.
+Se moquer de quelqu'un tous les jours, à plusieurs, c'est… | du harcèlement | une blague | du sport # On en parle à un adulte. Numéro : 3018.
+Tu vois un camarade isolé qu'on embête. Que fais-tu ? | je vais vers lui et je préviens un adulte | je regarde de loin sans rien dire | je ris avec les autres pour être tranquille # Un témoin peut tout changer.
+L'égalité, c'est… | avoir les mêmes droits | être tous pareils | avoir la même taille # On est différents, et égaux en droits.
+La fraternité, c'est… | s'entraider | gagner | obéir # Le troisième mot de la devise.
+Qui élit les délégués de classe ? | les élèves | les parents | le maire # Chacun a une voix.
+Refuser un jeu à quelqu'un à cause de sa religion, c'est… | une discrimination | un choix normal | une règle # La loi l'interdit.
+Une loi doit être respectée par… | tout le monde | les enfants seulement | les pauvres # Même par ceux qui la votent.
+Dans un débat, que fait-on ? | on écoute et on donne ses raisons | on crie le plus fort | on coupe la parole # On peut changer d'avis.
+À l'école publique, le maître peut-il dire quelle religion choisir ? | non, il est neutre | oui | oui, une fois par an # C'est la laïcité.
+Une association, c'est… | des gens qui agissent ensemble sans chercher à gagner d'argent | une entreprise | une loi # Sport, aide aux autres, nature…
+
+=== premiersSecours · Sécurité et secours
+Quelqu'un est tombé et ne répond plus. Que fais-tu d'abord ? | je vérifie qu'il n'y a pas de danger et j'alerte | je le fais boire un grand verre d'eau | je le secoue et je le mets debout # Protéger, alerter, secourir.
+Au téléphone avec les secours, que dis-tu en premier ? | où je suis et ce qui se passe | mon âge et le nom de mon école | rien, j'attends qu'on vienne # Et on attend qu'ils disent de raccrocher.
+Une petite brûlure : que fais-tu ? | je la passe longtemps sous l'eau fraîche, pas glacée | je mets du beurre et un pansement | je frotte avec une serviette chaude # Au moins dix minutes, puis un adulte regarde.
+Tu te blesses et tu saignes beaucoup. Que fait-on ? | on appuie fort sur la plaie avec un tissu propre | on lave la plaie et on attend | on court chercher un jouet pour se calmer # Et on appelle les secours.
+Jusqu'à quel âge le casque est-il obligatoire à vélo ? | jusqu'à 12 ans | jusqu'à 6 ans | il ne l'est jamais # Et il reste très utile après.
+Le petit bonhomme est vert. Que fais-tu ? | je regarde des deux côtés, puis je traverse | je traverse en courant, sans regarder | je traverse en regardant mon téléphone # Une voiture peut ne pas s'arrêter.
+Une personne sourde a besoin des secours. Quel numéro peut-elle contacter par SMS ? | le 114 | le 18 | le 3018 # Par texto, visio ou application.
+Une personne s'étouffe et ne peut plus parler. Que faut-il faire tout de suite ? | prévenir un adulte et lui donner des tapes dans le dos | lui donner à boire | attendre # Puis on appelle le 15 si cela continue.
+Quel est le numéro des pompiers ? | le 18 | le 15 | le 17 # Et le 112 partout en Europe.
+Tu vois une fumée noire sortir d'une maison. Que fais-tu ? | je m'éloigne et j'appelle le 18 | j'entre pour voir | je filme # On ne rentre jamais dans une maison en feu.
+Un fil électrique est tombé sur le trottoir. Que fais-tu ? | je m'éloigne et je préviens | je le pousse du pied | je le ramasse # Il peut être sous tension.
+Dans une trousse de secours, que trouve-t-on ? | des compresses et un antiseptique | des bonbons | des ciseaux à bois # Pour nettoyer et couvrir une plaie.
+Un ami fait un malaise au soleil. Que fais-tu d'abord ? | je le mets à l'ombre et j'alerte | je le fais courir | je le couvre d'une couverture # On le rafraîchit et il boit par petites gorgées s'il est bien réveillé.
+
+=== oeuvres · Œuvres et artistes
+question : Relie chaque artiste à son œuvre.
+Léonard de Vinci | La Joconde
+Vincent van Gogh | Les Tournesols
+Auguste Rodin | Le Penseur
+Hokusai | La Grande Vague
+Botticelli | La Naissance de Vénus
+Vermeer | La Jeune Fille à la perle
+Michel-Ange | David
+Claude Monet | Les Nymphéas
+Edgar Degas | La Classe de danse
+Gustav Klimt | L'Arbre de vie
+Georges Seurat | Un dimanche à la Grande Jatte
+Arcimboldo | des portraits en fruits et légumes
+Jean-François Millet | Des glaneuses
+Berthe Morisot | Le Berceau
+
+=== motsArt · Les mots de l'art
+Une peinture faite directement sur un mur est… | une fresque | une aquarelle | une esquisse # Comme au plafond de la chapelle Sixtine.
+Une image faite de petits morceaux de pierre ou de verre est… | une mosaïque | un vitrail | une estampe # Les Romains en décoraient le sol.
+Les fenêtres colorées des cathédrales sont des… | vitraux | tableaux | mosaïques # La lumière les traverse.
+Un premier dessin rapide est… | un croquis | une fresque | un cadre # Il sert à préparer l'œuvre.
+Dans un tableau, ce qui est tout devant est… | le premier plan | l'arrière-plan | le cadre # Le reste est derrière.
+La couleur complémentaire du rouge est… | le vert | l'orange | le rose # En face sur le cercle des couleurs.
+Une œuvre imprimée à partir d'une plaque gravée est… | une gravure | une aquarelle | une fresque # On peut en tirer plusieurs exemplaires.
+Une peinture très diluée dans l'eau, c'est… | l'aquarelle | l'huile | la cire # Les couleurs sont légères.
+Une statue d'une personne, seulement la tête et les épaules, c'est… | un buste | un bas-relief | un mobile # On en voit dans les mairies : Marianne.
+Une sculpture qui bouge avec l'air est… | un mobile | un buste | un vitrail # Alexander Calder en a inventé.
+Devant une œuvre, le « cartel » indique… | l'artiste, le titre et la date | le prix du billet | la sortie # C'est la petite étiquette à côté.
+Un architecte imagine… | des bâtiments | des chansons | des parfums # Il dessine des plans.
+Le contraste, c'est… | une forte différence entre deux couleurs | un cadre doré | une signature # Noir et blanc, par exemple.
+
+=== musique · Musique
+Le « tempo », c'est… | la vitesse de la musique | la hauteur des notes | le nom du chanteur # Lent ou rapide.
+« Forte » veut dire… | fort | vite | doucement # Le contraire est « piano », doucement.
+Un son de flûte est plutôt… | aigu | grave | muet # Une contrebasse est grave.
+Combien y a-t-il de notes différentes, de do à si ? | 7 | 5 | 10 # do, ré, mi, fa, sol, la, si.
+La partie d'une chanson qui revient est… | le refrain | le couplet | le tempo # Les couplets changent de paroles.
+Chanter tous la même chose en commençant l'un après l'autre, c'est… | un canon | un solo | un silence # « Frère Jacques » se chante en canon.
+Une personne qui dirige l'orchestre est… | le chef d'orchestre | le soliste | le compositeur # Il donne le rythme avec sa baguette.
+Une personne qui invente la musique est… | un compositeur | un auditeur | un luthier # Mozart, Ravel, Lili Boulanger…
+Qui fabrique les violons ? | un luthier | un menuisier | un peintre # C'est un métier d'art.
+Un morceau pour un seul musicien est… | un solo | un duo | un chœur # Un duo, c'est à deux.
+La « portée » est faite de combien de lignes ? | 5 | 3 | 10 # On y écrit les notes.
+Un groupe de personnes qui chantent ensemble est… | une chorale | un orchestre | un solo # On dit aussi un chœur.
+« Crescendo » veut dire… | de plus en plus fort | de plus en plus lent | sans bruit # Le contraire : decrescendo.

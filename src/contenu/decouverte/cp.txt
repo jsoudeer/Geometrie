@@ -1,0 +1,738 @@
+// Découverte du monde, CP. Mode d'emploi : src/contenu/README.md
+
+=== vivantOuNon · Vivant ou non vivant
+question : Est-ce vivant ?
+[vivant]
+un chat
+un arbre
+une fleur
+un poisson
+une fourmi
+un champignon
+un oiseau
+un ver de terre
+un sapin
+un bébé
+un escargot
+une tulipe
+une salade qui pousse
+une abeille
+un pommier
+un hérisson
+un bouton d'or
+[non vivant]
+un caillou
+une voiture
+un nuage
+une poupée
+un vélo
+une montagne
+un robot
+un ballon
+une lampe
+la Lune
+un camion
+une peluche
+une goutte d'eau
+un château de sable
+une cuillère
+une étoile filante
+un cerf-volant
+explication : Un être vivant naît, se nourrit, grandit et meurt.
+
+=== quiVitOu · Qui vit où ?
+question : Où vit chaque animal ?
+[dans la mer]
+la baleine
+le requin
+la méduse
+la pieuvre
+le dauphin
+le crabe
+l'étoile de mer
+le thon
+l'hippocampe
+l'oursin
+la murène
+[à la ferme]
+la vache
+la poule
+le cochon
+la chèvre
+le mouton
+le cheval
+l'oie
+l'âne
+le coq
+le dindon
+le canard
+[dans la forêt]
+l'écureuil
+le cerf
+le sanglier
+le pic-vert
+le renard
+le hibou
+le blaireau
+la biche
+le chevreuil
+le geai
+la martre
+
+=== petitsAnimaux · L'animal et son petit
+question : Relie chaque animal à son petit.
+la vache | le veau
+la poule | le poussin
+la chienne | le chiot
+la chatte | le chaton
+la brebis | l'agneau
+la jument | le poulain
+la cane | le caneton
+la chèvre | le chevreau
+la lionne | le lionceau
+l'ourse | l'ourson
+la biche | le faon
+la truie | le porcelet
+l'oie | l'oison
+la louve | le louveteau
+l'éléphante | l'éléphanteau
+la lapine | le lapereau
+
+=== aliments · Familles d'aliments
+question : Range les aliments par famille.
+[fruits et légumes]
+la pomme
+la carotte
+la salade
+la poire
+la tomate
+la banane
+le haricot vert
+la fraise
+le chou-fleur
+la courgette
+[produits laitiers]
+le yaourt
+le fromage
+le lait
+le petit-suisse
+le fromage blanc
+le camembert
+le fromage râpé
+le lait fermenté
+[viandes, poissons, œufs]
+le poulet
+le poisson
+l'œuf
+le jambon
+la sardine
+le steak
+le saumon
+la dinde
+l'omelette
+[pain et féculents]
+le pain
+les pâtes
+le riz
+la semoule
+les lentilles
+la pomme de terre
+la biscotte
+le blé
+les haricots rouges
+
+=== articulations · Os et articulations
+Quelle partie du corps plie le bras au milieu ? | le coude | le genou | la cheville # Le coude est l'articulation du milieu du bras.
+Quelle partie du corps plie la jambe au milieu ? | le genou | le coude | le poignet # Le genou est l'articulation du milieu de la jambe.
+Qu'est-ce qui relie la main au bras ? | le poignet | l'épaule | le genou # Le poignet permet de tourner la main.
+Qu'est-ce qui relie le pied à la jambe ? | la cheville | le coude | la hanche # La cheville permet de bouger le pied.
+Qu'est-ce qui relie le bras au corps ? | l'épaule | la cheville | le poignet # L'épaule permet de lever le bras.
+Dans le corps, qu'est-ce qui est dur et nous tient debout ? | les os | la peau | les cheveux # Tous les os forment le squelette.
+Comment s'appelle l'ensemble des os ? | le squelette | l'estomac | le muscle # Le squelette soutient le corps.
+Sans articulations, on ne pourrait pas… | plier les bras et les jambes | respirer | voir # On plie le corps aux articulations.
+Quelle partie du corps permet de tourner la tête ? | le cou | le coude | la cheville # Il relie la tête au reste du corps.
+Combien as-tu de genoux ? | deux | un | quatre # Un à chaque jambe.
+Qu'est-ce qui permet de plier les doigts ? | les articulations | les ongles | les cheveux # Chaque doigt en a plusieurs.
+Quel os protège le cerveau ? | le crâne | le genou | la côte # C'est une boîte très dure.
+Un os peut-il casser ? | oui, et un médecin le soigne | non, jamais | oui, et il ne se répare pas # Avec un plâtre, il se répare en quelques semaines.
+Qu'est-ce qui relie la jambe au corps ? | la hanche | l'épaule | le poignet # La hanche permet de lever la jambe.
+
+=== hygiene · Hygiène, les bons gestes
+question : Remets dans l'ordre :
+se laver les mains : mouiller ses mains | mettre du savon | frotter | rincer | sécher
+se brosser les dents : mettre le dentifrice sur la brosse | brosser ses dents | cracher | ranger la brosse
+se moucher : prendre un mouchoir | se moucher | jeter le mouchoir | se laver les mains
+prendre une douche : se mouiller | se savonner | se rincer | se sécher
+après avoir joué dehors : enlever ses chaussures sales | se laver les mains | prendre son goûter
+aller aux toilettes : s'essuyer | tirer la chasse | se laver les mains | sécher ses mains
+se laver les cheveux : mouiller les cheveux | mettre du shampoing | frotter | rincer
+soigner une petite plaie : laver la plaie | la sécher | mettre un pansement
+se préparer le matin : se lever | se laver le visage | s'habiller | se coiffer
+manger un fruit : laver le fruit | le couper | le manger | jeter le trognon
+
+=== cinqSens · Les cinq sens
+Tu fermes les yeux. Comment reconnais-tu la voix de ton ami ? | avec les oreilles | avec la langue | avec la peau # C'est l'ouïe.
+Comment sais-tu que la soupe est trop salée ? | avec la langue | avec les yeux | avec les oreilles # C'est le goût.
+Comment sais-tu que l'eau du bain est trop chaude ? | avec la peau | avec les oreilles | avec le nez # C'est le toucher.
+Le gâteau brûle dans le four. Tu le remarques d'abord avec… | le nez | la langue | la peau # C'est l'odorat.
+Comment sais-tu que le feu est rouge ? | avec les yeux | avec le nez | avec la langue # C'est la vue.
+Une personne aveugle lit avec les doigts. Elle se sert… | du toucher | du goût | de l'odorat # Les lettres en braille sont des petits points en relief.
+Combien avons-nous de sens ? | cinq | deux | dix # La vue, l'ouïe, l'odorat, le goût et le toucher.
+La vue, c'est le sens qui sert à… | voir | entendre | goûter # On voit avec les yeux.
+L'ouïe, c'est le sens qui sert à… | entendre | sentir | toucher # On entend avec les oreilles.
+Quand on a un gros rhume, on sent mal… | les odeurs | les sons | les couleurs # Le nez est bouché.
+Que met-on pour protéger ses oreilles d'un grand bruit ? | un casque | des lunettes | des gants # Un bruit trop fort abîme l'ouïe.
+Que met-on pour protéger ses yeux du soleil ? | des lunettes de soleil | un casque | une écharpe # Et on ne regarde jamais le soleil en face.
+
+=== cinqSens-2 · Les cinq sens
+question : Avec quoi le fait-on ? Relie.
+voir | les yeux
+entendre | les oreilles
+sentir une odeur | le nez
+goûter | la langue
+toucher | la peau
+explication : Nous avons cinq sens.
+
+=== cinqSens-3 · Les cinq sens
+[les yeux]
+la couleur d'une fleur
+la forme d'un nuage
+les étoiles
+un arc-en-ciel
+une ombre
+[les oreilles]
+le chant d'un oiseau
+la sonnette
+le tonnerre
+une chanson
+un cri
+[le nez]
+l'odeur du pain chaud
+le parfum d'une rose
+l'odeur de la peinture
+une chaussette qui sent mauvais
+[la langue]
+le goût sucré du miel
+le goût salé des chips
+le goût acide du citron
+le goût amer du cacao
+[la peau]
+le froid d'un glaçon
+la laine qui gratte
+le piquant d'un cactus
+la chaleur du soleil
+un sol rugueux
+
+=== glaceEau · Glace ou eau liquide
+question : Cette eau est-elle solide ou liquide ?
+[solide (glace)]
+un glaçon
+la neige
+la grêle
+la banquise
+le givre
+le verglas
+un flocon
+un igloo
+un bonhomme de neige
+une patinoire
+un bac à glaçons plein
+un lac gelé
+une boule de neige
+[liquide]
+la pluie
+la mer
+une rivière
+une larme
+l'eau du robinet
+une flaque
+l'eau du bain
+une goutte
+un ruisseau
+l'eau de la piscine
+une vague
+la rosée
+une cascade
+explication : L'eau gelée est solide : on peut la prendre dans la main.
+
+=== fabrique · Objet fabriqué ou naturel
+question : Fabriqué par des humains, ou trouvé dans la nature ?
+[fabriqué]
+une chaise
+un vélo
+un livre
+une tasse
+une paire de ciseaux
+un pull
+un stylo
+une maison
+une pièce de monnaie
+un sac
+une fourchette
+un ballon
+une fenêtre
+un robinet
+une bougie
+un parapluie
+[naturel]
+un caillou
+une feuille d'arbre
+un coquillage
+une plume d'oiseau
+une pomme de pin
+un nuage
+du sable
+un champignon
+une étoile de mer
+un os
+une branche
+une noisette
+de la terre
+une toile d'araignée
+un nid
+une goutte de pluie
+
+=== aQuoiSert · À quoi sert cet objet ?
+question : Relie chaque objet à ce qu'il permet de faire.
+les ciseaux | couper
+le crayon | écrire
+la clé | ouvrir une porte
+la colle | coller
+le balai | balayer
+la lampe | éclairer
+le parapluie | se protéger de la pluie
+la brosse à dents | se laver les dents
+le marteau | planter un clou
+le réveil | se lever à l'heure
+l'arrosoir | arroser les plantes
+la passoire | égoutter les pâtes
+le râteau | ramasser les feuilles
+la gomme | effacer
+l'échelle | monter plus haut
+la poubelle | jeter les déchets
+le peigne | se coiffer
+le parasol | se protéger du soleil
+
+=== gestesPlanete · Gestes pour la planète
+question : Est-ce un bon geste pour la planète ?
+[bon geste]
+éteindre la lumière en sortant
+fermer le robinet
+aller à l'école à pied
+jeter ses déchets à la poubelle
+dessiner des deux côtés de la feuille
+donner ses vieux jouets
+trier les bouteilles
+éteindre la tablette quand on a fini
+boire dans une gourde
+réparer un jouet
+finir son assiette
+ramasser un papier
+regarder une fleur sans la cueillir
+mettre un pull au lieu de monter le chauffage
+[mauvais geste]
+laisser couler l'eau
+jeter un papier par terre
+laisser la télé allumée pour rien
+jeter du pain encore bon
+cueillir toutes les fleurs
+prendre la voiture pour aller au coin de la rue
+laisser le réfrigérateur ouvert
+lancer des sachets dans la rivière
+prendre dix feuilles pour un seul dessin
+casser des branches pour s'amuser
+laisser la lumière allumée toute la nuit
+jeter un jouet qui marche encore
+écraser les insectes
+prendre un bain trois fois par jour
+
+=== jourNuit · Jour et nuit
+question : Le jour ou la nuit ?
+[jour]
+On va à l'école.
+Le soleil éclaire le jardin.
+On joue dans la cour.
+Les abeilles butinent.
+On déjeune à midi.
+On voit son ombre au soleil.
+Le facteur distribue le courrier.
+On met de la crème solaire.
+On lit dehors sans lampe.
+Les fleurs sont grandes ouvertes.
+On va au marché.
+Les écureuils cherchent des noisettes.
+Le ciel est bleu.
+On fait du vélo au parc.
+[nuit]
+On voit les étoiles.
+La chouette chasse.
+Les rues sont éclairées par des lampes.
+Presque tout le monde dort.
+Le boulanger se lève quand tous dorment.
+Les chauves-souris sortent.
+Le ciel est noir.
+On allume la lampe de chevet pour lire.
+Le hérisson cherche à manger.
+Les phares des voitures sont allumés.
+On voit la Grande Ourse.
+La lampe de la rue s'allume.
+On rêve dans son lit.
+Les vers luisants brillent.
+
+=== jourNuit-2 · Jour et nuit
+Pourquoi fait-il jour, puis nuit ? | parce que la Terre tourne sur elle-même | parce que le soleil s'éteint | parce que les nuages cachent le soleil # En tournant, notre côté de la Terre passe devant le soleil, puis à l'ombre.
+Combien de temps la Terre met-elle pour faire un tour sur elle-même ? | une journée | une heure | une année # Un jour et une nuit : 24 heures.
+Quand il fait nuit chez nous, de l'autre côté de la Terre… | il fait jour | il fait nuit aussi | il n'y a personne # Le soleil éclaire toujours un côté de la Terre.
+Où est le soleil pendant la nuit ? | il éclaire l'autre côté de la Terre | il est éteint | il est caché dans la mer # Le soleil brille tout le temps.
+Le matin, le soleil… | se lève | se couche | s'allume # On dit le lever du soleil.
+Quel objet rond représente la Terre ? | un globe | une règle | un calendrier # On peut le faire tourner.
+Quand voit-on le soleil le plus haut dans le ciel ? | vers midi | le matin | le soir # C'est le moment où les ombres sont les plus courtes.
+En hiver, chez nous, les journées sont… | plus courtes | plus longues | pareilles # Il fait nuit tôt le soir.
+
+=== saisons · Les saisons
+[printemps]
+les premières fleurs
+les bourgeons
+les œufs de Pâques
+les jonquilles
+le muguet
+les poussins
+les cerisiers en fleurs
+le retour des hirondelles
+les primevères
+[été]
+la baignade à la mer
+le maillot de bain
+les grandes vacances
+le chant des cigales
+la moisson du blé
+les glaces
+le 14 juillet
+les tongs
+la crème solaire
+[automne]
+les feuilles qui tombent
+les champignons des bois
+la rentrée
+les châtaignes
+les vendanges
+la Toussaint
+les noix
+les feuilles rousses
+la citrouille
+[hiver]
+le bonhomme de neige
+les moufles
+Noël
+la luge
+la galette des rois
+le chocolat chaud
+les arbres sans feuilles
+le bonnet
+la neige
+
+=== avantApres · Avant, en même temps, après
+question : Remets dans l'ordre :
+le gâteau : mélanger la pâte | cuire le gâteau | manger le gâteau
+la plante : semer la graine | arroser | cueillir la fleur
+la lettre : écrire la lettre | la mettre dans l'enveloppe | la poster
+la poule : l'œuf est pondu | le poussin sort de l'œuf | le poussin devient une poule
+le bain : remplir la baignoire | se laver | se sécher
+le dessin : prendre une feuille | dessiner | accrocher le dessin
+la tartine : couper le pain | étaler la confiture | manger la tartine
+le papillon : la chenille sort de l'œuf | la chenille fait son cocon | le papillon s'envole
+le bonhomme de neige : la neige tombe | on roule des boules de neige | on ajoute la carotte pour le nez
+le puzzle : ouvrir la boîte | assembler les pièces | admirer l'image finie
+la pomme : la fleur s'ouvre | la pomme grossit | on croque la pomme
+le livre : choisir un livre | le lire | le ranger
+la maison en briques : poser les murs | poser le toit | habiter dedans
+le voyage : faire sa valise | prendre le train | arriver chez mamie
+la piscine : mettre son maillot | nager | se rhabiller
+le cadeau : l'emballer | l'offrir | le déballer
+
+=== maJournee · Ma journée sur une frise
+[le matin]
+on se réveille
+on prend le petit déjeuner
+on part à l'école
+on ouvre les volets
+le soleil se lève
+le coq chante
+[l'après-midi]
+on goûte
+on sort de l'école
+on fait la sieste à la crèche
+on rentre de la cantine
+on joue au parc après l'école
+[le soir]
+on dîne
+on écoute l'histoire au lit
+on met son pyjama
+on dit bonne nuit
+le soleil se couche
+on ferme les volets
+
+=== maJournee-2 · Ma journée sur une frise
+se réveiller
+prendre le petit déjeuner
+aller à l'école
+jouer à la récréation du matin
+déjeuner à midi
+rentrer de l'école
+goûter
+dîner
+écouter l'histoire du soir
+s'endormir
+
+=== famille · Arbre généalogique
+La maman de ma maman, c'est ma… | grand-mère | tante | sœur # Les parents de nos parents sont nos grands-parents.
+Le papa de mon papa, c'est mon… | grand-père | oncle | frère # Les parents de nos parents sont nos grands-parents.
+Le frère de ma maman, c'est mon… | oncle | cousin | grand-père # Le frère d'un parent est un oncle.
+La sœur de mon papa, c'est ma… | tante | cousine | grand-mère # La sœur d'un parent est une tante.
+Le fils de ma tante, c'est mon… | cousin | frère | oncle # Les enfants des oncles et des tantes sont nos cousins.
+La fille de mon oncle, c'est ma… | cousine | sœur | tante # Les enfants des oncles et des tantes sont nos cousins.
+Nina, sa maman et sa grand-mère : qui est la plus âgée ? | la grand-mère | la maman | Nina # La grand-mère est la maman de sa maman : elle est née avant elle.
+La maman de ma grand-mère, c'est… | mon arrière-grand-mère | ma tante | ma cousine # Encore une génération plus haut.
+Le fils de mes parents, c'est mon… | frère | cousin | oncle # Nous avons les mêmes parents.
+La fille de mes parents, c'est ma… | sœur | tante | cousine # Nous avons les mêmes parents.
+Mon papa est le fils de… | ma grand-mère | ma tante | ma sœur # La maman de papa est ma grand-mère.
+Ma tante et ma maman ont les mêmes parents. Elles sont… | sœurs | cousines | voisines # Une tante est la sœur d'un parent.
+Sur un arbre généalogique, qui est tout en haut ? | les plus vieux de la famille | les bébés | les animaux # Les plus jeunes sont en bas.
+Quand papa était petit, qui s'occupait de lui ? | mes grands-parents | moi | mes cousins # Ce sont ses parents à lui.
+
+=== mesurerTemps · Objets pour mesurer le temps
+Quel objet donne l'heure au poignet ? | la montre | le sablier | le calendrier # On porte une montre au poignet.
+Dans quel objet le sable coule-t-il pour mesurer un temps court ? | le sablier | la montre | le réveil # On le retourne quand le sable est tombé.
+Quel objet montre les jours et les mois ? | le calendrier | l'horloge | le sablier # On y lit la date.
+Quel objet sonne le matin ? | le réveil | le calendrier | le sablier # Il nous réveille à l'heure choisie.
+Quel objet mesure le temps d'une course ? | le chronomètre | le calendrier | la règle # Il compte les secondes.
+Quel objet utilise l'ombre du soleil ? | le cadran solaire | le réveil | le sablier # L'ombre tourne pendant la journée.
+Quel objet, accroché au mur, a deux aiguilles ? | l'horloge | le calendrier | le sablier # La petite aiguille montre les heures, la grande les minutes.
+Pour savoir combien de jours il reste avant ton anniversaire, tu regardes… | le calendrier | le sablier | la montre # Il montre tous les jours de l'année.
+Pour cuire un œuf trois minutes, on peut utiliser… | un sablier | un calendrier | un cadran solaire # Le sable met toujours le même temps à couler.
+Quel objet sonne quand le gâteau est cuit ? | le minuteur | le calendrier | le globe # On lui donne une durée, il sonne à la fin.
+Que lit-on sur une montre ? | l'heure | la température | le poids # Elle donne les heures et les minutes.
+Combien y a-t-il de jours dans une semaine ? | 7 | 5 | 10 # De lundi à dimanche.
+Combien y a-t-il de mois dans une année ? | 12 | 7 | 30 # De janvier à décembre.
+Combien y a-t-il d'heures dans une journée entière, avec la nuit ? | 24 | 12 | 60 # Le jour et la nuit ensemble.
+Qu'est-ce qui dure le plus longtemps ? | une année | un mois | une semaine # Une année, c'est 12 mois.
+Qu'est-ce qui dure le moins longtemps ? | une minute | une heure | une journée # Une heure, c'est 60 minutes.
+
+=== vuDenHaut · Vu d'en haut, vu de face
+Vu d'en haut, c'est un rond avec un manche. C'est… | une poêle | un livre | une chaise # On voit le fond rond et le manche.
+Vue d'en haut, une table ronde ressemble à… | un rond | un carré | un triangle # On voit seulement le plateau.
+Vu d'en haut, un livre fermé ressemble à… | un rectangle | un rond | un triangle # On voit la couverture.
+Vu d'en haut, un verre ressemble à… | un rond | un carré | un rectangle debout # On voit le bord rond.
+Un plan de la classe montre la classe vue… | d'en haut | de face | de dessous # Un plan, c'est toujours une vue d'en haut.
+Vu d'en haut, un parapluie ouvert ressemble à… | un rond | un bâton | un carré # On voit la toile, pas le manche.
+Vue d'en haut, une boîte à chaussures ressemble à… | un rectangle | un rond | une étoile # On voit le couvercle.
+Vu d'en haut, on voit d'une personne… | le dessus de la tête et les épaules | le visage | les genoux # D'en haut, on voit d'abord la tête.
+Vue d'en haut, une voiture montre surtout… | son toit | ses roues | ses phares # Les roues sont cachées dessous.
+Vu d'en haut, un chapeau rond ressemble à… | un rond | un triangle | un carré # On voit le bord du chapeau.
+Vu d'en haut, un lit ressemble à… | un rectangle | un rond | une étoile # On voit la couverture.
+Vue d'en haut, une pizza entière ressemble à… | un rond | un carré | un triangle # Une part, elle, ressemble à un triangle.
+Vu de face, un parapluie ouvert ressemble à… | un champignon | un ballon | une assiette # On voit la toile et le manche.
+D'où a-t-on pris la photo, si on voit le dessus des arbres et des toits ? | d'un avion | d'une cave | d'un banc # On est très haut.
+
+=== continents · Continents et océans
+Sur un globe, que montre la couleur bleue ? | l'eau | la forêt | les villes # Les mers et les océans sont en bleu.
+Quelle forme a la Terre ? | une boule | une assiette | un cube # La Terre est une boule presque ronde.
+Sur quel continent est la France ? | l'Europe | l'Afrique | l'Asie # La plus grande partie de la France est en Europe.
+Qu'y a-t-il le plus sur la Terre ? | de l'eau | des terres | des villes # L'eau couvre presque les trois quarts de la Terre.
+Un très grand morceau de terre, c'est… | un continent | un océan | un nuage # L'Afrique et l'Asie sont des continents.
+Une très grande étendue d'eau salée, c'est… | un océan | un continent | une rivière # L'océan Atlantique borde la France.
+Comment appelle-t-on la Terre en miniature, toute ronde ? | un globe | une carte | un plan # Un globe a la même forme que la Terre.
+De quelle couleur sont souvent les forêts sur une carte ? | en vert | en bleu | en rouge # Le bleu, c'est l'eau.
+Qu'est-ce qui est le plus grand ? | la Terre | la France | l'Europe # La France est un pays d'Europe, et l'Europe est sur la Terre.
+Pour voir la Terre entière à plat, on regarde… | un planisphère | un globe | une photo de classe # Le globe, lui, est rond.
+L'ours blanc vit près… | du pôle Nord | de l'équateur | de Paris # Il y fait très froid.
+Quel océan touche la France ? | l'océan Atlantique | l'océan Indien | l'océan Pacifique # On s'y baigne en Bretagne et dans les Landes.
+L'eau de la mer est… | salée | sucrée | chaude toute l'année # On ne peut pas la boire.
+Sur quel continent y a-t-il le plus d'habitants ? | en Asie | en Antarctique | en Océanie # Plus de la moitié des humains y vivent.
+Sur quel continent ne vit presque personne ? | en Antarctique | en Europe | en Afrique # Il y fait bien trop froid.
+
+=== emotions · Reconnaître une émotion
+Tom a perdu son doudou. Il a les larmes aux yeux. Il ressent… | de la tristesse | de la joie | de la surprise # On pleure souvent quand on est triste.
+Léa ouvre son cadeau et saute partout. Elle ressent… | de la joie | de la peur | de la colère # Sauter et rire montrent la joie.
+Hugo entend un grand bruit dans le noir et se cache. Il ressent… | de la peur | de la joie | de la fierté # La peur nous prévient d'un danger.
+On a cassé la tour de Nina. Elle crie et tape du pied. Elle ressent… | de la colère | de la joie | de la peur # La colère arrive quand quelque chose nous semble injuste.
+Ses amis crient « Surprise ! » Adam ouvre de grands yeux. Il ressent… | de la surprise | de la colère | de la tristesse # On ne s'y attendait pas.
+Inès a réussi à nager toute seule. Elle sourit et se tient bien droite. Elle ressent… | de la fierté | de la peur | de la colère # On est fier quand on a réussi quelque chose de difficile.
+Quand on est en colère, que peut-on faire ? | respirer et le dire avec des mots | frapper | casser un jouet # Dire ce qu'on ressent aide à se calmer.
+Ton ami est triste. Que peux-tu faire ? | lui demander ce qui ne va pas | te moquer | partir en courant # Écouter quelqu'un l'aide déjà.
+Zoé attend son tour pour le manège. Elle sautille. Elle est… | impatiente | triste | en colère # Elle a très envie que son tour arrive.
+Malo doit parler devant toute la classe. Il rougit et regarde ses pieds. Il ressent… | de la gêne | de la colère | de la joie # On peut être timide devant beaucoup de monde.
+Lou voit un aliment pourri. Elle fait la grimace et recule. Elle ressent… | du dégoût | de la joie | de la fierté # Le dégoût nous évite de manger ce qui rend malade.
+Tu as le ventre qui se serre avant le spectacle. C'est… | du trac | de la faim | de la colère # Même les grands artistes ont le trac.
+Quand on a peur, qu'est-ce qui peut aider ? | en parler à quelqu'un | le cacher à tous | casser un objet # Une peur partagée devient plus petite.
+A-t-on le droit d'être triste ? | oui, tout le monde | non, jamais | seulement les bébés # Toutes les émotions ont leur place.
+Ton frère a eu un cadeau et pas toi. Tu aimerais avoir le même. Tu ressens… | de la jalousie | de la peur | de la fierté # Cela arrive à tout le monde ; on peut le dire.
+
+=== reglesClasse · Les règles de la classe
+question : En classe, qu'est-ce qu'on fait ?
+[on le fait]
+lever le doigt pour parler
+écouter le maître ou la maîtresse
+ranger ses affaires
+dire bonjour
+prêter ses crayons
+marcher dans le couloir
+attendre son tour
+aider un camarade
+jeter ses papiers à la poubelle
+dire merci
+écouter celui qui parle
+se ranger deux par deux
+prendre soin des livres
+accrocher son manteau
+partager les jeux
+[on ne le fait pas]
+crier
+courir dans la classe
+se moquer
+déchirer un livre
+pousser dans le rang
+couper la parole
+écrire sur la table
+cacher les affaires d'un autre
+prendre le goûter d'un camarade
+jeter des papiers par terre
+faire un croche-pied
+dire des gros mots
+dessiner sur les murs
+claquer la porte
+arracher un jeu des mains
+
+=== queFerais · Que ferais-tu ?
+Tu trouves un gant dans la cour. Que fais-tu ? | je l'apporte à un adulte | je le garde | je le jette # Quelqu'un le cherche sûrement.
+Un camarade est tombé. Que fais-tu ? | je l'aide et j'appelle un adulte | je ris | je continue à jouer # On s'occupe de celui qui a mal.
+Tu as cassé un pot sans le vouloir. Que fais-tu ? | je le dis | je le cache | j'accuse un autre # Dire la vérité permet de réparer.
+Un enfant est tout seul à la récréation. Que fais-tu ? | je lui propose de jouer | je l'ignore | je me moque # Une invitation peut changer sa journée.
+Deux enfants veulent le même vélo. Que proposer ? | chacun son tour | le plus fort le prend | on le cache # Chacun son tour : c'est juste pour tous.
+Une personne que tu ne connais pas te propose de la suivre. Que fais-tu ? | je dis non et je préviens un adulte que je connais | je la suis | je monte dans sa voiture # On ne suit jamais un inconnu, même gentil.
+Tu as envie de parler, mais quelqu'un parle déjà. Que fais-tu ? | j'attends mon tour | je crie plus fort | je tape sur la table # Chacun peut parler s'il y a un tour.
+Ta petite sœur n'arrive pas à fermer son manteau. Que fais-tu ? | je l'aide | je me moque | je m'en vais # On était petit aussi !
+Tu reçois un cadeau. Que dis-tu ? | merci | rien | j'en veux un autre # Merci fait plaisir à celui qui offre.
+Un ami dit « arrête, ce jeu me fait mal ». Que fais-tu ? | j'arrête tout de suite | je continue | je ris # Un jeu est drôle seulement si tout le monde s'amuse.
+
+=== rue · Code de la rue
+Le petit bonhomme est rouge. Que fais-tu ? | j'attends | je traverse | je cours # Rouge : on attend sur le trottoir.
+Le petit bonhomme est vert. Que fais-tu avant de traverser ? | je regarde des deux côtés | je ferme les yeux | je cours sans regarder # Une voiture peut ne pas s'arrêter.
+Où marche-t-on dans la rue ? | sur le trottoir | sur la route | sur la piste cyclable # Le trottoir est fait pour les piétons.
+Ton ballon roule sur la route. Que fais-tu ? | je m'arrête et j'appelle un adulte | je cours le chercher | je crie aux voitures # On ne court jamais derrière un ballon.
+Par où traverse-t-on ? | par le passage piéton | entre deux voitures garées | n'importe où # Les conducteurs s'attendent à y voir des piétons.
+En voiture, que fais-tu avant le départ ? | j'attache ma ceinture | j'ouvre la porte | je me lève # Même pour un petit trajet.
+En voiture, où s'installe un enfant de 6 ans ? | à l'arrière, sur son siège | devant, sur les genoux | dans le coffre # Le siège à sa taille le protège.
+Près d'un garage, une voiture recule. Que fais-tu ? | je m'arrête et j'attends | je passe vite derrière | je m'assois par terre # Le conducteur te voit mal quand il recule.
+Sur le trottoir, de quel côté marches-tu ? | du côté des maisons | au bord de la route | sur la route # On reste loin des voitures.
+Avec qui traverses-tu la rue quand tu es petit ? | avec un adulte, en lui donnant la main | tout seul | avec mon doudou # Un adulte voit mieux et on le voit mieux.
+
+=== secours · Appeler les secours
+Il y a le feu. Quel numéro appelles-tu ? | le 18 | le 10 | le 50 # Le 18, ce sont les pompiers.
+Quelqu'un est très malade et ne répond plus. Quel numéro appelles-tu ? | le 15 | le 51 | le 3 # Le 15, c'est le SAMU : les médecins d'urgence.
+Quel numéro marche dans toute l'Europe ? | le 112 | le 211 | le 100 # Le 112 répond pour toutes les urgences.
+Peut-on appeler les secours pour s'amuser ? | non, jamais | oui, le dimanche | oui, avec un ami # Pendant ce temps, une vraie urgence attend.
+Tu sens de la fumée dans la maison. Que fais-tu d'abord ? | je sors et je préviens | je me cache sous le lit | je continue à jouer # On sort vite, puis on appelle le 18 ou le 112.
+Au téléphone, qu'est-ce qui est très important à dire ? | où je suis | mon plat préféré | la couleur de mon pull # Sans adresse, les secours ne peuvent pas venir.
+Quel numéro appelle la police ? | le 17 | le 71 | le 7 # Le 17, c'est la police.
+Tu es perdu dans un magasin. À qui demandes-tu de l'aide ? | à une personne qui travaille au magasin | à personne | je sors dans la rue # Reste dans le magasin et va à la caisse ou à l'accueil.
+Les secours te posent des questions au téléphone. Que fais-tu ? | je réponds calmement | je raccroche | je crie # Tes réponses les aident à venir plus vite.
+À qui parles-tu d'abord si tu te fais mal à l'école ? | à un adulte de l'école | à personne | à mon doudou # La maîtresse ou le maître sait quoi faire.
+Pour qui sonne la sirène d'un camion rouge ? | pour les urgences | pour la fête | pour la récréation # On laisse passer les pompiers.
+À quoi sert de connaître ton adresse par cœur ? | à la donner aux secours | à rien du tout | à la dire à un inconnu # On la dit aux secours, pas aux inconnus.
+
+=== chaudesFroides · Couleurs chaudes, froides
+question : Couleur chaude ou couleur froide ?
+[chaude]
+le rouge
+l'orange
+le jaune
+[froide]
+le bleu
+le turquoise
+le vert
+explication : Chaudes comme le feu, froides comme l'eau.
+
+=== chaudesFroides-2 · Couleurs chaudes, froides
+Tu peins un grand feu. Quelles couleurs choisis-tu ? | rouge, orange et jaune | bleu et vert | gris et noir # Le feu a des couleurs chaudes.
+Tu peins la mer et le ciel. Quelles couleurs choisis-tu ? | bleu et turquoise | rouge et orange | marron et noir # L'eau et le ciel ont des couleurs froides.
+On dit que le jaune est une couleur chaude. À quoi fait-il penser ? | au soleil | à la glace | à la nuit # Les couleurs chaudes rappellent le soleil et le feu.
+On dit que le bleu est une couleur froide. À quoi fait-il penser ? | à l'eau | au feu | au sable # Les couleurs froides rappellent l'eau et la glace.
+Dans cette liste, quelle couleur n'est pas chaude ? | le bleu | le rouge | l'orange # Le bleu est une couleur froide.
+Dans cette liste, quelle couleur n'est pas froide ? | l'orange | le vert | le bleu # L'orange est une couleur chaude.
+
+=== instruments · Quel instrument ?
+question : Comment joue-t-on de cet instrument ?
+[on souffle]
+la flûte
+la trompette
+la clarinette
+l'harmonica
+le saxophone
+la flûte de Pan
+[on frappe ou on secoue]
+le tambour
+les maracas
+le triangle
+les cymbales
+le tambourin
+les castagnettes
+[on pince ou on frotte des cordes]
+la guitare
+le violon
+la harpe
+le violoncelle
+la contrebasse
+le banjo
+
+=== graveAigu · Grave ou aigu
+Lequel fait le son le plus aigu ? | le sifflet | le tambour | la contrebasse # Aigu : un son haut, comme celui d'un petit oiseau.
+Lequel fait le son le plus grave ? | le rugissement du lion | le cri de la souris | le sifflet # Grave : un son bas.
+Entre un petit tambourin et une grosse caisse, lequel est le plus grave ? | la grosse caisse | le petit tambourin # Plus l'instrument est gros, plus le son est grave.
+Un violon et une contrebasse : lequel est le plus aigu ? | le violon | la contrebasse # Le violon est plus petit : son son est plus aigu.
+Le moteur d'un camion fait un son plutôt… | grave | aigu # C'est un son bas.
+Le chant d'un petit oiseau est plutôt… | aigu | grave # C'est un son haut.
+La grosse voix de l'ours dans les histoires est… | grave | aiguë # C'est une voix basse.
+Une petite clochette fait un son… | aigu | grave # C'est un son haut et clair.
+Lequel fait le son le plus aigu ? | la flûte | la grosse caisse | le tuba # La flûte joue des sons hauts.
+Le tonnerre au loin fait un son plutôt… | grave | aigu # C'est un son bas, qui gronde.
+
+=== plusLourd · Plus lourd, plus léger
+// du plus léger au plus lourd
+[liste 1]
+une plume
+une gomme
+une pomme
+une brique de lait
+un chat
+un vélo
+un adulte
+un cheval
+une voiture
+un éléphant
+un avion de ligne
+[liste 2]
+un flocon de neige
+une feuille d'arbre
+une cuillère
+un livre
+un cartable plein
+un gros chien
+un piano
+un camion
+un train
+[liste 3]
+une fourmi
+une souris
+un lapin
+un mouton
+une vache
+un éléphant
+une baleine bleue
+[liste 4]
+un grain de riz
+une fraise
+une banane
+un melon
+une brouette pleine de terre
+un tracteur

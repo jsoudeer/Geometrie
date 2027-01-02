@@ -1,0 +1,73 @@
+// Français, textes à lire, CP. Mode d'emploi : src/contenu/README.md
+
+=== Le vélo de Léo
+Léo a un vélo rouge. Il roule dans la cour. Le vélo tombe ! Léo se relève et rit.
+faux titres : Léo à la piscine | Le chat de Léo
+question : De quelle couleur est le vélo ? | rouge | vert | bleu # C'est écrit : « un vélo rouge ».
+question : Où roule Léo ? | dans la cour | dans la rue | dans la forêt # C'est écrit : « dans la cour ».
+deviner : Léo a-t-il très mal ? | Non, il rit | Oui, il pleure | Oui, il crie # Il se relève et il rit : il n'a pas très mal.
+qui : « Il roule dans la cour. » Qui est « il » ? | Léo | le chat | papa # On vient de parler de Léo.
+ordre : Léo roule. | Le vélo tombe. | Léo se relève.
+
+=== La soupe de Mamie
+Mamie coupe une carotte. Elle met de l'eau dans la marmite. La soupe cuit. Lila souffle dessus : elle est trop chaude !
+faux titres : Le gâteau de Mamie | Une nuit sous la tente
+question : Que coupe Mamie ? | une carotte | une pomme | du pain # C'est écrit : « Mamie coupe une carotte ».
+question : Que met-elle dans la marmite ? | de l'eau | du lait | du jus # C'est écrit : « de l'eau ».
+deviner : Pourquoi Lila souffle-t-elle ? | pour refroidir la soupe | pour éteindre une bougie | pour jouer # La soupe est trop chaude : souffler la refroidit.
+qui : « Elle met de l'eau. » Qui est « elle » ? | Mamie | Lila | la carotte # C'est Mamie qui prépare la soupe.
+ordre : Mamie coupe la carotte. | La soupe cuit. | Lila souffle sur la soupe.
+
+=== Le chat sur le toit
+Un chat noir est sur le toit. Il miaule. Papa prend une échelle. Il monte et attrape le chat. Ouf !
+faux titres : Le chien dans l'eau | La fête de l'école
+question : Où est le chat ? | sur le toit | sous le lit | dans un arbre # C'est écrit : « sur le toit ».
+question : Que prend Papa ? | une échelle | une corde | un balai # C'est écrit : « une échelle ».
+deviner : Pourquoi le chat miaule-t-il ? | Il n'arrive pas à descendre | Il veut dormir | Il chante # Papa doit monter le chercher : le chat est coincé.
+qui : « Il monte et attrape le chat. » Qui est « il » ? | Papa | le chat | le toit # C'est Papa qui a pris l'échelle.
+ordre : Le chat miaule sur le toit. | Papa prend l'échelle. | Papa attrape le chat.
+
+=== Il pleut !
+Nina met ses bottes et son manteau. Elle saute dans une flaque. Plouf ! Son pantalon est tout mouillé. Maman apporte une serviette.
+faux titres : Le grand soleil | À la ferme
+question : Dans quoi saute Nina ? | dans une flaque | dans un lac | dans son lit # C'est écrit : « dans une flaque ».
+question : Qu'apporte Maman ? | une serviette | un gâteau | un livre # C'est écrit : « une serviette ».
+deviner : À quoi sert la serviette ? | à sécher Nina | à faire un nœud | à jouer au fantôme # Nina est mouillée : il faut la sécher.
+qui : « Elle saute dans une flaque. » Qui est « elle » ? | Nina | Maman | la botte # On vient de parler de Nina.
+ordre : Nina met ses bottes. | Nina saute dans la flaque. | Maman apporte une serviette.
+
+=== La graine de Tom
+Tom met une graine dans la terre. Il l'arrose tous les jours. Un matin, une petite feuille verte sort du pot. Tom saute de joie.
+faux titres : Le bateau de Tom | Tom a perdu son sac
+question : Que met Tom dans la terre ? | une graine | un caillou | une bille # C'est écrit : « une graine ».
+question : De quelle couleur est la feuille ? | verte | jaune | rouge # C'est écrit : « une petite feuille verte ».
+deviner : Qu'est-ce qui pousse dans le pot ? | une plante | un animal | un jouet # Une graine devient une plante.
+qui : « Il l'arrose tous les jours. » Qui est « il » ? | Tom | le pot | le jardinier # C'est Tom qui a mis la graine.
+ordre : Tom met la graine dans la terre. | Tom arrose. | Une feuille sort du pot.
+
+=== Le bruit dans la nuit
+Il fait nuit. Hugo entend un bruit : toc, toc, toc ! Il allume sa lampe. C'est une branche qui tape sur la fenêtre. Hugo se rendort.
+faux titres : Le marché du matin | La course de vélos
+question : Que fait Hugo avec sa lampe ? | il l'allume | il la casse | il la range # C'est écrit : « Il allume sa lampe ».
+question : Qu'est-ce qui tape sur la fenêtre ? | une branche | un oiseau | un ami # C'est écrit : « C'est une branche ».
+deviner : Hugo a-t-il encore peur à la fin ? | Non, il se rendort | Oui, il se cache | Oui, il crie # Il sait d'où vient le bruit, alors il se rendort.
+qui : « Il allume sa lampe. » Qui est « il » ? | Hugo | le bruit | le vent # C'est Hugo qui a entendu le bruit.
+ordre : Hugo entend un bruit. | Hugo allume sa lampe. | Hugo se rendort.
+
+=== Un ami pour Nora
+Nora est nouvelle à l'école. Elle reste seule près du mur. Adam arrive avec son ballon. « Tu joues avec moi ? » Nora fait oui de la tête.
+faux titres : Nora chez le dentiste | Le train de Nora
+question : Où est Nora ? | à l'école | à la plage | au marché # C'est écrit : « nouvelle à l'école ».
+question : Qu'a Adam dans les mains ? | un ballon | une corde | un livre # C'est écrit : « avec son ballon ».
+deviner : Comment se sent Nora au début ? | un peu triste | en colère | très fatiguée # Elle est nouvelle et toute seule.
+qui : « Tu joues avec moi ? » Qui parle ? | Adam | Nora | la maîtresse # C'est Adam qui arrive avec le ballon.
+ordre : Nora est seule. | Adam arrive. | Nora accepte de jouer.
+
+=== Le gâteau a disparu
+Maman pose un gâteau sur la table. Elle va ouvrir la porte. Quand elle revient, il n'y a plus de gâteau ! Le chien Filou a de la crème sur le nez.
+faux titres : Une visite au zoo | Le chien a froid
+question : Où Maman pose-t-elle le gâteau ? | sur la table | dans le four | sur le lit # C'est écrit : « sur la table ».
+question : Comment s'appelle le chien ? | Filou | Rex | Milo # C'est écrit : « Le chien Filou ».
+deviner : Qui a mangé le gâteau ? | Filou | Maman | le voisin # Il a de la crème sur le nez !
+qui : « Elle va ouvrir la porte. » Qui est « elle » ? | Maman | la table | une amie # On vient de parler de Maman.
+ordre : Maman pose le gâteau. | Maman va ouvrir la porte. | Le gâteau n'est plus là.

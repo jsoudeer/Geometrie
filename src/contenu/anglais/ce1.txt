@@ -1,0 +1,80 @@
+// Anglais, CE1. Mode d'emploi : src/contenu/README.md
+
+=== rimesEn · Ça rime ?
+cat | hat | 1
+dog | cat | 0
+dog | frog | 1
+red | bed | 1
+pen | pig | 0
+ten | pen | 1
+sun | fish | 0
+tree | three | 1
+blue | shoe | 1
+book | milk | 0
+mouse | house | 1
+bear | chair | 1
+cake | snake | 1
+nose | hand | 0
+star | car | 1
+goat | boat | 1
+foot | food | 0
+moon | spoon | 1
+king | ring | 1
+black | white | 0
+door | four | 1
+bird | horse | 0
+rain | train | 1
+light | night | 1
+apple | table | 0
+
+=== jaime · J'aime, je n'aime pas
+apples | 🍎 | les pommes
+bananas | 🍌 | les bananes
+cheese | 🧀 | le fromage
+carrots | 🥕 | les carottes
+strawberries | 🍓 | les fraises
+milk | 🥛 | le lait
+tomatoes | 🍅 | les tomates
+bread | 🍞 | le pain
+eggs | 🥚 | les œufs
+grapes | 🍇 | le raisin
+chocolate | 🍫 | le chocolat
+fish | 🐟 | le poisson
+cake | 🍰 | le gâteau
+pears | 🍐 | les poires
+honey | 🍯 | le miel
+rice | 🍚 | le riz
+
+=== saluer · Se présenter, saluer
+Good morning! | bonjour, le matin | bonne nuit | au revoir | « Morning », c'est le matin.
+What's your name? | Comment t'appelles-tu ? | Quel âge as-tu ? | Comment vas-tu ? | « Name » veut dire prénom ou nom.
+How are you? | Comment vas-tu ? | Quel âge as-tu ? | Où es-tu ? | On répond : « I'm fine, thank you. »
+How old are you? | Quel âge as-tu ? | Comment vas-tu ? | Comment t'appelles-tu ? | « Old » parle de l'âge.
+I'm seven. | J'ai sept ans. | J'ai dix ans. | Je suis le septième. | En anglais, on dit « je suis sept ».
+Nice to meet you! | Ravi de te rencontrer ! | À demain ! | Bon appétit ! | On le dit à quelqu'un qu'on voit pour la première fois.
+Where do you live? | Où habites-tu ? | Que manges-tu ? | Qui es-tu ? | « Where » veut dire où.
+See you tomorrow! | À demain ! | Bonne nuit ! | Merci beaucoup ! | « Tomorrow » veut dire demain.
+I'm sorry. | Je suis désolé. | Je suis content. | Je suis prêt. | « Sorry » sert à s'excuser.
+This is my friend. | Voici mon ami. | C'est mon livre. | Où est mon ami ? | « Friend » veut dire ami.
+
+=== dialogue · Répondre à quelqu'un
+How are you? | I'm fine, thank you. | I'm seven. | It's blue. | On te demande comment tu vas.
+How old are you? | I'm seven. | I'm fine, thank you. | It's a dog. | On te demande ton âge.
+What colour is your bag? | It's blue. | It's Monday. | I'm happy. | « Colour » : on parle de couleur.
+Do you like apples? | Yes, I do. | I'm seven. | It's red. | On te demande si tu aimes les pommes.
+What's this? | It's a book. | I'm fine. | Yes, please. | On te demande ce que c'est.
+Where is the cat? | It's under the table. | It's black. | Yes, it is. | « Where » : on cherche un endroit.
+What day is it today? | It's Monday. | It's a cat. | I'm ten. | « Day » veut dire jour.
+What's the weather like? | It's rainy. | It's my brother. | I like cheese. | On parle du temps qu'il fait.
+Can you swim? | Yes, I can. | Yes, it is. | I'm a fish. | « Can you » : sais-tu, peux-tu ?
+Who is this? | It's my sister. | It's a ruler. | It's sunny. | « Who » veut dire qui.
+
+=== comptines · Comptines : le mot qui manque
+Twinkle, twinkle, little… | star | tree | fish | « Star » veut dire étoile ; il rime avec « are ».
+One, two, buckle my… | shoe | hat | coat | « Shoe » veut dire chaussure ; il rime avec « two ».
+Three, four, knock at the… | door | window | table | « Door » veut dire porte ; il rime avec « four ».
+Humpty Dumpty sat on a… | wall | chair | horse | « Wall » veut dire mur ; il rime avec « fall ».
+Baa, baa, black… | sheep | dog | cow | « Sheep » veut dire mouton.
+Row, row, row your… | boat | bike | car | « Boat » veut dire bateau.
+Hickory, dickory, dock. The mouse ran up the… | clock | tree | hill | « Clock » veut dire horloge ; il rime avec « dock ».
+Five little monkeys jumping on the… | bed | sofa | table | « Bed » veut dire lit ; il rime avec « head ».

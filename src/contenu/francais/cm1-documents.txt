@@ -1,0 +1,37 @@
+// Français, documents à lire, CM1. Mode d'emploi : src/contenu/README.md
+
+=== Club de natation
+Club de natation : inscriptions. Débutants (6-8 ans) : mercredi, 14 h-15 h, 120 €. Confirmés (9-12 ans) : mercredi et samedi, 15 h-16 h, 180 €. Réduction de 20 € pour le deuxième enfant d'une même famille. Certificat médical obligatoire.
+question : Combien de séances par semaine ont les confirmés ? | 2 | 1 | 3 # Le mercredi et le samedi.
+question : Deux frères débutants s'inscrivent. Combien paient-ils en tout ? | 220 € | 240 € | 200 € # 120 € + 100 € : le deuxième a 20 € de réduction.
+question : Quel papier faut-il apporter ? | un certificat médical | un diplôme | un billet de train # Il est obligatoire.
+
+=== « Ville propre »
+« Ville propre » : depuis un an, 38 poubelles de tri ont été installées dans la commune. Résultat : deux fois moins de déchets dans la rivière. « Les enfants ont montré l'exemple », dit le maire. Prochaine étape : un atelier de réparation, ouvert dès le mois de mars. (Le Petit Journal, 12 janvier)
+question : Dans quel type d'écrit lit-on ce texte ? | un journal | un roman | un dictionnaire # La source est : Le Petit Journal, 12 janvier.
+question : Qu'est-ce qui a diminué ? | les déchets dans la rivière | le nombre d'enfants | les poubelles # « deux fois moins de déchets dans la rivière »
+question : Que va-t-on ouvrir en mars ? | un atelier de réparation | une piscine | une école # C'est la prochaine étape.
+
+=== volcan (nom masculin)
+volcan (nom masculin). Montagne d'où peuvent jaillir de la lave, des cendres et des gaz. Un volcan en éruption. Un volcan éteint. Famille : volcanique, volcanologue.
+question : Quelle est la nature du mot « volcan » ? | un nom | un verbe | un adjectif # Il est écrit : nom masculin.
+question : D'où vient ce texte ? | d'un dictionnaire | d'un roman | d'une recette # C'est une définition avec des exemples.
+question : Qui étudie les volcans ? | un volcanologue | un volcanique | un éteint # Le mot est donné dans la famille.
+
+=== Crêpes pour 12 personnes
+Crêpes pour 12 personnes : 750 g de farine, 9 œufs, 1,5 L de lait, 3 cuillères d'huile. Mélangez la farine et les œufs. Versez le lait petit à petit pour éviter les grumeaux. Laissez reposer une heure.
+question : Pourquoi verser le lait petit à petit ? | pour éviter les grumeaux | pour gagner du temps | pour refroidir la pâte # C'est écrit dans la recette.
+question : Combien d'œufs faut-il pour 4 personnes ? | 3 | 9 | 4 # 4, c'est 3 fois moins que 12 : 9 ÷ 3 = 3.
+question : À quel temps sont les verbes de la recette ? | à l'impératif | au futur | à l'imparfait # Mélangez, versez, laissez : on donne des consignes.
+
+=== Météo de samedi
+Météo de samedi. Matin : brouillard dans les vallées, 4 °C. Après-midi : soleil, 15 °C, vent faible. Soir : risque d'orage en montagne. Dimanche : pluie, 9 °C.
+question : Quand faut-il pique-niquer ? | samedi après-midi | samedi soir | dimanche # Il y aura du soleil et 15 °C.
+question : Où y a-t-il un risque d'orage ? | en montagne | à la mer | dans les vallées # « risque d'orage en montagne »
+question : De combien la température monte-t-elle samedi ? | de 11 °C | de 15 °C | de 19 °C # De 4 °C à 15 °C : 15 - 4 = 11.
+
+=== Objet
+Objet : sortie au musée. Chers parents, la classe de CM1 visitera le musée des Sciences le vendredi 6 mai. Départ : 8 h 30. Retour : 16 h 45. Prévoir un pique-nique et un vêtement de pluie. Merci de rendre l'autorisation signée avant le 29 avril.
+question : Que doivent faire les parents avant le 29 avril ? | rendre l'autorisation signée | payer le car | venir au musée # C'est écrit à la fin du message.
+question : Que doit apporter chaque élève ? | un pique-nique | un livre | un ballon # « Prévoir un pique-nique »
+question : Combien de temps dure la sortie ? | 8 h 15 min | 7 h 45 min | 9 h # De 8 h 30 à 16 h 30 : 8 h ; et 15 min de plus.

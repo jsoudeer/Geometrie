@@ -1,0 +1,539 @@
+// Français, CE1. Mode d'emploi : src/contenu/README.md
+
+=== vraiMot
+casquette
+brouillard
+parapluie
+grenouille
+fourchette
+écharpe
+boulanger
+tortue
+bracelet
+crocodile
+balançoire
+chaussette
+
+=== vraiMot-inventes
+bracolet
+fourchine
+grenadou
+balançon
+crocodane
+parachon
+chocomèle
+tortifou
+casquon
+boulandier
+écharpon
+
+=== sonsComplexes · Sons complexes
+un p… | ain | an | ou | un pain
+un champi…on | gn | n | ill | un champignon
+une …oto | ph | ch | v | une photo
+un cra…on | y | ill | gn | un crayon
+la f… | in | an | on | la fin
+une fam…e | ill | y | gn | une famille
+le sol… | eil | ail | euil | le soleil
+une ab…e | eill | aill | ouill | une abeille
+une gren…e | ouill | eill | aill | une grenouille
+une f…e | euill | aill | ouill | une feuille
+un écur… | euil | eil | ail | un écureuil
+une méd…e | aill | eill | ouill | une médaille
+un faut… | euil | eil | ail | un fauteuil
+le trav… | ail | eil | euil | le travail
+une cit…e | rouill | reill | raill | une citrouille
+un or…er | eill | aill | ouill | un oreiller
+un p…gne | ei | oi | ou | un peigne
+
+=== lettresSon
+un gar…on | ç | c | ss | un garçon
+une …erise | c | ç | ss | une cerise
+un …itron | c | ç | ss | un citron
+une le…on | ç | c | ss | une leçon
+une ba…e | gu | g | ge | une bague
+un …âteau | g | gu | ge | un gâteau
+une …itare | gu | g | ge | une guitare
+un gla…on | ç | c | ss | un glaçon
+un pi…on | ge | g | gu | un pigeon
+une …omme | g | gu | ge | une gomme
+une balan…oire | ç | c | ss | une balançoire
+une va…e | gu | g | ge | une vague
+la …uisine | C | ç | qu | la cuisine
+nous man…ons | ge | g | gu | nous mangeons
+un bour…on | ge | g | gu | un bourgeon
+une fa…ade | ç | c | ss | une façade
+une pla…e | c | ç | ss | une place
+un …épard | gu | g | ge | un guépard
+une oran…ade | ge | g | gu | une orangeade
+nous lan…ons | ç | c | ss | nous lançons
+
+=== alphabet · Ordre alphabétique
+[1]
+bateau | bijou | bol | bus
+café | citron | coq | cube
+lapin | lézard | lion | loup
+maman | melon | mouton | mur
+pain | petit | pirate | poule
+sac | serpent | singe | soleil
+[2]
+cabane | cadeau | café | canard
+balai | banane | bateau | bavard
+porte | potage | poule | poussin
+chapeau | chat | cheval | chien
+table | tambour | tapis | tasse
+maison | maman | marron | matin
+
+=== alphabet-2 · Ordre alphabétique
+On compare la première lettre
+La première lettre est la même : on regarde la deuxième
+Les deux premières lettres sont les mêmes : on regarde la troisième
+
+=== eclairs · Mots éclairs
+comme | comment | somme | pomme
+sous | sourd | nous | sur
+puis | plus | pluie | puits
+après | près | exprès | auprès
+quand | grand | quant | quai
+encore | encre | entre | ancre
+toujours | tambour | autour | tour
+pendant | perdant | pendu | pente
+beaucoup | beau | cou | bouche
+longtemps | printemps | long | temps
+maintenant | maintien | main | lentement
+plusieurs | plus | pleurs | ailleurs
+
+=== copier · Copier sans erreur
+Le chat dort.
+Il pleut.
+Nina mange une pomme.
+Mon ami est là.
+Où vas-tu ?
+La forêt est belle.
+J'aime les crêpes.
+Quel joli château !
+Demain, nous irons à la mer.
+Le garçon a reçu un cadeau.
+Attention, le sol est mouillé !
+L'été, il fait très chaud.
+
+=== dicteeChoix · Dictée à choix
+jardin | jardain | gardin
+train | trein | trin
+photo | foto | phaux
+lampe | lanpe | lempe | Devant p, b et m, on écrit « m » : lampe.
+chambre | chanbre | chembre | Devant p, b et m, on écrit « m » : chambre.
+garçon | garcon | garsson | Il faut la cédille : garçon.
+oreille | oreile | oraille
+longtemps | lontemps | longtant
+grenouille | grenouile | grenouye
+femme | fame | famme
+aujourd'hui | aujourdui | aujour d'hui
+monsieur | mesieur | meussieu
+rouge | rouje | rougge
+fenêtre | fenaitre | fenètre
+
+=== dicteePhrases · Dictée de phrases
+Le chat est noir.
+Mon papa est grand.
+La poule mange du blé.
+Il a un petit chien.
+Nous jouons dans la cour.
+Les enfants sont contents.
+Ma sœur a une jolie robe.
+Tu regardes la lune.
+Les oiseaux chantent le matin.
+Elle porte des bottes rouges.
+Mes amis jouent au ballon.
+Demain, je mangerai des crêpes.
+
+=== chercherErreur · Chercher l'erreur
+Les chat dorment sur le lit. | chat | chats | « Les » annonce plusieurs chats : il faut un s.
+Le chien noire aboie. | noire | noir | « Le chien » est masculin : noir.
+Elle mange une petit pomme. | petit | petite | « Une pomme » est féminin : petite.
+Mes ami jouent dehors. | ami | amis | « Mes » annonce plusieurs amis.
+Il dor dans son lit. | dor | dort | Avec « il », dormir s'écrit : il dort.
+Les enfants joue au ballon. | joue | jouent | « Les enfants », ils sont plusieurs : jouent.
+Léa et chez sa tante. | et | est | On peut dire « était » : on écrit « est ».
+Papa a achete du pain. | achete | acheté | Il manque l'accent : acheté.
+Nous mangont une glace. | mangont | mangeons | Avec « nous » : mangeons.
+Tu chante très bien. | chante | chantes | Avec « tu », le verbe prend un s.
+Il va a la piscine. | a | à | On ne peut pas dire « avait » : on écrit « à ».
+Ils on deux chats. | on | ont | On peut dire « avaient » : on écrit « ont ».
+La lanpe est allumée. | lanpe | lampe | Devant un p, on écrit m.
+Les fleurs sont belle. | belle | belles | « Les fleurs » : féminin pluriel, belles.
+
+=== ponctuation · Remettre la ponctuation
+La boulangerie ouvre à sept heures.
+Pourquoi pleures-tu ?
+Mon frère range sa chambre.
+Que ce gâteau est bon !
+Viendras-tu demain ?
+Les feuilles tombent en automne.
+Quelle heure est-il ?
+Quel magnifique arc-en-ciel !
+Mamie a planté des tomates.
+As-tu fini tes devoirs ?
+Comme il fait froid !
+Le train part à midi.
+Combien de billes as-tu ?
+Bravo, tu as gagné !
+
+=== allongerPhrase · Allonger une phrase
+petit | Le chat dort. | Le petit chat dort. | Le chat petit dort. | Petit le chat dort.
+dans le jardin | Léa joue. | Léa joue dans le jardin. | Léa dans le jardin joue le. | Dans Léa joue le jardin.
+rouge | Tom porte un pull. | Tom porte un pull rouge. | Tom porte un rouge pull. | Tom rouge porte un pull.
+doucement | Le train démarre. | Le train démarre doucement. | Le doucement train démarre. | Doucement train le démarre.
+vieux | Un château domine la ville. | Un vieux château domine la ville. | Vieux un château domine la ville. | Un château domine vieux la ville.
+de Mamie | Le gâteau est bon. | Le gâteau de Mamie est bon. | Le de Mamie gâteau est bon. | Le gâteau est de bon Mamie.
+très | Cette histoire est drôle. | Cette histoire est très drôle. | Cette très histoire est drôle. | Cette histoire très est drôle.
+ce matin | Il a neigé. | Ce matin, il a neigé. | Il ce matin a neigé. | Il a ce neigé matin.
+joli | Nina dessine un papillon. | Nina dessine un joli papillon. | Nina joli dessine un papillon. | Nina dessine joli un papillon.
+avec son frère | Hugo construit une cabane. | Hugo construit une cabane avec son frère. | Hugo avec construit son frère une cabane. | Hugo construit avec une cabane son frère.
+
+=== contraires · Contraires
+question : Relie chaque mot à son contraire.
+allumer | éteindre
+gagner | perdre
+commencer | finir
+dedans | dehors
+pousser | tirer
+sec | mouillé
+acheter | vendre
+bruyant | silencieux
+courageux | peureux
+permis | interdit
+toujours | jamais
+étroit | large
+fragile | solide
+accepter | refuser
+se souvenir | oublier
+l'arrivée | le départ
+vrai | faux
+remplir | vider
+le passé | le futur
+épais | mince
+naître | mourir
+riche | pauvre
+adroit | maladroit
+en avance | en retard
+s'endormir | se réveiller
+construire | démolir
+
+=== synonymes · Synonymes
+question : Relie les mots qui veulent dire presque la même chose.
+content | joyeux
+une auto | une voiture
+finir | terminer
+beau | joli
+la peur | la crainte
+casser | briser
+un bateau | un navire
+un docteur | un médecin
+gentil | aimable
+regarder | observer
+sauter | bondir
+crier | hurler
+fatigué | épuisé
+drôle | amusant
+un chemin | un sentier
+un élève | un écolier
+parler | discuter
+vite | rapidement
+un copain | un ami
+difficile | compliqué
+triste | malheureux
+réparer | arranger
+bizarre | étrange
+laver | nettoyer
+la colère | la rage
+méchant | cruel
+
+=== familles · Familles de mots
+dent | danser | dentiste | dentifrice | édenté
+fleur | fleuve | fleuriste | fleurir | fleuri
+jardin | jambe | jardinier | jardinage | jardiner
+chant | champ | chanteur | chanson | chanter
+terre | terrible | terrain | enterrer | terrier
+sel | selle | salé | salière | saler
+chaud | chaussure | chaudière | réchauffer | chaleur
+grand | grange | grandir | grandeur | agrandir
+dessin | dessert | dessiner | dessinateur | redessiner
+montagne | montre | montagnard | montagneux | mont
+poisson | poison | poissonnerie | poissonnier | poissonneux
+bois | boisson | boisé | déboiser | boiserie
+neige | négatif | neiger | enneigé | déneiger
+lait | lettre | laitier | laitage | laiterie
+
+=== prefixes · Préfixes et suffixes
+Le contraire de coller, c'est… | décoller | recoller | encoller # « Dé- » au début donne le contraire.
+Le contraire de possible, c'est… | impossible | dépossible | repossible # « Im- » au début donne le contraire.
+Le contraire de juste, c'est… | injuste | déjuste | rejuste # « In- » au début donne le contraire.
+Copier encore une fois, c'est… | recopier | décopier | copieur # « Re- » veut dire : encore une fois.
+Le contraire de brancher, c'est… | débrancher | rebrancher | embrancher # « Dé- » au début donne le contraire.
+On ne peut pas le voir. Il est… | invisible | visible | revisible # « In- » au début donne le contraire : pas visible.
+Le contraire de poli, c'est… | impoli | dépoli | repoli # « Im- » au début donne le contraire.
+Celui qui coiffe est un… | coiffeur | coiffure | décoiffé # « -eur » à la fin : celui qui le fait.
+Un petit camion, c'est une… | camionnette | camionneur | camionnage # « -ette » à la fin veut dire : petite.
+L'arbre qui donne des poires est un… | poirier | poireau | poireur # « -ier » à la fin : l'arbre qui donne ce fruit.
+Le contraire de complet, c'est… | incomplet | décomplet | recomplet # « In- » au début donne le contraire.
+La personne qui vend du poisson est le… | poissonnier | poissonneur | poissonnette # « -ier » à la fin : souvent un métier.
+
+=== sens · Un mot, plusieurs sens
+glace | Je me coiffe devant la glace. | un miroir | un dessert froid | de l'eau gelée
+glace | Je mange une glace à la vanille. | un dessert froid | un miroir | de l'eau gelée
+pièce | Il y a trois pièces dans la maison. | une chambre, un salon… | de la monnaie | un spectacle
+pièce | Je paie avec une pièce. | de la monnaie | une chambre, un salon… | un morceau de puzzle
+feuille | J'écris sur une feuille. | un morceau de papier | une partie de l'arbre | un vêtement
+souris | Je clique avec la souris. | un objet pour l'ordinateur | un petit animal | un sourire
+carte | Je cherche la ville sur la carte. | un dessin d'un pays ou d'une région | un jeu | un mot pour un anniversaire
+bouton | Il manque un bouton à ma chemise. | un petit rond pour fermer un vêtement | une fleur pas encore ouverte | un point rouge sur la peau
+bouton | Appuie sur le bouton pour allumer. | ce qui fait marcher un appareil | une fleur pas encore ouverte | un point rouge sur la peau
+vol | Le vol de l'avion dure deux heures. | le voyage dans les airs | prendre ce qui est aux autres | un groupe d'oiseaux
+pied | Les pieds de la table sont cassés. | ce qui porte la table | une partie du corps | une chaussure
+langue | L'anglais est une langue. | une façon de parler | une partie de la bouche | un animal
+règle | Lis bien la règle du jeu. | ce qu'il faut respecter | un objet pour tracer des traits | une histoire
+opération | Calcule cette opération. | un calcul | un soin à l'hôpital | un jeu
+
+=== motsCroises · Mots croisés
+Il aboie. | chien
+Elle donne du lait et fait meuh. | vache
+On dort dedans. | lit
+Elle brille la nuit dans le ciel. | lune
+On l'ouvre quand il pleut. | parapluie
+Le jour après lundi. | mardi
+Ils sont au bout des jambes. | pieds
+Insecte qui fait du miel. | abeille
+Saison où il fait le plus froid. | hiver
+Il éteint les incendies. | pompier
+On y emprunte des livres. | bibliothèque
+Fruit jaune qu'on épluche. | banane
+Il fait du pain. | boulanger
+Le contraire de petit. | grand
+La maman de maman. | grand-mère
+On s'en sert pour couper le papier. | ciseaux
+
+=== estPhrase · Phrase ou pas phrase ?
+Les enfants courent dans la cour. | Les enfants dans la cour. | les enfants courent dans la cour
+Mon frère a perdu sa casquette. | La casquette de mon frère. | perdu mon frère sa casquette a
+Le train arrive en gare. | Un train dans la gare. | le train arrive en gare
+Nous partons demain. | Demain matin très tôt. | partons nous Demain
+Cette histoire me fait rire. | Une histoire très drôle. | fait histoire rire me cette
+As-tu vu mon cartable ? | Mon cartable bleu. | as-tu vu mon cartable
+Ferme la porte. | La porte du fond. | ferme la porte
+Ma tante habite à la montagne. | Une maison à la montagne. | habite ma à montagne la tante
+
+=== typesPhrases · Types de phrases
+[affirmative]
+Il y a du pain.
+Tu viens toujours à pied.
+J'ai encore faim.
+Le chat dort.
+J'aime les épinards.
+Il neige.
+Nous avons gagné.
+Léa sait nager.
+Mon frère range sa chambre.
+Il reste du lait.
+Le robinet fuit encore.
+Le magasin est ouvert.
+Je comprends tout.
+Nous partons ce soir.
+Tout le monde rit.
+[négative]
+Il n'y a plus de pain.
+Tu ne viens jamais à pied.
+Je ne vois rien.
+Le chat ne dort pas.
+Je n'aime pas les épinards.
+Il ne neige plus.
+Nous n'avons jamais gagné.
+Léa ne sait pas nager.
+Mon frère ne range rien.
+Il ne reste plus de lait.
+Le robinet ne fuit plus.
+Le magasin n'est jamais ouvert le lundi.
+Je ne comprends rien.
+Nous ne partons pas ce soir.
+Personne ne rit.
+
+=== trouverVerbe
+Les oiseaux construisent leur nid. | construisent | construire | Les oiseaux | leur nid | construisent
+Mon grand-père répare sa voiture. | répare | réparer | Mon grand-père | sa voiture | répare
+Le facteur distribue les lettres. | distribue | distribuer | Le facteur | les lettres | distribue
+Nous jouons dans la cour. | jouons | jouer | Nous | dans la cour | jouons
+Ma petite sœur dort profondément. | dort | dormir | Ma petite sœur | profondément | dort
+Le matin, Léa boit du lait. | boit | boire | Léa | Le matin | du lait
+Tu portes un grand chapeau. | portes | porter | Tu | un grand chapeau | portes
+Dans la forêt, le loup hurle. | hurle | hurler | le loup | Dans la forêt | hurle
+Les élèves écoutent la maîtresse. | écoutent | écouter | Les élèves | la maîtresse | écoutent
+Le vent pousse les nuages. | pousse | pousser | Le vent | les nuages | pousse
+Chaque soir, Papa raconte une histoire. | raconte | raconter | Papa | Chaque soir | une histoire
+Les abeilles fabriquent du miel. | fabriquent | fabriquer | Les abeilles | du miel | fabriquent
+Le chat de la voisine attrape une souris. | attrape | attraper | Le chat de la voisine | une souris | la voisine
+Hier, mes cousins visitaient un château. | visitaient | visiter | mes cousins | Hier | un château
+
+=== natureMots · Nature des mots
+[nom]
+chat
+maison
+garçon
+table
+bateau
+forêt
+école
+cahier
+rocher
+hiver
+plaisir
+courage
+musique
+panier
+[verbe]
+manger
+dormir
+courir
+chanter
+finir
+sauter
+écrire
+prendre
+boire
+voir
+nager
+partir
+attendre
+grandir
+[adjectif]
+joli
+grand
+lourd
+gentil
+énorme
+propre
+magnifique
+rapide
+triste
+courageux
+léger
+vieux
+curieux
+drôle
+[déterminant]
+le
+la
+les
+un
+une
+des
+mon
+cette
+ses
+nos
+ton
+cet
+
+=== pronom · Remplacer par un pronom
+Léa mange une pomme. | Léa | Elle | Il | Ils | Elles
+Le chien court. | Le chien | Il | Elle | Ils | Elles
+Les garçons jouent. | Les garçons | Ils | Il | Elles | Nous
+La maîtresse écrit au tableau. | La maîtresse | Elle | Elles | Il | Ils
+Les filles dansent. | Les filles | Elles | Elle | Ils | Nous
+Tom et Léa chantent. | Tom et Léa | Ils | Il | Elles | Nous
+Mes sœurs dorment. | Mes sœurs | Elles | Elle | Ils | Vous
+Le soleil brille. | Le soleil | Il | Elle | Ils | Elles
+Papa et moi partons. | Papa et moi | Nous | Ils | Vous | Il
+La pluie et la grêle tombent. | La pluie et la grêle | Elles | Ils | Elle | Nous
+Toi et ton frère rangez la chambre. | Toi et ton frère | Vous | Nous | Ils | Tu
+Le chat et la souris courent. | Le chat et la souris | Ils | Elles | Il | Nous
+
+=== direNon · Dire non, poser une question
+n | J'aime la soupe. | Je n'aime pas la soupe. | J'aime ne pas la soupe. | Je ne aime pas la soupe.
+q | Tu as un chat. | As-tu un chat ? | As un chat tu ? | Tu-as un chat ?
+n | Nous partons demain. | Nous ne partons pas demain. | Nous ne partons demain pas. | Nous partons ne pas demain.
+n | Elle écoute la musique. | Elle n'écoute pas la musique. | Elle écoute n'pas la musique. | Elle ne écoute pas la musique.
+q | Vous habitez ici. | Habitez-vous ici ? | Habitez ici-vous ? | Vous-habitez ici ?
+n | Les enfants ont froid. | Les enfants n'ont pas froid. | Les enfants ont n'pas froid. | Les enfants ne pas ont froid.
+q | Il neige. | Neige-t-il ? | Neige-il ? | Il-neige ?
+n | Tu ranges ta chambre. | Tu ne ranges pas ta chambre. | Tu ranges ne pas ta chambre. | Tu ne ranges ta pas chambre.
+q | Elle aime les fraises. | Aime-t-elle les fraises ? | Aime-elle les fraises ? | Elle-aime les fraises ?
+n | Il a un vélo. | Il n'a pas de vélo. | Il n'a de pas vélo. | Il ne a pas vélo.
+
+=== genre · Masculin, féminin
+un ami | une amie | une ami | une amis
+un marchand | une marchande | une marchand | une marchante
+un cousin | une cousine | une cousin | une cousinne
+un boulanger | une boulangère | une boulangere | une boulangeuse
+un danseur | une danseuse | une danseure | une dansrice
+un fermier | une fermière | une fermiere | une fermieuse
+un lion | une lionne | une lione | une liontte
+un chanteur | une chanteuse | une chantrice | une chanteure
+un directeur | une directrice | une directeuse | une directeure
+un voisin | une voisine | une voisinne | une voisin
+un chat | une chatte | une chate | une chat
+un infirmier | une infirmière | une infirmiere | une infirmeuse
+un acteur | une actrice | une acteuse | une acteure
+un maître | une maîtresse | une maître | une maîtrice
+un écolier | une écolière | une écoliere | une écolieuse
+un musicien | une musicienne | une musiciene | une musicieuse
+un champion | une championne | une championnesse | une champione
+un nageur | une nageuse | une nageure | une nagrice
+un tigre | une tigresse | une tigrette | une tigreuse
+
+=== pluriel · Singulier, pluriel
+un arbre | arbres | On ajoute un s.
+une clé | clés | On ajoute un s.
+un enfant | enfants | On ajoute un s.
+une souris | souris | Le mot finit déjà par un s : il ne change pas.
+un nez | nez | Le mot finit par un z : il ne change pas.
+un gâteau | gâteaux | Les mots en -eau prennent un x.
+un oiseau | oiseaux | Les mots en -eau prennent un x.
+un jeu | jeux | Les mots en -eu prennent presque tous un x.
+un cheveu | cheveux | Les mots en -eu prennent presque tous un x.
+un cheval | chevaux | Les mots en -al deviennent presque tous -aux.
+un animal | animaux | Les mots en -al deviennent presque tous -aux.
+un journal | journaux | Les mots en -al deviennent presque tous -aux.
+un bijou | bijoux | Bijou fait partie des sept mots en -ou qui prennent un x.
+un tapis | tapis | Le mot finit déjà par un s : il ne change pas.
+
+=== homophones · Homophones (a, à, et…)
+Léa … un chat. | a | à
+Il va … l'école. | à | a
+Le ciel … bleu. | est | et
+Tom … Léa jouent. | et | est
+Papa … faim. | a | à
+Elle habite … Paris. | à | a
+Ma robe … verte. | est | et
+Je mange du pain … du fromage. | et | est
+Demain, … va à la plage. | on | ont
+Mes parents … une voiture. | ont | on
+Tom range … cartable. | son | sont
+Les fleurs … belles. | sont | son
+Ce soir, … mange des crêpes. | on | ont
+Elles … gagné le match. | ont | on
+Léo cherche … frère. | son | sont
+Les élèves … dans la cour. | sont | son
+Le chat … la souris sont amis. | et | est
+
+=== quand
+[passé]
+Nous avons visité un musée.
+Le train roulait vite.
+Mamie chantait bien.
+J'ai trouvé une pièce.
+Les enfants étaient sages.
+Tu as rangé ta chambre.
+[présent]
+Nous visitons un musée.
+Le train roule vite.
+Mamie chante bien.
+Je trouve une pièce.
+Les enfants sont sages.
+Tu ranges ta chambre.
+[futur]
+Nous visiterons un musée.
+Le train roulera vite.
+Mamie chantera bien.
+Je trouverai une pièce.
+Les enfants seront sages.
+Tu rangeras ta chambre.

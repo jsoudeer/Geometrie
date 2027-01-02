@@ -1,0 +1,363 @@
+// Français, CM2. Mode d'emploi : src/contenu/README.md
+
+=== indices · Lire entre les lignes
+« Bravo, quel exploit », soupira-t-il devant le vase cassé. Que pense-t-il ? | Il n'est pas content du tout | Il est très fier | Il est amusé # C'est de l'ironie : il dit le contraire de ce qu'il pense.
+« Elle avait encore ses skis aux pieds quand le facteur la trouva. » Quelle est la saison ? | l'hiver | l'été | le printemps # On skie quand il y a de la neige.
+« Il parlait peu, mais quand il ouvrait la bouche, tout le monde se taisait. » Cet homme est… | respecté | ennuyeux | bavard # On l'écoute avec attention.
+« Malgré la foule, elle se sentait seule au monde. » Elle est… | triste | affamée | pressée # Elle se sent seule au milieu des gens.
+« Le coffre était ouvert, et vide. Un gant traînait par terre. » Que s'est-il passé ? | un vol | un déménagement | une fête # Le coffre est vidé et il reste un indice.
+« Depuis ce jour, Hugo regarda toujours deux fois avant de traverser. » Que s'est-il passé ce jour-là ? | Il a failli avoir un accident | Il a gagné une course | Il a perdu un jouet # Il est devenu prudent après une grosse peur.
+« Les roses du roi étaient bleues, et les horloges tournaient à l'envers. » Ce récit est… | merveilleux | documentaire | policier # Ces choses n'existent pas dans la réalité.
+« J'ai tourné à gauche, et là, plus rien : ni route, ni lumière. » Qui raconte ? | un personnage de l'histoire | un présentateur météo | personne # « J'ai » : celui qui raconte vit l'histoire.
+« Il promit de rendre l'argent le lendemain. C'était il y a trois ans. » Que comprend-on ? | Il n'a pas tenu sa promesse | Il a tout rendu | Il est devenu riche # Trois ans ont passé : l'argent n'est pas revenu.
+« Le facteur passait sans s'arrêter ; elle guettait quand même, chaque matin. » Qu'espère-t-elle ? | une lettre | un bus | un orage # On guette le facteur quand on attend du courrier.
+« Mon frère range sa chambre une fois par siècle. » Que veut dire le narrateur ? | Il ne la range presque jamais | Il la range tous les cent ans | Il la range très bien # C'est une exagération, pour faire sourire.
+« Les bougies fondaient, les plats refroidissaient, et la chaise d'en face restait vide. » Que sait-on ? | L'invité n'est pas venu | Le repas est terminé | Il fait trop chaud # Tout était prêt, mais la chaise est vide.
+« Le vieil homme sortit deux tasses, puis en rangea une en soupirant. » Pourquoi ? | Il vit seul maintenant | La tasse est sale | Il n'a plus de café # Il a gardé l'habitude de préparer pour deux.
+« Sous nos pieds, les voitures ressemblaient à des fourmis. » Où sont-ils ? | en haut d'une tour | dans un garage | dans un jardin # De très haut, tout paraît minuscule.
+« L'encre avait pâli et le papier se déchirait aux plis. » Cette lettre est… | ancienne | récente | mouillée # Le temps abîme l'encre et le papier.
+« Tu es à l'heure ? Il va neiger ! » dit Papa au mois de juin. Que comprend-on ? | D'habitude, l'enfant est en retard | Il fait très froid | Papa a lu la météo # Papa plaisante : être à l'heure est aussi rare que la neige en juin.
+
+=== dicteeChoix · Dictée à choix
+toutefois | toutes fois | toute fois | En un seul mot : toutefois.
+accueillir | acueillir | accueuillir | Après c, on écrit u-e : accueillir.
+automne | autonne | automme | m-n : automne.
+professeur | proffesseur | profeseur | Un seul f, deux s : professeur.
+hypothèse | hypotèse | ipothèse
+mystère | mistère | mystaire | Avec un y : mystère.
+intéressant | interressant | intéréssant
+occasion | ocasion | occassion | Deux c, un seul s : occasion.
+bibliothèque | bibliotèque | biblothèque
+cauchemar | cauchemard | cochemar | Pas de d à la fin : cauchemar.
+davantage | d'avantage | davantages | En un seul mot : davantage.
+millionnaire | millionaire | milionnaire | Deux l et deux n : millionnaire.
+symptôme | simptôme | synptôme
+quatre-vingts | quatre-vingt | quatres-vingts | Quatre fois vingt : avec un s.
+
+=== chercherErreur · Chercher l'erreur
+La pomme que j'ai mangé était sucrée. | mangé | Le COD « la pomme » est placé avant : mangée.
+Il leurs a donné rendez-vous. | leurs | Devant un verbe, « leur » ne prend jamais de s.
+Quand il fait froid, je met un bonnet. | met | Avec « je » : je mets.
+Les fleurs, fanée, tombent du vase. | fanée | « Les fleurs » : féminin pluriel, fanées.
+Je ne sais pas ce qui c'est passé. | c'est | Le verbe se passer : ce qui s'est passé.
+Il est tomber de son vélo. | tomber | On peut dire « parti » : il est tombé.
+La plupart des élèves aime le sport. | aime | « La plupart des élèves » : aiment.
+Il a prit son manteau. | prit | Le participe passé de prendre : il a pris.
+Nous nous sommes levé tôt. | levé | Nous, plusieurs personnes, avec être : levés.
+Ces sa maison qui est au coin. | Ces | On peut dire « cela est » : c'est.
+
+=== organiserTexte · Organiser un texte
+Beaucoup d'élèves viennent à l'école en voiture. | Or, la plupart habitent à moins d'un kilomètre. | De plus, les voitures polluent l'air devant la grille. | C'est pourquoi nous proposons un « bus à pied ». | Ainsi, chacun arrivera réveillé et en bonne santé.
+Le détective entra sans bruit dans la pièce. | Aussitôt, il remarqua la fenêtre entrouverte. | Il s'en approcha et vit une trace de boue. | Le voleur était donc passé par le jardin.
+Le plastique met des centaines d'années à disparaître. | En mer, il se casse en morceaux minuscules. | Les poissons les avalent alors avec leur nourriture. | Par conséquent, nous en retrouvons dans nos assiettes.
+Depuis toujours, les hommes rêvaient de voler. | Au XVIIIe siècle, deux frères inventèrent un ballon à air chaud. | Plus d'un siècle plus tard, les premiers avions décollèrent. | Aujourd'hui, des millions de passagers prennent l'avion chaque jour.
+Je ne suis pas d'accord avec cette idée. | D'abord, elle coûte trop cher. | Ensuite, elle ne profite qu'à quelques élèves. | En conclusion, je propose d'en chercher une autre.
+La cour de notre école est toute grise. | En été, il y fait donc une chaleur étouffante. | Nous pourrions y planter des arbres. | Ils donneraient de l'ombre et attireraient les oiseaux. | Voilà pourquoi nous vous écrivons, madame la maire.
+Personne n'avait habité la maison depuis vingt ans. | Pourtant, une lumière brillait au premier étage. | Paul poussa la grille, le cœur battant. | À la fenêtre, un vieux chat le regardait, assis près d'une lampe oubliée.
+Au Moyen Âge, on copiait les livres à la main. | Un seul ouvrage demandait donc des mois de travail. | Vers 1450, Gutenberg mit au point l'imprimerie. | Dès lors, les livres se multiplièrent dans toute l'Europe.
+Certains pensent que les devoirs sont inutiles. | En effet, ils fatiguent après une longue journée. | D'autres, au contraire, estiment qu'ils aident à retenir. | Pour ma part, je pense qu'un petit quart d'heure suffit.
+L'eau de mer s'évapore sous l'effet du soleil. | La vapeur monte et forme des nuages. | Poussés par le vent, ils arrivent au-dessus des terres. | La pluie tombe, rejoint les rivières, puis retourne à la mer.
+
+=== repetitions · Éviter les répétitions
+Quel mot relie deux idées contraires ? | cependant | donc | car # « Cependant » veut dire : mais.
+Quel mot annonce une conséquence ? | par conséquent | pourtant | d'abord # « Par conséquent » veut dire : donc.
+Quel mot annonce une cause ? | parce que | donc | enfin # « Parce que » répond à « pourquoi ? ».
+« Il est malade. …, il vient à l'école. » Quel mot convient ? | Pourtant | Donc | Parce que # On ne s'y attend pas : pourtant.
+« Il a plu toute la nuit. …, la cour est inondée. » Quel mot convient ? | Par conséquent | Cependant | Pourtant # La cour est inondée à cause de la pluie.
+Quel groupe peut remplacer « la Terre » dans un exposé ? | notre planète | l'étoile | le satellite # La Terre est une planète, pas une étoile.
+« Les pirates prirent le coffre et les pirates cachèrent le coffre. » Quelle est la meilleure phrase ? | Les pirates prirent le coffre et le cachèrent. | Les pirates prirent le coffre et les cachèrent. | Les pirates le prirent et le coffre cachèrent. # « le » remplace le coffre.
+Quel mot annonce un exemple ? | notamment | pourtant | enfin # « Notamment » veut dire : par exemple.
+Quel mot sert à terminer un texte ? | en conclusion | tout d'abord | de plus # On résume son idée.
+« Victor Hugo a écrit Les Misérables. » Que mettre ensuite pour ne pas répéter son nom ? | L'écrivain | Le livre | Les Misérables # « L'écrivain » le désigne.
+« J'ai vu le film et j'ai aimé le film. » Quelle est la meilleure phrase ? | J'ai vu et aimé le film. | J'ai vu le film et lui ai aimé. | J'ai vu le film et j'en ai aimé. # Les deux verbes partagent le même complément.
+Quel mot ajoute une idée ? | de plus | mais | car # « De plus » veut dire : et aussi.
+
+=== synonymes · Synonymes
+Son discours fut bref. | bref | court | ennuyeux | brillant
+Il contemple la mer. | contemple | admire | traverse | évite
+Cette région est aride. | aride | sèche | fertile | froide
+Ils ont édifié un pont. | édifié | construit | détruit | traversé
+Un enfant loquace entra. | loquace | bavard | timide | blessé
+Elle a accepté avec réticence. | réticence | hésitation | joie | colère
+Ce remède est efficace. | efficace | il marche bien | il est cher | il est amer
+Le voleur s'est enfui. | enfui | échappé | endormi | excusé
+Il redoute l'examen. | redoute | craint | réussit | prépare
+Une foule considérable attendait. | considérable | énorme | impatiente | petite
+
+=== prefixes · Préfixes et suffixes
+« Bio- », dans « biologie », veut dire… | la vie | la terre | l'eau # Biologie : l'étude de la vie.
+« Télé- », dans « télescope », veut dire… | loin | près | vite # Il permet de voir loin.
+« -phobe », dans « arachnophobe », veut dire… | qui a peur de | qui aime | qui mange # Il a peur des araignées.
+« Hydro- », dans « hydravion », veut dire… | l'eau | l'air | le feu # L'hydravion se pose sur l'eau.
+« -vore », dans « carnivore », veut dire… | qui mange | qui chasse | qui court # Carnivore : qui mange de la viande.
+« Poly- », dans « polygone », veut dire… | plusieurs | deux | petit # Polygone : plusieurs angles.
+« Géo- », dans « géographie », veut dire… | la Terre | l'homme | le ciel # Géographie : décrire la Terre.
+« Chrono- », dans « chronomètre », veut dire… | le temps | la vitesse | la force # Il mesure le temps.
+« Micro- », dans « microscope », veut dire… | petit | grand | nombreux # Il sert à voir ce qui est tout petit.
+« -logue », dans « volcanologue », désigne… | un spécialiste | un habitant | un outil # C'est un spécialiste des volcans.
+« Ortho- », dans « orthographe », veut dire… | droit, correct | faux | rapide # Orthographe : écrire correctement.
+
+=== sens · Un mot, plusieurs sens
+dévorer | Elle dévore un roman. | lire très vite | manger | déchirer
+sommet | Les présidents se retrouvent pour un sommet. | une grande réunion | le haut d'une montagne | un point d'une figure
+foyer | Le foyer compte trois enfants. | la famille | le feu | une salle
+monter | Ils montent une pièce de théâtre. | préparer | grimper | augmenter
+sec | Il répondit d'un ton sec. | peu aimable | sans eau | maigre
+couvrir | Le journaliste couvre l'événement. | en parler dans son journal | mettre une couverture | cacher
+léger | Il a parlé à la légère. | sans réfléchir | qui ne pèse pas lourd | peu gras
+siège | Le siège du château dura un an. | le fait de l'entourer pour le prendre | une chaise | un bureau
+fraîche | La nouvelle est toute fraîche. | récente | froide | propre
+ferme | Il a la ferme intention de gagner. | décidée | où vivent des animaux | close
+
+=== motsCroises · Mots croisés
+Mille ans. | millénaire
+Ligne imaginaire qui coupe la Terre en deux. | équateur
+Celui qui dirige l'orchestre. | chef
+Récit de la vie de quelqu'un. | biographie
+Animal qui n'existe plus : espèce… | disparue
+Science des étoiles. | astronomie
+Il dirige la commune. | maire
+Instrument pour voir les étoiles. | télescope
+Texte joué sur une scène. | théâtre
+Il mange de la viande. | carnivore
+
+=== expressions · Drôles d'expressions
+« L'appétit vient en mangeant » veut dire… | plus on en a, plus on en veut | il faut manger lentement | on n'a jamais faim # L'envie grandit quand on commence.
+« Rien ne sert de courir, il faut partir à point » veut dire… | mieux vaut commencer à temps | il ne faut pas faire de sport | il faut aller vite # C'est la leçon du lièvre et de la tortue.
+« Mettre de l'eau dans son vin », c'est… | se calmer, faire un effort | gâcher une boisson | avoir soif # On devient moins exigeant.
+« Être tiré à quatre épingles », c'est être… | très bien habillé | blessé | fatigué # Le vêtement ne fait aucun pli.
+« Vendre la mèche », c'est… | révéler un secret | couper ses cheveux | faire du commerce # On dit ce qu'il fallait cacher.
+« Petit à petit, l'oiseau fait son nid » veut dire… | avec de la patience, on y arrive | les oiseaux sont petits | il faut se dépêcher # Chaque petit effort compte.
+« Avoir du pain sur la planche », c'est avoir… | beaucoup de travail | très faim | de l'argent # Il reste beaucoup à faire.
+« Passer du coq à l'âne », c'est… | changer de sujet sans prévenir | visiter une ferme | se tromper d'animal # La conversation saute d'une idée à l'autre.
+« Il ne faut pas vendre la peau de l'ours avant de l'avoir tué » veut dire… | ne te réjouis pas trop tôt | il faut protéger les ours | vends tout de suite # On attend d'être sûr d'avoir réussi.
+« Quand on parle du loup, on en voit la queue » se dit quand… | quelqu'un arrive juste quand on parle de lui | un loup s'approche | on raconte un mensonge # C'est une drôle de coïncidence.
+« Tel est pris qui croyait prendre » veut dire… | le trompeur a été trompé | il faut savoir attendre | rien ne se perd # La Fontaine le dit dans « Le Rat et l'Huître ».
+« Battre le fer quand il est chaud », c'est… | agir au bon moment | travailler dur | se mettre en colère # Le forgeron ne peut plier le fer que s'il est chaud.
+« Ménager la chèvre et le chou », c'est… | essayer de ne fâcher personne | nourrir ses animaux | manger des légumes # On ne veut déplaire ni à l'un ni à l'autre.
+« Prendre la mouche », c'est… | se fâcher pour un rien | attraper un insecte | partir très vite # On est vexé d'un coup.
+« Qui vole un œuf vole un bœuf » veut dire… | un petit vol peut mener à un grand | les œufs coûtent cher | il faut aimer les animaux # Même une petite faute est une faute.
+« Être le dindon de la farce », c'est… | être celui dont on se moque | manger trop | faire rire les autres exprès # On a été trompé, et tout le monde rit.
+
+=== sensFigure · Sens propre, sens figuré
+La racine de l'arbre est profonde.
+Le fleuve déborde.
+Il pèse un sac de farine.
+La lumière s'éteint.
+Le maçon bâtit un mur.
+Elle a perdu ses clés.
+Le boulanger tranche le pain.
+Le soleil éclaire la pièce.
+L'eau jaillit du rocher.
+Il porte un lourd panier.
+Le jardinier plante un arbre.
+Le verre s'est brisé.
+
+=== sensFigure-2 · Sens propre, sens figuré
+La racine du problème est ancienne.
+Sa joie déborde.
+Il pèse ses mots.
+La conversation s'éteint.
+Il bâtit des projets.
+Elle a perdu patience.
+Il faut trancher cette question.
+Ton explication m'éclaire.
+Une idée jaillit.
+Il porte un lourd secret.
+Cette idée germe dans son esprit.
+Cette nouvelle lui brise le cœur.
+
+=== registres · Façons de parler
+une maison | une baraque | une demeure
+une voiture | une bagnole | une automobile
+pleurer | chialer | sangloter
+manger | bouffer | se restaurer
+un ami | un pote | un compagnon
+se dépêcher | se grouiller | se hâter
+un livre | un bouquin | un ouvrage
+avoir peur | avoir la trouille | redouter
+des chaussures | des godasses | des souliers
+fâché | en rogne | courroucé
+un enfant | un gamin | un bambin
+
+=== trouverSujet
+« Où vas-tu ? » demanda le vieil homme. | demanda | le vieil homme | tu | Où
+Du haut de la falaise tombaient d'énormes rochers. | tombaient | d'énormes rochers | la falaise | Du haut
+Celui qui arrive le dernier ferme la porte. | ferme | Celui qui arrive le dernier | la porte | le dernier
+La lumière des phares les éblouit. | éblouit | La lumière des phares | les | phares
+Crier ne sert à rien. | sert | Crier | rien | ne
+Sous le pont coule une rivière tranquille. | coule | une rivière tranquille | le pont | Sous
+Tous ceux que je connais aiment ce film. | aiment | Tous ceux que je connais | je | ce film
+Peut-être viendront-ils ce soir. | viendront | ils | ce soir | Peut-être
+
+=== groupeNominal · Le groupe nominal
+« Le vélo de Paul » : quelle est la fonction de « de Paul » ? | complément du nom | sujet | épithète # « de Paul » complète le nom « vélo ».
+« Une tarte aux pommes » : quel est le complément du nom ? | aux pommes | une tarte | tarte # Il précise quelle tarte.
+« Un verre d'eau fraîche » : quel nom « fraîche » qualifie-t-il ? | eau | verre | un # C'est l'eau qui est fraîche.
+« La porte en bois » : quel est le complément du nom ? | en bois | la porte | porte # Il dit en quoi est la porte.
+Dans « le chat noir du voisin », « noir » est… | épithète | complément du nom | attribut # L'adjectif est collé au nom.
+Dans « le chat noir du voisin », « du voisin » est… | complément du nom | épithète | sujet # « du » est une préposition contractée : de + le.
+Quel groupe contient un complément du nom ? | une boîte à musique | une jolie boîte | cette boîte # « à musique » complète « boîte ».
+« La maison de mon oncle » : quelle est la fonction de « de mon oncle » ? | complément du nom | sujet | attribut # Il complète le nom « maison ».
+« Le garçon qui court est mon frère. » Que fait « qui court » ? | il complète « garçon » | il complète « frère » | c'est le verbe principal # C'est une proposition relative.
+Quel groupe contient un adjectif épithète ? | un immense jardin | le jardin est immense | le jardin du voisin # L'épithète est collée au nom.
+« Un sac en cuir » : « en cuir » est… | un complément du nom | un adverbe | un sujet # Il dit en quoi est fait le sac.
+Ajoute un complément du nom à « une boîte ». | une boîte à outils | une petite boîte | la boîte # Il commence souvent par à, de, en.
+
+=== complements · Les compléments
+Il pleut depuis trois jours. | depuis trois jours | temps | Il répond à « depuis quand ? » : temps.
+L'école est fermée à cause de la neige. | à cause de la neige | cause | Il répond à « pourquoi ? » : cause.
+Au sommet, le vent souffle. | Au sommet | lieu | Il répond à « où ? » : lieu.
+Elle tremble de peur. | de peur | cause | Pourquoi tremble-t-elle ? De peur : cause.
+Dès l'aube, les pêcheurs partent. | Dès l'aube | temps | Il répond à « quand ? » : temps.
+Ils campent au bord du lac. | au bord du lac | lieu | Il répond à « où ? » : lieu.
+Grâce à toi, j'ai réussi. | Grâce à toi | cause | Pourquoi ai-je réussi ? Grâce à toi : cause.
+Le train entre en gare. | en gare | lieu | Il répond à « où ? » : lieu.
+
+=== attribut · Attribut ou COD ?
+Ma sœur est musicienne. | musicienne | attribut du sujet | Ma sœur = musicienne : attribut.
+Ma sœur attend une musicienne. | une musicienne | COD | Deux personnes différentes : COD.
+Le ciel devient gris. | gris | attribut du sujet | Devenir est un verbe d'état : attribut.
+Le peintre choisit le gris. | le gris | COD | Il choisit quoi ? Le gris : COD.
+Ce chien paraît gentil. | gentil | attribut du sujet | Paraître est un verbe d'état : attribut.
+Les enfants semblent fatigués. | fatigués | attribut du sujet | Sembler est un verbe d'état : attribut.
+Nous avons un nouveau maître. | un nouveau maître | COD | Nous avons qui ? Un nouveau maître : COD.
+Il restera mon ami. | mon ami | attribut du sujet | Il = mon ami : attribut.
+Léo retrouve son ami. | son ami | COD | Léo et son ami sont deux personnes : COD.
+
+=== phraseComplexe · Simple ou complexe ?
+[phrase simple]
+Chaque dimanche, toute la famille se retrouve chez Mamie.
+La petite fille au manteau rouge attend le bus.
+Malgré la pluie, le match continue.
+Mon frère et ma sœur préparent le repas.
+Au loin brillent les lumières du port.
+Le vieux pêcheur répare ses filets.
+Demain matin, nous visiterons le musée.
+Le chat de la voisine adore le poisson.
+Sous la neige, tout semble calme.
+Les deux frères jouent aux cartes.
+[phrase complexe]
+Le livre que tu lis est à moi.
+Quand il neige, les enfants jouent dehors.
+Il court, saute et retombe.
+Je sais où tu habites.
+Si tu veux, nous irons au parc.
+Il pleut, mais nous sortons.
+Je crois que tu as raison.
+Le chien aboie quand on sonne.
+Elle lit et son frère dessine.
+Je prends un pull car il fait froid.
+
+=== motsLiaison · Les mots qui relient
+« Je viendrai … j'aurai fini. » Quel mot convient ? | quand | car | mais # « Quand » dit à quel moment.
+« Il travaille … réussir. » Quel mot convient ? | pour | dans | chez # « Pour » dit dans quel but.
+« … il pleuve, nous sortirons. » Quel mot convient ? | Bien qu' | Parce qu' | Dès qu' # « Bien que » oppose : la pluie n'empêche pas de sortir.
+« Je crois … il a raison. » Quel mot convient ? | qu' | quand | si # « Que » relie les deux phrases.
+Dans « Le livre est sur la table », « sur » est… | une préposition | un adverbe | une conjonction # Elle introduit « la table ».
+Dans « Il mange lentement », « lentement » est… | un adverbe | une préposition | un adjectif # Il dit comment, il est invariable.
+« … tu cours, tu arriveras à temps. » Quel mot convient ? | Si | Donc | Ni # « Si » pose une condition.
+« Il reste dehors … le froid. » Quel mot convient ? | malgré | afin | selon # « Malgré » oppose : le froid ne l'arrête pas.
+« … tu auras fini, nous jouerons. » Quel mot convient ? | Lorsque | Malgré | Chez # « Lorsque » veut dire : quand.
+« Il parle fort … tout le monde entende. » Quel mot convient ? | pour que | parce que | dès que # « Pour que » dit dans quel but.
+Dans « Léa et Tom », « et » est… | une conjonction | une préposition | un adverbe # Mais, ou, et, donc, or, ni, car.
+« La maison … toit est rouge est à vendre. » Quel mot convient ? | dont le | qui le | que le # « Dont » remplace « de la maison ».
+
+=== pluriel · Singulier, pluriel
+un vitrail | vitraux | Travail, corail, vitrail font leur pluriel en -aux.
+un carnaval | carnavals | Bal, carnaval, festival, régal prennent un s.
+un landau | landaus | Landau est une exception : il prend un s.
+un portail | portails | La plupart des mots en -ail prennent un s.
+un genou | genoux | Genou fait partie des sept mots en -ou qui prennent un x.
+un signal | signaux | Les mots en -al font presque tous leur pluriel en -aux.
+un chandail | chandails | La plupart des mots en -ail prennent un s.
+un corail | coraux | Travail, corail, vitrail font leur pluriel en -aux.
+un verrou | verrous | Les mots en -ou prennent un s, sauf sept d'entre eux.
+un ciel | cieux | Un ciel, des cieux : à apprendre par cœur.
+
+=== homophones · Homophones (a, à, et…)
+Je me demande … film tu as vu. | quel | qu'elle # « Quel » s'accorde avec « film ».
+Je crois … dort. | qu'elle | quelle # On peut dire « qu'il » : qu'elle.
+… arrivera-t-il ? | Quand | Qu'en # On peut dire « à quel moment » : quand.
+… à moi, je préfère lire. | Quant | Quand # « Quant à » veut dire « pour ».
+Il … a pas de lait. | n'y | ni # « n'y » : ne + y.
+Ni Paul … Léa ne viendront. | ni | n'y # Ni… ni…
+Il viendra … il fait beau. | s' | si # Devant « il », « si » devient s'.
+Tu es plus grand que … (elle et lui). | eux | œufs # Le pronom : eux.
+Il a … mangé aujourd'hui. | peu | peut # Contraire de beaucoup : peu.
+Elle … venir demain. | peut | peu # Le verbe pouvoir : peut.
+Il travaille … sa sœur joue. | tandis que | tant dis que # En deux mots : tandis que.
+
+=== tempsReconnaitre · Quel est ce temps ?
+[imparfait]
+La foule se pressait devant les grilles.
+Nous craignions l'orage.
+Le vieux moulin tombait en ruine.
+Tu recevais peu de lettres.
+Les paysans moissonnaient à la main.
+Je croyais ton histoire.
+Vous riiez aux éclats.
+[futur]
+Un jour, l'homme ira sur Mars.
+Je n'oublierai jamais ce voyage.
+Vous recevrez un message.
+Les glaciers fondront peu à peu.
+Nous courrons plus vite.
+Tu devras être patient.
+Elles voudront tout savoir.
+[passé composé]
+La tempête a détruit le toit.
+Nous nous sommes promenés au bord de l'eau.
+Ils ont découvert une grotte.
+Tu es devenu très fort.
+J'ai cru à une blague.
+Elle a offert un livre à sa sœur.
+Les secours sont intervenus.
+[passé simple]
+Le navire quitta le port.
+Les habitants élurent un maire.
+Il vécut cent ans.
+Elle courut vers la forêt.
+Les deux amis se retrouvèrent.
+Le silence revint.
+Ils firent demi-tour.
+[plus-que-parfait]
+Il avait oublié ses clés.
+Nous étions partis tôt.
+Tu avais promis de venir.
+Elles avaient tout rangé.
+J'avais déjà mangé.
+La neige avait fondu.
+Vous étiez arrivés avant nous.
+Le voleur avait disparu.
+explication : Cherche le verbe et regarde sa fin.
+
+=== groupesVerbes · Les groupes de verbes
+[1er groupe]
+envoyer
+essuyer
+créer
+modeler
+placer
+hésiter
+semer
+projeter
+[2e groupe]
+éblouir
+applaudir
+ralentir
+établir
+réfléchir
+nourrir
+vieillir
+franchir
+[3e groupe]
+offrir
+mentir
+cueillir
+découvrir
+servir
+craindre
+conduire
+recevoir
+tenir
