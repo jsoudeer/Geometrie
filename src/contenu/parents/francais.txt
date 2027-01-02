@@ -1,0 +1,89 @@
+// Pour les parents : ce que l'enfant apprend dans chaque activité de français.
+// activité | ce qu'il apprend, à l'infinitif | classe : ce qui est propre à cette classe
+
+=== objectifs
+sonEntendu | Entendre un son dans un mot | ce1 : et distinguer des sons proches, comme [f] et [v]
+sonPlace | Dire dans quelle syllabe on entend un son
+syllabesCompter | Découper un mot en syllabes
+syllabeLire | Lire des syllabes, des plus simples aux plus longues
+syllabesAssembler | Assembler des syllabes pour écrire un mot
+vraiMot | Lire un mot jusqu'au bout, sans le deviner
+muettes | Repérer les lettres qu'on n'entend pas
+sonsComplexes | Lire et écrire les sons à plusieurs lettres : ou, on, oi, eau… | ce1 : et ain, ill, euil, eille…
+alphabet | Connaître l'ordre alphabétique | cp : ranger des lettres | ce1 : ranger des mots | ce2 : ranger des mots qui commencent pareil
+lettresSon | Choisir entre c et ç, g, gu et ge
+ecrituresSon | Connaître les différentes façons d'écrire un même son
+eclairs | Lire d'un coup d'œil les petits mots très fréquents
+motImage | Lire un mot et le comprendre
+phraseImage | Lire une phrase avec précision pour trouver celle qui va avec le dessin
+consigne | Lire une consigne jusqu'au bout avant d'agir
+texteQuestions | Retrouver une information dans un texte
+texteQui | Comprendre qui se cache derrière « il », « elle », « lui », « les »…
+texteDeviner | Comprendre ce que le texte laisse deviner
+texteOrdre | Retrouver l'ordre des évènements d'une histoire
+texteVrai | Distinguer ce que le texte dit, ce qu'il contredit et ce qu'il ne dit pas
+texteTitre | Trouver l'idée principale d'un texte
+documents | Lire un document de tous les jours : recette, affiche, lettre, tableau
+indices | Lire entre les lignes à partir d'un indice
+copier | Copier sans erreur, avec les accents et la ponctuation
+dicteeChoix | Reconnaître la bonne écriture d'un mot entendu
+dicteeMots | Écrire un mot entendu
+dicteePhrases | Écrire une phrase entendue, avec sa majuscule et son point
+ponctuation | Choisir le signe qui termine une phrase : point, ? ou !
+signesPhrase | Employer la virgule et les deux-points | cm1 : et le point-virgule
+fabriquerPhrase | Remettre les mots dans l'ordre pour écrire une phrase correcte
+allongerPhrase | Enrichir une phrase avec un mot bien placé
+chercherErreur | Se relire et trouver une faute
+organiserTexte | Mettre les phrases d'un texte dans un ordre logique
+repetitions | Éviter les répétitions dans un texte | cm2 : et relier ses idées avec les bons mots
+contraires | Connaître des mots et leurs contraires
+synonymes | Connaître des mots de sens proche
+familles | Reconnaître les mots d'une même famille
+prefixes | Comprendre comment un mot est construit, avec son début ou sa fin
+motRange | Trouver le mot qui regroupe les autres : des fruits, des outils…
+sens | Comprendre un mot qui a plusieurs sens grâce à la phrase
+sensFigure | Distinguer le sens propre et le sens figuré
+expressions | Comprendre des expressions et des proverbes
+registres | Distinguer langage familier, courant et soutenu
+dictionnaire | Se servir d'un dictionnaire
+motsCroises | Trouver un mot d'après sa définition et bien l'écrire
+estPhrase | Reconnaître une phrase qui a du sens
+typesPhrases | Reconnaître les types de phrases | cp : raconter ou questionner | ce1 : et donner un ordre, dire non | ce2 : et la forme négative | cm1 : et les formes négative et exclamative | cm2 : et les formes négative et exclamative
+direNon | Transformer une phrase : dire non, poser une question
+trouverVerbe | Trouver le verbe d'une phrase
+trouverSujet | Trouver le sujet du verbe | cm1 : même placé après le verbe | cm2 : même placé après le verbe
+natureMots | Dire la nature d'un mot : nom, verbe, adjectif… | cp : nom ou verbe | cm1 : et adverbe | cm2 : et préposition, conjonction
+pronom | Remplacer un groupe de mots par un pronom
+determinants | Choisir le bon déterminant
+groupeNominal | Analyser un groupe nominal : nom principal, adjectifs, compléments
+complements | Reconnaître les compléments : quoi ? où ? quand ? | cm1 : COD, COI, complément circonstanciel | cm2 : et dire ce qu'ils apportent
+attribut | Distinguer l'attribut du sujet et le complément d'objet
+motsLiaison | Relier deux idées avec le bon mot : mais, donc, parce que…
+phraseComplexe | Distinguer une phrase simple d'une phrase complexe
+genre | Mettre un nom au féminin | cp : choisir entre un et une
+pluriel | Mettre un nom au pluriel, avec ses exceptions | cp : ajouter un s
+accordNom | Accorder l'adjectif avec le nom
+accordVerbe | Accorder le verbe avec son sujet, même quand il est loin
+homophones | Ne pas confondre les mots qui s'entendent pareil | ce1 : a/à, est/et, on/ont, son/sont | ce2 : ce/se, ces/ses, ou/où… | cm1 : c'est/s'est, leur/leurs, ces/ses… | cm2 : quel/qu'elle, n'y/ni, peu/peut, quand/quant…
+erOuE | Choisir entre -er, -é et -ez
+participeAccord | Accorder le participe passé avec être | cm2 : et avec avoir quand le COD est avant
+quand | Situer une action : avant, maintenant ou plus tard | ce1 : passé, présent, futur
+presentEcrire | Conjuguer au présent | cp : être, avoir et quelques verbes en -er | ce1 : être, avoir et les verbes en -er | ce2 : et les verbes irréguliers fréquents
+imparfaitFutur | Conjuguer à l'imparfait et au futur
+passeCompose | Conjuguer au passé composé
+passeSimple | Conjuguer au passé simple, le temps des récits
+plusQueParfait | Conjuguer au plus-que-parfait
+machineVerbes | Faire passer un verbe d'un temps à un autre
+infinitif | Retrouver l'infinitif d'un verbe conjugué
+imperatif | Donner un ordre ou un conseil avec l'impératif
+tempsReconnaitre | Reconnaître le temps d'un verbe dans une phrase
+groupesVerbes | Classer les verbes en trois groupes
+
+=== conseils
+sons | Jouez avec les sons, sans écrire : « trouve un mot où l'on entend [ou] », « frappe les syllabes de chocolat ».
+lire | Dix minutes de lecture à deux, chaque soir : une page chacun. Parlez de l'histoire plutôt que des erreurs.
+ecrire | Faites écrire pour de vrai : une liste de courses, une carte, un petit mot. Corrigez une seule chose à la fois.
+mots | Quand un mot nouveau arrive, donnez un exemple, puis réemployez-le le lendemain.
+phrase | Inventez une phrase, puis changez un seul mot : le sujet, le verbe, l'adjectif. Qu'est-ce qui bouge autour ?
+accords | Apprenez-lui à se relire en cherchant une seule chose : d'abord les « s » du pluriel, puis les verbes.
+verbes | Racontez la même journée hier, aujourd'hui et demain. Les terminaisons s'entendent mieux dans une vraie phrase.

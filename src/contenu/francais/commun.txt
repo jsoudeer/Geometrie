@@ -1,0 +1,590 @@
+// Français, mots partagés par plusieurs classes. Mode d'emploi : src/contenu/README.md
+
+=== mots-dessins
+lapin | 🐰 | la-pin | l a-p in
+chat | 🐱 | chat | ch a
+mouton | 🐑 | mou-ton | m ou-t on
+souris | 🐭 | sou-ris | s ou-r i
+cochon | 🐷 | co-chon | k o-ch on
+canard | 🦆 | ca-nard | k a-n a r
+éléphant | 🐘 | é-lé-phant | é-l é-f an
+vélo | 🚲 | vé-lo | v é-l o
+moto | 🏍️ | mo-to | m o-t o
+bateau | ⛵ | ba-teau | b a-t o
+fusée | 🚀 | fu-sée | f u-z é
+château | 🏰 | châ-teau | ch a-t o
+soleil | ☀️ | so-leil | s o-l è y
+sapin | 🌲 | sa-pin | s a-p in
+champignon | 🍄 | cham-pi-gnon | ch an-p i-gn on
+gâteau | 🎂 | gâ-teau | g a-t o
+citron | 🍋 | ci-tron | s i-t r on
+kiwi | 🥝 | ki-wi | k i-w i
+poisson | 🐟 | pois-son | p oi-s on
+requin | 🦈 | re-quin | r e-k in
+serpent | 🐍 | ser-pent | s è r-p an
+cheval | 🐴 | che-val | ch e-v a l
+coq | 🐓 | coq | k o k
+loup | 🐺 | loup | l ou
+hibou | 🦉 | hi-bou | i-b ou
+fourmi | 🐜 | four-mi | f ou r-m i
+escargot | 🐌 | es-car-got | è s-k a r-g o
+dauphin | 🐬 | dau-phin | d o-f in
+kangourou | 🦘 | kan-gou-rou | k an-g ou-r ou
+manteau | 🧥 | man-teau | m an-t o
+chapeau | 🎩 | cha-peau | ch a-p o
+pantalon | 👖 | pan-ta-lon | p an-t a-l on
+bonbon | 🍬 | bon-bon | b on-b on
+ballon | 🎈 | bal-lon | b a-l on
+tambour | 🥁 | tam-bour | t an-b ou r
+chocolat | 🍫 | cho-co-lat | ch o-k o-l a
+cadeau | 🎁 | ca-deau | k a-d o
+bébé | 👶 | bé-bé | b é-b é
+main | 🖐️ | main | m in
+nez | 👃 | nez | n é
+lit | 🛏️ | lit | l i
+clé | 🔑 | clé | k l é
+feu | 🔥 | feu | f eu
+robot | 🤖 | ro-bot | r o-b o
+dragon | 🐉 | dra-gon | d r a-g on
+panda | 🐼 | pan-da | p an-d a
+papillon | 🦋 | pa-pil-lon | p a-p i-y on
+oiseau | 🐦 | oi-seau | oi-z o
+lézard | 🦎 | lé-zard | l é-z a r
+savon | 🧼 | sa-von | s a-v on
+melon | 🍈 | me-lon | m e-l on
+bus | 🚌 | bus | b u s
+mur | 🧱 | mur | m u r
+télévision | 📺 | té-lé-vi-sion | t é-l é-v i-z y on
+rhinocéros | 🦏 | rhi-no-cé-ros | r i-n o-s é-r o s
+ordinateur | 💻 | or-di-na-teur | o r-d i-n a-t eu r
+macaroni | 🍝 | ma-ca-ro-ni | m a-k a-r o-n i
+hérisson | 🦔 | hé-ris-son | é-r i-s on
+ananas | 🍍 | a-na-nas | a-n a-n a
+parasol | ⛱️ | pa-ra-sol | p a-r a-s o l
+biberon | 🍼 | bi-be-ron | b i-b e-r on
+avion | ✈️ | a-vion | a-v y on
+camion | 🚚 | ca-mion | k a-m y on
+tracteur | 🚜 | trac-teur | t r a k-t eu r
+poussin | 🐥 | pous-sin | p ou-s in
+renard | 🦊 | re-nard | r e-n a r
+ciseaux | ✂️ | ci-seaux | s i-z o
+pinceau | 🖌️ | pin-ceau | p in-s o
+raisin | 🍇 | rai-sin | r è-z in
+violon | 🎻 | vio-lon | v y o-l on
+*tortue | 🐢 | tor-tue | t o r-t u
+*girafe | 🦒 | gi-ra-fe | j i-r a f
+*zèbre | 🦓 | zè-bre | z è b r
+*vache | 🐮 | va-che | v a ch
+*poule | 🐔 | pou-le | p ou l
+*tigre | 🐯 | ti-gre | t i g r
+*lune | 🌙 | lu-ne | l u n
+*rose | 🌹 | ro-se | r o z
+*étoile | ⭐ | é-toi-le | é-t oi l
+*banane | 🍌 | ba-na-ne | b a-n a n
+*tomate | 🍅 | to-ma-te | t o-m a t
+*carotte | 🥕 | ca-rot-te | k a-r o t
+*orange | 🍊 | o-ran-ge | o-r an j
+*voiture | 🚗 | voi-tu-re | v oi-t u r
+*valise | 🧳 | va-li-se | v a-l i z
+*fromage | 🧀 | fro-ma-ge | f r o-m a j
+*guitare | 🎸 | gui-ta-re | g i-t a r
+*montagne | 🏔️ | mon-ta-gne | m on-t a gn
+*crocodile | 🐊 | cro-co-di-le | k r o-k o-d i l
+*poire | 🍐 | poi-re | p oi r
+*jambe | 🦵 | jam-be | j an b
+*tasse | ☕ | tas-se | t a s
+
+=== muettes
+chat | t | chatte
+petit | t | petite
+grand | d | grande
+lit | t |
+tapis | s | tapisser
+gros | s | grosse
+dent | t | dentiste
+vert | t | verte
+froid | d | froide
+bras | s | brassard
+rond | d | ronde
+loup | p |
+nid | d |
+riz | z |
+canard | d |
+trop | p |
+drap | p | draperie
+long | g | longue
+bavard | d | bavarde
+début | t | débuter
+sirop | p |
+renard | d | renarde
+sport | t | sportif
+bord | d | border
+blanc | c |
+tard | d | tarder
+retard | d | retarder
+galop | p | galoper
+méchant | t | méchante
+chaud | d | chaude
+bond | d | bondir
+saut | t | sauter
+tricot | t | tricoter
+gris | s | grise
+camp | p | camper
+rang | g | ranger
+bois | s | boiserie
+gourmand | d | gourmande
+
+=== motRange
+[des animaux]
+chien
+vache
+lion
+lapin
+cheval
+mouton
+singe
+[des fruits]
+pomme
+banane
+fraise
+poire
+cerise
+melon
+raisin
+[des vêtements]
+pull
+pantalon
+robe
+manteau
+chemise
+jupe
+chaussette
+[des couleurs]
+rouge
+bleu
+vert
+jaune
+gris
+violet
+noir
+[des jouets]
+poupée
+ballon
+puzzle
+toupie
+peluche
+bille
+cerf-volant
+[des légumes]
+carotte
+poireau
+navet
+courgette
+chou
+haricot
+radis
+[des meubles]
+table
+chaise
+armoire
+lit
+étagère
+commode
+fauteuil
+[des fleurs]
+rose
+tulipe
+marguerite
+jonquille
+violette
+coquelicot
+muguet
+[des outils]
+marteau
+scie
+pince
+tournevis
+perceuse
+pelle
+râteau
+[des métiers]
+boulanger
+pompier
+médecin
+maçon
+facteur
+coiffeur
+plombier
+[des instruments de musique]
+piano
+guitare
+violon
+tambour
+flûte
+trompette
+harpe
+[des insectes]
+fourmi
+abeille
+papillon
+moustique
+coccinelle
+mouche
+guêpe
+[des oiseaux]
+moineau
+pigeon
+hibou
+merle
+corbeau
+hirondelle
+aigle
+[des arbres]
+chêne
+sapin
+bouleau
+platane
+saule
+peuplier
+hêtre
+[des bijoux]
+bague
+collier
+bracelet
+broche
+médaille
+pendentif
+[des boissons]
+eau
+jus
+limonade
+sirop
+thé
+lait
+[des mammifères]
+renard
+baleine
+ours
+chauve-souris
+dauphin
+souris
+[des poissons]
+truite
+thon
+saumon
+requin
+sardine
+hareng
+[des céréales]
+blé
+maïs
+riz
+avoine
+orge
+seigle
+[des épices]
+poivre
+curry
+cannelle
+safran
+paprika
+cumin
+[des sentiments]
+joie
+peur
+colère
+tristesse
+jalousie
+fierté
+[des qualités]
+courage
+patience
+générosité
+politesse
+franchise
+prudence
+[des bâtiments]
+château
+hôpital
+immeuble
+gare
+mairie
+église
+[des sports]
+judo
+tennis
+natation
+escrime
+rugby
+aviron
+
+=== typesPhrases · Types de phrases
+[raconte]
+Il fait beau aujourd'hui.
+Le train arrive en gare.
+Léa adore les crêpes.
+Mes chaussures sont sales.
+Un oiseau chante dans l'arbre.
+Le chien aboie.
+Nous mangeons des pâtes.
+La neige tombe.
+Mon cousin arrive demain.
+Les canards nagent.
+Papi répare son vélo.
+La bibliothèque est fermée.
+Il pleut depuis hier.
+[question]
+À quelle heure manges-tu ?
+Comment t'appelles-tu ?
+Qui a pris ma gomme ?
+Est-ce que tu viens ?
+Aimes-tu les crêpes ?
+Où est le chien ?
+Que mangeons-nous ?
+Neige-t-il ?
+Quand arrive ton cousin ?
+Qui nage dans la mare ?
+As-tu réparé ton vélo ?
+Pourquoi est-ce fermé ?
+Combien as-tu de billes ?
+[ordre]
+Lave-toi les mains.
+Lis la page douze.
+Ne cours pas dans le couloir.
+Mets ton casque.
+Ferme la porte.
+Range ta chambre.
+Mange ta soupe.
+Attends-moi ici.
+Écoutez bien la consigne.
+Traversez quand le feu est vert.
+Viens vite.
+Prenez vos cahiers.
+
+=== natureMots · Nature des mots
+[nom]
+château
+courage
+girafe
+musique
+village
+idée
+ordinateur
+bonheur
+rocher
+hiver
+victoire
+jeunesse
+panier
+plaisir
+[verbe]
+grandir
+courir
+écrivons
+dansait
+prendre
+réfléchir
+partirez
+voler
+boivent
+choisissait
+plonger
+sourira
+sais
+attendez
+[adjectif]
+immense
+courageux
+bleue
+fragile
+ancienne
+rapide
+heureux
+gentille
+étroite
+nouveaux
+prudent
+légère
+curieux
+solides
+[déterminant]
+votre
+mes
+chaque
+cette
+quelques
+aux
+ses
+un
+plusieurs
+leurs
+cet
+nos
+[pronom]
+je
+elles
+nous
+tu
+celui-ci
+on
+ils
+vous
+celle-ci
+eux
+chacun
+quelqu'un
+[adverbe]
+lentement
+hier
+souvent
+très
+bientôt
+ici
+jamais
+dehors
+toujours
+doucement
+demain
+trop
+parfois
+[préposition]
+dans
+sous
+avec
+pour
+sans
+chez
+entre
+vers
+sur
+contre
+pendant
+parmi
+[conjonction]
+mais
+ou
+donc
+car
+ni
+et
+lorsque
+puisque
+quoique
+
+=== typesPhrases-cm
+[déclarative]
+Le train part à midi.
+Ma sœur adore le chocolat.
+Les feuilles jaunissent.
+Nous habitons près du port.
+Il n'aime pas le bruit.
+L'orage approche.
+Cette rue mène au stade.
+Mon oncle travaille la nuit.
+La réunion a duré deux heures.
+Les dinosaures ont disparu.
+Je ne connais pas cette chanson.
+Le fleuve traverse trois pays.
+[interrogative]
+À quelle heure part le train ?
+Aimes-tu le chocolat ?
+Où habitez-vous ?
+Est-ce que tu viens ?
+Qui a sonné ?
+Combien de temps dure le film ?
+Pourquoi ris-tu ?
+Que fais-tu dimanche ?
+Avez-vous compris la règle ?
+Depuis quand pleut-il ?
+Lequel préfères-tu ?
+Comment fonctionne ce robot ?
+[impérative]
+Prends ton manteau.
+Ne courez pas ici.
+Écoutons la musique.
+Fermez vos cahiers.
+Sois prudent.
+Ajoutez deux œufs.
+N'ouvre pas cette lettre.
+Traversons ici.
+Apprends cette poésie pour lundi.
+Ayez confiance.
+Sors le chien avant le dîner.
+Mettez vos ceintures.
+
+=== formesPhrases-cm
+[négative]
+Je ne viendrai pas.
+Personne n'a répondu.
+Il ne neige jamais ici.
+On n'entend rien.
+Elle n'a plus froid.
+Aucun élève n'est absent.
+Je n'ai vu personne.
+Ce n'est guère facile.
+Il n'est pas encore rentré.
+Vous ne dites jamais merci.
+Rien ne l'arrête.
+Nous n'avons plus de pain.
+Ils ne savent pas nager.
+Aucune porte n'est fermée.
+Tu n'as rien oublié.
+Je ne mange ni viande ni poisson.
+Le bus ne passe pas le dimanche.
+Elle n'écoute jamais.
+[exclamative]
+Que cette fleur est belle !
+Comme il fait chaud !
+Quel beau voyage !
+Quelle chance tu as !
+Comme tu as grandi !
+Que c'est bon !
+Quelle surprise !
+Comme cette route est longue !
+Qu'il est tard !
+Quel froid !
+Comme c'est gentil !
+Que de monde ici !
+Quelle belle victoire !
+Qu'elle chante bien !
+Comme la mer est calme !
+Quel drôle de chapeau !
+Que tu es courageux !
+Quelle bonne idée !
+
+=== accordNom · Accorder le groupe nominal
+blanc | blanche | blancs | blanches | un mur | une nappe | des draps | des chemises
+gentil | gentille | gentils | gentilles | un voisin | une infirmière | des chiens | des cousines
+léger | légère | légers | légères | un sac | une valise | des bagages | des plumes
+gros | grosse | gros | grosses | un rocher | une pomme | des nuages | des larmes
+neuf | neuve | neufs | neuves | un cartable | une trousse | des vélos | des chaussures
+long | longue | longs | longues | un chemin | une route | des voyages | des jambes
+beau | belle | beaux | belles | un jardin | une histoire | des chevaux | des fleurs
+doux | douce | doux | douces | un pull | une couverture | des chats | des peluches
+nouveau | nouvelle | nouveaux | nouvelles | un livre | une maîtresse | des jeux | des chansons
+sec | sèche | secs | sèches | un biscuit | une serviette | des raisins | des feuilles
+frais | fraîche | frais | fraîches | un jus | une boisson | des fruits | des salades
+heureux | heureuse | heureux | heureuses | un grand-père | une famille | des parents | des filles
+vieux | vieille | vieux | vieilles | un château | une maison | des meubles | des photos
+complet | complète | complets | complètes | un repas | une équipe | des dossiers | des listes
+étranger | étrangère | étrangers | étrangères | un pays | une langue | des mots | des villes
+original | originale | originaux | originales | un dessin | une idée | des costumes | des recettes
+public | publique | publics | publiques | un jardin | une place | des bancs | des écoles
+favori | favorite | favoris | favorites | un jeu | une chanson | des livres | des couleurs
+
+=== erOuE
+manger une pomme
+jouer dans la cour
+chanter une chanson
+ranger la chambre
+dessiner un bateau
+marcher sur la plage
+parler à la maîtresse
+sauter dans l'eau
+regarder le match
+donner un coup de main
+danser sous la pluie
+travailler ce matin
+préparer le repas
+grimper dans l'arbre
+raconter une histoire

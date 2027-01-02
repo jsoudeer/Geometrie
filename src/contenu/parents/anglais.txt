@@ -1,0 +1,47 @@
+// Pour les parents : ce que l'enfant apprend dans chaque activité d'anglais.
+// activité | ce qu'il apprend, à l'infinitif | classe : ce qui est propre à cette classe
+
+=== objectifs
+ecouteTouche | Reconnaître à l'oreille des mots de tous les jours
+motImageEn | Associer un mot entendu à son image
+couleursEn | Connaître les couleurs en anglais | ce2 : et les écrire
+nombresEn | Comprendre les nombres en anglais | cp : jusqu'à 10 | ce1 : jusqu'à 20, et un petit calcul | ce2 : et les écrire jusqu'à 100 | cm1 : jusqu'à 1 000 | cm2 : au-delà de 1 000
+simon | Comprendre une consigne et y répondre par un geste
+animauxEn | Connaître les noms d'animaux | cm1 : et les écrire
+ecoleEn | Connaître les mots de l'école
+mangerEn | Connaître les mots des repas | cm1 : et les écrire | cm2 : et les écrire
+corpsEn | Connaître les parties du corps | cm1 : et les écrire
+emotionsEn | Dire comment on se sent
+saluer | Saluer, se présenter, parler un peu de soi
+dialogue | Choisir la réponse qui convient à une question
+comptines | Se souvenir d'une comptine et de ses mots
+rimesEn | Entendre si deux mots anglais riment
+vetementsEn | Connaître les vêtements | cm1 : et les écrire
+meteoEn | Dire le temps qu'il fait
+familleEn | Connaître les mots de la famille
+joursEn | Connaître les jours et les mois en anglais
+jaime | Comprendre ce que quelqu'un aime ou n'aime pas
+maisonEn | Connaître les mots de la maison | cm1 : et les écrire | cm2 : et les écrire
+sportsEn | Connaître les sports et les loisirs | cm1 : et les écrire | cm2 : et les écrire
+transportsEn | Connaître les moyens de transport | cm1 : et les écrire | cm2 : et les écrire
+natureEn | Connaître les mots de la nature | cm1 : et les écrire | cm2 : et les écrire
+heureEn | Comprendre l'heure en anglais | ce2 : heures et demi-heures | cm1 : et les quarts d'heure | cm2 : et les minutes
+ecrireEn | Écrire de mémoire un mot déjà connu
+contrairesEn | Connaître des adjectifs et leurs contraires
+plurielEn | Mettre un nom au pluriel | cm1 : avec ses pièges : toys, babies | cm2 : et les pluriels irréguliers
+grammaireEn | Employer la bonne forme du verbe ou du petit mot | ce2 : am, is, are, have got | cm1 : can, can't, his, her | cm2 : do, does, le présent en -ing, at, on, in
+phrasesEn | Remettre les mots d'une phrase dans l'ordre anglais
+questionsEn | Connaître les mots qui servent à demander : what, where, when…
+placesEn | Dire où se trouve quelque chose : on, under, behind…
+lireEn | Comprendre un petit texte en anglais
+cultureEn | Découvrir la vie, les fêtes et les lieux des pays où l'on parle anglais
+piecesEn | Connaître les pièces de la maison
+villeEn | Connaître les lieux de la ville
+metiersEn | Connaître les métiers
+prixEn | Comprendre un prix en livres
+epeler | Connaître l'alphabet anglais en écoutant un mot épelé
+
+=== conseils
+vocabulaire | Nommez en anglais ce qui vous entoure, deux ou trois mots à la fois. Peu importe votre accent.
+themes | Regardez ensemble un dessin animé déjà connu, mais en anglais. Reconnaître trois mots, c'est déjà gagné.
+parler | Répétez de petites phrases toutes faites : « Good morning! », « How are you? ». Le but est d'oser.

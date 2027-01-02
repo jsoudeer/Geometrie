@@ -50,7 +50,7 @@ let swExtra = '', swTag = 'v2';   // nouvelle version publiée = autre contenu E
   // images : fichiers à part, tous mis en mémoire après le démarrage
   const imgs = JSON.parse(/IMGS = (\[.*?\]),/.exec(sw)[1]);
   chk(imgs.length > 200 && imgs.every(f => fs.existsSync(path.join(DOCS, f))) && fs.readdirSync(DOCS + '/img').length === imgs.length, 'images : ' + imgs.length + ' fichiers, tous présents, aucun en trop');
-  chk(html.length < 2.3e6 && !/data:image\/webp/.test(html), 'page légère : ' + Math.round(html.length / 1000) + ' Ko, sans image incluse');
+  chk(html.length < 2.5e6 && !/data:image\/webp/.test(html), 'page légère : ' + Math.round(html.length / 1000) + ' Ko, sans image incluse');
   const enMemoire = () => page.evaluate(() => caches.open('images-kvb').then(c => c.keys()).then(k => k.length)).catch(() => -1);
   const ti = Date.now(); while (Date.now() - ti < 60000 && await enMemoire() !== imgs.length) await page.waitForTimeout(200);
   chk(await enMemoire() === imgs.length, 'toutes les images sont en mémoire (' + (Date.now() - ti) + ' ms)');

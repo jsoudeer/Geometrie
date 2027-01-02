@@ -1,0 +1,31 @@
+// Anglais, textes à lire, CM2. Mode d'emploi : src/contenu/README.md
+
+=== Lost dog
+Lost dog! Rocky is a small brown dog with a white ear. He is wearing a red collar. We lost him on Sunday near the park. Please call Mrs Hill.
+question : Qu'est-ce qui permet de reconnaître Rocky ? | son oreille blanche | sa grande taille | son collier bleu # « With a white ear » : avec une oreille blanche.
+question : Où l'a-t-on perdu ? | près du parc | à l'école | dans une gare # « Near the park » : près du parc.
+question : Quel jour ? | dimanche | samedi | lundi # « On Sunday » : dimanche.
+
+=== Koalas live in Australia
+Koalas live in Australia. They sleep about twenty hours a day! They eat leaves from one tree, the eucalyptus. A baby koala is called a joey. It lives in its mother's pouch for six months.
+question : Combien d'heures par jour dort un koala ? | environ 20 | environ 6 | environ 12 # « About twenty hours a day. »
+question : Que mange-t-il ? | des feuilles | des fruits | des insectes # « Leaves » : des feuilles.
+question : Comment appelle-t-on le bébé koala ? | a joey | a pouch | a leaf # « A baby koala is called a joey. »
+
+=== Anna
+Anna: What are you doing on Saturday? Ben: I'm going to the swimming pool with my cousin. Do you want to come? Anna: Yes! What time? Ben: At half past two. Don't forget your towel!
+question : Où vont-ils ? | à la piscine | au cinéma | à la plage # « The swimming pool » : la piscine.
+question : À quelle heure ? | à 14 h 30 | à 14 h 15 | à 15 h 30 # « Half past two » : deux heures et demie.
+question : Que doit apporter Anna ? | une serviette | un ballon | un gâteau # « Towel » : une serviette.
+
+=== Yesterday, a small boat was in danger near the c
+Yesterday, a small boat was in danger near the coast. The wind was very strong. A fisherman saw a red light and called for help. Now everybody is safe, and the captain is drinking hot tea.
+question : Pourquoi le bateau était-il en danger ? | le vent était très fort | il y avait un requin | il faisait trop chaud # « The wind was very strong. »
+question : Qui a appelé à l'aide ? | un pêcheur | le capitaine | un policier # « A fisherman » : un pêcheur.
+question : Comment finit l'histoire ? | tout le monde va bien | le bateau a coulé | on ne sait pas # « Everybody is safe. »
+
+=== To make pancakes, you need two eggs, some milk a
+To make pancakes, you need two eggs, some milk and some flour. First, mix the eggs and the flour. Then add the milk slowly. Cook for one minute on each side. Enjoy them with honey!
+question : Que prépare-t-on ? | des crêpes épaisses | une omelette | du pain # « Pancakes. »
+question : Combien faut-il d'œufs ? | 2 | 1 | 3 # « Two eggs » : deux œufs.
+question : Avec quoi les mange-t-on ? | du miel | du beurre | de la confiture # « With honey » : avec du miel.

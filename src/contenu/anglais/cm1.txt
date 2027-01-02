@@ -1,0 +1,94 @@
+// Anglais, CM1. Mode d'emploi : src/contenu/README.md
+
+=== contrairesEn · Les contraires
+question : Relie chaque mot à son contraire.
+fast | slow
+long | short
+open | closed
+new | old
+full | empty
+left | right
+same | different
+good | bad
+easy | difficult
+near | far
+push | pull
+buy | sell
+start | finish
+high | low
+wet | dry
+
+=== grammaireEn · Compléter la phrase
+My sister … blue eyes. | has got | have got | is # She has got : elle a.
+We … from France. | are | is | am # We are from France : nous venons de France.
+… you swim? Yes, I can. | Can | Are | Is # « Can » : savoir, pouvoir.
+I … fly. I'm not a bird. | can't | can | am # « Can't » : ne pas pouvoir.
+This is my brother. … name is Sam. | His | Her | Its # « His » pour un garçon, « her » pour une fille.
+This is Lucy. … dog is brown. | Her | His | My # « Her » : à elle.
+There … two cats in the garden. | are | is | am # « There are » : il y a, au pluriel.
+… you like cheese? | Do | Are | Is # Avec like, la question commence par « do ».
+I have got … orange. | an | a | two # « An » devant une voyelle.
+
+=== phrasesEn · Remettre la phrase
+I don't like cheese. | Je n'aime pas le fromage.
+Where is my bag? | Où est mon sac ?
+She has got green eyes. | Elle a les yeux verts.
+Can you ride a bike? | Sais-tu faire du vélo ?
+The book is on the table. | Le livre est sur la table.
+How old are you? | Quel âge as-tu ?
+There are two red cars. | Il y a deux voitures rouges.
+My birthday is in June. | Mon anniversaire est en juin.
+I have got a big brother. | J'ai un grand frère.
+We can't play today. | Nous ne pouvons pas jouer aujourd'hui.
+He likes orange juice. | Il aime le jus d'orange.
+What colour is your hat? | De quelle couleur est ton chapeau ?
+
+=== questionsEn · Les mots pour demander
+… is your name? It's Tom. | What | Where | Who # On demande quoi : what.
+… is my pen? It's under the chair. | Where | When | Who # On cherche un endroit : where.
+… is that girl? She's my cousin. | Who | What | Where # On parle d'une personne : who.
+… old are you? I'm nine. | How | What | Who # « How old » : quel âge.
+… is your birthday? It's in June. | When | Where | Who # On demande quand : when.
+… many cats have you got? Two. | How | What | When # « How many » : combien.
+… colour is it? It's green. | What | Who | How # « What colour » : quelle couleur.
+… is the matter? I'm tired. | What | Who | Where # « What is the matter? » : qu'est-ce qui ne va pas ?
+… are you from? I'm from France. | Where | Who | How # On demande un pays : where.
+… is Christmas? It's in December. | When | What | Who # On demande quand : when.
+… is your teacher? Mr Brown. | Who | When | Where # On parle d'une personne : who.
+… is the weather like? It's sunny. | What | Who | When # « What is the weather like? » : quel temps fait-il ?
+… are you? I'm fine, thank you. | How | Who | Where # « How are you? » : comment vas-tu ?
+
+=== saluer · Se présenter, saluer
+My favourite colour is green. | Ma couleur préférée est le vert. | Je n'aime pas le vert. | Mon sac est vert. | « Favourite » veut dire préféré.
+I'm good at maths. | Je suis bon en maths. | J'ai un cours de maths. | Je n'aime pas les maths. | « Good at » : doué en.
+My birthday is in March. | Mon anniversaire est en mars. | Je pars en mars. | C'est le mois de mai. | « March », c'est mars.
+I've got long brown hair. | J'ai les cheveux longs et bruns. | J'ai les yeux bruns. | J'ai les cheveux courts. | « Hair » veut dire cheveux.
+Can I go to the toilet, please? | Puis-je aller aux toilettes ? | Où sont les toilettes ? | Je reviens des toilettes. | « Can I…? » : est-ce que je peux… ?
+I don't understand. | Je ne comprends pas. | Je ne sais pas nager. | Je n'entends pas. | Très utile en classe d'anglais !
+Can you repeat, please? | Peux-tu répéter ? | Peux-tu m'aider ? | Peux-tu entrer ? | « Repeat » : répéter.
+I get up at seven. | Je me lève à sept heures. | J'ai sept ans. | Je me couche à sept heures. | « Get up » : se lever.
+
+=== dialogue · Répondre à quelqu'un
+What time is it? | It's half past two. | It's Tuesday. | It's two pounds. | On te demande l'heure.
+When is your birthday? | It's in October. | I'm ten. | At school. | « When » : quand.
+Do you like rugby? | No, I don't. | No, I'm not. | No, it isn't. | À « do you », on répond « I don't ».
+Is she your teacher? | Yes, she is. | Yes, I do. | Yes, he can. | À « is she », on répond « she is ».
+How much is this hat? | It's six pounds. | It's yellow. | It's a hat. | « How much » : on demande le prix.
+What can you see? | I can see a castle. | I can swim. | Yes, I can. | « See » veut dire voir.
+Where are my shoes? | Under the bed. | At nine o'clock. | They are new. | « Where » : on cherche un endroit.
+What's the matter? | I've got a headache. | I've got a bike. | It's my birthday. | On demande ce qui ne va pas ; « headache » : mal à la tête.
+
+=== cultureEn · Chez les Anglais
+Comment s'appelle la grande horloge de Londres ? | Big Ben | Tower Bridge | Buckingham # Big Ben est en fait le nom de sa cloche.
+De quel côté roule-t-on au Royaume-Uni ? | à gauche | à droite | au milieu # Regarde bien avant de traverser !
+Quelle monnaie utilise-t-on à Londres ? | la livre (£) | l'euro | le dollar # « Pound » en anglais.
+Quel pays a un trèfle pour emblème ? | l'Irlande | les États-Unis | l'Australie # On fête la Saint-Patrick le 17 mars.
+Où porte-t-on traditionnellement le kilt ? | en Écosse | au Canada | en Irlande seulement # « Scotland » : l'Écosse.
+Où habite le roi, à Londres ? | au palais de Buckingham | à Big Ben | à la tour Eiffel # Des gardes à bonnet noir le surveillent.
+Quel grand repas de famille les Américains font-ils en novembre ? | Thanksgiving | Halloween | Pâques # On y mange souvent de la dinde.
+Quel fleuve traverse Londres ? | la Tamise | la Seine | le Rhin # « The Thames » en anglais.
+Quel monstre célèbre vivrait dans un lac d'Écosse ? | le monstre du loch Ness | un dragon | un ogre # Les Écossais l'appellent Nessie.
+Quel sport avec un ballon ovale est né en Angleterre ? | le rugby | le football | le golf # Dans la ville de Rugby !
+Quel drapeau a des étoiles et des bandes ? | celui des États-Unis | celui du Royaume-Uni | celui de l'Irlande # 50 étoiles et 13 bandes.
+Comment s'appelle le drapeau du Royaume-Uni ? | l'Union Jack | le Big Ben | le tricolore # Il réunit plusieurs croix.
+Que mange-t-on au petit déjeuner aux États-Unis, avec du sirop d'érable ? | des pancakes | des escargots | de la soupe # Ce sont de petites crêpes épaisses.

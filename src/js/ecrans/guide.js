@@ -139,7 +139,7 @@
   function guideStart(id){
     if(!GUIDES[id]) return;
     if(guideState) guideEnd(false);
-    ['settings-overlay','guides-overlay','progress-overlay','info-overlay','activity-config-overlay'].forEach(function(o){ var e = document.getElementById(o); if(e) e.hidden = true; });
+    ['settings-overlay','guides-overlay','progress-overlay','parents-overlay','info-overlay','activity-config-overlay'].forEach(function(o){ var e = document.getElementById(o); if(e) e.hidden = true; });
     var reveal = document.getElementById('reveal-overlay'); if(reveal) reveal.remove();
     guideBuild();
     guideState = { id:id, i:-1, steps:GUIDES[id].steps, dir:1 };
@@ -210,7 +210,7 @@
     if(splash && !splash.hidden) return false;
     if(document.getElementById('reveal-overlay')) return false;
     if(typeof countdownRunning !== 'undefined' && countdownRunning) return false;   // jamais en plein défi chronométré
-    var blocked = ['settings-overlay','guides-overlay','progress-overlay','info-overlay','activity-config-overlay'].some(function(id){ var e = document.getElementById(id); return e && !e.hidden; });
+    var blocked = ['settings-overlay','guides-overlay','progress-overlay','parents-overlay','info-overlay','activity-config-overlay'].some(function(id){ var e = document.getElementById(id); return e && !e.hidden; });
     if(blocked) return false;
     if(mission) return false;                                       // ni au milieu d'un jeu
     return ['home','practice','battle'].indexOf(ecranCourant()) !== -1;

@@ -314,7 +314,10 @@ Des parties courtes qui font servir **tous** les personnages débloqués. La **B
 ## 4. Réglages utiles
 - **Effets** : Normal, ou Mode Overload (gros sons et effets).
 - **Lecture à voix haute** : quand on touche 🔊, ou automatique à chaque question.
-- **👨‍👩‍👧 Pour les parents** : cette partie des Réglages réunit la progression, la sauvegarde, le choix des activités, l'effacement et les animations d'explication.
+- **👨‍👩‍👧 Pour les parents** : cette partie des Réglages réunit le compte rendu, les objectifs, la progression, la sauvegarde, le choix des activités, l'effacement et les animations d'explication.
+  - **📝 Compte rendu de l'enfant** : sur 7 jours, 30 jours ou depuis le début, toutes matières. Ce qu'il sait faire, ce qui progresse, les efforts à continuer (quoi apprendre, quoi faire dans le jeu, une idée à la maison), le rythme, et une phrase à lui dire. Il faut au moins 10 réponses.
+  - **📘 Objectifs des activités** : pour chaque classe et chaque matière, ce que chaque activité fait apprendre, ce qui change en Facile, Moyen et Difficile, et une vraie question de chaque niveau.
+  - Les deux s'impriment (ou s'enregistrent en PDF) et se partagent. Rien n'est envoyé sans vous.
 - **ℹ️ À propos et confidentialité** : la version du jeu et ce qu'il retient. Rien ne quitte l'appareil.
 - **Configurer les activités** : chaque type de Quizz et chaque patron peut être ajouté ou retiré d'un niveau.
 - **Avancement automatique (mode Manuel)** : après **5 bonnes réponses d'affilée**, on passe au niveau supérieur, à la question suivante. Ailleurs, c'est « À mon niveau » qui règle le niveau, thème par thème.

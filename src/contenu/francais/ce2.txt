@@ -1,0 +1,548 @@
+// Français, CE2. Mode d'emploi : src/contenu/README.md
+
+=== indices · Lire entre les lignes
+« Léo frissonne et remonte sa fermeture éclair. » Que sait-on ? | Il fait froid | Il fait chaud | Il est en colère # On frissonne quand on a froid.
+« Le réveil sonne, Anna grogne et cache sa tête. » Que veut Anna ? | dormir encore | se lever vite | manger # Elle ne veut pas entendre le réveil.
+« Papa pose la valise et regarde le panneau des départs. » Où est-il ? | dans une gare | à la piscine | dans sa cuisine # Une valise, un panneau des départs : il va voyager.
+« Tom souffle ses huit bougies. » Que fête-t-on ? | son anniversaire | Noël | la rentrée # On souffle une bougie par année.
+« Elle mit son masque, prit son tuba et sauta du bateau. » Que va-t-elle faire ? | regarder les poissons | se cacher | dormir # Un masque et un tuba servent à nager sous la surface.
+« Nina claqua la porte sans dire bonjour. » Comment est Nina ? | fâchée | joyeuse | timide # Claquer la porte montre la colère.
+« Le chien tourne en rond devant la porte, sa laisse dans la gueule. » Que veut-il ? | sortir | manger | dormir # Il apporte sa laisse pour la promenade.
+« Le maître éteignit la lumière et tira les rideaux. » Que va-t-il se passer ? | un film | une récréation | un goûter # Il faut du noir pour bien voir l'image.
+« Les enfants enfilèrent leurs bottes et cherchèrent les flaques. » Quel temps a-t-il fait ? | Il a plu | Il a neigé | Il a fait très chaud # Il y a des flaques : il vient de pleuvoir.
+« Mamie chercha ses lunettes partout. Elles étaient sur son nez ! » Comment est Mamie ? | distraite | fâchée | malade # Elle n'a pas fait attention.
+« Chut ! » fit Maman en montrant le berceau. Pourquoi ? | Le bébé dort | Le bébé a faim | Le bébé est sorti # Un berceau, et il ne faut pas faire de bruit.
+« Ali regarda le bol vide, puis les moustaches blanches du chat. » Qui a bu le lait ? | le chat | Ali | personne # Le lait a laissé des traces sur ses moustaches.
+« Lina tendit son billet au contrôleur. » Où est Lina ? | dans un train | à l'école | chez elle # Le contrôleur vérifie les billets des voyageurs.
+« Sam montra sa joue gonflée et ouvrit grand la bouche. » Chez qui est-il ? | le dentiste | le coiffeur | le boulanger # Le dentiste soigne les dents.
+« Les guirlandes clignotaient. Il restait deux cases au calendrier. » Quelle fête approche ? | Noël | Pâques | la fête des mères # Les guirlandes et le calendrier de l'avent annoncent Noël.
+« Dans la rue, tous les parapluies se retournaient. » Que sait-on ? | Il y a beaucoup de vent | Il fait nuit | La rue est vide # Un vent fort retourne les parapluies.
+
+=== dicteeChoix · Dictée à choix
+printemps | printemp | printant
+habiter | abiter | habité | Le h ne s'entend pas : habiter.
+quelquefois | quelque fois | quelquefoi | En un seul mot : quelquefois.
+sœur | seur | sœure
+hôpital | hopital | ôpital | Un h et un accent circonflexe : hôpital.
+août | ahoût | oût
+vieille | vieile | viaille
+addition | adition | addission | Deux d : addition.
+appeler | apeler | appeller | Deux p et un seul l : appeler.
+courage | courrage | couraje
+novembre | novenbre | novambre | Devant b, on écrit m : novembre.
+géant | jéant | géan
+rhume | rume | rhumme
+souvent | souvant | sousvent
+
+=== chercherErreur · Chercher l'erreur
+Les oiseau chantent ce matin. | oiseau | « Les » annonce plusieurs oiseaux : oiseaux, avec un x.
+Mes sœurs joue dans le jardin. | joue | « Mes sœurs », elles sont plusieurs : jouent.
+Tu manges trops de bonbons. | trops | « Trop » ne prend jamais de s.
+Elle porte une robe vert. | vert | « Une robe » est féminin : verte.
+Nous allons a la montagne. | a | On ne peut pas dire « avait » : on écrit « à ».
+Les enfants on faim. | on | On peut dire « avaient » : ils ont.
+Il a manger toute la tarte. | manger | On peut dire « vendu » : il a mangé.
+Tu finit ton dessin. | finit | Avec « tu », le verbe prend un s : tu finis.
+Ses deux chevals galopent. | chevals | Un cheval, des chevaux.
+
+=== signesPhrase · Virgule, deux-points…
+Dans mon sac, il y a une gomme … un crayon et une règle. | , | La virgule sépare les éléments d'une liste.
+Papa demande … « Qui veut du jus ? » | : | Les deux-points annoncent des paroles.
+Le matin … je bois du lait. | , | Une virgule après le mot qui dit quand.
+Il me faut trois choses … du sel, du poivre et de l'huile. | : | Les deux-points annoncent une liste.
+Léa, Tom … Sam et moi partons. | , | La virgule sépare les noms d'une liste.
+La maîtresse dit … « Ouvrez vos livres. » | : | Les deux-points annoncent des paroles.
+Hier … nous avons mangé des crêpes. | , | Une virgule après le mot qui dit quand.
+Pour peindre, prépare ceci … un pinceau, de l'eau et du papier. | : | Les deux-points annoncent une liste.
+Zoé … tu viens jouer avec nous ? | , | La virgule sépare celui à qui on parle.
+Au marché … maman achète des cerises. | , | Une virgule après le mot qui dit où.
+Le loup répondit … « J'ai très faim. » | : | Les deux-points annoncent des paroles.
+J'ai un chat … deux poissons et une tortue. | , | La virgule sépare les éléments d'une liste.
+
+=== organiserTexte · Organiser un texte
+D'abord, lave la salade. | Ensuite, coupe les tomates. | Puis ajoute l'huile et le vinaigre. | Enfin, mélange le tout.
+Il était une fois un prince très timide. | Un jour, une fée frappa à sa porte. | Elle lui donna une plume magique. | Depuis, le prince écrit de belles histoires.
+Le matin, Zoé prépare son sac. | À midi, elle pique-nique au bord du lac. | L'après-midi, elle se baigne. | Le soir, elle s'endort dans la voiture.
+Hier, mon vélo a crevé. | J'ai alors cherché le trou dans le pneu. | Ensuite, j'ai collé une rustine. | Finalement, j'ai pu repartir.
+Un petit ours avait perdu son bonnet. | Il demanda d'abord au renard, qui ne savait rien. | Puis il interrogea l'écureuil. | Celui-ci le portait sur la tête !
+Au printemps, le pommier fleurit. | Ensuite, les abeilles visitent les fleurs. | Pendant l'été, les pommes grossissent. | À l'automne, on les cueille.
+D'abord, Tom gonfle les ballons. | Ensuite, il accroche les guirlandes. | Puis les invités arrivent. | Enfin, on souffle les bougies.
+Un jour, une petite graine tomba d'un arbre. | Le vent l'emporta très loin. | Elle se posa près d'une rivière. | Depuis, un grand saule pousse à cet endroit.
+Ce matin, le car nous attendait devant l'école. | Après une heure de route, nous sommes arrivés au zoo. | À midi, nous avons pique-niqué près des singes. | Nous sommes rentrés fatigués, mais ravis.
+Commence par plier la feuille en deux. | Ensuite, rabats les deux coins du haut. | Puis plie les ailes vers le bas. | Ton avion est prêt : lance-le !
+Il y avait une fois un roi qui ne riait jamais. | Un matin, un clown se présenta au château. | Il glissa sur un tapis et tomba dans la fontaine. | Alors, pour la première fois, le roi éclata de rire.
+
+=== repetitions · Éviter les répétitions
+« Le chat a faim. Le chat miaule. » Comment éviter de répéter « le chat » ? | Le chat a faim. Il miaule. | Le chat a faim. Elle miaule. | Le chat a faim. Ils miaulent. # « Le chat » est masculin singulier : il.
+« Léa cherche sa gomme. Léa a perdu sa gomme. » Quelle est la meilleure suite ? | Elle l'a perdue. | Il l'a perdue. | Léa a perdu la gomme de Léa. # « Elle » remplace Léa, « l' » remplace la gomme.
+« Les lions dorment. Les lions ronflent. » Comment éviter de répéter ? | Les lions dorment. Ils ronflent. | Les lions dorment. Il ronfle. | Les lions dorment. Elles ronflent. # « Les lions » est masculin pluriel : ils.
+Quel groupe peut remplacer « le lion » dans une histoire ? | le roi des animaux | le poisson rouge | la savane # C'est un autre nom pour parler du lion.
+« Maman prend le gâteau et coupe le gâteau. » Quelle est la meilleure phrase ? | Maman prend le gâteau et le coupe. | Maman prend le gâteau et la coupe. | Maman le prend et coupe. # « le » remplace le gâteau.
+« Tom parle à Inès. Tom donne un livre à Inès. » Quelle est la meilleure suite ? | Il lui donne un livre. | Il la donne un livre. | Il leur donne un livre. # « lui » remplace « à Inès ».
+
+=== contraires · Contraires
+question : Relie chaque mot à son contraire.
+ancien | moderne
+rare | fréquent
+avancer | reculer
+profond | superficiel
+généreux | avare
+augmenter | diminuer
+vainqueur | vaincu
+attacher | détacher
+visible | invisible
+apparaître | disparaître
+poli | impoli
+bon marché | cher
+rassurer | inquiéter
+construire | détruire
+simple | compliqué
+la défaite | la victoire
+présent | absent
+le sommet | la base
+la richesse | la pauvreté
+s'éloigner | s'approcher
+transparent | opaque
+optimiste | pessimiste
+ralentir | accélérer
+la force | la faiblesse
+prudent | imprudent
+
+=== synonymes · Synonymes
+question : Relie les mots qui veulent dire presque la même chose.
+rapide | véloce
+une maison | une demeure
+rire | s'esclaffer
+peureux | craintif
+bavarder | discuter
+un cheval | un destrier
+immense | gigantesque
+une forêt | un bois
+attraper | saisir
+étrange | bizarre
+un cadeau | un présent
+dérober | voler
+tranquille | paisible
+débuter | commencer
+le courage | la bravoure
+un habit | un vêtement
+solide | robuste
+ancien | vieux
+mélanger | mêler
+célèbre | connu
+un métier | une profession
+défendre | protéger
+une erreur | une faute
+
+=== familles · Familles de mots
+lait | laid | laitier | laiterie | allaiter
+vent | vendre | venteux | éventail | ventilateur
+mer | mère | marin | sous-marin | maritime
+long | linge | longueur | allonger | rallonge
+bras | brasier | brassard | embrasser | bracelet
+nuit | nuire | nocturne | minuit | nuitée
+pain | peindre | panier | paner | panification
+main | mine | manuel | manier | manucure
+vol | volcan | voler | envol | volant
+sable | sabre | sablier | ensablé | sableux
+
+=== prefixes · Préfixes et suffixes
+Le contraire de « heureux », c'est… | malheureux | inheureux | déheureux # « Mal- » donne ici le contraire.
+Le contraire de « connu », c'est… | inconnu | déconnu | malconnu # « In- » donne le contraire.
+Le contraire de « lisible », c'est… | illisible | inlisible | délisible # Devant un l, « in- » devient « il- ».
+Le contraire de « régulier », c'est… | irrégulier | inrégulier | dérégulier # Devant un r, « in- » devient « ir- ».
+Celui qui fait du jardinage, c'est le… | jardinier | jardineur | jardiniste # Le suffixe « -ier » donne un métier.
+Une petite cloche, c'est une… | clochette | clochier | recloche # « -ette » veut dire : petite.
+Ce qu'on peut laver est… | lavable | lavage | laveur # « -able » veut dire : qu'on peut.
+Un petit ours, c'est un… | ourson | oursier | ourselle # « -on » veut dire ici : petit.
+Enlever les boutons, c'est… | déboutonner | reboutonner | boutonner # « Dé- » veut dire ici : défaire.
+L'action de nettoyer, c'est le… | nettoyage | nettoyeur | nettoyable # « -age » donne le nom de l'action.
+
+=== sens · Un mot, plusieurs sens
+bouquet | Le cuisinier ajoute un bouquet de persil. | plusieurs tiges réunies | des fleurs à offrir | une fête
+tableau | Le peintre vend son tableau. | une peinture | ce sur quoi écrit la maîtresse | une liste de nombres
+baguette | La fée lève sa baguette. | un bâton magique | un pain | ce qui sert à manger
+coup | D'un seul coup, il fait nuit. | soudain | un choc | un jeu
+souris | Clique avec la souris. | un objet relié à l'ordinateur | un petit animal | un sourire
+étoile | Cet hôtel a trois étoiles. | une note | un astre | un animal marin
+temps | Quel temps fait-il ? | la météo | l'heure | la vitesse
+feuille | Prends une feuille et un crayon. | du papier | une partie de l'arbre | un pétale
+carte | Étale la carte pour trouver la route. | un plan | un jeu | une invitation
+opération | Pose cette opération. | un calcul | un soin à l'hôpital | une vente
+
+=== motsCroises · Mots croisés
+Il fabrique le pain. | boulanger
+On y emprunte des livres. | bibliothèque
+Animal qui porte sa maison. | escargot
+Grande étendue d'eau salée. | océan
+Il soigne les animaux. | vétérinaire
+Contraire de toujours. | jamais
+Repas du midi. | déjeuner
+Il montre le nord. | boussole
+Petit de la vache. | veau
+Sept jours. | semaine
+
+=== expressions · Drôles d'expressions
+« Avoir un chat dans la gorge », c'est… | être enroué | avoir faim | miauler # On a du mal à parler.
+« Donner sa langue au chat », c'est… | ne pas trouver la réponse | être malade | se taire longtemps # On abandonne et on demande la réponse.
+« Il pleut des cordes » : il pleut… | très fort | un tout petit peu | en hiver # La pluie tombe si fort qu'on croit voir des cordes.
+« Avoir une faim de loup », c'est avoir… | très faim | peur du loup | froid # Le loup a la réputation d'avoir grand faim.
+« Être dans la lune », c'est… | être distrait | être astronaute | dormir # On pense à autre chose.
+« Poser un lapin », c'est… | ne pas venir à un rendez-vous | offrir un animal | sauter # L'autre attend pour rien.
+« Se lever du pied gauche », c'est être… | de mauvaise humeur | gaucher | en retard # La journée commence mal.
+« Avoir la main verte », c'est… | savoir s'occuper des plantes | avoir de la peinture sur la main | être malade # Les plantes poussent bien chez lui.
+« Être une poule mouillée », c'est être… | peureux | trempé | très sale # On dit cela de quelqu'un qui n'ose rien.
+« Avoir des fourmis dans les jambes », c'est… | avoir envie de bouger | se faire piquer | courir vite # Les jambes picotent quand on reste assis trop longtemps.
+« Faire la grasse matinée », c'est… | se lever tard | manger beaucoup | faire du sport # On reste au lit le matin.
+« Casser les pieds de quelqu'un », c'est… | l'embêter | le faire tomber | lui marcher dessus # Personne n'a vraiment mal aux pieds !
+« Être muet comme une carpe », c'est… | ne rien dire | nager très bien | dormir # La carpe est un poisson : elle ne fait pas de bruit.
+« Dormir comme un loir », c'est dormir… | très bien et longtemps | dans un arbre | les yeux ouverts # Le loir dort tout l'hiver.
+« Avoir un poil dans la main », c'est être… | paresseux | poilu | adroit # On dit que celui qui ne travaille pas en a un qui pousse.
+« Mettre les pieds dans le plat », c'est… | dire ce qu'il ne fallait pas | manger salement | renverser la soupe # On gêne tout le monde sans le vouloir.
+
+=== trouverVerbe
+Les hirondelles quittent la région en automne. | quittent | quitter
+Chaque matin, mon voisin promène son chien. | promène | promener
+Dans la forêt, les champignons poussent. | poussent | pousser
+Ma tante écrit une longue lettre. | écrit | écrire
+Le vieux moulin tourne encore. | tourne | tourner
+Nous partirons demain à l'aube. | partirons | partir
+La tempête secouait le petit bateau. | secouait | secouer
+Ces enfants apprennent le judo. | apprennent | apprendre
+Tout à coup, la porte grinça. | grinça | grincer
+Vous finirez ce dessin plus tard. | finirez | finir
+
+=== trouverSujet
+Les élèves de la classe chantent. | chantent | Les élèves de la classe | la classe | chantent
+Le soir, mon père prépare le dîner. | prépare | mon père | Le soir | le dîner
+Dans le ciel volent des cigognes. | volent | des cigognes | le ciel | volent
+Ma cousine et moi jouons aux cartes. | jouons | Ma cousine et moi | aux cartes | moi
+Le chien de mon voisin aboie. | aboie | Le chien de mon voisin | mon voisin | aboie
+Hier, elle a perdu son bonnet. | a perdu | elle | Hier | son bonnet
+La pluie et le vent secouent les arbres. | secouent | La pluie et le vent | les arbres | le vent
+Demain matin, nous irons au marché. | irons | nous | Demain matin | au marché
+
+=== typesPhrases · Types de phrases
+[raconte]
+Les hirondelles reviennent au printemps.
+Mon voisin collectionne les timbres.
+La boulangerie ouvre à sept heures.
+Je n'ai pas vu ce film.
+Le lac est gelé.
+Hier, nous avons cueilli des mûres.
+Ma trousse est restée à l'école.
+Le bus est en retard.
+Les vagues cassent le château de sable.
+Mon chat dort sur le radiateur.
+Demain, il fera beau.
+La tortue avance lentement.
+Nos voisins ont un nouveau chien.
+[question]
+Combien coûte ce livre ?
+As-tu terminé tes devoirs ?
+Pourquoi les feuilles tombent-elles ?
+Est-ce que le musée est ouvert ?
+Quel âge a ta sœur ?
+D'où vient ce bruit ?
+Savez-vous nager ?
+Où ranges-tu tes jeux ?
+Qui veut jouer ?
+Est-ce que tu as froid ?
+À quoi sert cet outil ?
+Quand part le bateau ?
+Faut-il prendre un parapluie ?
+[ordre]
+Mélangez la farine et les œufs.
+Ne touche pas au four.
+Soyez à l'heure demain.
+Prends la deuxième rue à droite.
+Écris la date en haut de la page.
+N'oublie pas ton maillot.
+Regardez à gauche et à droite.
+Plie ta serviette.
+Parlez moins fort.
+Attachez votre ceinture.
+Donne-moi la main.
+Ne marchez pas sur la pelouse.
+Arrose les fleurs ce soir.
+
+=== formesPhrases
+[affirmative]
+Il reste du gâteau.
+Tout le monde est prêt.
+Nous irons encore à la mer.
+Ce chien est gentil.
+Papa a réparé la lampe.
+J'entends un bruit.
+Le train est déjà parti.
+Ma sœur mange de tout.
+Il pleut souvent ici.
+Ils ont tout compris.
+Ce jeu est facile.
+La boutique vend des timbres.
+[négative]
+Il ne reste rien.
+Personne n'est prêt.
+Nous n'irons plus à la mer.
+Ce chien n'est pas méchant.
+Papa n'a jamais réparé la lampe.
+Je n'entends aucun bruit.
+Le train n'est pas encore parti.
+Ma sœur ne mange rien.
+Il ne pleut jamais ici.
+Ils n'ont pas tout compris.
+Ce jeu n'est plus amusant.
+La boutique ne vend pas de timbres.
+
+=== direNon · Dire non, poser une question
+n | Elle rit toujours. | Elle ne rit jamais. | Elle rit ne jamais. | Elle ne rit toujours.
+n | J'ai encore faim. | Je n'ai plus faim. | Je n'ai encore faim. | J'ai pas plus faim.
+q | Ils partent demain. | Partent-ils demain ? | Ils-partent demain ? | Demain ils partent-ils ?
+n | Tout le monde est venu. | Personne n'est venu. | Personne est venu. | Tout le monde n'est personne venu.
+q | Elle aime lire. | Aime-t-elle lire ? | Aime-elle lire ? | Elle aime-t-il lire ?
+n | Il voit quelque chose. | Il ne voit rien. | Il voit ne rien. | Il ne voit quelque chose.
+q | Tu as fini. | As-tu fini ? | As fini tu ? | Tu as-fini ?
+n | Nous avons gagné. | Nous n'avons pas gagné. | Nous avons ne pas gagné. | Nous n'avons gagné pas.
+
+=== pronom · Remplacer par un pronom
+Léa et Nina arrivent. … sont en avance. | Elles | Ils | Elle | « Léa et Nina » : féminin pluriel, elles.
+Le chat et la souris courent. … se poursuivent. | Ils | Elles | Il | Un masculin et un féminin ensemble : ils.
+Mon frère et moi jouons. … rions beaucoup. | Nous | Ils | Vous | « Mon frère et moi » : nous.
+Toi et Tom partez. … prenez le bus. | Vous | Nous | Ils | « Toi et Tom » : vous.
+La voiture est sale. Je … lave. | la | le | les | « la voiture » : la.
+J'aime ces livres. Je … relis souvent. | les | le | leur | « ces livres » : les.
+Où est ton gant ? Je ne … trouve pas. | le | la | les | « ton gant » : le.
+
+=== determinants · Les déterminants
+… arbre est très vieux. (celui que je montre) | Cet | Ce | Cette # Devant une voyelle, « ce » devient « cet ».
+J'ai perdu … écharpe. (la mienne) | mon | ma | mes # Devant une voyelle, on dit « mon », même au féminin.
+Regarde … fleurs ! (celles que je montre) | ces | ses | cet # « Ces » montre : ces fleurs-là.
+Tom range … chaussures. (les siennes) | ses | ces | son # « Ses » : les siennes.
+… girafe est très grande. (celle que je montre) | Cette | Cet | Ce # « Girafe » est féminin : cette.
+Papi répare … vélo. (le sien) | son | sa | ses # « Vélo » est masculin singulier : son.
+… oiseau chante dès le matin. (celui que je montre) | Cet | Ce | Cette # « Oiseau » est masculin et commence par une voyelle : cet.
+Lina a perdu … dent de lait. (la sienne) | sa | ses | son # « Dent » est féminin singulier : sa.
+Nous avons fini … exercices. (les nôtres) | nos | notre | nous # « Exercices » est au pluriel : nos.
+Les enfants ont rangé … chambre. (la leur, une seule) | leur | leurs | ses # Une seule chambre pour eux tous : leur.
+… garçon court vite. (celui que je montre) | Ce | Cet | Ces # « Garçon » est masculin et commence par une consonne : ce.
+Tu as oublié … affaires. (les tiennes) | tes | ton | ta # « Affaires » est au pluriel : tes.
+Paul aime … école. (la sienne) | son | sa | ses # Devant une voyelle, « sa » devient « son ».
+J'ai mangé … glace au citron. (une glace, sans dire laquelle) | une | la | cette # « Une » : on ne sait pas laquelle.
+
+=== groupeNominal · Le groupe nominal
+Un petit chat noir dort. | petit/noir | Il est petit et noir : ce sont les adjectifs.
+La vieille maison a des volets verts. | vieille/verts | La maison est vieille, les volets sont verts.
+Une énorme araignée traverse la pièce. | énorme | L'araignée est énorme.
+Il porte un long manteau gris. | long/gris | Le manteau est long et gris.
+Ma jolie robe rouge est propre. | jolie/rouge/propre | La robe est jolie, rouge et propre.
+Le gentil facteur apporte une bonne nouvelle. | gentil/bonne | Le facteur est gentil, la nouvelle est bonne.
+
+=== complements · Les compléments
+Le soir, Papa lit. | Le soir | quand ? | Il répond à la question « quand ? ».
+Les enfants jouent dans la cour. | dans la cour | où ? | Il répond à la question « où ? ».
+Le chat dort sous la table. | sous la table | où ? | Il répond à la question « où ? ».
+Elle marche lentement. | lentement | comment ? | Il répond à la question « comment ? ».
+Demain, nous partirons. | Demain | quand ? | Il répond à la question « quand ? ».
+Il parle avec douceur. | avec douceur | comment ? | Il répond à la question « comment ? ».
+Pendant l'orage, le chien tremble. | Pendant l'orage | quand ? | Il répond à la question « quand ? ».
+Nous habitons près du port. | près du port | où ? | Il répond à la question « où ? ».
+
+=== motsLiaison · Les mots qui relient
+Je mets mes bottes … il pleut. | parce qu' | mais | ou # « Parce que » dit pourquoi.
+Il est petit … il court vite. | mais | parce que | ou # « Mais » oppose deux idées.
+Veux-tu une pomme … une poire ? | ou | mais | car # « Ou » propose un choix.
+J'aime les maths … le sport. | et | mais | ou alors # « Et » ajoute.
+Il a faim, … il mange. | donc | mais | ou # « Donc » donne la conséquence.
+Dépêche-toi, … tu seras en retard. | sinon | donc | mais # « Sinon » veut dire : si tu ne le fais pas.
+Il pleut, … je prends mon parapluie. | donc | mais | ou # « Donc » donne la conséquence.
+Tu peux sortir … tu as fini. | si | mais | ou # « Si » pose une condition.
+Lina rit … elle est contente. | parce qu' | mais | ou # « Parce que » dit pourquoi.
+Le chat saute … retombe sur ses pattes. | et | ou | si # « Et » ajoute une action.
+Je t'appellerai … le repas sera prêt. | quand | ou | mais # « Quand » dit à quel moment.
+Il a cherché partout, … il n'a rien trouvé. | mais | donc | ou # « Mais » oppose deux idées.
+Préfères-tu la mer … la montagne ? | ou | et puis | car # « Ou » propose un choix.
+
+=== genre · Masculin, féminin
+un acteur | une actrice | une acteure | une acteuse
+un infirmier | une infirmière | une infirmiere | une infirmieuse
+un loup | une louve | une loupe | une louppe
+un prince | une princesse | une princette | une princeuse
+un voisin | une voisine | une voisinne | une voisin
+un gardien | une gardienne | une gardiene | une gardieuse
+un maître | une maîtresse | une maîtreuse | une maître
+un vendeur | une vendeuse | une vendrice | une vendeure
+un cheval | une jument | une chevale | une chevalle
+un coq | une poule | une coque | une coquette
+
+=== pluriel · Singulier, pluriel
+un cheval | chevaux | Les mots en -al font presque tous leur pluriel en -aux.
+un journal | journaux | Les mots en -al font presque tous leur pluriel en -aux.
+un château | châteaux | Les mots en -eau prennent un x.
+un feu | feux | Les mots en -eu prennent presque tous un x.
+un bijou | bijoux | Bijou, caillou, chou, genou, hibou, joujou, pou prennent un x.
+un clou | clous | Les mots en -ou prennent un s, sauf sept d'entre eux.
+un prix | prix | Le mot finit déjà par un x : il ne change pas.
+un animal | animaux | Les mots en -al font presque tous leur pluriel en -aux.
+un hibou | hiboux | Hibou fait partie des sept mots en -ou qui prennent un x.
+un trou | trous | Les mots en -ou prennent un s, sauf sept d'entre eux.
+
+=== homophones · Homophones (a, à, et…)
+… vas-tu ? | Où | Ou # « Où » avec un accent parle d'un lieu.
+Du thé … du café ? | ou | où # On peut dire « ou bien » : sans accent.
+… livres sont à moi. (ceux-là) | Ces | Ses # On peut ajouter « là » : ces livres-là.
+Léa brosse … cheveux. (les siens) | ses | ces # Ce sont les siens : ses.
+Il … lave les mains. | se | ce # Devant un verbe : se.
+… chat est drôle. | Ce | Se # Devant un nom : ce.
+Ils … partis tôt. | sont | son # On peut dire « étaient » : sont.
+Elle range … sac. | son | sont # On peut dire « mon » : son.
+… est une belle journée. | C' | S' # On peut dire « cela est » : c'est.
+Il … amuse. | s' | c' # Devant un verbe : s'amuser.
+
+=== infinitif · Infinitif et verbe conjugué
+nous allons | aller
+je dis | dire
+ils viennent | venir
+tu peux | pouvoir
+elle voit | voir
+vous voulez | vouloir
+je prends | prendre
+ils font | faire
+nous sommes | être
+tu as | avoir
+ils iront | aller
+je ferai | faire
+elle grandit | grandir
+vous dites | dire
+je viendrai | venir
+ils prennent | prendre
+nous étions | être
+tu finis | finir
+ils ont | avoir
+je vais | aller
+elles veulent | vouloir
+nous pourrons | pouvoir
+nous verrons | voir
+
+=== ecrituresSon
+[c]
+école
+sucre
+course
+tracteur
+[qu]
+question
+équipe
+musique
+quartier
+[ch]
+orchestre
+chorale
+écho
+chronomètre
+
+=== ecrituresSon-2
+[c]
+ciseaux
+racine
+cercle
+pouce
+[ss]
+chasse
+coussin
+brosse
+passage
+[t]
+opération
+attention
+addition
+récréation
+
+=== lettresSon
+un hame…on | ç | c | ss | un hameçon
+un re…u | ç | c | ss | un reçu
+un ma…on | ç | c | ss | un maçon
+une pin…e | c | ç | ss | une pince
+la fa…on | ç | c | ss | la façon
+un bis…uit | C | ç | qu | un biscuit
+un plon…oir | ge | g | gu | un plongeoir
+une na…oire | ge | g | gu | une nageoire
+nous ran…ons | ge | g | gu | nous rangeons
+il voya…ait | ge | g | gu | il voyageait
+une …irlande | gu | g | ge | une guirlande
+il est fati…é | gu | g | ge | il est fatigué
+une ba…ette | gu | g | ge | une baguette
+une lon…eur | gu | g | ge | une longueur
+un ma…asin | g | gu | ge | un magasin
+une vir…ule | g | gu | ge | une virgule
+je commen…ais | ç | c | ss | je commençais
+un ton mena…ant | ç | c | ss | un ton menaçant
+
+=== muettes
+Dans « automne », quelle lettre ne s'entend pas ? | m | t | n # On écrit « mn », on entend seulement [n].
+Dans « hiver », quelle lettre ne s'entend pas ? | h | v | r # Le h au début d'un mot est muet.
+Dans « baptême », quelle lettre ne s'entend pas ? | p | b | t # On dit « batême », mais on écrit un p.
+Dans « compter », quelle lettre du milieu ne s'entend pas ? | p | c | t # Comme dans « un compte ».
+Dans « sept », quelle lettre ne s'entend pas ? | p | s | t # On dit « sèt », mais on écrit un p.
+Dans « théâtre », quelle lettre ne s'entend pas ? | h | r | â # « th » se lit comme un t.
+Dans « rhume », quelle lettre du début ne s'entend pas ? | h | r | u # « rh » se lit comme un r.
+Dans « bonheur », quelle lettre ne s'entend pas ? | h | b | r # Comme dans « malheur ».
+Dans « condamné », quelle lettre ne s'entend pas ? | m | d | n # On écrit « mn », on entend [n], comme dans « automne ».
+Dans « rythme », quelle lettre ne s'entend pas ? | h | r | y # r-y-t-h-m-e : « th » se lit comme un t.
+Dans « tabac », quelle lettre ne s'entend pas ? | c | t | b # Comme dans « estomac ».
+Dans « outil », quelle lettre ne s'entend pas ? | l | t | u # Comme dans « fusil ».
+Dans « nerf », quelle lettre ne s'entend pas ? | f | n | r # Comme dans « cerf ».
+Dans « porc », quelle lettre ne s'entend pas ? | c | p | r # On écrit un c, on dit comme « port ».
+Dans « plomb », quelle lettre ne s'entend pas ? | b | p | l # On l'entend dans « plombier ».
+Dans « sang », quelle lettre ne s'entend pas ? | g | s | a # On l'entend dans « sanguin ».
+Dans « poing », quelle lettre ne s'entend pas ? | g | p | i # On l'entend dans « poignet », avec le n.
+Dans « champ », quelle lettre ne s'entend pas ? | p | c | a # On l'entend dans « champêtre ».
+Dans « banc », quelle lettre ne s'entend pas ? | c | b | a # Comme dans « blanc ».
+
+=== alphabet · Ordre alphabétique
+parasol | parc | parfum | parler | partir
+chaise | chaleur | chambre | champ | chanson
+montagne | monter | montre | monument
+gracieux | grade | grain | grand | grave
+tracteur | train | traîneau | travail
+forêt | forge | forme | fort | fortune
+courage | courbe | coureur | couronne | cousin
+prairie | pratique | précieux | prénom | presque
+balai | balance | balcon | baleine | ballon
+cerf | cerise | cerne | certain | cerveau
+marche | mardi | marée | mariage | marmotte
+planche | planète | plante | plateau
+
+=== tempsReconnaitre · Quel est ce temps ?
+[présent]
+Je prends le train.
+Les loups hurlent.
+Vous faites un gâteau.
+Tu vas à la piscine.
+Nous finissons nos devoirs.
+Léo perd son bonnet.
+Elles cueillent des fleurs.
+[imparfait]
+Le roi portait une couronne.
+Nous habitions à la campagne.
+Tu faisais du judo.
+Les vagues frappaient les rochers.
+Je prenais le bus.
+Vous chantiez très bien.
+Le chien dormait sous la table.
+[futur]
+Nous verrons la mer.
+Tu viendras samedi.
+Ils feront la fête.
+J'irai chez ma tante.
+Vous pourrez jouer.
+Léa aura dix ans.
+Les voisins partiront lundi.
+[passé composé]
+Nous avons vu un renard.
+Elle est partie tôt.
+Tu as pris ton sac.
+Ils ont fini le puzzle.
+J'ai dit la vérité.
+Vous avez gagné la course.
+Le verre est tombé.
+explication : Cherche le verbe et regarde sa fin.

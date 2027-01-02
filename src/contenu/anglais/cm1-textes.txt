@@ -1,0 +1,31 @@
+// Anglais, textes à lire, CM1. Mode d'emploi : src/contenu/README.md
+
+=== I get up at seven o'clock
+I get up at seven o'clock. I have breakfast with my brother: milk and toast. I go to school by bike. School starts at nine. After school, I play the guitar.
+question : Comment va-t-il à l'école ? | à vélo | en bus | à pied # « By bike » : à vélo.
+question : Que fait-il après l'école ? | il joue de la guitare | il joue au football | il dort # « I play the guitar. »
+question : À quelle heure commence l'école ? | à 9 h | à 7 h | à 8 h # « School starts at nine. »
+
+=== Dear Emma, I'm on holiday in Scotland
+Dear Emma, I'm on holiday in Scotland. It's cold and rainy, but I'm happy! Today we are visiting a big castle. I can see sheep everywhere. Love, Jack
+question : Quel temps fait-il ? | il fait froid et il pleut | il fait chaud | il neige # « Cold and rainy. »
+question : Que visitent-ils ? | un château | une ferme | un musée # « A big castle » : un grand château.
+question : Qui écrit cette carte ? | Jack | Emma | un mouton # Il signe à la fin : « Love, Jack ».
+
+=== My house is small
+My house is small. There are two bedrooms, a kitchen and a bathroom. My bedroom is blue. There is a big window and I can see the sea.
+question : Combien y a-t-il de chambres ? | 2 | 1 | 3 # « Two bedrooms » : deux chambres.
+question : Que voit-on par la fenêtre ? | la mer | la montagne | un jardin # « I can see the sea. »
+question : De quelle couleur est la chambre ? | bleue | verte | blanche # « My bedroom is blue. »
+
+=== Today is my birthday
+Today is my birthday. I'm ten! My grandmother is making a chocolate cake. Six friends are coming at three o'clock. My favourite present is a book about dinosaurs.
+question : Quel âge a cet enfant ? | 10 ans | 6 ans | 3 ans # « I'm ten! »
+question : Qui prépare le gâteau ? | sa grand-mère | sa mère | ses amis # « My grandmother is making a cake. »
+question : De quoi parle le livre ? | de dinosaures | de chocolat | de voyages # « A book about dinosaurs. »
+
+=== Mr Green is a farmer
+Mr Green is a farmer. He gets up very early, at five o'clock. He has got forty cows and a funny dog called Biscuit. He doesn't like the rain.
+question : Quel est son métier ? | agriculteur | médecin | cuisinier # « A farmer » : un agriculteur.
+question : Combien a-t-il de vaches ? | 40 | 14 | 5 # « Forty » : 40 ; « fourteen » : 14.
+question : Comment s'appelle le chien ? | Biscuit | Green | Rain # « A funny dog called Biscuit. »

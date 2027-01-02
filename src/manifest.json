@@ -1,6 +1,6 @@
 {
   "nom": "Kawaii|Brain",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "template": "index.template.html",
   "output": "../index.html",
   "css": [
@@ -17,6 +17,7 @@
     "css/chaleur.css",
     "css/accueil.css",
     "css/jeux.css",
+    "css/parents.css",
     "css/paysage.css"
   ],
   "js": [
@@ -41,17 +42,14 @@
     "js/maths/patron3d.js",
     "js/maths/atelier.js",
     "js/moteur/contenu-dessins.js",
+    "@textes",
     "js/moteur/contenu.js",
     "js/contenu/maths-cp-ce1.js",
-    "js/contenu/francais-lire-ecrire-cp-ce1.js",
-    "js/contenu/francais-langue-cp-ce1.js",
-    "js/contenu/decouverte-cp-ce1.js",
-    "js/contenu/anglais-cp-ce1.js",
+    "js/contenu/francais-lire-ecrire.js",
+    "js/contenu/francais-langue.js",
+    "js/contenu/decouverte.js",
+    "js/contenu/anglais.js",
     "js/contenu/maths-ce2-cm2.js",
-    "js/contenu/francais-lire-ecrire-ce2-cm2.js",
-    "js/contenu/francais-langue-ce2-cm2.js",
-    "js/contenu/decouverte-ce2-cm2.js",
-    "js/contenu/anglais-ce2-cm2.js",
     "js/moteur/paquets.js",
     "js/moteur/niveaux.js",
     "js/moteur/orchestrateur.js",
@@ -82,6 +80,7 @@
     "js/jeux/histoires.js",
     "js/jeux/jeux-carnet.js",
     "js/ecrans/profils.js",
+    "js/ecrans/parents.js",
     "js/ecrans/espace.js",
     "js/ecrans/accueil.js",
     "js/moteur/seance.js"

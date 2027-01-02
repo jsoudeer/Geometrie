@@ -1,0 +1,13 @@
+// Découverte du monde, mots partagés par plusieurs classes. Mode d'emploi : src/contenu/README.md
+
+=== melanger · Mélanger les couleurs
+du bleu et du jaune | du vert
+du rouge et du jaune | de l'orange
+du bleu et du rouge | du violet
+du rouge et du blanc | du rose
+du noir et du blanc | du gris
+du bleu et du blanc | du bleu clair
+du vert et du noir | du vert foncé
+du vert et du rouge | du marron
+du jaune et du blanc | du jaune clair
+beaucoup de rouge et un peu de noir | du rouge foncé

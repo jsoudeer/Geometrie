@@ -1,0 +1,203 @@
+// Pour les parents : ce que l'enfant apprend dans chaque activité de maths.
+// activité | ce qu'il apprend, à l'infinitif | classe : ce qui est propre à cette classe
+
+=== objectifs
+measure | Mesurer une longueur avec une règle graduée, même quand elle ne part pas de 0
+estimate | Estimer une longueur à l'œil, sans tout mesurer
+deform | Connaître les propriétés d'une figure (côtés égaux, angles droits) en la transformant coin par coin
+net | Imaginer le solide que donne un patron une fois plié
+clock-lire | Lire l'heure sur une horloge à aiguilles
+clock-regler | Placer les deux aiguilles pour montrer une heure donnée
+atelier-sym | Compléter une figure par symétrie sur un quadrillage
+atelier-fraction | Partager en parts égales et colorier la fraction demandée
+atelier-copie | Observer un modèle et le reproduire case par case
+atelier-erreur | Comparer un modèle et sa copie, avec méthode
+atelier-axe | Trouver tous les axes de symétrie d'une figure
+sides | Compter les côtés d'une figure
+vertices | Compter les sommets d'une figure
+name | Reconnaître et nommer les figures : carré, rectangle, triangle, cercle…
+align | Voir si des points sont alignés
+milieu | Trouver le milieu d'un segment
+coord | Dire la position d'un point par sa colonne et sa ligne
+angle | Reconnaître un angle droit, aigu ou obtus, et comparer deux angles
+image | Retrouver les figures géométriques dans un dessin
+coordFind | Retrouver un point à partir de ses coordonnées
+codage | Suivre un déplacement codé par des flèches
+chasse | Repérer toutes les figures d'une même sorte dans une image
+decodage | Choisir le trajet codé qui mène à l'arrivée
+symVrai | Dire si une droite est vraiment un axe de symétrie, en imaginant le pliage
+symVisuel | Reconnaître la moitié qui complète une figure par symétrie
+enigme | Trouver une figure ou un solide d'après ses propriétés
+suiteFormes | Trouver la règle d'une suite de formes et la continuer
+mesures | Choisir une unité de longueur et passer de l'une à l'autre (m, cm, km)
+perimetre | Calculer le tour d'une figure
+intrus | Comparer des figures et trouver celle qui n'a pas la même propriété
+heure | Lire l'heure et choisir la bonne écriture | cp : heures et demi-heures
+horlogeChoix | Associer une heure écrite à la bonne horloge | cp : heures et demi-heures
+calendrier | Connaître l'ordre des jours et des mois, compter des jours
+duree | Calculer une heure de fin ou le temps écoulé
+calc | Additionner de tête et trouver le nombre qui manque
+soustraction | Soustraire de tête
+doubleMoitie | Connaître les doubles et les moitiés
+complement | Trouver ce qui manque pour arriver à un nombre rond | cp : à 10 et à 20 | ce1 : à 10, 20 et 100
+tables | Connaître les tables de multiplication et retrouver un facteur manquant
+addition | Poser une addition en colonnes, avec retenue
+soustractionPosee | Poser une soustraction en colonnes
+comptage | Compter une collection en faisant des groupes de dix
+blocs1000 | Lire un nombre représenté par des centaines, des dizaines et des unités
+multiplier | Comprendre la multiplication et le partage avec des rangées et des paquets
+droite | Lire un nombre sur une droite graduée
+compare | Comparer deux nombres avec <, > et = | ce1 : et deux petites additions
+fraction | Lire une fraction simple sur un dessin : la moitié, le quart, les trois quarts…
+numeration | Distinguer le chiffre des unités et celui des dizaines | ce1 : et celui des centaines
+ordre | Ranger les nombres, dire celui d'avant ou d'après
+plusMoins | Ajouter ou enlever 10, 20, 100, 200… sans tout recalculer
+encadrer | Encadrer un nombre entre deux dizaines ou deux centaines, et l'arrondir
+lettres | Lire et écrire les nombres en lettres | cp : jusqu'à 100 | ce1 : jusqu'à 1 000
+suiteNombres | Trouver le nombre qui manque dans une suite régulière
+monnaie | Reconnaître les pièces et les billets, calculer une somme d'argent
+vie | Résoudre un petit problème de la vie de tous les jours
+probleme2 | Résoudre un problème en deux étapes, dans le bon ordre
+barres | Représenter un problème par un schéma pour choisir la bonne opération
+masses | Utiliser le gramme et le kilogramme, comparer deux masses
+contenances | Utiliser le litre et le centilitre
+situer | Utiliser gauche, droite, au-dessus, au-dessous, entre
+centimes | Passer des euros aux centimes
+tableMul | Retrouver un produit dans un tableau de multiplication
+maisons | Connaître toutes les façons de faire un même nombre
+tableau100 | Se repérer dans le tableau des 100 premiers nombres
+fois10 | Multiplier un nombre par 10
+dizainesTout | Comprendre que 397, c'est 39 dizaines et 7 unités
+cercle | Connaître le centre, le rayon et le diamètre d'un cercle
+completerForme | Trouver le sommet qui termine un carré ou un rectangle
+solideNom | Reconnaître les solides : cube, pavé, cylindre, cône, pyramide…
+solideCompte | Compter les faces, les sommets et les arêtes d'un solide
+rang | Utiliser premier, deuxième, troisième… dans une file
+former | Fabriquer un nombre avec des cubes, des barres de dix et des plaques de cent
+decomposer | Décomposer un nombre selon ses chiffres | cp : dizaines et unités | ce1 : centaines, dizaines et unités | ce2 : jusqu'à 10 000 | cm1 : jusqu'au million | cm2 : jusqu'au milliard
+fracComparer | Comparer deux fractions | cm1 : ranger des fractions plus grandes que 1 | cm2 : avec des parts de tailles différentes
+fracAjouter | Additionner deux fractions | ce1 : avec les mêmes parts | ce2 : avec les mêmes parts | cm1 : avec les mêmes parts | cm2 : quand il faut d'abord changer les parts
+tablesAdd | Savoir par cœur les tables d'addition
+tablesMul | Savoir par cœur les tables de multiplication, dans les deux sens
+poser | Poser une opération en colonnes | cp : addition | ce1 : addition et soustraction | ce2 : et multiplication par un chiffre | cm1 : et multiplication par deux chiffres | cm2 : et avec des nombres à virgule
+mystere | Trouver un nombre en croisant plusieurs indices
+ajouter9 | Calculer vite : ajouter 9, c'est ajouter 10 et enlever 1 | ce2 : et ajouter ou enlever 99 ou 199 | cm1 : et ajouter ou enlever 98, 101 ou 199 | cm2 : et ajouter ou enlever 998 ou 1 999
+mult25 | Compter de 25 en 25 (25, 50, 75, 100…)
+mult11a19 | Multiplier un nombre de 11 à 19 en le coupant en deux morceaux
+prixVirgule | Comprendre un prix à virgule : 17,80 €, c'est 17 euros et 80 centimes
+payer | Choisir les pièces et les billets pour payer le prix exact
+tableau | Lire un tableau à double entrée | cm1 : et calculer un total ou un écart | cm2 : et calculer un total ou un écart
+diagramme | Lire un diagramme en barres
+motifs | Trouver le motif qui se répète | ce1 : et prévoir une forme plus loin dans la frise
+balance2 | Comparer des masses avec une balance à plateaux, sans nombres
+convertir | Changer d'unité | ce1 : m et cm, kg et g, km et m | ce2 : longueurs, masses et contenances | cm1 : avec des nombres à virgule | cm2 : avec des nombres à virgule
+programmer | Écrire un petit programme pour déplacer un robot
+empiler | Compter les cubes d'un assemblage, même ceux qui sont cachés
+cmOuM | Choisir entre le centimètre et le mètre
+enigmesCP | Réfléchir et trouver la réponse d'une petite énigme
+lireGrand | Lire et écrire les grands nombres | ce2 : jusqu'à 10 000 | cm1 : jusqu'au million | cm2 : jusqu'au milliard
+chiffreDes | Ne pas confondre le chiffre des centaines et le nombre de centaines
+comparerGrand | Comparer et ranger des grands nombres
+encadrerGrand | Encadrer un nombre et l'arrondir | ce2 : à la centaine, au millier | cm1 : à la dizaine, au millier | cm2 : de la dizaine au million
+droiteGrand | Trouver un nombre sur une droite graduée | cm1 : et un nombre à virgule | cm2 : et un nombre à virgule
+suiteRegle | Trouver la règle d'une suite de nombres et la continuer
+multiples | Reconnaître les multiples d'un nombre | cm2 : et ses diviseurs
+fracLire | Lire une fraction coloriée | cm1 : plus grande que 1 | cm2 : et l'écrire avec un entier et une fraction
+fracSoustraire | Soustraire deux fractions | cm2 : même quand il faut changer les parts
+fracEntier | Relier une fraction et un nombre entier : 6/6, c'est 1
+fracQuantite | Calculer la fraction d'une quantité : un tiers de 18 billes | cm1 : et les trois quarts, les deux cinquièmes…
+fracEgales | Reconnaître deux fractions égales : 1/2 et 2/4 | cm1 : et trouver le nombre qui manque | cm2 : et trouver le nombre qui manque
+decFois10 | Multiplier et diviser par 10, 100 ou 1 000 | cm1 : aussi avec des nombres à virgule | cm2 : aussi avec des nombres à virgule
+diviser | Diviser de tête grâce aux tables
+foisDizaines | Multiplier des dizaines et des centaines de tête : 9 × 800
+foisMalin | Couper une multiplication en morceaux faciles
+doublesGrand | Calculer le double et la moitié de nombres plus grands | cm2 : et de nombres à virgule
+ordreGrandeur | Prévoir un résultat à peu près, pour vérifier son calcul
+programmeCalcul | Suivre une série de calculs, et la remonter à l'envers
+egaliteTrous | Trouver la valeur cachée par un symbole dans une égalité
+division | Diviser avec un reste | cm1 : poser la division | cm2 : continuer la division après la virgule
+problemeUn | Choisir la bonne opération pour résoudre un problème
+problemeDeux | Résoudre un problème en plusieurs étapes, en écrivant chaque calcul
+foisPlus | Distinguer « 3 de plus » et « 3 fois plus »
+combiner | Compter toutes les possibilités sans en oublier
+proportion | Résoudre un problème de proportionnalité : le double coûte le double | cm2 : et avec des vitesses, des échelles, des consommations
+plusAvantageux | Calculer à peu près pour savoir si on a assez d'argent
+prixRendre | Calculer la monnaie à rendre avec des prix à virgule
+hasard | Dire si un événement est impossible, possible ou certain | cm1 : et comparer deux chances | cm2 : et l'écrire : 4 chances sur 10
+uniteChoix | Choisir l'unité qui convient pour mesurer quelque chose
+perimetreCalcul | Calculer le périmètre d'une figure, ou retrouver un côté
+aire | Mesurer une surface en carreaux | cm1 : et en cm² | cm2 : et avec la formule du rectangle
+dureeCalcul | Calculer une heure de début, une heure de fin ou une durée
+dureeConvertir | Passer des heures aux minutes | cm1 : et des minutes aux heures | cm2 : et aux secondes
+droites | Reconnaître des droites perpendiculaires et des angles droits | cm1 : et des droites parallèles | cm2 : et des droites parallèles
+figureNom | Reconnaître une figure par ses propriétés : rectangle, losange, triangle rectangle…
+axesNombre | Compter les axes de symétrie d'une figure
+figureQui | Retrouver une figure d'après sa description
+construire | Suivre et ordonner un programme de construction
+solidesProps | Décrire un solide : faces, sommets, arêtes
+robotSuivre | Suivre un programme et dire où arrive le robot | cm2 : avec une boucle « répète »
+caseArrivee | Se déplacer sur un quadrillage d'après une consigne
+motifGrandit | Prévoir la suite d'un motif qui grandit, sans tout dessiner
+enigmes | Chercher, essayer et raisonner sur une énigme
+decFraction | Passer d'une fraction sur 10 ou sur 100 à un nombre à virgule | cm2 : et sur 1 000
+decChiffre | Connaître les dixièmes et les centièmes | cm2 : et les millièmes
+decComparer | Comparer deux nombres à virgule : 8,7 est plus grand que 8,51
+decRanger | Ranger des nombres à virgule
+decArrondir | Encadrer un nombre à virgule entre deux entiers, et l'arrondir
+decAjouter | Additionner des nombres à virgule
+decSoustraire | Soustraire des nombres à virgule
+decFois | Multiplier un nombre à virgule par un nombre entier
+parentheses | Calculer d'abord ce qui est entre parenthèses
+courbe | Lire une courbe et dire comment elle évolue
+anglesComparer | Reconnaître et comparer les angles : aigu, droit, obtus
+coordPoint | Lire et placer un point avec ses deux coordonnées
+fracFois | Multiplier une fraction par un nombre entier
+boiteCubes | Compter les cubes d'une boîte pleine, couche par couche
+
+=== niveaux
+// activité | Facile | Moyen | Difficile (seulement si la note de réglage ne le dit pas simplement)
+measure | la règle part de 0, de 1 à 9 cm | des longueurs plus grandes | des demi-centimètres, et une règle qui ne part pas de 0
+deform | un seul coin à replacer | plusieurs coins | tous les coins
+clock-lire | heures et demi-heures | et aussi les quarts d'heure | toutes les 5 minutes, sans chiffres sur le cadran, de 0 h à 23 h
+clock-regler | heures et demi-heures | et aussi les quarts d'heure | toutes les 5 minutes, de 0 h à 23 h
+heure | heures et demi-heures | et aussi les quarts d'heure | toutes les 5 minutes, sans chiffres sur le cadran, de 0 h à 23 h
+atelier-copie | un modèle de 4 cases sur 4
+atelier-sym | 4 cases à compléter | 6 cases | 9 cases, et l'axe est vertical ou horizontal
+atelier-fraction | 2 ou 4 parts | et aussi 3 parts | 4, 6 ou 8 parts, parfois une fraction écrite (5/8)
+atelier-erreur | une petite grille, 1 erreur | une grille de 5 sur 5, 2 erreurs | une grille de 6 sur 6, sans dire combien d'erreurs il y a
+atelier-axe | la figure a un seul axe | aucun, un ou deux axes | jusqu'à quatre axes, diagonales comprises
+align | trois points, en ligne ou en colonne | et aussi en diagonale, ou « presque alignés » | et aussi sur des droites penchées
+milieu | trois formes sur le segment : laquelle est au milieu ? | jusqu'à cinq formes, et parfois aucune au milieu | et aussi donner la case du milieu sur un quadrillage
+angle | comparer deux angles très différents, ou compter les angles droits | et aussi dire si un angle est droit, aigu ou obtus | des angles très proches, et des figures penchées
+symVisuel | 4 cases | 5 cases | 7 cases
+suiteFormes | deux formes qui alternent | un motif de trois formes | un motif de trois ou quatre formes
+compare | deux nombres jusqu'à 20 | jusqu'à 30, et souvent deux additions à comparer | jusqu'à 99, et surtout des additions
+blocs1000 | | jusqu'à 4 centaines | jusqu'à 999, avec des zéros pièges
+plusMoins | 10 de plus ou de moins, jusqu'à 100 | et aussi 100 de plus ou de moins, jusqu'à 1 000 | et aussi 1, 20, 30 ou 200 de plus ou de moins
+maisons | nombres 5, 6 et 7, tables de 2 et 3 | nombres de 6 à 9, tables de 3 à 6, et aussi le nombre qui manque | nombres 8, 9 et 10, tables de 6 à 9
+droite | la ligne avance de 1 en 1 | de 10 en 10 ou de 20 en 20 | de 100 en 100, de 50 en 50 ou de 10 en 10
+suiteNombres | on avance de 1, 2, 5 ou 10 | de 2, 3, 5 ou 10, parfois en reculant | de 3, 4, 6, 7, 9, 11, 20 ou 25
+tables | | les tables de 2, 5 et 10 | les tables de 2 à 6 et de 10, et parfois le nombre qui manque (5 × ? = 35)
+solideCompte | | cube, pavé, pyramide, tétraèdre | et aussi les prismes et l'octaèdre
+intrus | triangle, carré ou cercle | des figures de 3 à 6 côtés | des figures plus proches : pentagone, hexagone, octogone, ou un rectangle parmi des carrés
+barres | nombres jusqu'à 20 | jusqu'à 50, et aussi trouver ce qu'on avait avant | jusqu'à 100
+fois10 | un chiffre fois 10 | un nombre de 10 à 50 | un nombre de 10 à 99
+multiplier | 2 ou 3 lignes de points, et partager en 2 | jusqu'à 5 lignes de 5 points | jusqu'à 10 colonnes, et partager entre 2, 3, 4, 5, 6 ou 10
+comptage | compter de 3 à 12 objets | lire des barres de 10 et des cubes | et aussi des plaques de 100
+net | le cube, le pavé ou la pyramide, avec un patron classique | et aussi le prisme, et d'autres patrons du même solide | beaucoup de patrons différents, et des pièges bien cachés
+calc | des sommes jusqu'à 10 | jusqu'à 20 | jusqu'à 20, et le nombre qui manque
+
+=== conseils
+// thème | une idée simple à la maison
+formes | Cherchez ensemble des figures dans la maison : un carrelage, une fenêtre, un panneau. Demandez « comment le sais-tu ? »
+symetrie | Pliez une feuille en deux, découpez une forme, puis ouvrez. Un petit miroir marche très bien aussi.
+repere | Cachez un objet et guidez votre enfant : « avance de trois pas, tourne à gauche ». Puis échangez les rôles.
+solides | Ouvrez une boîte en carton et mettez-la à plat : c'est un patron. Comptez ses faces.
+temps | Demandez l'heure deux ou trois fois par jour sur une horloge à aiguilles, et « dans combien de temps part-on ? »
+mesures | Cuisinez ensemble : peser, mesurer, doubler une recette. Faites d'abord deviner, puis vérifiez.
+nombres | Lisez les nombres qu'on croise : plaques, prix, pages d'un livre. « Quel est celui d'avant ? Et le plus grand ? »
+fractions | Partagez une pizza, une tablette de chocolat, une feuille : la moitié, le quart, les trois quarts.
+calcul | Deux ou trois calculs de tête sur un trajet suffisent. Demandez surtout « comment as-tu trouvé ? »
+tables | Une seule table à la fois, cinq minutes, plusieurs jours de suite. Demandez-la dans le désordre et à l'envers : « 24, c'est 3 fois combien ? »
+problemes | Faites raconter le problème avec ses mots, ou le dessiner, avant de calculer. Au magasin, confiez-lui la monnaie.
+logique | Jouez à des jeux où l'on cherche : dominos, échecs, mots mêlés, devinettes. Laissez du temps, sans souffler la réponse.

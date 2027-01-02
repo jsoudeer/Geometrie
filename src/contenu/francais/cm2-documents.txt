@@ -1,0 +1,37 @@
+// Français, documents à lire, CM2. Mode d'emploi : src/contenu/README.md
+
+=== Notice
+Notice. AVANT LA PREMIÈRE UTILISATION : charger la lampe pendant 4 heures. Le voyant est rouge pendant la charge, vert quand elle est terminée. Ne pas plonger dans l'eau. Une charge dure 12 heures en lumière faible, 5 heures en lumière forte. Garantie : 2 ans.
+question : Que signifie le voyant vert ? | La lampe est chargée | La lampe charge | La lampe est cassée # Vert : la charge est terminée.
+question : Quelle lumière choisir pour durer toute la nuit ? | la lumière faible | la lumière forte | peu importe # Elle dure 12 heures au lieu de 5.
+question : Peut-on l'emporter sous la douche ? | Non | Oui | Oui, si elle est verte # Il ne faut pas la plonger dans l'eau.
+
+=== « Faut-il interdire les devoirs
+« Faut-il interdire les devoirs ? » Pour Léna, 11 ans, « ils aident à retenir la leçon ». Pour Amir, 10 ans, « tout le monde n'a pas quelqu'un pour l'aider à la maison : ce n'est pas juste ». Leur maître propose un moment de travail en classe, à la fin de la journée.
+question : Quel est l'avis de Léna ? | Elle est pour les devoirs | Elle est contre les devoirs | Elle n'a pas d'avis # Elle dit qu'ils aident à retenir.
+question : Quel argument donne Amir ? | Tous les élèves n'ont pas d'aide chez eux | Les devoirs sont trop faciles | Il n'aime pas lire # Il dit que ce n'est pas juste.
+question : Que fait le maître ? | Il propose une solution | Il se fâche | Il donne plus de devoirs # Un moment de travail en classe.
+
+=== Tarifs du zoo
+Tarifs du zoo. Adulte : 18 €. Enfant de 3 à 11 ans : 12 €. Moins de 3 ans : gratuit. Famille (2 adultes et 2 enfants) : 52 €. Groupe scolaire : 7 € par élève, un accompagnateur gratuit pour 10 élèves.
+question : Combien une famille de 2 adultes et 2 enfants économise-t-elle avec le tarif famille ? | 8 € | 12 € | 5 € # 18 + 18 + 12 + 12 = 60 ; 60 - 52 = 8.
+question : Une classe de 20 élèves vient. Combien d'accompagnateurs gratuits ? | 2 | 1 | 10 # Un pour 10 élèves, donc 2 pour 20.
+question : Un enfant de 2 ans paie… | rien | 7 € | 12 € # C'est gratuit avant 3 ans.
+
+=== Marie Curie (1867-1934)
+Marie Curie (1867-1934). Née à Varsovie, en Pologne, elle étudie les sciences à Paris. Avec son mari Pierre, elle découvre le radium et le polonium. Première femme à recevoir un prix Nobel, elle est la seule personne récompensée dans deux sciences : la physique, puis la chimie.
+question : Comment s'appelle un texte qui raconte la vie d'une vraie personne ? | une biographie | une fable | une notice # Bio : la vie ; graphie : écrire.
+question : Dans quel pays Marie Curie est-elle née ? | en Pologne | en France | en Russie # « Née à Varsovie, en Pologne »
+question : Dans quelles sciences a-t-elle eu un prix Nobel ? | la physique et la chimie | la médecine et la physique | la chimie et les maths # C'est écrit à la fin.
+
+=== Forum « Animaux »
+Forum « Animaux ». Zoé : Mon lapin ne mange plus depuis hier, que faire ? — Max77 : C'est normal, attends une semaine. — Dr Nadia, vétérinaire : Un lapin qui ne mange pas pendant 24 heures est en danger. Appelez un vétérinaire aujourd'hui même.
+question : À quelle réponse faire confiance ? | à celle de la vétérinaire | à celle de Max77 | aux deux # C'est son métier : elle s'y connaît.
+question : Que doit faire Zoé ? | appeler un vétérinaire tout de suite | attendre une semaine | changer de lapin # Le lapin est en danger.
+question : Que sait-on de Max77 ? | presque rien | qu'il est vétérinaire | qu'il a un lapin # Un pseudonyme ne dit pas qui parle.
+
+=== Scène 2
+Scène 2. MARTIN, entrant sans frapper. — Grand-père ! Tu as vu mon cerf-volant ? GRAND-PÈRE, cachant quelque chose derrière son dos. — Un cerf-volant ? Quel cerf-volant ? (Une ficelle dépasse de sa poche.)
+question : De quel genre de texte s'agit-il ? | une pièce de théâtre | un poème | une lettre # Il y a une scène, des personnages et des indications de jeu.
+question : Qui a le cerf-volant ? | Grand-père | Martin | personne # Une ficelle dépasse de sa poche.
+question : À quoi sert « cachant quelque chose derrière son dos » ? | à dire à l'acteur comment jouer | à être dit tout haut | à donner le titre # C'est une didascalie : on la joue, on ne la dit pas.

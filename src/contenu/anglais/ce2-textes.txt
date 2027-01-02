@@ -1,0 +1,31 @@
+// Anglais, textes à lire, CE2. Mode d'emploi : src/contenu/README.md
+
+=== Hello
+Hello! My name is Lily. I am eight. I live in London. I have got a black cat. His name is Pepper.
+question : Quel âge a Lily ? | 8 ans | 10 ans | 18 ans # « I am eight » : j'ai huit ans.
+question : De quelle couleur est son chat ? | noir | blanc | gris # « A black cat » : un chat noir.
+question : Où habite-t-elle ? | à Londres | à Paris | à New York # « I live in London. »
+
+=== This is my friend Tom
+This is my friend Tom. He is nine. He likes football and pizza. He doesn't like carrots. He has got two sisters.
+question : Que n'aime pas Tom ? | les carottes | la pizza | le football # « He doesn't like carrots. »
+question : Combien a-t-il de sœurs ? | 2 | 1 | 9 # « Two sisters » : deux sœurs.
+question : Quel sport aime-t-il ? | le football | le tennis | le judo # « He likes football. »
+
+=== I have got a new bike
+I have got a new bike. It is red and white. My brother has got a green bike. We go to the park on Saturday.
+question : De quelle couleur est son vélo ? | rouge et blanc | vert | bleu # « It is red and white. »
+question : Où vont-ils ? | au parc | à la plage | à l'école # « We go to the park. »
+question : Quel jour ? | samedi | lundi | dimanche # « On Saturday » : samedi.
+
+=== It is cold today
+It is cold today. I am wearing a hat, a blue coat and gloves. My dog is happy: he likes the snow!
+question : Quel temps fait-il ? | il fait froid | il fait chaud | il pleut # « It is cold today. »
+question : De quelle couleur est le manteau ? | bleu | noir | rouge # « A blue coat » : un manteau bleu.
+question : Pourquoi le chien est-il content ? | il aime la neige | il a mangé | il a un chapeau # « He likes the snow. »
+
+=== In my school bag, I have got three books, a penc
+In my school bag, I have got three books, a pencil and an apple. I haven't got a ruler!
+question : Combien y a-t-il de livres ? | 3 | 1 | 5 # « Three books » : trois livres.
+question : Qu'est-ce qui manque ? | une règle | un crayon | une pomme # « I haven't got a ruler. »
+question : Quel fruit y a-t-il dans le sac ? | une pomme | une banane | une orange # « An apple » : une pomme.

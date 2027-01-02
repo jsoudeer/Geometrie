@@ -1,0 +1,300 @@
+// Français, CP. Mode d'emploi : src/contenu/README.md
+
+=== vraiMot
+moto
+lune
+vélo
+robe
+sac
+table
+lavabo
+domino
+tulipe
+cabane
+farine
+tomate
+
+=== vraiMot-inventes
+vupa
+lotar
+binope
+fadul
+ricou
+savulo
+pirtou
+chalipe
+moupa
+tibule
+larupe
+zalume
+
+=== sonsComplexes · Sons complexes
+un m…ton | ou | on | oi | un mouton
+un p…sson | oi | ou | an | un poisson
+un …at | ch | f | v | un chat
+un bonb… | on | ou | in | un bonbon
+un lap… | in | an | on | un lapin
+une ét…le | oi | ou | on | une étoile
+un l…p | ou | oi | eu | un loup
+un ser…ent | p | b | t | un serpent
+un g…t | an | on | in | un gant
+un f… | eu | ou | oi | un feu
+un bat… | eau | ou | eu | un bateau
+une m…son | ai | oi | ou | une maison
+la n…ge | ei | oi | ou | la neige
+une monta…e | gn | ch | ill | une montagne
+un élé…ant | ph | ch | v | un éléphant
+un re…in | qu | ch | gn | un requin
+un champi…on | gn | n | ill | un champignon
+
+=== eclairs · Mots éclairs
+le | la | les | lu
+est | et | les | ses
+une | un | lune | nue
+dans | sans | dos | dent
+sur | sud | mur | sûre
+elle | aile | belle | elles
+mais | mai | amis | mois
+avec | avant | avril | aller
+pour | peur | pou | tour
+son | sont | sol | non
+très | trois | tes | treize
+chez | chien | cher | nez
+
+=== copier · Copier sans erreur
+lune
+moto
+vélo
+papa
+école
+lapin
+maison
+mouton
+bateau
+poisson
+champignon
+dimanche
+
+=== dicteeChoix · Dictée à choix
+papa | pappa | baba
+moto | mauto | noto
+lune | lun | lume
+école | écol | éclo
+vélo | vello | félo
+sapin | sapain | saqin
+bateau | bato | pateau
+loup | lou | lup
+dans | dan | bans
+poisson | poison | poiçon
+maison | maizon | naison
+chapeau | chapo | cabeau
+
+=== ponctuation · Remettre la ponctuation
+Le chat dort.
+Où est mon sac ?
+Papa lit un livre.
+Quel âge as-tu ?
+La lune est ronde.
+Comme tu es grand !
+Qui a pris ma gomme ?
+Nous allons à l'école.
+Comment vas-tu ?
+Quelle belle surprise !
+Le vélo est dans le garage.
+Est-ce que tu viens ?
+Aïe, ça fait mal !
+Il neige sur la montagne.
+
+=== contraires · Contraires
+question : Relie chaque mot à son contraire.
+grand | petit
+chaud | froid
+jour | nuit
+haut | bas
+content | triste
+ouvert | fermé
+plein | vide
+gentil | méchant
+propre | sale
+monter | descendre
+rapide | lent
+entrer | sortir
+lourd | léger
+jeune | vieux
+long | court
+devant | derrière
+rire | pleurer
+dur | mou
+fort | faible
+près | loin
+beau | laid
+noir | blanc
+le début | la fin
+se lever | se coucher
+
+=== prefixes · Préfixes et suffixes
+Lire encore une fois, c'est… | relire | délire | lirer # « Re » au début veut dire : encore une fois.
+Faire encore une fois, c'est… | refaire | défaire | faireur # « Re » au début veut dire : encore une fois.
+Une petite maison, c'est une… | maisonnette | maisonneur | remaison # « -ette » à la fin veut dire : petite.
+Une petite fille, c'est une… | fillette | refille | filleur # « -ette » à la fin veut dire : petite.
+Celui qui danse est un… | danseur | dansette | redanse # « -eur » à la fin : celui qui le fait.
+Celui qui chante est un… | chanteur | rechante | chantette # « -eur » à la fin : celui qui le fait.
+L'arbre qui donne des pommes est un… | pommier | pommeur | pommette # « -ier » à la fin : l'arbre qui donne ce fruit.
+L'arbre qui donne des cerises est un… | cerisier | ceriseur | recerise # « -ier » à la fin : l'arbre qui donne ce fruit.
+Une petite fille, c'est une… | fillette | fillerie | refille # « -ette » veut dire : petite.
+Mettre ses chaussures, c'est se chausser. Les enlever, c'est se… | déchausser | rechausser | chaussette # « Dé » au début donne le contraire.
+Poser encore une fois, c'est… | reposer | déposer | poseur # « Re » au début veut dire : encore une fois.
+Celui qui danse est un… | danseur | dansage | redanse # « -eur » : celui qui fait.
+
+=== estPhrase · Phrase ou pas phrase ?
+Le chat dort. | chat le dort | Le chat.
+Papa mange. | mange papa du | papa.
+Il pleut. | pleut il le | La pluie.
+Léa joue au ballon. | ballon joue Léa au | Le ballon de Léa.
+La fleur est rouge. | rouge la est fleur | La fleur rouge.
+Tom a un vélo. | un a vélo Tom | Le vélo de Tom.
+Maman lit un livre. | livre un lit Maman | Un livre de Maman.
+Je vais à l'école. | vais l'école je à | La cour de l'école.
+
+=== trouverVerbe
+Le chat dort. | dort | dormir
+Papa lit un livre. | lit | lire
+Léa mange une pomme. | mange | manger
+Le chien aboie. | aboie | aboyer
+Je saute dans l'eau. | saute | sauter
+Tom dessine un bateau. | dessine | dessiner
+La poule pond un œuf. | pond | pondre
+Maman ouvre la porte. | ouvre | ouvrir
+Le train arrive à midi. | arrive | arriver
+Nina chante une chanson. | chante | chanter
+Mon frère court vite. | court | courir
+Le soleil brille ce matin. | brille | briller
+
+=== natureMots · Nature des mots
+[nom]
+chat
+maison
+fleur
+garçon
+table
+arbre
+bateau
+école
+rocher
+panier
+soir
+boulanger
+hiver
+collier
+[verbe]
+manger
+dormir
+courir
+chanter
+lire
+sauter
+dessiner
+écouter
+boire
+nager
+partir
+ouvrir
+grimper
+écrire
+
+=== direNon · Dire non, poser une question
+n | Le chat dort. | Le chat ne dort pas. | Le chat dort ne pas. | Ne le chat dort pas.
+n | Il pleut. | Il ne pleut pas. | Il pleut ne pas. | Ne il pas pleut.
+q | Tu viens. | Est-ce que tu viens ? | Tu est-ce que viens ? | Viens que tu est-ce ?
+n | Tom mange. | Tom ne mange pas. | Tom mange ne pas. | Ne Tom pas mange.
+q | Le chien dort. | Est-ce que le chien dort ? | Le chien est-ce que dort ? | Dort que le chien est-ce ?
+n | Je joue. | Je ne joue pas. | Je joue ne pas. | Ne je pas joue.
+q | Léa chante. | Est-ce que Léa chante ? | Léa est-ce que chante ? | Chante est-ce Léa que ?
+n | Papa chante. | Papa ne chante pas. | Papa pas ne chante. | Ne Papa chante pas.
+
+=== genre · Masculin, féminin
+[un]
+chat
+vélo
+lit
+gâteau
+ballon
+arbre
+sac
+crayon
+nuage
+avion
+escargot
+ours
+pétale
+autobus
+hôtel
+œuf
+[une]
+maison
+fleur
+table
+poule
+voiture
+pomme
+robe
+école
+lune
+horloge
+oreille
+araignée
+échelle
+étoile
+île
+abeille
+
+=== pluriel · Singulier, pluriel
+chat
+fleur
+table
+ballon
+vélo
+maison
+pomme
+lapin
+robe
+poule
+sac
+banane
+tortue
+nuage
+jouet
+plume
+mouton
+lune
+livre
+bougie
+
+=== quand
+[avant]
+Elle a perdu sa dent.
+Le chat a grimpé à l'arbre.
+Papa a lu une histoire.
+J'ai mangé une pomme.
+Il a neigé.
+Tom a joué au ballon.
+Nous avons dansé.
+J'étais malade.
+[maintenant]
+Elle perd sa dent.
+Le chat grimpe à l'arbre.
+Papa lit une histoire.
+Je mange une pomme.
+Il neige.
+Tom joue au ballon.
+Nous dansons.
+Je suis malade.
+[plus tard]
+Elle perdra sa dent.
+Le chat grimpera à l'arbre.
+Papa lira une histoire.
+Je mangerai une pomme.
+Il neigera.
+Tom jouera au ballon.
+Nous danserons.
+Je serai en vacances.

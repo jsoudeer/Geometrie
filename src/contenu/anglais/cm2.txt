@@ -1,0 +1,86 @@
+// Anglais, CM2. Mode d'emploi : src/contenu/README.md
+
+=== contrairesEn · Les contraires
+question : Relie chaque mot à son contraire.
+early | late
+heavy | light
+clean | dirty
+strong | weak
+rich | poor
+noisy | quiet
+always | never
+inside | outside
+first | last
+before | after
+win | lose
+remember | forget
+cheap | expensive
+beautiful | ugly
+with | without
+north | south
+
+=== grammaireEn · Compléter la phrase
+He … football every Sunday. | plays | play | playing # Avec he, she, it, le verbe prend un s.
+They … to school by bus. | go | goes | going # Avec they : pas de s.
+… she like music? | Does | Do | Is # Avec she : « does ».
+I … like spinach. | don't | doesn't | not # « I don't like » : je n'aime pas.
+Look! The cat … sleeping. | is | are | do # « Is sleeping » : il est en train de dormir.
+My sister … like milk. | doesn't | don't | isn't # Avec she : doesn't.
+We are … TV now. | watching | watch | watches # Be + verbe en -ing : maintenant.
+My birthday is … May. | in | on | at # « In » devant un mois.
+The film starts … five o'clock. | at | on | in # « At » devant une heure.
+We have English … Monday. | on | in | at # « On » devant un jour.
+
+=== phrasesEn · Remettre la phrase
+What time do you get up? | À quelle heure te lèves-tu ?
+He doesn't like cold milk. | Il n'aime pas le lait froid.
+We go to school by bus. | Nous allons à l'école en bus.
+My mother is reading a book. | Ma mère lit un livre.
+What is your favourite sport? | Quel est ton sport préféré ?
+I would like a glass of water. | Je voudrais un verre d'eau.
+She can play the piano. | Elle sait jouer du piano.
+Why are you so tired? | Pourquoi es-tu si fatigué ?
+They are playing in the garden. | Ils jouent dans le jardin.
+My father doesn't drink coffee. | Mon père ne boit pas de café.
+There is a cat behind the door. | Il y a un chat derrière la porte.
+Do you want to come with me? | Veux-tu venir avec moi ?
+
+=== questionsEn · Les mots pour demander
+… are you sad? Because I lost my toy. | Why | When | Who # « Why » : pourquoi ; « because » : parce que.
+… do you live? In Lyon. | Where | When | What # On répond par un endroit.
+… much is it? It's five pounds. | How | What | Why # « How much » : combien, pour un prix.
+… time is it? It's ten o'clock. | What | When | How # « What time » : quelle heure.
+… do you go to school? By bike. | How | Why | Who # On répond par un moyen.
+… is playing the guitar? My brother. | Who | What | Why # On répond par une personne.
+… book is this? It's Anna's. | Whose | Why | When # « Whose » : à qui.
+… do you want, tea or milk? | What | Why | Where # On demande quoi.
+… do you get up? At seven o'clock. | When | Where | Who # On demande à quelle heure : when.
+… are my glasses? On your nose! | Where | When | Why # On cherche un endroit.
+… are you late? Because I missed the bus. | Why | Who | What # « Because » répond à « why ».
+… often do you swim? Twice a week. | How | What | Who # « How often » : combien de fois.
+… can speak Spanish? Maria can. | Who | What | Where # On répond par une personne.
+
+=== dialogue · Répondre à quelqu'un
+What do you do on Saturdays? | I play tennis. | I'm playing now. | It's Saturday. | On parle d'une habitude.
+What are you doing? | I'm reading a book. | I read every day. | Yes, I do. | On parle de ce qui se passe maintenant.
+Why are you happy? | Because it's my birthday. | At ten o'clock. | In the garden. | « Why » : pourquoi ; « because » : parce que.
+How do you go to school? | By bus. | At eight. | With a pencil. | « How » : comment.
+Can I help you? | Yes, I'd like a map, please. | Yes, I can swim. | No, it isn't a map. | Un vendeur te le demande dans un magasin.
+What's she wearing? | A red coat. | She is ten. | In London. | « Wear » : porter un vêtement.
+Excuse me, where is the station? | Go straight on and turn left. | It's three pounds. | I'm from Leeds. | On te demande son chemin.
+Were you at home yesterday? | Yes, I was. | Yes, I am. | Yes, I do. | « Yesterday » : hier ; on répond au passé, « I was ».
+
+=== cultureEn · Chez les Anglais
+Quelles nations forment le Royaume-Uni ? | l'Angleterre, l'Écosse, le pays de Galles et l'Irlande du Nord | l'Angleterre et la France | l'Irlande et l'Islande # En anglais : United Kingdom, ou UK.
+Quelle est la capitale des États-Unis ? | Washington | New York | Los Angeles # New York est plus grande, mais ce n'est pas la capitale.
+Où se trouve la statue de la Liberté ? | à New York | à Londres | à Sydney # C'est un cadeau de la France, en 1886.
+Quel animal est un symbole de l'Australie ? | le kangourou | l'aigle | le lion # Avec l'émeu, il est sur ses armoiries.
+Combien d'étoiles a le drapeau américain ? | 50 | 12 | 13 # Une pour chaque État.
+Qui a écrit Roméo et Juliette ? | William Shakespeare | Charles Dickens | Molière # Un auteur anglais mort en 1616.
+Comment appelle-t-on le petit déjeuner anglais complet ? | a full English breakfast | fish and chips | afternoon tea # Œufs, haricots, saucisse, bacon, pain grillé.
+Quelle est la capitale de l'Écosse ? | Édimbourg | Dublin | Cardiff # « Edinburgh » en anglais.
+Quelle est la capitale de l'Australie ? | Canberra | Sydney | Melbourne # Sydney est plus grande, mais ce n'est pas la capitale.
+Qui a lutté pour les droits des Noirs américains et dit « I have a dream » ? | Martin Luther King | Nelson Mandela | Neil Armstrong # C'était à Washington, en 1963.
+Dans quel pays d'Afrique Nelson Mandela a-t-il été président ? | en Afrique du Sud | au Kenya | au Ghana # Il a lutté contre l'apartheid.
+Que fête-t-on aux États-Unis le 4 juillet ? | l'indépendance | Noël | Halloween # Depuis 1776.
+Quels peuples vivaient en Amérique du Nord avant les Européens ? | les Amérindiens | les Vikings | les Romains # On dit « Native Americans ».

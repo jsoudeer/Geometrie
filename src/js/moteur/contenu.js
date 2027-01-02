@@ -4,7 +4,7 @@
      Elle devient un type de Quizz (registerQuizType) dans le parcours « matière-classe » : Séance, niveaux, Progression, leçons et
      jeux marchent donc comme pour les autres. Ajouter une classe à une activité déjà écrite : contenuPlus(id, { ce2:… }).
      Reprendre une activité de maths du CE1 dans une autre classe : reprise(classe, id, niveaux, réglages).
-     Fichiers : contenu-*.js (CP et CE1), contenu-*2.js (CE2, CM1, CM2).
+     Les règles sont dans src/js/contenu/ ; les phrases, les mots et les questions, dans src/contenu/ (un fichier par matière et par classe).
      Une question = { format, question, reponse, explication } et, selon le format (écrans : formats.js) :
        choisir    choix (une bonne réponse)                       reponse : le texte du choix
        toucher    choix (plusieurs bonnes réponses)               reponse : la liste, sans ordre
@@ -74,7 +74,7 @@
   }
 
   /* ---- Outils pour écrire une question ---- */
-  function cListe(t){ return t.split('|').map(function(x){ return x.trim(); }); }
+  function cListe(t){ return Array.isArray(t) ? t : t.split('|').map(function(x){ return x.trim(); }); }
   // Une liste rangée du plus simple au plus difficile : la moitié qui correspond au niveau, et au moins « mini » éléments (12),
   // sinon on retombe toujours sur les mêmes ; les parts se chevauchent.
   function cNiveau(l, lv, mini){ var n = l.length, m = Math.min(n, Math.max(mini || 12, Math.ceil(n/2))), d = Math.round((n - m)*lv/2); return l.slice(d, d + m); }
@@ -111,10 +111,23 @@
     return cPlus({ format:'relier', question:question, gauche:paires.map(function(p){ return p[0]; }), droite:shuffle(paires.map(function(p){ return p[1]; })), reponse:rep,
       resume:explication || '', explication:(explication ? explication + ' ' : '') + cMaj(paires.map(function(p){ return p[0] + ' → ' + p[1]; }).join(', ')) + '.' }, plus);
   }
-  // Une banque de lignes « question | bonne réponse | fausse | fausse | explication » (explication en dernier, précédée de « # »).
-  function cBanque(cle, lignes){
-    var l = lignes.map(function(t){ var p = t.split('#'), c = cListe(p[0]); return { q:c[0], ok:c[1], non:c.slice(2), e:p[1].trim() }; });
-    return function(lv){ var x = cUn(cle, l, lv); return qChoisir(x.q, x.ok, x.non, x.e); };
+  /* ---- Les textes (src/contenu/…, assemblés par tools/build.py dans TXT ; mode d'emploi : src/contenu/README.md) ----
+     Un chemin = « matière/fichier/section » : 'decouverte/ce1/dents' est la section « dents » de src/contenu/decouverte/ce1.txt. */
+  function cSection(chemin){ var s = TXT[chemin]; if(!s) throw new Error('Texte introuvable : ' + chemin); return s; }
+  // Les lignes d'une section : une liste, ou { colonne:[lignes] } s'il y a des [colonnes]. Toujours une copie.
+  function txt(chemin){ var s = cSection(chemin), c = {}; if(s.l) return s.l.slice(); Object.keys(s.c).forEach(function(k){ c[k] = s.c[k].slice(); }); return c; }
+  // Une banque : « question | bonne réponse | fausse | fausse # explication ». Lignes données : elles ne viennent pas telles quelles du fichier.
+  function cBanque(chemin, lignes){
+    var l = (lignes || txt(chemin)).map(function(t){ var p = t.split('#'), c = cListe(p[0]); return { q:c[0], ok:c[1], non:c.slice(2), e:p[1].trim() }; });
+    return function(lv){ var x = cUn(chemin, l, lv); return qChoisir(x.q, x.ok, x.non, x.e); };
   }
+  // Trier : des [colonnes] ; n : nombre d'étiquettes à chaque niveau.
+  function cTri(chemin, n){ var s = cSection(chemin); return function(lv){ return qTrier(s.question, s.c, n[lv], s.explication); }; }
+  // Relier : « gauche | droite » ; n paires.
+  function cRelier(chemin, n){ var s = cSection(chemin), l = s.l.map(function(t){ return t.split('|'); }); return function(lv){ return qRelier(s.question, moinsVus('relier|' + s.question, cNiveau(l, lv, 20), n), s.explication); }; }
+  // Remettre dans l'ordre : « titre : étape | étape | étape ».
+  function cOrdre(chemin){ var s = cSection(chemin); return function(lv){ var p = cUn(chemin, s.l, lv).split(' : '), e = cListe(p[1]); return qOrdonner(s.question + ' ' + p[0] + '.', e, 'Chaque étape prépare la suivante : ' + e.join(', ') + '.'); }; }
+  // Plusieurs sortes de questions pour une même activité, chacune à son tour.
+  function cMelange(cle, l){ return function(lv){ return moinsVus('mel|' + cle, l, 1)[0](lv); }; }
   function cDe(nom){ return (/^[AEIOUÉ]/.test(nom) ? 'd\'' : 'de ') + nom; }
   function cRang(n){ return n === 1 ? '1er' : n + 'e'; }

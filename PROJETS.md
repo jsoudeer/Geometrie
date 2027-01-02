@@ -45,8 +45,15 @@ Version actuelle : 0.16. **But** : un jeu familial fini, installé par un fichie
 - [ ] Rentrée 2027 : nouveaux programmes de sciences, d'histoire-géo et de langues au CE1, au CE2 et au CM2. Le jeu les suit déjà presque partout ; ce qui reste est dans `PROGRAMMES.md` § 3.
 - [ ] Évaluations nationales : s'en inspirer pour des questions types (`PROGRAMMES.md` § 2) ; suivre l'ordre de l'année d'après les sommaires des cahiers, si l'utilisateur les photographie.
 
-**Sources** (proposé le 02/01/2027, à décider)
-- [ ] Textes et banques de questions dans des fichiers texte, un par matière et par classe, une question par ligne ; `build.py` les contrôle et les assemble. Le JavaScript ne garde que les règles (conjugaison, calculs, tirages).
+**Sources**
+- [x] Textes et banques de français, découverte et anglais dans des fichiers texte, contrôlés par `build.py` (HISTORIQUE § 112).
+- [ ] Énoncés de problèmes de maths et leçons : encore dans le JavaScript (phrases mêlées aux calculs et aux dessins).
+- [ ] Reconstruire le jeu tout seul quand un texte est corrigé sur GitHub (GitHub Actions) : aujourd'hui, il faut lancer `tools/build.py`.
+
+**Pour les parents**
+- [x] Compte rendu et objectifs des activités (HISTORIQUE § 112).
+- [ ] Faire relire les objectifs et les conseils par un enseignant.
+- [ ] Version magasin : question réservée aux adultes avant « Partager » (règles des applications pour enfants).
 
 **À trancher avant de retirer** : dessins de secours des personnages, mode Révision (proche de la Séance), trois difficultés d'Entraînement, images brutes de `wip/` (423 Mo), version Claude. `paquets.js` (sans écran) est gardé : base d'un atelier pour enseignants.
 

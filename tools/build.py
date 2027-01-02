@@ -27,6 +27,98 @@ def read(rel):
 
 
 M = json.loads(read('manifest.json'))
+ETIQUETTES = {'faux titres': 'f', 'question': 'q', 'deviner': 'i', 'qui': 'r', 'vrai ou faux': 'v', 'ordre': 'o', 'résumé': 's'}
+
+
+def textes(js=''):
+    """Les phrases, les mots et les questions de src/contenu/ (mode d'emploi : src/contenu/README.md), rangés par chemin :
+    'decouverte/ce1/dents' → { l:[lignes] } ou { c:{ colonne:[lignes] } }, avec question et explication ;
+    'francais/ce1-textes' → { l:[textes à lire] }. « js » : le code, pour savoir ce qu'il fait de chaque section.
+    Une erreur d'écriture arrête tout, avec le nom du fichier et le numéro de la ligne."""
+    sortie, erreurs, base = {}, [], os.path.join(SRC, 'contenu')
+    usages = {}      # chemin → les fonctions qui le lisent
+    for fn, ch in re.findall(r"\b(txt|cBanque|cTri|cRelier|cOrdre|fTrous|aTrou)\('([a-z]+/[^']+)'", js):
+        usages.setdefault(ch, set()).add(fn)
+    for dossier in sorted(os.listdir(base)):
+        if not os.path.isdir(os.path.join(base, dossier)):
+            continue
+        for nom in sorted(os.listdir(os.path.join(base, dossier))):
+            fichier, rel = '%s/%s' % (dossier, nom), 'contenu/%s/%s' % (dossier, nom)
+            if not nom.endswith('.txt'):
+                continue
+            cle, lire = fichier[:-4], re.search(r'-(textes|documents)\.txt$', nom)
+            sec, ch, col = None, None, None
+            if lire:
+                sortie[cle] = {'l': []}
+
+            def faute(n, quoi):
+                erreurs.append('src/%s, ligne %d : %s' % (rel, n, quoi))
+
+            for n, brut in enumerate(read(rel).split('\n'), 1):
+                t = re.sub(r'\s*\|\s*', '|', brut).strip(' \t\r')
+                if not t or t.startswith('//'):
+                    continue
+                if t.startswith('==='):
+                    titre = brut.strip()[3:].strip()
+                    if lire:
+                        sec, ch = {'t': titre, 'x': ''}, cle
+                        sortie[cle]['l'].append(sec)
+                        continue
+                    ch, col = '%s/%s' % (cle, titre.split(' · ')[0].strip()), None
+                    if ch in sortie:
+                        faute(n, 'la section « %s » existe déjà' % titre)
+                    sec = sortie[ch] = {}
+                    continue
+                if sec is None:
+                    faute(n, 'une ligne avant la première section « === »')
+                    continue
+                champ = re.match(r'(%s) : (.+)$' % ('|'.join(ETIQUETTES) if lire else 'question|explication'), t)
+                if lire:
+                    if not champ:
+                        if len(sec) > 2:
+                            faute(n, 'étiquette inconnue (attendu : %s)' % ', '.join(ETIQUETTES))
+                        sec['x'] = (sec['x'] + ' ' + t).strip()
+                    elif champ[1] in ('faux titres', 'ordre', 'résumé'):
+                        sec[ETIQUETTES[champ[1]]] = champ[2].split('|')
+                    else:
+                        q = champ[2].split(' # ')
+                        if len(q) != 2 or len(q[0].split('|')) != (2 if champ[1] == 'vrai ou faux' else 4):
+                            faute(n, 'attendu : « affirmation | Vrai # pourquoi »' if champ[1] == 'vrai ou faux' else 'attendu : « question | bonne réponse | fausse | fausse # pourquoi »')
+                        sec.setdefault(ETIQUETTES[champ[1]], []).append(q[0].split('|') + q[1:])
+                elif champ:
+                    sec[champ[1]] = champ[2]
+                elif re.match(r'\[[^\]]+\]$', t):
+                    col = t[1:-1]
+                    if col in sec.setdefault('c', {}) or 'l' in sec:
+                        faute(n, 'colonne en double, ou lignes placées avant la première [colonne]')
+                    sec['c'][col] = []
+                else:
+                    (sec['c'][col] if col else sec.setdefault('l', [])).append(t)
+                    f = usages.get(ch, set())
+                    if f & {'cBanque', 'fTrous', 'aTrou'}:
+                        p = t.split('#')
+                        c = p[0].strip().split('|')
+                        if len(p) != 2 or not p[1].strip() or len(c) < 3 or '' in [x.strip() for x in c]:
+                            faute(n, 'attendu : « question | bonne réponse | fausse | fausse # explication »')
+                        elif len(set(c[1:])) != len(c) - 1:
+                            faute(n, 'deux réponses identiques')
+                    if 'cRelier' in f and (t.count('|') != 1 or t.startswith('|') or t.endswith('|')):
+                        faute(n, 'attendu : « à gauche | à droite »')
+                    if 'cOrdre' in f and ' : ' not in t:
+                        faute(n, 'attendu : « titre : étape | étape | étape »')
+    for ch, f in sorted(usages.items()):
+        s = sortie.get(ch)
+        if s is None:
+            erreurs.append('section absente de src/contenu/ : %s' % ch)
+        elif f & {'cTri', 'cRelier', 'cOrdre'} and not s.get('question') or 'cTri' in f and (len(s.get('c', {})) < 2 or not all(s['c'].values())):
+            erreurs.append('section incomplète (question, ou colonnes vides) : %s' % ch)
+    if js:
+        erreurs += ['section jamais utilisée : %s' % ch for ch in sortie if ch not in usages]
+    if erreurs:
+        raise SystemExit('Textes à corriger :\n  ' + '\n  '.join(erreurs))
+    return '  var TXT = ' + json.dumps(sortie, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
+
+
 NOM = M['nom'].replace('|', '')      # nom du jeu, à un seul endroit : src/manifest.json (« | » : là où le logo change de couleur)
 ACCROCHE = 'Apprendre en jouant, avec des personnages à débloquer'
 
@@ -44,7 +136,9 @@ def build():
         if tpl.count(marker) != 1:
             raise SystemExit('Le gabarit doit contenir exactement une ligne %r' % marker.strip())
     css = ''.join(read(p) for p in m['css'])
-    js = ''.join(read(p) for p in m['js'])
+    code = {p: read(p) for p in m['js'] if p != '@textes'}
+    code['@textes'] = textes(''.join(code.values()))
+    js = ''.join(code[p] for p in m['js'])
     if js.count('@@VERSION@@') != 1:
         raise SystemExit('stockage.js doit contenir exactement une fois @@VERSION@@')
     js = js.replace('@@VERSION@@', m['version']).replace('@@NOM@@', NOM)

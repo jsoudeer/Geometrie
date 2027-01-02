@@ -1,0 +1,96 @@
+// Français, textes à lire, CE2. Mode d'emploi : src/contenu/README.md
+
+=== Le trésor du grenier
+Un jour de pluie, Louise monte au grenier. Derrière une vieille malle, elle découvre une boîte en fer. Dedans, il y a des billes, une toupie et une photo jaunie : un petit garçon y tient la même toupie. Louise descend en courant. « Papi, tu reconnais ce garçon ? » Papi met ses lunettes, puis il sourit. « Il courait plus vite que moi aujourd'hui ! »
+faux titres : Une journée à la plage | Le chat qui parlait
+question : Où Louise trouve-t-elle la boîte ? | derrière une malle | sous son lit | dans le jardin # C'est écrit : « Derrière une vieille malle ».
+question : En quoi est la boîte ? | en fer | en bois | en carton # C'est écrit : « une boîte en fer ».
+question : Que tient le garçon sur la photo ? | une toupie | une bille | une malle # C'est écrit : « un petit garçon y tient la même toupie ».
+deviner : Qui est le garçon de la photo ? | Papi quand il était petit | le frère de Louise | un voisin # Papi se compare à lui : c'était lui, il y a longtemps.
+deviner : Pourquoi la photo est-elle jaunie ? | Elle est très vieille | Elle est tombée dans la peinture | Le soleil brille # Les vieilles photos jaunissent avec le temps.
+qui : « Un petit garçon y tient la même toupie. » Où ? | sur la photo | dans la malle | au grenier # « y » remplace la photo.
+qui : « Tu reconnais ce garçon ? » Qui est « tu » ? | Papi | Louise | le garçon # Louise parle à Papi.
+vrai ou faux : Louise monte au grenier un jour de soleil. | Faux # C'est un jour de pluie.
+vrai ou faux : La boîte contient des billes. | Vrai # Il y a des billes, une toupie et une photo.
+vrai ou faux : Papi a soixante-dix ans. | On ne sait pas # Le texte ne donne pas son âge.
+ordre : Louise monte au grenier. | Louise trouve la boîte. | Louise descend en courant. | Papi met ses lunettes.
+résumé : Louise trouve une boîte de jouets qui appartenait à son grand-père. | Louise range le grenier avec son grand-père. | Papi achète une toupie à Louise.
+
+=== Les abeilles du toit
+Sur le toit de l'immeuble de Karim vivent des milliers d'abeilles. Madame Petit, l'apicultrice, leur rend visite chaque semaine. Elle porte un voile et des gants blancs. Elle envoie un peu de fumée pour calmer les abeilles, puis elle soulève un cadre plein de miel. Karim reste derrière la vitre. Ce soir, il y aura un pot doré devant chaque porte.
+faux titres : Le concert dans la rue | Une girafe au marché
+question : Où vivent les abeilles ? | sur le toit | dans le parc | dans la cave # C'est écrit : « Sur le toit de l'immeuble ».
+question : Quand Madame Petit vient-elle ? | chaque semaine | chaque jour | une fois par an # C'est écrit : « chaque semaine ».
+question : À quoi sert la fumée ? | à calmer les abeilles | à cuire le miel | à nettoyer le toit # C'est écrit : « pour calmer les abeilles ».
+deviner : Que fait une apicultrice ? | Elle s'occupe des abeilles | Elle répare les toits | Elle vend des gants # Madame Petit visite les ruches et récolte le miel.
+deviner : Que contient le pot doré ? | du miel | de la fumée | des fleurs # Madame Petit vient de récolter le miel.
+qui : « Elle porte un voile. » Qui est « elle » ? | Madame Petit | une abeille | la mère de Karim # On vient de parler de Madame Petit.
+qui : « Madame Petit leur rend visite. » À qui ? | aux abeilles | aux voisins | aux gants # « leur » remplace les abeilles.
+vrai ou faux : Karim est sur le toit, à côté des abeilles. | Faux # Il reste derrière la vitre.
+vrai ou faux : Madame Petit porte des gants. | Vrai # Elle a un voile et des gants blancs.
+vrai ou faux : Karim a déjà été piqué. | On ne sait pas # Le texte n'en parle pas.
+ordre : Madame Petit met son voile. | Madame Petit envoie de la fumée. | Madame Petit soulève un cadre. | Les voisins reçoivent du miel.
+résumé : Une apicultrice récolte le miel des ruches installées sur un immeuble. | Karim élève des abeilles dans sa chambre. | Les voisins chassent les abeilles du toit.
+
+=== Le loup qui avait peur du noir
+Gaspard était un loup énorme, avec des dents pointues. Le jour, tout le monde tremblait devant lui. Mais dès que la nuit tombait, il se cachait sous ses couvertures. Un soir, un petit lapin frappa à sa porte : il s'était perdu. « Entre vite ! » dit Gaspard. Ils allumèrent une bougie et bavardèrent jusqu'au matin. Depuis, le lapin revient tous les soirs.
+faux titres : Le renard et les poules | Une nuit à l'hôtel
+question : Comment sont les dents de Gaspard ? | pointues | plates | cassées # C'est écrit : « avec des dents pointues ».
+question : Qui frappe à la porte ? | un petit lapin | un autre loup | un chasseur # C'est écrit : « un petit lapin frappa à sa porte ».
+question : Qu'allument-ils ? | une bougie | un feu | une lampe # C'est écrit : « Ils allumèrent une bougie ».
+deviner : Pourquoi Gaspard dit-il « Entre vite » ? | Il est content de ne plus être seul | Il veut manger le lapin | Il a froid # La nuit, il a peur : un ami le rassure.
+deviner : Pourquoi le lapin revient-il tous les soirs ? | Ils sont devenus amis | Il se perd chaque soir | Il n'a pas de maison # Ils ont bavardé jusqu'au matin : ils s'entendent bien.
+qui : « Il s'était perdu. » Qui est « il » ? | le lapin | Gaspard | le matin # On vient de parler du petit lapin.
+qui : « Tout le monde tremblait devant lui. » Qui est « lui » ? | Gaspard | le lapin | le noir # « lui » remplace le loup.
+vrai ou faux : Gaspard a peur du lapin. | Faux # Il a peur du noir.
+vrai ou faux : Ils bavardent toute la nuit. | Vrai # « jusqu'au matin »
+vrai ou faux : Le lapin s'appelle Oscar. | On ne sait pas # Le texte ne donne pas son nom.
+ordre : La nuit tombe. | Le lapin frappe à la porte. | Ils allument une bougie. | Le matin arrive.
+résumé : Un loup qui a peur du noir se fait un ami. | Un loup mange un lapin perdu. | Un lapin apprend à allumer un feu.
+
+=== Le match de la dernière minute
+Il reste une minute à jouer. Les deux équipes sont à égalité. Awa, la gardienne, a les genoux couverts de boue. Soudain, le numéro 9 file vers elle et tire très fort. Awa plonge à gauche et touche le ballon du bout des doigts. Il frappe le poteau et sort ! L'arbitre siffle la fin. Toute l'équipe court vers Awa et la porte en triomphe.
+faux titres : La piscine est fermée | Le vélo de Papa
+question : Quel est le rôle d'Awa ? | gardienne | arbitre | entraîneuse # C'est écrit : « Awa, la gardienne ».
+question : De quel côté plonge Awa ? | à gauche | à droite | en arrière # C'est écrit : « Awa plonge à gauche ».
+question : Que frappe le ballon ? | le poteau | l'arbitre | le numéro 9 # C'est écrit : « Il frappe le poteau ».
+deviner : Quel est le résultat du match ? | match nul | l'équipe d'Awa a perdu | on a annulé le match # Les équipes étaient à égalité et le tir n'est pas entré.
+deviner : Quel temps a-t-il fait avant le match ? | il a plu | il a fait très chaud | il a neigé # Il y a de la boue sur le terrain.
+qui : « Il frappe le poteau et sort. » Qui est « il » ? | le ballon | le numéro 9 | l'arbitre # Awa vient de toucher le ballon.
+qui : « L'équipe la porte en triomphe. » Qui est « la » ? | Awa | la balle | la boue # L'équipe court vers Awa.
+vrai ou faux : Le numéro 9 marque un but. | Faux # Le ballon frappe le poteau et sort.
+vrai ou faux : L'arbitre siffle la fin du match. | Vrai # C'est écrit dans le texte.
+vrai ou faux : Awa a dix ans. | On ne sait pas # Son âge n'est pas donné.
+ordre : Le numéro 9 file vers le but. | Awa plonge. | Le ballon frappe le poteau. | L'arbitre siffle la fin.
+résumé : Une gardienne arrête un tir à la fin du match. | Une équipe perd à cause de la pluie. | Un arbitre se blesse au genou.
+
+=== Comment dort le dauphin ?
+Le dauphin vit dans la mer, mais ce n'est pas un poisson : c'est un mammifère. Il doit remonter à la surface pour respirer. Alors, comment fait-il pour dormir ? Il ne repose que la moitié de son cerveau ! L'autre moitié reste éveillée pour respirer et surveiller les dangers. Il garde même un œil ouvert. Au bout de deux heures environ, il change de côté.
+faux titres : Le plus gros poisson | Apprendre à nager
+question : Le dauphin est… | un mammifère | un poisson | un oiseau # C'est écrit : « c'est un mammifère ».
+question : Pourquoi remonte-t-il à la surface ? | pour respirer | pour manger | pour dormir # C'est écrit : « pour respirer ».
+question : Au bout de combien de temps change-t-il de côté ? | deux heures environ | une minute | une journée # C'est écrit : « Au bout de deux heures environ ».
+deviner : Que risquerait un dauphin complètement endormi ? | de se noyer | d'avoir froid | de grossir # Il doit remonter respirer : il ne peut pas dormir tout entier.
+deviner : À quoi sert l'œil ouvert ? | à voir arriver un danger | à lire | à rester beau # Il surveille ce qui se passe autour de lui.
+qui : « Il change de côté. » Qui est « il » ? | le dauphin | le poisson | l'œil # Tout le texte parle du dauphin.
+qui : « L'autre moitié reste éveillée. » La moitié de quoi ? | du cerveau | de la mer | de la nuit # On vient de parler de la moitié de son cerveau.
+vrai ou faux : Le dauphin respire sous l'eau. | Faux # Il doit remonter à la surface.
+vrai ou faux : Le dauphin dort avec un œil ouvert. | Vrai # C'est écrit dans le texte.
+vrai ou faux : Le dauphin est l'animal le plus rapide de la mer. | On ne sait pas # Le texte ne parle pas de vitesse.
+résumé : Le dauphin ne dort que d'une moitié de cerveau pour pouvoir respirer. | Le dauphin dort au fond de la mer toute la nuit. | Le dauphin est un poisson qui ne dort jamais.
+
+=== La boîte aux lettres bleue
+Dans la rue des Lilas, il y a une boîte aux lettres bleue que personne n'utilise. Un matin, Sacha y glisse un message : « Qui veut échanger des livres ? » Le lendemain, la boîte déborde de réponses. Madame Diallo propose des romans, les jumeaux du 12 ont vingt bandes dessinées. Le samedi suivant, toute la rue installe des tables sur le trottoir. La boîte ne sera plus jamais vide.
+faux titres : Le facteur en vacances | Un timbre très rare
+question : Où est la boîte ? | rue des Lilas | à l'école | à la mairie # C'est écrit : « Dans la rue des Lilas ».
+question : Que veut échanger Sacha ? | des livres | des timbres | des jouets # C'est écrit : « échanger des livres ».
+question : Combien de bandes dessinées ont les jumeaux ? | vingt | douze | deux # C'est écrit : « vingt bandes dessinées ».
+deviner : L'idée de Sacha a-t-elle plu ? | Oui, à beaucoup de voisins | Non, à personne | Seulement aux jumeaux # La boîte déborde de réponses et toute la rue participe.
+deviner : Que fait-on sur les tables, le samedi ? | on échange des livres | on écrit des lettres | on fait les devoirs # C'était la proposition de Sacha.
+qui : « Sacha y glisse un message. » Où ? | dans la boîte bleue | dans un livre | sous une porte # « y » remplace la boîte aux lettres.
+qui : « les jumeaux du 12 » : que veut dire « 12 » ? | le numéro de leur maison | leur âge | leur classe # On parle des habitants de la rue.
+vrai ou faux : La boîte servait déjà beaucoup avant. | Faux # « que personne n'utilise »
+vrai ou faux : Les voisins installent des tables. | Vrai # Ils les mettent sur le trottoir.
+vrai ou faux : Sacha a choisi un roman de pirates. | On ne sait pas # Le texte ne le dit pas.
+ordre : Sacha glisse un message dans la boîte. | La boîte déborde de réponses. | Les voisins installent des tables.
+résumé : Grâce à une vieille boîte aux lettres, les voisins échangent leurs livres. | Un facteur perd toutes ses lettres. | Sacha vend ses bandes dessinées pour acheter une boîte.

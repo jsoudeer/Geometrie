@@ -1,0 +1,37 @@
+// Français, documents à lire, CE1. Mode d'emploi : src/contenu/README.md
+
+=== Recette du yaourt aux fraises (4 personnes)
+Recette du yaourt aux fraises (4 personnes). Il faut : 4 yaourts, 12 fraises, 2 cuillères de sucre. 1. Lave les fraises. 2. Coupe-les en morceaux. 3. Mélange tout. 4. Mets au frais une heure.
+question : Combien de fraises faut-il ? | 12 | 4 | 2 # La liste dit : 12 fraises.
+question : Que fait-on juste après avoir lavé les fraises ? | on les coupe | on mélange | on met au frais # C'est l'étape 2.
+question : À quoi sert ce texte ? | à préparer un dessert | à raconter une histoire | à inviter des amis # C'est une recette.
+
+=== Grande kermesse de l'école
+Grande kermesse de l'école ! Samedi 14 juin, de 10 h à 17 h, dans la cour. Pêche aux canards, maquillage, gâteaux. Entrée gratuite. Un ticket de jeu : 1 €.
+question : Quel jour a lieu la kermesse ? | samedi | dimanche | vendredi # L'affiche dit : samedi 14 juin.
+question : Combien coûte l'entrée ? | rien | 1 € | 10 € # L'entrée est gratuite ; c'est le ticket de jeu qui coûte 1 €.
+question : À quelle heure la kermesse finit-elle ? | à 17 h | à 10 h | à 14 h # Elle dure de 10 h à 17 h.
+
+=== Le pingouin et le manchot
+Le pingouin et le manchot. Le manchot vit dans le sud, près du pôle Sud. Il ne vole pas, mais il nage très bien. Le pingouin vit dans le nord. Lui, il sait voler.
+question : Lequel sait voler ? | le pingouin | le manchot | les deux # Le texte dit du pingouin : « il sait voler ».
+question : Où vit le manchot ? | dans le sud | dans le nord | dans le désert # C'est écrit : « près du pôle Sud ».
+question : Ce texte sert à… | apprendre quelque chose | faire une recette | inviter quelqu'un # C'est un texte documentaire.
+
+=== Chère Mamie, je suis en colonie à la montagne
+Chère Mamie, je suis en colonie à la montagne. Hier, nous avons vu une marmotte. Demain, nous ferons de l'escalade. J'ai hâte de te raconter. Gros bisous, Lina.
+question : Qui a écrit cette lettre ? | Lina | Mamie | une marmotte # Son nom est à la fin.
+question : Quand feront-ils de l'escalade ? | demain | hier | aujourd'hui # C'est écrit : « Demain, nous ferons de l'escalade ».
+question : Où est Lina ? | à la montagne | à la mer | chez Mamie # C'est écrit : « en colonie à la montagne ».
+
+=== Règlement de la piscine
+Règlement de la piscine. Douche obligatoire avant d'entrer dans l'eau. Bonnet de bain obligatoire. Il est interdit de courir et de manger au bord du bassin.
+question : Que faut-il faire avant d'entrer dans l'eau ? | prendre une douche | manger | courir # La douche est obligatoire.
+question : Qu'est-ce qui est interdit ? | courir | nager | porter un bonnet # C'est écrit : « Il est interdit de courir ».
+question : Obligatoire veut dire… | on doit le faire | on peut le faire | on ne doit pas le faire # Ce qui est obligatoire, tout le monde doit le faire.
+
+=== Perdu
+Perdu ! Petite chatte grise aux yeux verts. Elle porte un collier rouge et répond au nom de Plume. Perdue le 3 mars près de la gare. Si vous la voyez, appelez la famille Martin.
+question : De quelle couleur est le collier ? | rouge | gris | vert # C'est écrit : « un collier rouge ».
+question : Où la chatte s'est-elle perdue ? | près de la gare | au marché | dans un parc # C'est écrit : « près de la gare ».
+question : Pourquoi a-t-on écrit cette affiche ? | pour retrouver la chatte | pour vendre la chatte | pour raconter une histoire # La famille cherche sa chatte.
